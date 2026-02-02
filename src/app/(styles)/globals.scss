@@ -1,0 +1,47 @@
+@import "./normalize";
+@import "./fonts";
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;              
+  padding: 0;             
+}
+
+html, body {
+  width: 100%;
+  max-width: 100vw;      
+  overflow-x: hidden;     
+  font-family: "Arial", sans-serif;  
+}
+
+body::-webkit-scrollbar {
+  width: 0;   
+}
+
+a {
+  color: #0077cc;       
+  text-decoration: none;  
+  transition: color 0.3s;
+
+  &:hover, 
+  &:focus {
+    color: #0055aa;
+  }
+}
+
+ul {
+  list-style-type: none; 
+  margin: 0;            
+  padding: 0;            
+}
+
+ol {
+  list-style-type: none; 
+  margin: 0;             
+  padding: 0;           
+}
+
+dl {
+  margin: 0;            
+  padding: 0;          
+}
