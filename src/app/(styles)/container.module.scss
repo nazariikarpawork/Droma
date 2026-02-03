@@ -1,4 +1,6 @@
 .container {
+    display: flex;
+    justify-content: space-between;
     width: 1440px;
     margin: 0 auto;
     // @media (max-width: 1380px) {

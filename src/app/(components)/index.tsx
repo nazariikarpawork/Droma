@@ -1,2 +1,2 @@
-export { default as NavigationMenu } from './NavigationMenu/navigationMenu';
+export { default as NavigationMenu } from '../(components)/NavigationMenu/NavigationMenu';
 

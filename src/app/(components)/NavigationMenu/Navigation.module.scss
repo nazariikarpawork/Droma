@@ -1,0 +1,30 @@
+.navigationBox{
+    margin-top: 48px;
+    width: 81%;
+    text-align: left;
+    font-family: 'Poppins', sans-serif;
+    &__itemBox{
+        background-color: transparent;
+        margin-bottom: 16px;
+        &:last-child{
+            margin-bottom: 0;
+        }
+        &.activeItem { // Селектор для активного елемента
+            background-color: red; // Встановлюємо червоний колір фону для активної кнопки
+        }      
+    }
+    &__item{
+        display: flex;
+        align-items: center; 
+        padding: 16px; 
+        text-align: left;
+        white-space: nowrap;
+        &__content{
+        }
+    }
+}
+
+.icon{
+    margin-bottom: 2px;
+    margin-right: 16px;
+}

@@ -2,7 +2,7 @@ import { NextPage } from "next";
 
 const Home:NextPage= () => {
   return (
-    <main>
+    <main style={{backgroundColor: '#E1E1E1'}}>
         <p>Home Page</p>
     </main>
   );

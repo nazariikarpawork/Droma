@@ -1,0 +1,42 @@
+.header {
+    padding: 16px 40px;
+    
+    &__content {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end; 
+    }
+  
+    &__account {
+      display: flex;
+      align-items: center; 
+
+    }
+  
+    &__accountImage {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden; 
+      margin-right: 16px;
+    }
+  
+    &__accountInfo {
+      text-align: left; 
+    }
+
+    &__accountName{
+        font-family: 'Open Sans', sans-serif;
+        font-weight: 400;
+        font-size: 16px;
+
+        margin-bottom: 2px;
+    }
+    
+    &__accountPosition{
+      color: #838383;
+      font-size: 12px;
+      font-weight: 400;
+    }
+  }
+  
