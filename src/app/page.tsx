@@ -1,11 +1,25 @@
 import { NextPage } from "next";
+import { NewClients, TopActiveClients, WeekStat, PopularProgramChart } from "./(components)/index";
 
-const Home:NextPage= () => {
+
+
+const Home: NextPage = () => {
   return (
-    <main style={{backgroundColor: '#E1E1E1'}}>
-        <p>Home Page</p>
-    </main>
+    <>
+      <div>
+        <TopActiveClients />
+      </div>
+      <div style={{display: 'flex', justifyContent: 'space-between', marginTop: '40px'}}>
+        <div style={{ width: "40%" }}>
+          <WeekStat />
+          <PopularProgramChart/>
+        </div>
+        <div style={{ width: "57%" }}>
+          <NewClients/>
+        </div>
+      </div>
+    </>
   );
-}
+};
 
 export default Home;

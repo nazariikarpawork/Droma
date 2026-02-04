@@ -2,7 +2,7 @@ import styles from "./SideBar.module.scss";
 import Image from "next/image";
 import { NavigationMenu } from "@/app/(components)/index";
 import Logo from "../.././../../public/images/logo/dromaLogo.png";
-import Logout from "../../../../public/images/navigationMenuIcons/logout.svg";
+import Logout from "../../../../public/images/logout.svg";
 import Link from "next/link";
 
 const SideBar: React.FC = () => {

@@ -2,14 +2,6 @@ import type { Metadata } from "next";
 import styles from "./(styles)/container.module.scss";
 import "./(styles)/globals.scss";
 import { Header, SideBar } from "@/app/(layout)/index";
-import { Poppins } from 'next/font/google'
-
-const poppins = Poppins({
-  weight: '400',
-  style: 'normal',
-  display: 'swap',
-  subsets: ['latin'] // Вказана підмножина 'latin'
-});
 
 export const metadata: Metadata = {
   title: "Droma Fitness App",
@@ -22,14 +14,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={poppins.className}>
-      <body className={styles.container }>
-        <div style={{width: '19%'}}>
-          <SideBar/>
+    <html lang="en">
+      <body className={styles.container}>
+        <div style={{ width: "19%" }}>
+          <SideBar />
         </div>
-        <div style={{width: '81%'}}>
+        <div style={{ width: "81%" }}>
           <Header />
-          {children}
+          <main>{children}</main>
         </div>
       </body>
     </html>

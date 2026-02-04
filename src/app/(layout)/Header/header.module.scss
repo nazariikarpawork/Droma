@@ -1,6 +1,6 @@
 .header {
     padding: 16px 40px;
-    
+    font-family: 'Open Sans', sans-serif;
     &__content {
       width: 100%;
       display: flex;
@@ -26,7 +26,6 @@
     }
 
     &__accountName{
-        font-family: 'Open Sans', sans-serif;
         font-weight: 400;
         font-size: 16px;
 

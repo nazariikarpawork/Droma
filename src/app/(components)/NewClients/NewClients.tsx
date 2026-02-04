@@ -1,0 +1,83 @@
+"use client"
+import React from "react";
+import styles from "./NewClients.module.scss";
+import Photo from "../../../../public/images/Photo.png";
+import Image from "next/image";
+
+const NewClients:React.FC = () => {
+  const clients = [
+    { name: "Mary John", age: 21, goal: "Lose weight", program: "Couch to 5K" },
+    {
+      name: "Aleena Golden",
+      age: 33,
+      goal: "Run ½ Marathon",
+      program: "Your First ½ Marathon",
+    },
+    {
+      name: "Aleena Golden",
+      age: 33,
+      goal: "Run ½ Marathon",
+      program: "Your First ½ Marathon",
+    },
+    {
+      name: "Aleena Golden",
+      age: 33,
+      goal: "Run ½ Marathon",
+      program: "Your First ½ Marathon",
+    },
+    {
+      name: "Aleena Golden",
+      age: 33,
+      goal: "Run ½ Marathon",
+      program: "Your First ½ Marathon",
+    },
+    {
+      name: "Aleena Golden",
+      age: 33,
+      goal: "Run ½ Marathon",
+      program: "Your First ½ Marathon",
+    },
+  ];
+
+  return (
+    <div className={styles.newClientBox}>
+      <h2 className={styles.title}>New clients this week</h2>
+      <table className={styles.clientsTable}>
+        <thead>
+          <tr>
+            <th>
+              <div style={{ marginLeft: "48px" }} className={styles.greytext}>
+                Client name
+              </div>
+            </th>
+            <th>
+              <div className={styles.greytext}>Goal</div>
+            </th>
+            <th>
+              <div className={styles.greytext}>Program</div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {clients.map((client, index) => (
+            <tr key={index} className={styles.client}>
+              <td className={styles.client__initials}>
+                <div className={styles.client__avatar}>
+                  <Image width={40} height={40} src={Photo} alt="Photo" />
+                </div>
+                <div>
+                  <h5>{client.name}</h5>
+                  <p className={styles.greytext}>{client.age} y.o.</p>
+                </div>
+              </td>
+              <td className={styles.clientGoal}>{client.goal}</td>
+              <td className={styles.clientProgram}>{client.program}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+};
+
+export default NewClients;

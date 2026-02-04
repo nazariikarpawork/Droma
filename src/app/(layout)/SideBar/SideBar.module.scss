@@ -1,17 +1,19 @@
 .sideBar {
+    font-family: 'Poppins', sans-serif;
     height: 95vh;
     width: 100%;
     text-align: center;
     margin-top: 24px;
     margin-bottom: 40px;
+    
   &__logo {
   }
   &__panel {
     width: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: space-between; /* Додано для забезпечення розподілу між навігацією та кнопкою виходу */
-    // height: 100%;
+    justify-content: space-between; 
+    height: 100%;
     height: calc(100% - 72px);
   }
   &__navigation {

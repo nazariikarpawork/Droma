@@ -1,0 +1,61 @@
+.newClientBox{
+  width: '100%';
+}
+
+.title{
+  color:  #3B5A6D;
+  font-family: Poppins;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.clientsTable{
+
+  text-align: left;
+  width: 100%;
+  padding: 36px 32px;
+
+  margin-top: 16px;
+    background: #ffffff;
+    padding: 36px 32px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+
+    
+}
+
+.headertext{
+  color: #838383;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px; 
+}
+
+.client{
+  border-bottom: 1px solid #ccc;
+
+  td{
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  &__avatar{
+    width: 40px;
+    height: 40px;
+    margin-right: 8px;
+  }
+  &__initials{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+  &__name{
+
+  }
+  &__age{
+
+  }
+}
+
