@@ -1,8 +1,13 @@
 import { NextPage } from "next"
+import { SearchSortAdd } from "../(components)"
 
 const MyClients:NextPage = () => {
   return (
-      <p>My Clients Page</p>
+    <div>
+    <SearchSortAdd
+      showAddButton={false}
+    />
+  </div>
   )
 }
 

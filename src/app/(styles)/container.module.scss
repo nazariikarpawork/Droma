@@ -3,17 +3,22 @@
     justify-content: space-between;
     width: 1440px;
     margin: 0 auto;
-    // @media (max-width: 1380px) {
-    //   width: 940px;
-    // }
-    // @media (max-width: 1023px) {
-    //   width: 100%;
-    //   padding: 0 30px;
-    //   box-sizing: border-box;
-    // }
-    // @media (max-width: 767px) {
-    //   padding: 0 16px;
-    // }
-
-    
+    @media (max-width: 1440px) {
+      width: 1024px;
+      main{
+        padding: 20px;
+      }
+    }
+    @media (max-width: 1023px) {
+      width: 768px;
+    }
+    @media (max-width: 767px) {
+      width: 481px;
+    }
+    @media (max-width: 481px) {
+      width: 320px;
+      main{
+        padding: 0;
+      }
+    }
   }

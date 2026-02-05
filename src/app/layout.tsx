@@ -16,7 +16,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={styles.container}>
-        <div style={{ width: "19%" }}>
+        {/* <div style={{ width: "19%" }}> */}
+        <div style={{ width: "266px" }}>
           <SideBar />
         </div>
         <div style={{ width: "81%" }}>

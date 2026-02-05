@@ -1,8 +1,9 @@
 "use client"
 import React from "react";
 import styles from "./NewClients.module.scss";
-import Photo from "../../../../public/images/Photo.png";
+import Photo from "../../../../../public/images/Photo.png";
 import Image from "next/image";
+import { Title } from "../../../(components)/index";
 
 const NewClients:React.FC = () => {
   const clients = [
@@ -41,7 +42,8 @@ const NewClients:React.FC = () => {
 
   return (
     <div className={styles.newClientBox}>
-      <h2 className={styles.title}>New clients this week</h2>
+      
+      <Title text="New clients this week" />
       <table className={styles.clientsTable}>
         <thead>
           <tr>

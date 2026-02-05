@@ -3,6 +3,7 @@ import React from "react";
 import { Doughnut } from "react-chartjs-2";
 import "chart.js/auto";
 import styles from "./PopularProgramChart.module.scss";
+import { Title } from "../..";
 
 const PopularProgramChart: React.FC = () => {
   const data = {
@@ -18,8 +19,8 @@ const PopularProgramChart: React.FC = () => {
         data: [41, 14, 19, 26],
         backgroundColor: ["#4BC0C0", "#FF6384", "#FFCD56", "#36A2EB"],
         hoverBackgroundColor: ["#4BC0C0", "#FF6384", "#FFCD56", "#36A2EB"],
-        borderWidth: 0, 
-        cutout: "90%", 
+        borderWidth: 0,
+        cutout: "90%",
       },
     ],
   };
@@ -36,7 +37,7 @@ const PopularProgramChart: React.FC = () => {
           pointStyle: "circle",
           padding: 20,
           font: {
-            family: "'Poppins', sans-serif", 
+            family: "'Poppins', sans-serif",
           },
           color: "#3B5A6D",
         },
@@ -49,10 +50,10 @@ const PopularProgramChart: React.FC = () => {
 
   return (
     <div className={styles.box}>
-      <h2 className={styles.title}>Most popular programs</h2>
+      <Title text="Most popular programs" />
       <div className={styles.charBox}>
         <div className={styles.chart}>
-          <Doughnut data={data} options={options}  width={200} height={225}/>
+          <Doughnut data={data} options={options} width={200} height={225} />
         </div>
       </div>
     </div>

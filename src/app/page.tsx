@@ -1,7 +1,10 @@
 import { NextPage } from "next";
-import { NewClients, TopActiveClients, WeekStat, PopularProgramChart } from "./(components)/index";
-
-
+import {
+  NewClients,
+  TopActiveClients,
+  WeekStat,
+  PopularProgramChart,
+} from "./(components)/index";
 
 const Home: NextPage = () => {
   return (
@@ -9,13 +12,19 @@ const Home: NextPage = () => {
       <div>
         <TopActiveClients />
       </div>
-      <div style={{display: 'flex', justifyContent: 'space-between', marginTop: '40px'}}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          marginTop: "40px",
+        }}
+      >
         <div style={{ width: "40%" }}>
           <WeekStat />
-          <PopularProgramChart/>
+          <PopularProgramChart />
         </div>
         <div style={{ width: "57%" }}>
-          <NewClients/>
+          <NewClients />
         </div>
       </div>
     </>

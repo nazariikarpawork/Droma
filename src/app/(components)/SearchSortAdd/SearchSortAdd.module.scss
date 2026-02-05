@@ -1,0 +1,69 @@
+.searchSortAddComponent {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    padding: 10px;
+    margin-top: 24px;
+  }
+  
+  .searchInput,
+  .sortSelect {
+    font-size: 16px; 
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    outline: none;
+    background-color: white;
+    -webkit-appearance: none; 
+    -moz-appearance: none;
+    appearance: none;
+  }
+  
+  .searchInput {
+    padding: 12px 12px 12px 40px;
+    background-image: url('../../../../public/images/Search.svg');
+    background-repeat: no-repeat;
+    background-position: 10px center; 
+    max-width: 318px;
+    flex-grow: 1;
+  }
+  
+  .sortSelect {
+      padding: 12px 28px 12px 16px; 
+      background-image: url('../../../../public/images/SortArrow.svg');
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 12px; 
+
+    
+    &:after {
+      content: '';
+      position: absolute;
+      right: 10px; 
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+  
+  .addButton {
+    margin-left: auto;
+    padding: 12px 32px;
+    border: none;
+    border-radius: 12px;
+    background-color: #3B5A6D;
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  @media (max-width: 768px) {
+    .searchSortAddComponent {
+      flex-direction: column;
+      gap: 5px;
+    }
+  
+    .addButton {
+      width: 100%;
+    }
+  }
