@@ -1,21 +1,60 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
 import styles from "./Header.module.scss";
 import MockCoachIcon from "../../../../public/images/Photo.svg";
-import Image from "next/image";
+import Logo from "../../../../public/images/logo/dromaLogo.png";
+import { NavigationMenu, Logout, CoachModal } from "@/app/(components)";
 
 const Header: React.FC = () => {
+  const [isMenuActive, setMenuActive] = useState(false);
+  const [isModalActive, setModalActive] = useState(false);
+
+  const toggleMenu = () => setMenuActive(!isMenuActive);
+  const toggleModal = () => setModalActive(!isModalActive);
+
+  const burgerMenuClasses = `${styles.burgerMenu} ${
+    isMenuActive ? styles.active : ""
+  }`;
+  const sideMenuClasses = `${styles.sideMenu} ${
+    isMenuActive ? styles.active : ""
+  }`;
+
   return (
     <header className={styles.header}>
       <div className={styles.header__content}>
-        <div className={styles.header__account}>
-          <div className={styles.header__accountImage}>
-            <Image src={MockCoachIcon} alt="Coach Icon" />
+        <div className={styles.menu}>
+          <div className={burgerMenuClasses} onClick={toggleMenu}>
+            <span></span>
+            <span></span>
+            <span></span>
           </div>
+        </div>
+        <Link href={"/"} className={styles.header__logo}>
+          <Image src={Logo} alt="Logo" width={48} height={48} />
+        </Link>
+        <div onClick={toggleModal} className={styles.header__account}>
+          <Image
+            src={MockCoachIcon}
+            alt="Coach Icon"
+            className={styles.header__accountImage}
+          />
           <div className={styles.header__accountInfo}>
             <p className={styles.header__accountName}>Coach Full Name</p>
-            <p className={styles.header__accountPosition}>Droma Fitness coach</p>
+            <p className={styles.header__accountPosition}>
+              Droma Fitness coach
+            </p>
           </div>
         </div>
       </div>
+      <div className={styles.menuContent}>
+        <div className={sideMenuClasses}>
+          <NavigationMenu onNavigate={toggleMenu} />
+          <Logout onNavigate={toggleMenu} />
+        </div>
+      </div>
+      <CoachModal isModalActive={isModalActive} toggleModal={toggleModal} />
     </header>
   );
 };

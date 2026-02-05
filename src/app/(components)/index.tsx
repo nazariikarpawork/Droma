@@ -2,6 +2,8 @@
 export { default as NavigationMenu } from './NavigationMenu/NavigationMenu';
 export {default as SearchSortAdd} from './SearchSortAdd/SearchSortAdd'
 export {default as Title} from './Title/Title'
+export {default as Logout} from './Logout/Logout'
+export {default as CoachModal} from './CoachModal/CoachModal'
 //home page components
 export {default as TopActiveClients} from './home/TopActiveClients/TopActiveClients'
 export {default as NewClients} from './home/NewClients/NewClients'

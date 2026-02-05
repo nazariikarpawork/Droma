@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import styles from './(styles)/not-found.module.scss'
+import styles from "./(styles)/not-found.module.scss";
 
 const NotFound = () => {
   const [seconds, setSeconds] = useState(5);

@@ -1,8 +1,7 @@
 import styles from "./SideBar.module.scss";
 import Image from "next/image";
-import { NavigationMenu } from "@/app/(components)/index";
+import { NavigationMenu, Logout } from "@/app/(components)/index";
 import Logo from "../.././../../public/images/logo/dromaLogo.png";
-import Logout from "../../../../public/images/logout.svg";
 import Link from "next/link";
 
 const SideBar: React.FC = () => {
@@ -13,18 +12,9 @@ const SideBar: React.FC = () => {
       </Link>
       <div className={styles.sideBar__panel}>
         <div className={styles.sideBar__navigation}>
-          <NavigationMenu />
+          <NavigationMenu/>
         </div>
-        <div className={styles.sideBar__logout}>
-          <button className={styles.sideBar__logoutButton}>
-            <Image
-              src={Logout}
-              alt="Logout"
-              className={styles.sideBar__logoutButtonImg}
-            />
-            Logout
-          </button>
-        </div>
+        <Logout/>
       </div>
     </div>
   );

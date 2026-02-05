@@ -3,6 +3,7 @@ import styles from "./TopActiveClients.module.scss";
 import Image from "next/image";
 import Photo from "../../../../../public/images/Photo.png";
 import { Title } from "../../../(components)/index";
+
 const clients = [
   {
     name: "Braylon Ewing",

@@ -6,24 +6,14 @@ import AddFolderIcon from "../../../../../public/images/folder-add.svg";
 import Image from "next/image";
 import { Field, Form, Formik } from "formik";
 import { Title } from "@/app/(components)";
-
+import { customStyles } from "@/app/(styles)/customStyles";
 interface TrackModalProps {
   isOpen: boolean;
   toggleModal: () => void;
 }
 
 const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
-  const customStyles = {
-    content: {
-      top: "50%",
-      left: "50%",
-      right: "auto",
-      bottom: "auto",
-      marginRight: "-50%",
-      transform: "translate(-50%, -50%)",
-      borderRadius: "24px",
-    },
-  };
+
 
   const [fileName, setFileName] = useState("");
 

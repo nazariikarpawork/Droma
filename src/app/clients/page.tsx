@@ -1,14 +1,13 @@
-import { NextPage } from "next"
-import { SearchSortAdd } from "../(components)"
+import { NextPage } from "next";
+import { SearchSortAdd, Title } from "../(components)";
 
-const MyClients:NextPage = () => {
+const MyClients: NextPage = () => {
   return (
     <div>
-    <SearchSortAdd
-      showAddButton={false}
-    />
-  </div>
-  )
-}
+      <Title text="My Clients" number={43} />
+      <SearchSortAdd showAddButton={false} />
+    </div>
+  );
+};
 
-export default MyClients
+export default MyClients;

@@ -11,8 +11,7 @@ const navigationItems = [
   { href: "/tracks", label: "Audio Tracks", icon: <AudioIcon /> },
 ];
 
-
-const NavigationMenu: React.FC = () => {
+const NavigationMenu: React.FC<{ onNavigate?: () => void }> = ({ onNavigate }) => {
   const router = usePathname();
   const isActive = (href: string) => {
     return router === href;
@@ -21,9 +20,11 @@ const NavigationMenu: React.FC = () => {
   return (
     <ul className={styles.navigationBox}>
       {navigationItems.map(({ href, label, icon }) => (
-        <li key={href} className={isActive(href) ? styles.activeItem : styles.navigationBox__itemBox}>
+        <li key={href} className={isActive(href) ? styles.activeItem : styles.navigationBox__itemBox} onClick={onNavigate}>
           <Link href={href} className={styles.navigationBox__item}>
+            <div style={{width: '24px', height: '24px'}}>
             {icon} 
+            </div>
             <p className={styles.navigationBox__item__content}>{label}</p>
           </Link>
         </li>

@@ -1,0 +1,28 @@
+/* Home.module.css */
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+  
+  .chartContainer,
+  .clientContainer {
+    width: 100%; 
+  }
+
+  .chartContainer{
+    
+  }
+
+  @media (min-width: 768px) {
+    .chartContainer {
+      width: 40%; 
+    }
+  
+    .clientContainer {
+      width: 57%; 
+    }
+  }
+  

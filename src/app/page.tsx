@@ -1,10 +1,7 @@
-import { NextPage } from "next";
-import {
-  NewClients,
-  TopActiveClients,
-  WeekStat,
-  PopularProgramChart,
-} from "./(components)/index";
+// Home.jsx
+import { NextPage } from 'next';
+import styles from './(styles)/Home.module.scss';
+import { NewClients, PopularProgramChart, TopActiveClients, WeekStat } from './(components)';
 
 const Home: NextPage = () => {
   return (
@@ -12,18 +9,12 @@ const Home: NextPage = () => {
       <div>
         <TopActiveClients />
       </div>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          marginTop: "40px",
-        }}
-      >
-        <div style={{ width: "40%" }}>
+      <div className={styles.container}>
+        <div className={styles.chartContainer}>
           <WeekStat />
           <PopularProgramChart />
         </div>
-        <div style={{ width: "57%" }}>
+        <div className={styles.clientContainer}>
           <NewClients />
         </div>
       </div>

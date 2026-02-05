@@ -6,19 +6,54 @@
     @media (max-width: 1440px) {
       width: 1024px;
       main{
-        padding: 20px;
+        padding: 16px;
       }
     }
     @media (max-width: 1023px) {
       width: 768px;
+      main{
+        padding: 40px 16px 40px 16px;
+      }
+
     }
     @media (max-width: 767px) {
       width: 481px;
+      main{
+        padding: 40px 16px 40px 16px;
+      }
     }
     @media (max-width: 481px) {
+      width: 375px;
+      main{
+        padding: 40px 16px 40px 16px;
+      }
+    }
+    @media (max-width: 374px) {
       width: 320px;
       main{
-        padding: 0;
+        padding: 40px 5px 40px 5px;
       }
+    }
+  }
+
+.sideBarContainer {
+  max-width: 266px;
+  width: 100%;
+  flex-grow: 1;
+}
+
+@media (max-width: 768px) {
+  .sideBarContainer {
+    display: none;
+  }
+}
+
+  .mainContainer{
+    width: 80%;
+  }
+
+  @media (max-width: 768px) {
+    .mainContainer{
+      width: 100%;
     }
   }
