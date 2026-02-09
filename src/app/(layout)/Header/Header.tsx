@@ -6,6 +6,7 @@ import styles from "./Header.module.scss";
 import MockCoachIcon from "../../../../public/images/Photo.svg";
 import Logo from "../../../../public/images/logo/dromaLogo.png";
 import { NavigationMenu, Logout, CoachModal } from "@/app/(components)";
+import { text } from "stream/consumers";
 
 const Header: React.FC = () => {
   const [isMenuActive, setMenuActive] = useState(false);
@@ -51,7 +52,9 @@ const Header: React.FC = () => {
       <div className={styles.menuContent}>
         <div className={sideMenuClasses}>
           <NavigationMenu onNavigate={toggleMenu} />
+          <div className={styles.ddd}>
           <Logout onNavigate={toggleMenu} />
+          </div>
         </div>
       </div>
       <CoachModal isModalActive={isModalActive} toggleModal={toggleModal} />

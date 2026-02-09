@@ -30,3 +30,16 @@
   font-size: 20px;
   font-weight: 400;
 }
+
+@media (max-width: 481px) {
+  .statNumber {
+    font-size: 32px;
+    font-weight: 400;
+  }
+  
+  .statName {
+
+    font-size: 14px;
+    font-weight: 300;
+  }
+}

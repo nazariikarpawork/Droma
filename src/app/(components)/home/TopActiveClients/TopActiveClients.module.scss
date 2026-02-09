@@ -16,6 +16,12 @@
   .avatar {
     position: relative;
     top: -12%;
+    
+  }
+
+  .avatarImg{
+    width: 64px;
+    height: 64px;
   }
 
   .userInfo {
@@ -58,7 +64,6 @@
           font-size: 18px;
           font-style: normal;
           font-weight: 500;
-          line-height: 120%;
         }
 
         &:last-child {
@@ -67,7 +72,6 @@
           font-size: 14px;
           font-style: normal;
           font-weight: 400;
-          line-height: 120%;
         }
       }
     }
@@ -102,12 +106,61 @@
 
 @media (max-width: 767px) {
   .userProfile {
-    min-width: 164px;
+    min-width: 210px;
   }
 }
 
 @media (max-width: 481px) {
+
+
   .userProfile {
     min-width: 164px;
+    height: 150px;
+
+    .avatar {
+      position: relative;
+      top: -12%;
+      
+    }
+  
+    .avatarImg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .userInfo {
+      h3 {
+        font-size: 12px;
+      }
+  
+      p {
+        font-size: 12px;
+      }
+    }
+
+    .stats {
+  
+      .statItem {
+  
+        span {
+          &:first-child {
+
+            font-size: 12px;
+
+          }
+  
+          &:last-child {
+            color: var(--grey, #838383);
+            text-align: center;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 300;
+            line-height: 120%;
+          }
+        }
+      }
+    }
+
   }
+
 }

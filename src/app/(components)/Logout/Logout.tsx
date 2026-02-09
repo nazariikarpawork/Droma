@@ -1,30 +1,54 @@
 "use client";
 import React, { useState } from "react";
+import { useDispatch } from 'react-redux';
+import { useRouter } from 'next/navigation';
 import styles from "./Logout.module.scss";
 import Image from "next/image";
 import LogoutImg from "../../../../public/images/logout.svg";
 import Modal from "react-modal";
 import CloseIcon from "../../../../public/images/close.svg";
 import { customStyles } from "@/app/(styles)/customStyles";
+import { clearUser } from '../../../redux/user/user.slice'; // Імпортуйте відповідний action
 
 const Logout: React.FC<{ onNavigate?: () => void }> = ({ onNavigate }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const dispatch = useDispatch();
+  const router = useRouter();
 
   const toggleModal = () => {
     setIsOpen(!isOpen);
   };
 
-  const handleLogoutClick = () => {
+  const handleLogout = () => {
+    // Очищення localStorage
+    localStorage.removeItem('token');
+
+    // Очищення Redux стану
+    dispatch(clearUser());
+
+    // Закриття модального вікна
     toggleModal();
+
+    // Перенаправлення на сторінку входу або іншу сторінку
+    router.push('/login');
+
+
+  };
+
+  
+  const handleClick = (onNavigate, toggleModal) => () => {
     if (onNavigate) {
       onNavigate();
     }
+    if (toggleModal) {
+      toggleModal();
+    }
   };
-
+  
   return (
     <>
       <div className={styles.logout}>
-        <button className={styles.logoutButton} onClick={handleLogoutClick}>
+        <button className={styles.logoutButton} onClick={handleClick(onNavigate, toggleModal)}>
           <Image
             src={LogoutImg}
             alt="Logout"
@@ -53,7 +77,7 @@ const Logout: React.FC<{ onNavigate?: () => void }> = ({ onNavigate }) => {
               <button onClick={toggleModal} className={styles.canselBtn}>
                 Cancel
               </button>
-              <button className={styles.logoutBtn}>Log out</button>
+              <button onClick={handleLogout} className={styles.logoutBtn}>Log out</button>
             </div>
           </div>
         </div>

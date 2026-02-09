@@ -1,6 +1,12 @@
-.title{
-    color:  #3B5A6D;
+.title {
+    color: #3B5A6D;
     font-size: 24px;
     font-style: normal;
     font-weight: 600;
+}
+
+@media (max-width: 481px) {
+    .title {
+        font-size: 18px;
+    }
 }

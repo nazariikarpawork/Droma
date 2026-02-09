@@ -34,7 +34,6 @@ const CoachModal: React.FC<ProgramModalProps> = ({
             <h2 className={styles.title}>Personal information</h2>
           </div>
           <div>
-            <p>Change photo</p>
           </div>
           <div>
             

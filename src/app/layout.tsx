@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import styles from "./(styles)/container.module.scss";
 import "./(styles)/globals.scss";
 import { Header, SideBar } from "@/app/(layout)/index";
+import { ReduxProvider } from "@/redux/Provider";
+import { useSelector } from "react-redux";
+import { RootState } from "@/redux/store";
+import Auth from "./(auth)/auth";
 
 export const metadata: Metadata = {
   title: "Droma Fitness App",
@@ -13,17 +17,22 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  // const userInfo = useSelector((state: RootState) => state.user.userInfo);
+
   return (
-    <html lang="en">
-      <body className={styles.container}>
-        <div className={styles.sideBarContainer}>
-          <SideBar />
-        </div>
-        <div className={styles.mainContainer}>
-          <Header />
-          <main>{children}</main>
-        </div>
-      </body>
-    </html>
+    <ReduxProvider>
+      <html lang="en">
+        <body className={styles.container}>
+          <Auth>{children}</Auth>
+          {/* <div className={styles.sideBarContainer}>
+            <SideBar />
+          </div>
+          <div className={styles.mainContainer}>
+            <Header />
+            <main>{children}</main>
+          </div> */}
+        </body>
+      </html>
+    </ReduxProvider>
   );
 }

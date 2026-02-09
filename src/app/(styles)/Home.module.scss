@@ -1,28 +1,45 @@
 /* Home.module.css */
 .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 40px;
-    flex-wrap: wrap;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.chartContainer,
+.clientContainer {
+  width: 100%;
+}
+
+.chartContainer {}
+
+@media (max-width: 1023px) {
+  .container {
+    justify-content: center;
   }
-  
-  .chartContainer,
+  .chartContainer {
+    margin-bottom: 20px
+  }
   .clientContainer {
-    width: 100%; 
+   margin-top: 20px;
+  }
+}
+
+@media (min-width: 768px) {
+
+
+  .chartContainer {
+    width: 40%;
+    min-width: 300px;
   }
 
-  .chartContainer{
-    
+  .clientContainer {
+    width: 57%;
+    min-width: 300px;
   }
+}
 
-  @media (min-width: 768px) {
-    .chartContainer {
-      width: 40%; 
-    }
-  
-    .clientContainer {
-      width: 57%; 
-    }
-  }
-  
+@media (max-width: 481px) {
+
+}

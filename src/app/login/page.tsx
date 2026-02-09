@@ -1,0 +1,82 @@
+"use client";
+import React, { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useDispatch, useSelector } from "react-redux";
+import { loginUser } from "../../redux/user/user.slice";
+import { RootState } from "../../redux/store";
+import styles from "./login.module.scss";
+import Link from "next/link";
+import { NextPage } from "next";
+import { AuthLogoBanner, PasswordInput } from "../(components)";
+import Image from "next/image";
+import Logo from "../../../public/images/logo/TFLogo.png";
+
+const LoginPage: NextPage = () => {
+  const router = useRouter();
+  const dispatch = useDispatch();
+  const userInfo = useSelector((state: RootState) => state.user.userInfo); // Селектор для отримання інформації про користувача
+
+  const [email, setEmail] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
+
+  useEffect(() => {
+    if (userInfo) {
+      router.push("/");
+    }
+  }, [userInfo, router]);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    dispatch(loginUser({ email, password }));
+  };
+
+  return (
+    <div className={styles.loginContainer}>
+      <AuthLogoBanner />
+      <div className={styles.login}>
+        
+        <Image className={styles.logo} src={Logo} alt="Logo" />
+  
+        <p className={styles.title}>Log in</p>
+        <p className={styles.suptitle}>Welcome back to Droma Fitness!</p>
+        <form className={styles.loginForm} onSubmit={handleSubmit}>
+          <div className={styles.inputBox}>
+            <label className={styles.inputTitle} htmlFor="email">
+              Email:
+            </label>
+            <input
+              id="email"
+              placeholder="Enter your email address"
+              className={styles.emailInput}
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
+          <div className={styles.inputBox}>
+            <label className={styles.inputTitle} htmlFor="password">
+              Password:
+            </label>
+            <PasswordInput placeholder="Enter password" value={password} onChange={setPassword} />
+          </div>
+          <p className={styles.forgotPassword}>
+            <Link href="/forgot" className={styles.forgotPasswordText}>
+              Forgot password?
+            </Link>
+          </p>
+          <button className={styles.loginBtn} type="submit">
+            Log in
+          </button>
+        </form>
+        <p className={styles.registerText}>
+          Don’t have an account?
+          <Link href="/register" className={styles.registedLink}>
+            Sign up
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export default LoginPage;

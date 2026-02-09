@@ -41,7 +41,7 @@ const TopActiveClients: React.FC = () => {
         {clients.map((client, index) => (
           <div key={index} className={styles.userProfile}>
             <div className={styles.avatar}>
-              <Image src={Photo} alt={`${client.name} avatar`} />
+              <Image className={styles.avatarImg} src={Photo} alt={`${client.name} avatar`} />
             </div>
             <div className={styles.userInfo}>
               <h3>{client.name}</h3>

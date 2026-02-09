@@ -4,6 +4,8 @@ export {default as SearchSortAdd} from './SearchSortAdd/SearchSortAdd'
 export {default as Title} from './Title/Title'
 export {default as Logout} from './Logout/Logout'
 export {default as CoachModal} from './CoachModal/CoachModal'
+export {default as AuthLogoBanner} from './AuthLogoBanner/AuthLogoBanner'
+export {default as PasswordInput} from './PasswordInput/PasswordInput'
 //home page components
 export {default as TopActiveClients} from './home/TopActiveClients/TopActiveClients'
 export {default as NewClients} from './home/NewClients/NewClients'

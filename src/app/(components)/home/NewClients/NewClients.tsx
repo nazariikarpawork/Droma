@@ -44,19 +44,22 @@ const NewClients:React.FC = () => {
     <div className={styles.newClientBox}>
       
       <Title text="New clients this week" />
+      <div className={styles.tableBox}>
+
+  
       <table className={styles.clientsTable}>
-        <thead>
+        <thead className={styles.tableHeader}>
           <tr>
             <th>
-              <div style={{ marginLeft: "48px" }} className={styles.greytext}>
+              <div style={{ marginLeft: "48px" }} className={styles.greyHeadertext}>
                 Client name
               </div>
             </th>
             <th>
-              <div className={styles.greytext}>Goal</div>
+              <div className={styles.greyHeadertext}>Goal</div>
             </th>
             <th>
-              <div className={styles.greytext}>Program</div>
+              <div className={styles.greyHeadertext}>Program</div>
             </th>
           </tr>
         </thead>
@@ -78,6 +81,7 @@ const NewClients:React.FC = () => {
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   );
 };
