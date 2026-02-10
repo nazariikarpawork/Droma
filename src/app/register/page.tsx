@@ -8,21 +8,36 @@ import { AuthLogoBanner, PasswordInput } from "../(components)";
 import Image from "next/image";
 import Logo from "../../../public/images/logo/TFLogo.png";
 import { useDispatch } from "react-redux";
-import { registerUser } from "@/redux/user/user.slice";
+import { loginUser, registerUser } from "@/redux/user/user.slice";
+import { unwrapResult } from "@reduxjs/toolkit";
 
 const Register: NextPage = () => {
   const dispatch = useDispatch();
 
-  // Стани для зберігання значень полів
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const router = useRouter();
-  // Обробник відправлення форми
-  const handleSubmit = async (event: React.FormEvent) => {
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    dispatch(registerUser({ email, password, fullname: fullName }));
+
+    if (fullName && email && password && confirmPassword) {
+      try {
+        const response = await dispatch(
+          registerUser({ email, password, fullname: fullName })
+        );
+        const result = unwrapResult(response);
+        if (result) {
+          // Login after registration
+          // dispatch(loginUser({ email, password }));
+          localStorage.setItem("userEmail", email);
+          localStorage.setItem("userPassword", password);
+          router.push("/register/photo");
+        }
+      } catch (error) {}
+    }
   };
 
   const [showPassword, setShowPassword] = useState(false);

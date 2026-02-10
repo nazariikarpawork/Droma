@@ -1,7 +1,8 @@
 "use client"
 import { Provider } from 'react-redux';
 import store from '@/redux/store';
+import { ReactNode } from 'react';
 
-export function ReduxProvider({ children }) {
+export function ReduxProvider({ children }: { children: ReactNode }): JSX.Element {
   return <Provider store={store}>{children}</Provider>;
 }

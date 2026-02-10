@@ -50,9 +50,11 @@ const ForgotPassword: NextPage = () => {
               onChange={(e) => setEmail(e.target.value)}
             />
           </div>
-          <button className={styles.loginBtn} type="submit">
+          <Link href="./forgot/code">
+          <button  className={styles.loginBtn} type="submit">
             Continue
           </button>
+          </Link>
         </form>
       </div>
     </div>

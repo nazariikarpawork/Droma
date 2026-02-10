@@ -33,11 +33,7 @@ const CoachModal: React.FC<ProgramModalProps> = ({
           <div style={{ textAlign: "center" }}>
             <h2 className={styles.title}>Personal information</h2>
           </div>
-          <div>
-          </div>
-          <div>
-            
-          </div>
+       
         </div>
       </div>
     </Modal>

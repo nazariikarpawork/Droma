@@ -1,3 +1,4 @@
+"use client";
 import React, { useState } from "react";
 import Modal from "react-modal";
 import styles from "./ProgramModal.module.scss";
@@ -7,20 +8,22 @@ import Image from "next/image";
 import { Field, Form, Formik } from "formik";
 import { Title } from "@/app/(components)";
 import { customStyles } from "@/app/(styles)/customStyles";
+import { useDispatch } from "react-redux";
+import { createProgram } from "@/redux/program/program.slice";
+
 interface ProgramModalProps {
   isOpen: boolean;
   toggleModal: () => void;
 }
 
 const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
-
-
-  const [fileName, setFileName] = useState("");
+  const dispatch = useDispatch();
+  const [file, setFile] = useState<File | null>(null);
 
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
-      const file = event.target.files[0];
-      setFileName(file.name);
+      const selectedFile = event.target.files[0];
+      setFile(selectedFile);
     }
   };
 
@@ -42,17 +45,26 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
           </div>
           <Formik
             initialValues={{
-              imageUpload: null,
               programTitle: "",
               programGoal: "",
             }}
-            onSubmit={(values, { setSubmitting }) => {
-              // Обробка відправки форми
-              console.log(values);
+            onSubmit={(values, { setSubmitting, resetForm }) => {
+              const formData = new FormData();
+              if (file) {
+                formData.append("image", file);
+              }
+              formData.append("title", values.programTitle);
+              formData.append("goal", values.programGoal);
+
+              dispatch(createProgram(formData));
               setSubmitting(false);
+
+              resetForm();
+              setFile(null);
+              toggleModal();
             }}
           >
-            {({ setFieldValue, isSubmitting }) => (
+            {({ isSubmitting }) => (
               <Form className={styles.formikBox}>
                 <label htmlFor="imageUpload" className={styles.uploadField}>
                   <input
@@ -65,10 +77,10 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
                     <span className={styles.plusIcon}>
                       <Image src={AddFolderIcon} alt="Add Photo" />
                     </span>
-                    {fileName ? (
+                    {file ? (
                       <span
                         className={styles.fileName}
-                      >{`${fileName} uploaded`}</span>
+                      >{`${file.name} uploaded`}</span>
                     ) : (
                       <span className={styles.fileName}>
                         Upload Cover Photo

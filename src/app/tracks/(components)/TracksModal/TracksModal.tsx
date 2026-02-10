@@ -13,8 +13,6 @@ interface TrackModalProps {
 }
 
 const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
-
-
   const [fileName, setFileName] = useState("");
 
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -31,16 +29,15 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
       contentLabel="Track Modal"
       style={customStyles}
     >
-      <div>
-        <button onClick={toggleModal} className={styles.closeIcon}>
+      <div className={styles.modalBox}>
+      <button onClick={toggleModal} className={styles.closeIcon}>
           <Image src={CloseIcon} alt="Close" width={24} height={24} />
         </button>
         <div className={styles.modalContent}>
-          <div style={{textAlign: 'center'}}>
-          <Title text="Add Audio Track" />
+ 
+          <div style={{ textAlign: "center" }}>
+            <Title text="Add Audio Track" />
           </div>
-         
-
           <Formik
             initialValues={{
               audionUpload: null,
@@ -48,7 +45,6 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
               programGoal: "",
             }}
             onSubmit={(values, { setSubmitting }) => {
-              console.log(values);
               setSubmitting(false);
             }}
           >

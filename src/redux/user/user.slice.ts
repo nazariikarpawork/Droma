@@ -1,11 +1,12 @@
-'use client'
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+"use client";
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
-// Define UserInfo as per your requirements
 interface UserInfo {
   id: string;
   name: string;
   email: string;
+  token: string;
+  accessToken: string;
 }
 
 interface UserState {
@@ -19,68 +20,74 @@ const initialState: UserState = {
   userInfo: null,
   isLoading: false,
   isError: false,
-  errorMessage: '',
+  errorMessage: "",
 };
 
-// Asynchronous thunk function for login
-export const loginUser = createAsyncThunk(
-  'user/loginUser',
-  async ({ email, password }: { email: string; password: string }, thunkAPI) => {
-    try {
-      const response = await fetch('https://droma-app-backend.onrender.com/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email, password }),
-      });
+const fetchAuth = async (url: string, body: Object) => {
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(body),
+  });
+  const data = await response.json();
 
-      let data = await response.json();
-      if (response.status === 200) {
-        return data;
-      } else {
-        return thunkAPI.rejectWithValue(data);
+  if (!response.ok) throw new Error(data.message || "Сталася помилка");
+  return data;
+};
+
+export const loginUser = createAsyncThunk<
+  UserInfo,
+  { email: string; password: string }
+>("user/loginUser", async (credentials, thunkAPI) => {
+  const response = await fetchAuth(
+    "https://droma-app-backend.onrender.com/api/auth/login",
+    credentials
+  );
+  localStorage.setItem("token", response.accessToken); // Зберігання токена
+  return response;
+});
+
+export const registerUser = createAsyncThunk<
+  UserInfo,
+  { email: string; password: string; fullname: string }
+>("user/registerUser", async (credentials, thunkAPI) => {
+  return fetchAuth(
+    "https://droma-app-backend.onrender.com/api/auth/register/trainer",
+    credentials
+  );
+});
+
+export const uploadAvatar = createAsyncThunk(
+  "user/uploadAvatar",
+  async (formData, thunkAPI) => {
+    const response = await fetch(
+      "https://droma-app-backend.onrender.com/api/uploadAvatar",
+      {
+        method: "POST",
+        body: formData,
       }
-    } catch (error) {
-      return thunkAPI.rejectWithValue(error.response?.data || error.message);
-    }
+    );
+
+    const result = await response.json();
+    if (!response.ok)
+      throw new Error(result.message || "Помилка при завантаженні зображення");
+    return result;
   }
 );
 
-export const registerUser = createAsyncThunk(
-  'user/registerUser',
-  async ({ email, password, fullname }: { email: string; password: string; fullname: string }, thunkAPI) => {
-    try {
-      const response = await fetch('https://droma-app-backend.onrender.com/api/auth/register/trainer', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email, password, fullname }),
-      });
-
-      let data = await response.json();
-      if (response.status === 200) {
-        return data;
-      } else {
-        return thunkAPI.rejectWithValue(data);
-      }
-    } catch (error) {
-      return thunkAPI.rejectWithValue(error.response?.data || error.message);
-    }
-  }
-);
 
 export const userSlice = createSlice({
-  name: 'user',
+  name: "user",
   initialState,
   reducers: {
-    // Reducer for clearing user data
+    // Reducer for cleaning user data
     clearUser: (state) => {
       state.userInfo = null;
       state.isLoading = false;
       state.isError = false;
-      state.errorMessage = '';
+      state.errorMessage = "";
     },
   },
   extraReducers: (builder) => {
@@ -90,33 +97,46 @@ export const userSlice = createSlice({
       })
       .addCase(loginUser.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.userInfo = action.payload;
-        localStorage.setItem('token', action.payload.token); // Saving the token
+        state.userInfo = {
+          ...action.payload,
+          token: action.payload.accessToken,
+        };
+        // localStorage.setItem('token', action.payload.accessToken);
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.payload.message || 'Error occurred';
+        state.errorMessage = action.error.message || "Сталася помилка";
       })
       .addCase(registerUser.pending, (state) => {
         state.isLoading = true;
       })
       .addCase(registerUser.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.userInfo = action.payload;
-        localStorage.setItem('token', action.payload.token); // Saving the token
+        // state.userInfo = action.payload;
+        // localStorage.setItem('token', action.payload.token);
       })
       .addCase(registerUser.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.payload.message || 'Error occurred';
+        state.errorMessage = action.error.message || "Сталася помилка";
+      })
+      .addCase(uploadAvatar.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(uploadAvatar.fulfilled, (state, action: any) => {
+        state.isLoading = false;
+        // state.userInfo.avatarUrl = action.payload.avatarUrl;
+      })
+      .addCase(uploadAvatar.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.errorMessage =
+          action.error.message || "Помилка при завантаженні зображення";
       });
-      
   },
-  
 });
 
-// Export the clearUser action
 export const { clearUser } = userSlice.actions;
 
 export default userSlice.reducer;
