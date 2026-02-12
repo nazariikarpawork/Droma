@@ -14,8 +14,8 @@ export const HomeIcon = () => {
               id="Vector"
               d="M9.02 2.84016L3.63 7.04016C2.73 7.74016 2 9.23016 2 10.3602V17.7702C2 20.0902 3.89 21.9902 6.21 21.9902H17.79C20.11 21.9902 22 20.0902 22 17.7802V10.5002C22 9.29016 21.19 7.74016 20.2 7.05016L14.02 2.72016C12.62 1.74016 10.37 1.79016 9.02 2.84016Z"
               strokeWidth="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
           </g>
         </g>
@@ -40,29 +40,29 @@ export const ClientIcon = () => {
               id="Vector"
               d="M9.16055 10.87C9.06055 10.86 8.94055 10.86 8.83055 10.87C6.45055 10.79 4.56055 8.84 4.56055 6.44C4.56055 3.99 6.54055 2 9.00055 2C11.4505 2 13.4405 3.99 13.4405 6.44C13.4305 8.84 11.5405 10.79 9.16055 10.87Z"
               strokeWidth="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
             <path
               id="Vector_2"
               d="M16.4093 4C18.3493 4 19.9093 5.57 19.9093 7.5C19.9093 9.39 18.4093 10.93 16.5393 11C16.4593 10.99 16.3693 10.99 16.2793 11"
               strokeWidth="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
             <path
               id="Vector_3"
               d="M4.1607 14.56C1.7407 16.18 1.7407 18.82 4.1607 20.43C6.9107 22.27 11.4207 22.27 14.1707 20.43C16.5907 18.81 16.5907 16.17 14.1707 14.56C11.4307 12.73 6.9207 12.73 4.1607 14.56Z"
               strokeWidth="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
             <path
               id="Vector_4"
               d="M18.3398 20C19.0598 19.85 19.7398 19.56 20.2998 19.13C21.8598 17.96 21.8598 16.03 20.2998 14.86C19.7498 14.44 19.0798 14.16 18.3698 14"
               strokeWidth="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
           </g>
         </g>
@@ -86,33 +86,33 @@ export const ProgramIcon = () => {
             id="Vector"
             d="M8 12.1992H15"
             strokeWidth="1.5"
-            stroke-miterlimit="10"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeMiterlimit="10"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
           <path
             id="Vector_2"
             d="M8 16.1992H12.38"
             strokeWidth="1.5"
-            stroke-miterlimit="10"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeMiterlimit="10"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
           <path
             id="Vector_3"
             d="M10 6H14C16 6 16 5 16 4C16 2 15 2 14 2H10C9 2 8 2 8 4C8 6 9 6 10 6Z"
             strokeWidth="1.5"
-            stroke-miterlimit="10"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeMiterlimit="10"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
           <path
             id="Vector_4"
             d="M16 4.01953C19.33 4.19953 21 5.42953 21 9.99953V15.9995C21 19.9995 20 21.9995 15 21.9995H9C4 21.9995 3 19.9995 3 15.9995V9.99953C3 5.43953 4.67 4.19953 8 4.01953"
             strokeWidth="1.5"
-            stroke-miterlimit="10"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeMiterlimit="10"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
         </g>
       </svg>
@@ -136,29 +136,29 @@ export const AudioIcon = () => {
               id="Vector"
               d="M6.28016 21.9998C8.00328 21.9998 9.40016 20.6029 9.40016 18.8798C9.40016 17.1566 8.00328 15.7598 6.28016 15.7598C4.55703 15.7598 3.16016 17.1566 3.16016 18.8798C3.16016 20.6029 4.55703 21.9998 6.28016 21.9998Z"
               strokeWidth="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
             <path
               id="Vector_2"
               d="M20.8404 16.8003V4.60034C20.8404 2.00034 19.2104 1.64034 17.5604 2.09034L11.3204 3.79034C10.1804 4.10034 9.40039 5.00034 9.40039 6.30034V8.47034V9.93034V18.8703"
               strokeWidth="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
             <path
               id="Vector_3"
               d="M17.7196 19.9197C19.4427 19.9197 20.8396 18.5228 20.8396 16.7997C20.8396 15.0766 19.4427 13.6797 17.7196 13.6797C15.9965 13.6797 14.5996 15.0766 14.5996 16.7997C14.5996 18.5228 15.9965 19.9197 17.7196 19.9197Z"
               strokeWidth="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
             <path
               id="Vector_4"
               d="M9.40039 9.52039L20.8404 6.40039"
               strokeWidth="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
           </g>
         </g>
@@ -185,28 +185,250 @@ export const Camera = () => {
                 d="M15.7688 51.3337H40.2228C46.663 51.3337 49.2297 47.3903 49.5331 42.5835L50.7465 23.3096C51.0731 18.2695 47.0597 13.9994 41.9962 13.9994C40.5728 13.9994 39.2661 13.1827 38.6128 11.9226L36.9327 8.53921C35.8594 6.41582 33.0593 4.66577 30.6792 4.66577H25.3357C22.9323 4.66577 20.1323 6.41582 19.0589 8.53921L17.3789 11.9226C16.7255 13.1827 15.4188 13.9994 13.9954 13.9994C8.93195 13.9994 4.91851 18.2695 5.24518 23.3096L6.45855 42.5835C6.73856 47.3903 9.32863 51.3337 15.7688 51.3337Z"
                 stroke="#838383"
                 strokeWidth="3.5001"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
               <path
                 id="Vector_2"
                 d="M24.498 18.6663H31.4996"
                 stroke="#838383"
                 strokeWidth="3.5001"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
               <path
                 id="Vector_3"
                 d="M28.0002 42.0023C32.1773 42.0023 35.5844 38.5953 35.5844 34.4182C35.5844 30.241 32.1773 26.834 28.0002 26.834C23.8231 26.834 20.416 30.241 20.416 34.4182C20.416 38.5953 23.8231 42.0023 28.0002 42.0023Z"
                 stroke="#838383"
                 strokeWidth="3.5001"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
             </g>
           </g>
         </g>
+      </svg>
+    </>
+  );
+};
+
+export const Edit = () => {
+  return (
+    <>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+      >
+        <path
+          d="M13.2594 3.60022L5.04936 12.2902C4.73936 12.6202 4.43936 13.2702 4.37936 13.7202L4.00936 16.9602C3.87936 18.1302 4.71936 18.9302 5.87936 18.7302L9.09936 18.1802C9.54936 18.1002 10.1794 17.7702 10.4894 17.4302L18.6994 8.74022C20.1194 7.24022 20.7594 5.53022 18.5494 3.44022C16.3494 1.37022 14.6794 2.10022 13.2594 3.60022Z"
+          stroke="white"
+          strokeWidth="1.5"
+          strokeMiterlimit="10"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M11.8906 5.0498C12.3206 7.8098 14.5606 9.9198 17.3406 10.1998"
+          stroke="white"
+          strokeWidth="1.5"
+          strokeMiterlimit="10"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M3 22H21"
+          stroke="white"
+          strokeWidth="1.5"
+          strokeMiterlimit="10"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </>
+  );
+};
+
+export const Delete = () => {
+  return (
+    <>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+      >
+        <path
+          d="M21 5.98047C17.67 5.65047 14.32 5.48047 10.98 5.48047C9 5.48047 7.02 5.58047 5.04 5.78047L3 5.98047"
+          stroke="#C01616"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M8.5 4.97L8.72 3.66C8.88 2.71 9 2 10.69 2H13.31C15 2 15.13 2.75 15.28 3.67L15.5 4.97"
+          stroke="#C01616"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M18.8504 9.13965L18.2004 19.2096C18.0904 20.7796 18.0004 21.9996 15.2104 21.9996H8.79039C6.00039 21.9996 5.91039 20.7796 5.80039 19.2096L5.15039 9.13965"
+          stroke="#C01616"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M10.3301 16.5H13.6601"
+          stroke="#C01616"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M9.5 12.5H14.5"
+          stroke="#C01616"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </>
+  );
+};
+
+export const List = () => {
+  return (
+    <>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="164"
+        height="164"
+        viewBox="0 0 164 164"
+        fill="none"
+      >
+        <path
+          d="M54.666 83.3682H102.499"
+          stroke="#C0C0C0"
+          strokeWidth="10.25"
+          strokeMiterlimit="10"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M54.666 110.701H84.596"
+          stroke="#C0C0C0"
+          strokeWidth="10.25"
+          strokeMiterlimit="10"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M68.3327 41.0003H95.666C109.333 41.0003 109.333 34.167 109.333 27.3337C109.333 13.667 102.499 13.667 95.666 13.667H68.3327C61.4993 13.667 54.666 13.667 54.666 27.3337C54.666 41.0003 61.4993 41.0003 68.3327 41.0003Z"
+          stroke="#C0C0C0"
+          strokeWidth="10.25"
+          strokeMiterlimit="10"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M109.333 27.4658C132.088 28.6958 143.5 37.1008 143.5 68.3292V109.329C143.5 136.662 136.667 150.329 102.5 150.329H61.5C27.3333 150.329 20.5 136.662 20.5 109.329V68.3292C20.5 37.1692 31.9117 28.6958 54.6667 27.4658"
+          stroke="#C0C0C0"
+          strokeWidth="10.25"
+          strokeMiterlimit="10"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </>
+  );
+};
+
+export const Client = () => {
+  return (
+    <>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="164"
+        height="164"
+        viewBox="0 0 164 164"
+        fill="none"
+      >
+        <path
+          d="M62.5974 74.2777C61.9141 74.2093 61.0941 74.2093 60.3424 74.2777C44.0791 73.731 31.1641 60.406 31.1641 44.006C31.1641 27.2643 44.6941 13.666 61.5041 13.666C78.2457 13.666 91.8441 27.2643 91.8441 44.006C91.7757 60.406 78.8607 73.731 62.5974 74.2777Z"
+          stroke="#C0C0C0"
+          strokeWidth="10.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M112.131 27.334C125.387 27.334 136.047 38.0623 136.047 51.2506C136.047 64.1656 125.797 74.689 113.019 75.1673C112.472 75.099 111.857 75.099 111.242 75.1673"
+          stroke="#C0C0C0"
+          strokeWidth="10.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M28.4318 99.494C11.8951 110.564 11.8951 128.604 28.4318 139.606C47.2235 152.179 78.0418 152.179 96.8335 139.606C113.37 128.536 113.37 110.496 96.8335 99.494C78.1101 86.989 47.2918 86.989 28.4318 99.494Z"
+          stroke="#C0C0C0"
+          strokeWidth="10.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M125.322 136.666C130.242 135.641 134.889 133.659 138.716 130.721C149.376 122.726 149.376 109.538 138.716 101.543C134.957 98.6727 130.379 96.7593 125.527 95.666"
+          stroke="#C0C0C0"
+          strokeWidth="10.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </>
+  );
+};
+
+export const Audio = () => {
+  return (
+    <>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="165"
+        height="164"
+        viewBox="0 0 165 164"
+        fill="none"
+      >
+        <path
+          d="M43.4137 150.332C55.1885 150.332 64.7337 140.787 64.7337 129.012C64.7337 117.237 55.1885 107.692 43.4137 107.692C31.639 107.692 22.0938 117.237 22.0938 129.012C22.0938 140.787 31.639 150.332 43.4137 150.332Z"
+          stroke="#C0C0C0"
+          strokeWidth="10.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M142.91 114.799V31.4324C142.91 13.6657 131.771 11.2057 120.496 14.2807L77.8563 25.8974C70.0663 28.0157 64.7363 34.1657 64.7363 43.0491V57.8774V67.8541V128.944"
+          stroke="#C0C0C0"
+          strokeWidth="10.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M121.584 136.121C133.358 136.121 142.904 126.576 142.904 114.801C142.904 103.026 133.358 93.481 121.584 93.481C109.809 93.481 100.264 103.026 100.264 114.801C100.264 126.576 109.809 136.121 121.584 136.121Z"
+          stroke="#C0C0C0"
+          strokeWidth="10.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M64.7363 65.0524L142.91 43.7324"
+          stroke="#C0C0C0"
+          strokeWidth="10.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     </>
   );

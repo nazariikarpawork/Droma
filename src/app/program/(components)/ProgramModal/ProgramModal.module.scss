@@ -30,6 +30,17 @@
     border: 1px solid #C8C8C8;
 }
 
+.error {
+    color: red; 
+    margin-top: 4px; 
+    font-size: 14px; 
+}
+
+.errorField {
+    border: 1px solid red; 
+}
+
+
 .inputTitle {
     color: #1D1617;
     font-size: 16px;

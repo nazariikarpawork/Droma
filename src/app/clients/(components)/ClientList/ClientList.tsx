@@ -43,8 +43,9 @@ const ClientsList: React.FC = () => {
             <Link
               href={`/clients/${formatClientNameForUrl(client.profile.fullname)}`}
               passHref
+              className={styles.clientBtn}
             >
-              <button className={styles.clientBtn}>View activity</button>
+              View activity
             </Link>
           </div>
         ))

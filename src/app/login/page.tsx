@@ -10,14 +10,16 @@ import { NextPage } from "next";
 import { AuthLogoBanner, PasswordInput } from "../(components)";
 import Image from "next/image";
 import Logo from "../../../public/images/logo/TFLogo.png";
+import dynamic from "next/dynamic";
 
 const LoginPage: NextPage = () => {
   const router = useRouter();
   const dispatch = useDispatch();
-  const userInfo = useSelector((state: RootState) => state.user.userInfo); // Селектор для отримання інформації про користувача
+  const userInfo = useSelector((state: RootState) => state.user);
 
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
+  // const [error, setError] = useState<string>("");
 
   useEffect(() => {
     if (userInfo) {
@@ -34,9 +36,7 @@ const LoginPage: NextPage = () => {
     <div className={styles.loginContainer}>
       <AuthLogoBanner />
       <div className={styles.login}>
-        
         <Image className={styles.logo} src={Logo} alt="Logo" />
-  
         <p className={styles.title}>Log in</p>
         <p className={styles.suptitle}>Welcome back to Droma Fitness!</p>
         <form className={styles.loginForm} onSubmit={handleSubmit}>
@@ -47,7 +47,11 @@ const LoginPage: NextPage = () => {
             <input
               id="email"
               placeholder="Enter your email address"
-              className={styles.emailInput}
+              className={
+                userInfo.errorMessage
+                  ? `${styles.emailInput} ${styles.inputError}`
+                  : styles.emailInput
+              }
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -57,10 +61,19 @@ const LoginPage: NextPage = () => {
             <label className={styles.inputTitle} htmlFor="password">
               Password:
             </label>
-            <PasswordInput placeholder="Enter password" value={password} onChange={setPassword} />
+            <PasswordInput
+              id='password'
+              placeholder="Enter password"
+              value={password}
+              onChange={setPassword}
+              error={userInfo.errorMessage}
+            />
+            {userInfo.errorMessage && (
+              <p className={styles.errorText}>{userInfo.errorMessage}</p>
+            )}
           </div>
           <p className={styles.forgotPassword}>
-            <Link href="/forgot" className={styles.forgotPasswordText}>
+            <Link className={styles.forgotPasswordText} href="/forgot">
               Forgot password?
             </Link>
           </p>
@@ -70,7 +83,7 @@ const LoginPage: NextPage = () => {
         </form>
         <p className={styles.registerText}>
           Don’t have an account?
-          <Link href="/register" className={styles.registedLink}>
+          <Link className={styles.registedLink} href="/register">
             Sign up
           </Link>
         </p>
@@ -79,4 +92,4 @@ const LoginPage: NextPage = () => {
   );
 };
 
-export default LoginPage;
+export default dynamic(() => Promise.resolve(LoginPage), { ssr: false });

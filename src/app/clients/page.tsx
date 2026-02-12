@@ -5,6 +5,8 @@ import ClientsList from "./(components)/ClientList/ClientList";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { Client } from "@/redux/client/client.slice";
+import NoClients from "./(components)/NoClients/NoClients";
+import React from "react";
 
 const MyClients: NextPage = () => {
   const fetchedClients = useSelector(
@@ -12,12 +14,18 @@ const MyClients: NextPage = () => {
   ) as Client[];
 
   return (
-    <div>
-      <Title text="My Clients" number={fetchedClients.userCount} />
-      <SearchSortAdd showAddButton={false} />
-      <ClientsList />
-    </div>
+    <>
+      {fetchedClients.userCount === 0 ? (
+        <NoClients />
+      ) : (
+        <>
+          <Title text="My Clients" number={fetchedClients.userCount} />
+          <SearchSortAdd showAddButton={false} />
+          <ClientsList />
+        </>
+      )}
+    </>
   );
 };
 
-export default MyClients;
+export default React.memo(MyClients);

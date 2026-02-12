@@ -10,9 +10,32 @@ import { AuthLogoBanner } from "../../(components)";
 import Image from "next/image";
 import Logo from "../../../../public/images/logo/TFLogo.png";
 import Link from "next/link";
+import { verifyCode } from "@/redux/forgot/forgot.slice";
 
 const Code: NextPage = () => {
   const [code, setCode] = useState(new Array(6).fill(""));
+  const dispatch = useDispatch();
+  const router = useRouter();
+  const isCodeVerified = useSelector((state: RootState) => state.password.isCodeVerified);
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const fullCode = code.join('');
+    const response = await dispatch(verifyCode({ code: fullCode }));
+  
+    console.log(response.payload, response.payload.message);
+  
+    // Перевіряємо, чи відповідь від сервера містить певне успішне повідомлення
+    if (response.payload && response.payload.message === 'Verification code was successfully confirmed') {
+      router.push('/forgot/code/newPassword');
+    } else {
+      // Обробка ситуації, коли код не вірний
+      console.error("Verification code is incorrect or failed to verify");
+      // Тут можна додати логіку для повідомлення користувача про помилку
+    }
+  };
+  
+  
 
   const handleChange = (element, index) => {
     const newCode = [...code];
@@ -53,7 +76,7 @@ const Code: NextPage = () => {
         <p className={styles.suptitle}>
           We’ve sent a code to your email address email@email.com
         </p>
-        <form className={styles.loginForm}>
+        <form className={styles.loginForm} onSubmit={handleSubmit}>
           <div className={styles.codeInputContainer}>
             {code.map((digit, index) => (
               <input
@@ -69,11 +92,11 @@ const Code: NextPage = () => {
               />
             ))}
           </div>
-          <Link href="/forgot/code/newPassword">
+          {/* <Link href="/forgot/code/newPassword"> */}
             <button className={styles.loginBtn} type="submit">
               Continue
             </button>
-          </Link>
+          {/* </Link> */}
         </form>
       </div>
     </div>
@@ -81,3 +104,7 @@ const Code: NextPage = () => {
 };
 
 export default Code;
+function dispatch(arg0: any) {
+  throw new Error("Function not implemented.");
+}
+

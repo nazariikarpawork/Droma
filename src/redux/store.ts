@@ -3,6 +3,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import userReducer from "./user/user.slice";
 import programReducer from "./program/program.slice";
 import clientReducer from "./client/client.slice";
+import passwordReducer from "./forgot/forgot.slice"; // Імпортуйте passwordReducer
 
 const isBrowser = typeof window !== "undefined";
 const savedToken = isBrowser ? localStorage.getItem("token") : null;
@@ -28,6 +29,7 @@ export const store = configureStore({
     user: userReducer,
     program: programReducer,
     client: clientReducer,
+    password: passwordReducer, 
   },
   preloadedState: {
     user: preloadedUserState,

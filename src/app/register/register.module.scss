@@ -24,6 +24,7 @@
 .loginForm {
     width: 100%;
 }
+
 .loginForm {
     margin-top: 48px;
 
@@ -67,6 +68,26 @@
     border: 1px solid #C8C8C8;
     margin-top: 8px;
 }
+
+.inputBox {
+    position: relative;
+    height: 100%;
+    /* example fixed height, adjust as needed */
+    /* rest of your styles */
+}
+
+.errorMessage {
+    position: absolute;
+    bottom: -20px;
+    /* adjust as needed */
+    left: 0;
+    width: 100%;
+    color: #FF0000;
+    font-size: 0.8rem;
+    margin-top: 4px;
+    /* rest of your styles */
+}
+
 
 .inputPasswordField {
     width: 100%;

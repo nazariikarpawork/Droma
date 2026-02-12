@@ -21,9 +21,10 @@ const CoachModal: React.FC<ProgramModalProps> = ({
     <Modal
       isOpen={isModalActive}
       onRequestClose={toggleModal}
-      contentLabel="Logout Modal"
+      contentLabel="Modal"
       style={customStyles}
       bodyOpenClassName={styles.bodyOpen}
+      ariaHideApp={false}
     >
       <button onClick={toggleModal} className={styles.closeIcon}>
         <Image src={CloseIcon} alt="Close" width={24} height={24} />

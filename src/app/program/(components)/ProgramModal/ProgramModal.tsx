@@ -5,7 +5,8 @@ import styles from "./ProgramModal.module.scss";
 import CloseIcon from "../../../../../public/images/close.svg";
 import AddFolderIcon from "../../../../../public/images/folder-add.svg";
 import Image from "next/image";
-import { Field, Form, Formik } from "formik";
+import { Field, Form, Formik, ErrorMessage } from "formik";
+import * as Yup from 'yup'; 
 import { Title } from "@/app/(components)";
 import { customStyles } from "@/app/(styles)/customStyles";
 import { useDispatch } from "react-redux";
@@ -15,6 +16,18 @@ interface ProgramModalProps {
   isOpen: boolean;
   toggleModal: () => void;
 }
+
+// Yup schema for validation
+const validationSchema = Yup.object({
+  programTitle: Yup.string().required("Program Title is required"),
+  programGoal: Yup.string().required("Goal is required"),
+  file: Yup.mixed().test(
+    "file",
+    "A file is required", // Повідомлення про помилку, яке буде відображатися
+    value => value != null && value instanceof File // Перевіряємо, чи файл не є null і чи є він екземпляром File
+  ),
+  
+});
 
 const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
   const dispatch = useDispatch();
@@ -34,6 +47,7 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
       contentLabel="Track Modal"
       style={customStyles}
       bodyOpenClassName={styles.bodyOpen}
+      ariaHideApp={false}
     >
       <div>
         <button onClick={toggleModal} className={styles.closeIcon}>
@@ -47,7 +61,9 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
             initialValues={{
               programTitle: "",
               programGoal: "",
+              file: null,
             }}
+            validationSchema={validationSchema}
             onSubmit={(values, { setSubmitting, resetForm }) => {
               const formData = new FormData();
               if (file) {
@@ -64,40 +80,42 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
               toggleModal();
             }}
           >
-            {({ isSubmitting }) => (
+            {({ isSubmitting, setFieldValue }) => (
               <Form className={styles.formikBox}>
                 <label htmlFor="imageUpload" className={styles.uploadField}>
                   <input
                     type="file"
                     id="imageUpload"
                     style={{ display: "none" }}
-                    onChange={handleFileSelect}
+                    onChange={(event) => {
+                      handleFileSelect(event);
+                      setFieldValue("file", event.currentTarget.files[0]);
+                    }}
                   />
                   <div className={styles.uploadButton}>
                     <span className={styles.plusIcon}>
                       <Image src={AddFolderIcon} alt="Add Photo" />
                     </span>
                     {file ? (
-                      <span
-                        className={styles.fileName}
-                      >{`${file.name} uploaded`}</span>
+                      <span className={styles.fileName}>{`${file.name} uploaded`}</span>
                     ) : (
-                      <span className={styles.fileName}>
-                        Upload Cover Photo
-                      </span>
+                      <span className={styles.fileName}>Upload Cover Photo</span>
                     )}
                   </div>
+            
                 </label>
-
+                <ErrorMessage name="file" component="div" className={styles.error} />
                 <label htmlFor="programTitle" className={styles.inputTitle}>
                   Program Title
                 </label>
+                
                 <Field
                   id="programTitle"
                   name="programTitle"
                   placeholder="Program Title"
                   className={styles.textField}
                 />
+                <ErrorMessage name="programTitle" component="div" className={styles.error} />
 
                 <label htmlFor="programGoal" className={styles.inputTitle}>
                   Goal
@@ -108,6 +126,7 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
                   placeholder="Program Goal"
                   className={styles.textField}
                 />
+                <ErrorMessage name="programGoal" component="div" className={styles.error} />
 
                 <button
                   type="submit"

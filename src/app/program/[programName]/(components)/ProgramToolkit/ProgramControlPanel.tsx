@@ -1,0 +1,44 @@
+import React, { useState } from "react";
+import styles from "./ProgramїControlPanel.module.scss";
+import { Title } from "@/app/(components)";
+import ProgramDeleteModal from "../ProgramDeleteModal/ProgramDeleteModal";
+import { Edit } from "@/app/(svg)/AllSvg";
+
+const ProgramToolkit: React.FC<{ title: string; programId: string }> = ({
+  title,
+  programId,
+}) => {
+  const [editMode, setEditMode] = useState(false);
+
+  const handleEdit = () => {
+    setEditMode(true);
+  };
+
+  const handleDone = () => {
+    setEditMode(false);
+  };
+
+  return (
+    <>
+      <div className={styles.toolBox}>
+        <Title text={title} />
+        <div className={styles.buttonsBox}>
+          {editMode ? (
+            <>
+              <button onClick={handleDone} className={styles.doneBtn}>
+                Done
+              </button>
+              <ProgramDeleteModal programId={programId} />
+            </>
+          ) : (
+            <button onClick={handleEdit} className={styles.editBtn}>
+              <Edit /> Edit
+            </button>
+          )}
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default ProgramToolkit;

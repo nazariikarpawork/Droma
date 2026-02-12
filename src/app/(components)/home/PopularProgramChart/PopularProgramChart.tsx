@@ -30,7 +30,7 @@ const PopularProgramChart: React.FC = () => {
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        position: "bottom",
+        position: "bottom", // Ensure this value is one of the allowed types
         labels: {
           boxWidth: 12,
           usePointStyle: true,
@@ -46,7 +46,7 @@ const PopularProgramChart: React.FC = () => {
         enabled: true,
       },
     },
-  };
+};
 
   return (
     <div className={styles.box}>

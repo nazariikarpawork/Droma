@@ -11,32 +11,30 @@ import ForgotPassword from "../forgot/page";
 import Code from "../forgot/code/page";
 import NewPassword from "../forgot/code/newPassword/page";
 import Photo from "../register/photo/page";
+import MainContent from "./MainContent";
+import dynamic from "next/dynamic";
+
+
 
 const Auth: React.FC<{ children: any }> = ({ children }) => {
   const userInfo = useSelector((state: RootState) => state.user.userInfo);
+  const pathname = usePathname();
 
   if (!userInfo) {
-    const isLoginPage = usePathname() === '/login';
-    const isRegisterPage = usePathname() === '/register';
-    const isPhoto = usePathname() === '/register/photo';
-    const isForgotPasswordPage = usePathname() === '/forgot';
-    const isCode = usePathname() === '/forgot/code';
-    const isNewPassword = usePathname() === '/forgot/code/newPassword';
- 
-    if (isLoginPage) {
+    if (pathname === '/login') {
       return <LoginPage />;
-    } else if (isRegisterPage) {
+    } else if (pathname === '/register') {
       return <Register />;
-    } else if (isForgotPasswordPage) {
+    } else if (pathname === '/forgot') {
       return <ForgotPassword />;
-    } else if (isCode) {
-      return <Code/>;
-    } else if (isNewPassword) {
-      return <NewPassword/>;
-    }else if (isPhoto) {
-      return <Photo/>;
-    }else {
-      return <LoginPage />; 
+    } else if (pathname === '/forgot/code') {
+      return <Code />;
+    } else if (pathname === '/forgot/code/newPassword') {
+      return <NewPassword />;
+    } else if (pathname === '/register/photo') {
+      return <Photo />;
+    } else {
+      return <LoginPage />;
     }
   }
 
@@ -47,10 +45,12 @@ const Auth: React.FC<{ children: any }> = ({ children }) => {
       </div>
       <div className={styles.mainContainer}>
         <Header />
-        <main>{children}</main>
+        <MainContent>{children}</MainContent>
       </div>
     </>
   );
 };
 
-export default Auth;
+export default dynamic(() => Promise.resolve(Auth), { ssr: false });
+
+// export default Auth;

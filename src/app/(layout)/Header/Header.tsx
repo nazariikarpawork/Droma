@@ -6,7 +6,7 @@ import styles from "./Header.module.scss";
 import MockCoachIcon from "../../../../public/images/Photo.svg";
 import Logo from "../../../../public/images/logo/dromaLogo.png";
 import { NavigationMenu, Logout, CoachModal } from "@/app/(components)";
-import { text } from "stream/consumers";
+import dynamic from "next/dynamic";
 
 const Header: React.FC = () => {
   const [isMenuActive, setMenuActive] = useState(false);
@@ -61,5 +61,5 @@ const Header: React.FC = () => {
     </header>
   );
 };
-
-export default Header;
+export default dynamic(() => Promise.resolve(Header), { ssr: false });
+// export default Header;

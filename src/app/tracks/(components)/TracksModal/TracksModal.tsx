@@ -4,9 +4,10 @@ import styles from "./TracksModal.module.scss";
 import CloseIcon from "../../../../../public/images/close.svg";
 import AddFolderIcon from "../../../../../public/images/folder-add.svg";
 import Image from "next/image";
-import { Field, Form, Formik } from "formik";
+import { Form, Formik } from "formik";
 import { Title } from "@/app/(components)";
 import { customStyles } from "@/app/(styles)/customStyles";
+
 interface TrackModalProps {
   isOpen: boolean;
   toggleModal: () => void;
@@ -28,80 +29,79 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
       onRequestClose={toggleModal}
       contentLabel="Track Modal"
       style={customStyles}
+      ariaHideApp={false}
     >
       <div className={styles.modalBox}>
-      <button onClick={toggleModal} className={styles.closeIcon}>
+        <button onClick={toggleModal} className={styles.closeIcon}>
           <Image src={CloseIcon} alt="Close" width={24} height={24} />
         </button>
         <div className={styles.modalContent}>
- 
           <div style={{ textAlign: "center" }}>
             <Title text="Add Audio Track" />
           </div>
           <Formik
             initialValues={{
-              audionUpload: null,
-              programTitle: "",
-              programGoal: "",
+              audioUpload: null,
+              programPace: '',
+              programIntensity: '',
+              programDistance: '',
             }}
             onSubmit={(values, { setSubmitting }) => {
               setSubmitting(false);
+              // Handle form submission
             }}
           >
-            {({ setFieldValue, isSubmitting }) => (
+            {({ values, handleChange, isSubmitting }) => (
               <Form className={styles.formikBox}>
                 <label htmlFor="audioUpload" className={styles.uploadField}>
                   <input
                     type="file"
                     id="audioUpload"
+                    name="audioUpload"
                     style={{ display: "none" }}
                     onChange={handleFileSelect}
                   />
                   <div className={styles.uploadButton}>
                     <span className={styles.plusIcon}>
-                      <Image src={AddFolderIcon} alt="Add Photo" />
+                      <Image src={AddFolderIcon} alt="Add Folder" />
                     </span>
                     {fileName ? (
-                      <span
-                        className={styles.fileName}
-                      >{`${fileName} uploaded`}</span>
+                      <span className={styles.fileName}>{`${fileName} uploaded`}</span>
                     ) : (
                       <span className={styles.fileName}>Upload audio file</span>
                     )}
                   </div>
                 </label>
 
-                <label htmlFor="programTitle" className={styles.inputTitle}>
+                <label htmlFor="programPace" className={styles.inputTitle}>
                   Pace
                 </label>
                 <select
-                  id="programGoal"
-                  name="programGoal"
+                  id="programPace"
+                  name="programPace"
+                  value={values.programPace}
+                  onChange={handleChange}
                   className={styles.textField}
-                  onfocus="this.size=4;"
-                  onblur="this.size=1;"
-                  onchange="this.size=1; this.blur();"
                 >
-                  <option value="" disabled selected hidden>
+                  <option value="" disabled hidden>
                     Select Pace
                   </option>
-                  <option value="">At goal pace</option>
-                  <option value="">Below goal pace</option>
-                  <option value="">Above goal pace</option>
+                  <option value="goal">At goal pace</option>
+                  <option value="below">Below goal pace</option>
+                  <option value="above">Above goal pace</option>
                 </select>
 
-                <label htmlFor="programGoal" className={styles.inputTitle}>
+                <label htmlFor="programIntensity" className={styles.inputTitle}>
                   Intensity
                 </label>
                 <select
-                  id="programGoal"
-                  name="programGoal"
+                  id="programIntensity"
+                  name="programIntensity"
+                  value={values.programIntensity}
+                  onChange={handleChange}
                   className={styles.textField}
-                  onfocus="this.size=4;"
-                  onblur="this.size=1;"
-                  onchange="this.size=1; this.blur();"
                 >
-                  <option value="" disabled selected hidden>
+                  <option value="" disabled hidden>
                     Select Intensity
                   </option>
                   <option value="desired">At desired intensity</option>
@@ -109,24 +109,22 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
                   <option value="above">Above goal intensity</option>
                 </select>
 
-                <label htmlFor="programGoal" className={styles.inputTitle}>
+                <label htmlFor="programDistance" className={styles.inputTitle}>
                   Distance
                 </label>
                 <select
-                  id="programGoal"
-                  name="programGoal"
+                  id="programDistance"
+                  name="programDistance"
+                  value={values.programDistance}
+                  onChange={handleChange}
                   className={styles.textField}
-                  onfocus="this.size=4;"
-                  onblur="this.size=1;"
-                  onchange="this.size=1; this.blur();"
                 >
-                  <option value="" disabled selected hidden>
-                    {" "}
+                  <option value="" disabled hidden>
                     Select Distance
                   </option>
-                  <option value="">Warm-up (first 5 min)</option>
-                  <option value="">Middle</option>
-                  <option value="">Coal-down (last 10 min)</option>
+                  <option value="warmup">Warm-up (first 5 min)</option>
+                  <option value="middle">Middle</option>
+                  <option value="cooldown">Cool-down (last 10 min)</option>
                 </select>
 
                 <button

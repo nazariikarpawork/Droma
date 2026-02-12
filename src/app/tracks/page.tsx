@@ -4,6 +4,7 @@ import { NextPage } from "next";
 import SearchSortAdd from "../(components)/SearchSortAdd/SearchSortAdd";
 import TrackModal from "../tracks/(components)/TracksModal/TracksModal";
 import { Title } from "../(components)";
+import NoAudio from "./(components)/NoAudio/NoAudio";
 
 const AudioTracks: NextPage = () => {
   const [modalIsOpen, setModalIsOpen] = useState<boolean>(false);
@@ -12,14 +13,21 @@ const AudioTracks: NextPage = () => {
     setModalIsOpen(!modalIsOpen);
   };
 
+  const NumberOfTracks = 0;
+
   return (
     <>
-      <Title text="My Audio Tracks" number={25} />
-
-      <SearchSortAdd showAddButton={true} onAddClick={toggleModal} />
-      <TrackModal isOpen={modalIsOpen} toggleModal={toggleModal} />
+      {NumberOfTracks === 0 ? (
+        <NoAudio />
+      ) : (
+        <>
+          <Title text="My Audio Tracks" number={NumberOfTracks} />
+          <SearchSortAdd showAddButton={true} onAddClick={toggleModal} />
+          <TrackModal isOpen={modalIsOpen} toggleModal={toggleModal} />
+        </>
+      )}
     </>
   );
 };
 
-export default AudioTracks;
+export default React.memo(AudioTracks);

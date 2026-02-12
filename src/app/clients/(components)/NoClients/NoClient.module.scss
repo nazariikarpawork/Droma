@@ -1,0 +1,15 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%; // Це забезпечить, що контейнер займає мінімальну висоту всього вікна перегляду
+  }
+
+  .noClientText{
+    color: var(--grey, #838383);
+    font-family: Poppins;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 400;
+  }

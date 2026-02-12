@@ -6,7 +6,7 @@ import Logo from "../../../../public/images/logo/TFLogo.png";
 const AuthLogoBanner: React.FC = () => {
   return (
     <div className={styles.loginSideLogo}>
-      <Image src={Logo} alt="Logo" />
+      <Image priority src={Logo} alt="Logo" />
     </div>
   );
 };

@@ -9,7 +9,6 @@
     padding-right: 16px;
 }
 
-
 .login {
     display: flex;
     flex-direction: column;
@@ -60,13 +59,18 @@
     border-radius: 12px;
     border: 1px solid #C8C8C8;
     margin-top: 8px;
-}
-
-.emailInput {
     margin-bottom: 32px;
 }
 
+.inputError {
+    border: 1px solid red;
+}
 
+.errorText {
+    color: red;
+    margin-top: 0.5rem; // або будь-який відповідний відступ
+    font-size: 0.875rem; // маленький шрифт для помилки
+}
 
 .inputTitle {
 

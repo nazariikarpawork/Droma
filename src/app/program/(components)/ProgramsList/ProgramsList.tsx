@@ -1,17 +1,17 @@
+// ProgramsList.js
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import Image from "next/image";
-import Link from "next/link";
 import { fetchTrainerPrograms } from "@/redux/program/program.slice";
 import styles from "./ProgramsList.module.scss";
-import ProgramImage from "../../../../../public/images/ProgramImage.png";
-
-interface Program {
-  title: string;
-  goal: string;
-  code: string;
-  imageUrl: string;
+import ProgramCard from "../ProgramCard/ProgramCard";
+import ProgramModal from "../ProgramModal/ProgramModal";
+import { List } from "@/app/(svg)/AllSvg";
+import AddIcon from "../../../../../public/images/Plus.svg";
+import Image from "next/image";
+interface ProgramsListProps {
+  sortOption: string;
+  searchText: string;
 }
 
 const usePrograms = () => {
@@ -23,57 +23,71 @@ const usePrograms = () => {
     dispatch(fetchTrainerPrograms());
   }, [dispatch]);
 
-  console.log(programs, "dash");
-
   return { programs, isLoading };
 };
 
-// ProgramCard component
-const ProgramCard: React.FC<{ program: Program }> = ({ program }) => (
-  <div className={styles.programCard}>
-    <div className={styles.programImageBox}>
-      <Image
-        className={styles.programImage}
-        src={program.imageUrl}
-        alt="Program Image"
-        width={300}
-        height={140}
-      />
-    </div>
-    <div className={styles.programContent}>
-      <h3 className={styles.programTitle}>{program.title}</h3>
-      <p className={styles.programInfo}>
-        <span>Goal:</span> {program.goal}
-      </p>
-      <p className={styles.programInfo}>
-        <span>Code:</span> {program.code}
-      </p>
-    </div>
-    <Link
-      href={`/clients/${program.title.toLowerCase().replace(/\s+/g, "-")}`}
-      passHref
-    >
-      <button className={styles.programBtn}>Open program</button>
-    </Link>
-  </div>
-);
-
-const ProgramsList = () => {
+const ProgramsList: React.FC<ProgramsListProps> = ({
+  sortOption,
+  searchText,
+}) => {
   const { programs, isLoading } = usePrograms();
+  const [sortOrder, setSortOrder] = useState("latest");
 
-  if (isLoading) {
-    return <div className={styles.loading}>Loading...</div>;
+  const toggleSortOrder = (newOrder) => {
+    setSortOrder(newOrder);
+  };
+
+  const isProgramsArray = Array.isArray(programs);
+  const filteredPrograms = isProgramsArray
+    ? programs.filter((program: { title: string }) =>
+        program.title.toLowerCase().includes(searchText.toLowerCase())
+      )
+    : [];
+
+  const sortedPrograms = [...filteredPrograms];
+  if (sortOption === "latest") {
+    sortedPrograms.sort(
+      (a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)
+    );
+  } else if (sortOption === "oldest") {
+    sortedPrograms.sort(
+      (a, b) => new Date(a.updatedAt) - new Date(b.updatedAt)
+    );
+  } else if (sortOption === "alphabetical") {
+    sortedPrograms.sort((a, b) =>
+      a.title.localeCompare(b.title, "en", { sensitivity: "base" })
+    );
+  }
+  const [modalIsOpen, setModalIsOpen] = useState<boolean>(false);
+  const toggleModal = () => {
+    setModalIsOpen(!modalIsOpen);
+  };
+  if (!isLoading && isProgramsArray && programs.length === 0) {
+    return (
+      <div  className={styles.container}>
+        <List />
+        <p className={styles.noProgramText}>You have no Programs yet</p>
+        <button onClick={toggleModal} className={styles.addButton}>
+              <Image
+                src={AddIcon}
+                alt="Add"
+                width="24"
+                height="24"
+                style={{ marginRight: "8px", marginBottom: "1px" }}
+              />
+              <p>Add Program</p>
+            </button>
+
+        <ProgramModal isOpen={modalIsOpen} toggleModal={toggleModal} />
+      </div>
+    );
   }
 
   return (
     <div className={styles.programList}>
-      {programs && programs.length > 0 ? (
-        programs.map((program, index) => (
-          <ProgramCard key={index} program={program} />
-        ))
-      ) : (
-        <div>No programs available.</div>
-      )}
+      {sortedPrograms.map((program, index) => (
+        <ProgramCard key={index} program={program} />
+      ))}
     </div>
   );
 };

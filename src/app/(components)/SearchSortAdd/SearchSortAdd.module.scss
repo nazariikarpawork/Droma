@@ -3,167 +3,173 @@
   align-items: center;
   justify-content: space-between;
   flex-direction: row;
-  gap: 10px; 
+  gap: 10px;
   padding: 10px;
   margin-top: 24px;
   flex-wrap: wrap;
 }
-  
-  .searchInput,
-  .sortSelect {
-    font-size: 16px; 
-    border: 1px solid #cccccc;
-    border-radius: 4px;
-    outline: none;
-    background-color: white;
-    -webkit-appearance: none; 
-    -moz-appearance: none;
-    appearance: none;
-  }
-  
-  .searchInput {
-    padding: 12px 12px 12px 40px;
-    background-image: url('../../../../public/images/Search.svg');
-    background-repeat: no-repeat;
-    background-position: 10px center; 
-    max-width: 320px;
-    min-width: 325px;
-    // width: 100%;
-    flex-grow: 1;
-  }
-  
-  .sortSelect {
-      padding: 12px 28px 12px 16px; 
-      background-image: url('../../../../public/images/SortArrow.svg');
-      background-repeat: no-repeat;
-      background-position: right 12px center;
-      background-size: 12px; 
-      // max-width: 160px;
 
-    
-    &:after {
-      content: '';
-      position: absolute;
-      right: 10px; 
-      top: 50%;
-      transform: translateY(-50%);
-    }
+.searchInput,
+.sortSelect {
+  font-size: 16px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  outline: none;
+  background-color: white;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.searchInput {
+  padding: 12px 12px 12px 40px;
+  background-image: url('../../../../public/images/Search.svg');
+  background-repeat: no-repeat;
+  background-position: 10px center;
+  max-width: 320px;
+  min-width: 325px;
+  // width: 100%;
+  flex-grow: 1;
+}
+
+.sortSelect {
+  padding: 12px 28px 12px 16px;
+  background-image: url('../../../../public/images/SortArrow.svg');
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px;
+  // max-width: 160px;
+
+
+  &:after {
+    content: '';
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
   }
-  
-  .addButton {
-    margin-left: auto;
-    padding: 12px 32px;
-    border: none;
-    border-radius: 12px;
-    background-color: #3B5A6D;
-    color: white;
-    max-width: 160px;
-    width: 100%;
+}
+
+.addButton {
+  margin-left: auto;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 12px;
+  background-color: #3B5A6D;
+  color: white;
+  max-width: 160px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sordAddBox {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+}
+
+
+
+@media (max-width: 1024px) {
+  .box {
     display: flex;
     justify-content: center;
-    align-items: center;
   }
-  
-  .sordAddBox{
-    flex: 1;
+
+  .parentContainer {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column; // Stack children vertically.
+    justify-content: center; // Center children along the vertical axis.
+    align-items: flex-start; // Align children to the start of the cross axis, which is horizontal in this case.
+    height: 100%; // The parent needs a defined height to center children vertically.
+  }
+
+  .searchSortAddComponent {
+    flex-direction: column;
+    gap: 5px;
+    align-items: flex-start; // Align the items to the start (left) within this flex container.
   }
 
 
-
-  @media (max-width: 1024px) {
-    .box{
-      display: flex; 
-      justify-content: center;
-    }
-
-    .parentContainer {
-      display: flex;
-      flex-direction: column; // Stack children vertically.
-      justify-content: center; // Center children along the vertical axis.
-      align-items: flex-start; // Align children to the start of the cross axis, which is horizontal in this case.
-      height: 100%; // The parent needs a defined height to center children vertically.
-    }
-    
-    .searchSortAddComponent {
-      flex-direction: column;
-      gap: 5px;
-      align-items: flex-start; // Align the items to the start (left) within this flex container.
-    }
-    
-  
-    .addButton {
-      width: 100%;
-    }
+  .addButton {
+    width: 100%;
   }
+}
 
 
 
-  @media (max-width: 1024px) {
+@media (max-width: 1024px) {
   .sordAddBox {
     display: flex;
     justify-content: space-between;
-    align-items: stretch; /* to ensure buttons stretch to fill the container's height */
+    align-items: stretch;
+    /* to ensure buttons stretch to fill the container's height */
   }
 
   .sortSelect {
     flex-grow: 1;
     width: 150px;
-    margin-right: 12px; /* half of 24px for spacing */
+    margin-right: 12px;
+    /* half of 24px for spacing */
   }
 
   .addButton {
     flex-grow: 1;
     width: 150px;
-    margin-left: 12px; /* half of 24px for spacing */
+    margin-left: 12px;
+    /* half of 24px for spacing */
   }
+}
+
+
+@media (max-width: 374px) {
+  .searchInput {
+    max-width: 290px;
+    min-width: 290px;
+
   }
 
+  .sordAddBox {
+    display: flex;
+    justify-content: flex-start;
+    align-items: stretch;
+    /* to ensure buttons stretch to fill the container's height */
+  }
 
-  @media (max-width: 374px) {
-    .searchInput {
-      max-width: 290px;
-      min-width: 290px;
-    
-    }
+  .sortSelect {
+    float: right;
+    // flex-grow: 1;
+    width: 135px;
+    margin-right: 10px;
+    /* half of 24px for spacing */
+  }
 
-    .sordAddBox {
-      display: flex;
-      justify-content: flex-start;
-      align-items: stretch; /* to ensure buttons stretch to fill the container's height */
-    }
-  
-    .sortSelect {
-      float: right;
-      // flex-grow: 1;
-      width: 135px;
-      margin-right: 10px; /* half of 24px for spacing */
-    }
-  
-    .addButton {
-      // flex-grow: 1;
-      width: 135px;
-      margin-left: 10px; /* half of 24px for spacing */
-    }
-    }
+  .addButton {
+    // flex-grow: 1;
+    width: 135px;
+    margin-left: 10px;
+    /* half of 24px for spacing */
+  }
+}
 
-  // @media (max-width: 481px) {
-  //   .searchSortAddComponent {
-  //     flex-direction: row;
-  //     flex-wrap: nowrap;
-  //   }
-  //   .sortSelect{
-  //     margin: 0;
-  //     width: 45%;
-     
-  //   }
-  //   .addButton {
-  //     margin-left: 0;
-  //     width: 45%;
-  
-  //   }
-  // }
+// @media (max-width: 481px) {
+//   .searchSortAddComponent {
+//     flex-direction: row;
+//     flex-wrap: nowrap;
+//   }
+//   .sortSelect{
+//     margin: 0;
+//     width: 45%;
+
+//   }
+//   .addButton {
+//     margin-left: 0;
+//     width: 45%;
+
+//   }
+// }
 
 //   @media (max-width: 768px) {
 //     .searchSortAddComponent > * {
@@ -175,7 +181,7 @@
 //         flex: 1 0 50%; /* Другий і третій елементи займають по половині рядка */
 //         max-width: 50%;
 //     }
-    
+
 //     .searchSortAddComponent > *:nth-child(1) {
 //         order: -1; /* Перший елемент піде на початок */
 //     }
@@ -187,4 +193,3 @@
 //         justify-content: flex-start; /* або space-between, залежно від потреб */
 //     }
 // }
-  

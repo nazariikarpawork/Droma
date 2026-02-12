@@ -61,7 +61,7 @@ export const registerUser = createAsyncThunk<
 
 export const uploadAvatar = createAsyncThunk(
   "user/uploadAvatar",
-  async (formData, thunkAPI) => {
+  async (formData: FormData, thunkAPI) => { // Explicitly defining the type of formData as FormData
     const response = await fetch(
       "https://droma-app-backend.onrender.com/api/uploadAvatar",
       {
@@ -106,7 +106,8 @@ export const userSlice = createSlice({
       .addCase(loginUser.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.error.message || "Сталася помилка";
+        state.errorMessage = "Invalid email or password. Please try again.";
+        // state.errorMessage = action.error.message || "Invalid email or password. Please try again.";
       })
       .addCase(registerUser.pending, (state) => {
         state.isLoading = true;

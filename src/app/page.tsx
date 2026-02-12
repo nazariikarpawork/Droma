@@ -1,7 +1,7 @@
-// Home.jsx
 import { NextPage } from 'next';
 import styles from './(styles)/Home.module.scss';
 import { NewClients, PopularProgramChart, TopActiveClients, WeekStat } from './(components)';
+import React from 'react';
 
 const Home: NextPage = () => {
   return (
@@ -22,4 +22,4 @@ const Home: NextPage = () => {
   );
 };
 
-export default Home;
+export default React.memo(Home);

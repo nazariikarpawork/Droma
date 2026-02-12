@@ -1,0 +1,53 @@
+.toolBox {
+    width: 100%;
+    flex-direction: row;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.buttonsBox {
+    display: flex;
+    align-items: center;
+}
+
+.doneBtn,
+.editBtn {
+    display: flex;
+    padding: 12px 32px;
+    align-items: center;
+    gap: 8px;
+    border-radius: 12px;
+    border: none;
+    background-color: #3B5A6D;
+    color: #FFF;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.doneBtn {
+    margin-right: 9px;
+}
+
+@media (max-width: 481px) {
+    .toolBox {
+        width: 100%;
+        flex-direction: column;
+        display: flex;
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .buttonsBox {
+        display: flex;
+        width: 100%;
+        margin-top: 12px;
+        justify-content: flex-start;
+    }
+
+    .editBtn {
+        margin-left: auto;
+    }
+}
