@@ -1,60 +1,70 @@
-.navigationBox{
+.navigationBox {
     max-width: 218px;
     margin-top: 48px;
     width: 81%;
     text-align: left;
-    &__itemBox{
+
+    &__itemBox {
         border-radius: 8px;
         background-color: transparent;
         margin-bottom: 16px;
-        &:last-child{
+
+        &:last-child {
             margin-bottom: 0;
         }
-        a{
+
+        a {
             color: black;
         }
-     
+
     }
-    &__item{
+
+    &__item {
         display: flex;
-        align-items: center; 
-        padding: 16px; 
+        align-items: center;
+        padding: 16px;
         text-align: left;
         white-space: nowrap;
-        svg{
+
+        svg {
             stroke: black
         }
-        &__content{
+
+        &__content {
             margin-top: 2px;
             margin-left: 16px;
             font-size: 16px;
             font-style: normal;
             font-weight: 400;
-            line-height: 140%; 
+            line-height: 140%;
         }
     }
 
 }
-.activeItem { 
+
+.activeItem {
     border-radius: 8px;
-    background-color: #3B5A6D; 
+    background-color: #3B5A6D;
     margin-bottom: 16px;
-    &:last-child{
+
+    &:last-child {
         margin-bottom: 0;
     }
-    a{
-        color:white;
-        svg{
-            stroke:white;
+
+    a {
+        color: white;
+
+        svg {
+            stroke: white;
         }
     }
 }
 
 @media (max-width: 768px) {
-    .navigationBox{
+    .navigationBox {
         margin-top: 88px;
         width: 100%;
         max-width: 327px;
-    
+
     }
-  }
+}

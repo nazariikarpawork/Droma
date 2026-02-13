@@ -79,6 +79,7 @@ export const createProgram = createAsyncThunk(
 export const fetchTrainerPrograms = createAsyncThunk(
   "program/fetchTrainerPrograms",
   async (_, { getState, rejectWithValue }) => {
+    
     const token = (getState() as RootState).user.userInfo?.token;
 
     // Перевірка на наявність токена

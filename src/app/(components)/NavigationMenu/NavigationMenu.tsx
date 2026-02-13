@@ -29,22 +29,25 @@ const NavigationMenu: React.FC<{ onNavigate?: () => void }> = ({
 
   return (
     <ul className={styles.navigationBox}>
-  {navigationItems.map(({ href, label, icon }) => (
-    <li
-      key={href}
-      className={isActive(href) ? styles.activeItem : styles.navigationBox__itemBox}
-      onClick={onNavigate}
-    >
-      <Link href={href}>
-        <span className={styles.navigationBox__item}>
-          <span style={{ width: "24px", height: "24px" }}>{icon}</span>
-          <span className={styles.navigationBox__item__content}>{label}</span>
-        </span>
-      </Link>
-    </li>
-  ))}
-</ul>
-
+      {navigationItems.map(({ href, label, icon }) => (
+        <li
+          key={href}
+          className={
+            isActive(href) ? styles.activeItem : styles.navigationBox__itemBox
+          }
+          onClick={onNavigate}
+        >
+          <Link href={href}>
+            <span className={styles.navigationBox__item}>
+              <span style={{ width: "24px", height: "24px" }}>{icon}</span>
+              <span className={styles.navigationBox__item__content}>
+                {label}
+              </span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 };
 

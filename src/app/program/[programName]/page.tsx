@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import ProgramHeader from "./(components)/ProgramHeader/ProgramHeader";
 import ProgramToolkit from "./(components)/ProgramToolkit/ProgramControlPanel";
+import ProgramWeeks from "./(components)/ProgramWeeks/ProgramWeeks";
 
 export default function ProgramDetails() {
   const pathname = usePathname();
@@ -37,6 +38,7 @@ export default function ProgramDetails() {
         title={currentProgram.programs.title}
         programId={programId}
       />
+      <ProgramWeeks/>
       {/* <Title text={currentProgram.programs.title || "Program Details"} /> */}
     </div>
   );

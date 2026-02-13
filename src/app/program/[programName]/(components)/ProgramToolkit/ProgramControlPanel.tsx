@@ -8,6 +8,14 @@ const ProgramToolkit: React.FC<{ title: string; programId: string }> = ({
   title,
   programId,
 }) => {
+
+  const Shortened = (title, maxLength = 25) => {
+    if (title.length > maxLength) {
+      return title.substring(0, maxLength) + '...';
+    }
+    return title;
+  };
+
   const [editMode, setEditMode] = useState(false);
 
   const handleEdit = () => {
@@ -21,7 +29,7 @@ const ProgramToolkit: React.FC<{ title: string; programId: string }> = ({
   return (
     <>
       <div className={styles.toolBox}>
-        <Title text={title} />
+        <Title text={Shortened(title)} />
         <div className={styles.buttonsBox}>
           {editMode ? (
             <>

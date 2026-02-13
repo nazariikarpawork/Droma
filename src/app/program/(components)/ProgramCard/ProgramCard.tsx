@@ -10,6 +10,13 @@ interface Program {
   _id: string;
 }
 
+const Shortened = (title, maxLength = 21) => {
+  if (title.length > maxLength) {
+    return title.substring(0, maxLength) + '...';
+  }
+  return title;
+};
+
 const ProgramCard: React.FC<{ program: Program }> = ({ program }) => (
   <div className={styles.programCard}>
     <div className={styles.programImageBox}>
@@ -22,9 +29,9 @@ const ProgramCard: React.FC<{ program: Program }> = ({ program }) => (
       />
     </div>
     <div className={styles.programContent}>
-      <h3 className={styles.programTitle}>{program.title}</h3>
+    <h3 className={styles.programTitle}>{Shortened(program.title)}</h3>
       <p className={styles.programInfo}>
-        <span>Goal:</span> {program.goal}
+        <span>Goal:</span>{Shortened(program.goal)}
       </p>
       <p className={styles.programInfo}>
         <span>Code:</span> {program.code}

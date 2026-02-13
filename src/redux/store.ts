@@ -1,27 +1,27 @@
-// "use client"
-import { configureStore } from "@reduxjs/toolkit";
-import userReducer from "./user/user.slice";
-import programReducer from "./program/program.slice";
-import clientReducer from "./client/client.slice";
-import passwordReducer from "./forgot/forgot.slice"; // Імпортуйте passwordReducer
+import { configureStore } from '@reduxjs/toolkit';
+import userReducer from './user/user.slice';
+import programReducer from './program/program.slice';
+import clientReducer from './client/client.slice';
+import passwordReducer from './forgot/forgot.slice';
+import audioReducer from './audio/audio.slice'; 
 
-const isBrowser = typeof window !== "undefined";
-const savedToken = isBrowser ? localStorage.getItem("token") : null;
+const isBrowser = typeof window !== 'undefined';
+const savedToken = isBrowser ? localStorage.getItem('token') : null;
 
 const preloadedUserState = {
   userInfo: savedToken
     ? {
         token: savedToken,
-        id: "id",
-        name: "name",
-        email: "email",
-        accessToken: "your_access_token",
+        id: 'id',
+        name: 'name',
+        email: 'email',
+        accessToken: 'your_access_token',
       }
     : null,
   isRegistrationComplete: false,
   isLoading: false,
   isError: false,
-  errorMessage: "",
+  errorMessage: '',
 };
 
 export const store = configureStore({
@@ -29,7 +29,8 @@ export const store = configureStore({
     user: userReducer,
     program: programReducer,
     client: clientReducer,
-    password: passwordReducer, 
+    password: passwordReducer,
+    audioTracks: audioReducer, // Added the audio reducer here
   },
   preloadedState: {
     user: preloadedUserState,

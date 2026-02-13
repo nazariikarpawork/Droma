@@ -1,0 +1,85 @@
+.container {
+    background-color: #f4f4f4;
+    border-radius: 8px;
+    padding: 16px;
+    margin: auto;
+    max-width: 980px;
+  }
+  
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  
+    th,
+    td {
+      text-align: center;
+      padding: 8px 16px;
+      border-bottom: 1px solid #eaeaea;
+      position: relative;
+    }
+  
+    th {
+      background-color: #3B5A6D;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 400;
+      padding: 16px 24px;
+  
+      &:first-child {
+        padding: 16px 17px;
+      }
+  
+      &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background-color: #fff;
+      }
+    }
+  
+    td:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background-color: #d1d1d1; 
+    }
+  
+    tr:last-child td {
+      border-bottom: none;
+    }
+  
+    input {
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 8px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+  }
+  
+  .addButton {
+    display: block;
+    width: max-content;
+    margin: 20px auto;
+    padding: 10px 20px;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  
+    &:hover {
+      background-color: darken(#333, 10%);
+    }
+  }
+  
