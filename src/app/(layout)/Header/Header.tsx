@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import styles from "./Header.module.scss";
+import styles from "./header.module.scss";
 import MockCoachIcon from "../../../../public/images/Photo.svg";
 import Logo from "../../../../public/images/logo/dromaLogo.png";
 import { NavigationMenu, Logout, CoachModal } from "@/app/(components)";
