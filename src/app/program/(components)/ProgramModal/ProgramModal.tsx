@@ -6,7 +6,7 @@ import CloseIcon from "../../../../../public/images/close.svg";
 import AddFolderIcon from "../../../../../public/images/folder-add.svg";
 import Image from "next/image";
 import { Field, Form, Formik, ErrorMessage } from "formik";
-import * as Yup from 'yup'; 
+import * as Yup from "yup";
 import { Title } from "@/app/(components)";
 import { customStyles } from "@/app/(styles)/customStyles";
 import { useDispatch } from "react-redux";
@@ -17,16 +17,14 @@ interface ProgramModalProps {
   toggleModal: () => void;
 }
 
-// Yup schema for validation
 const validationSchema = Yup.object({
   programTitle: Yup.string().required("Program Title is required"),
   programGoal: Yup.string().required("Goal is required"),
   file: Yup.mixed().test(
     "file",
-    "A file is required", // Повідомлення про помилку, яке буде відображатися
-    value => value != null && value instanceof File // Перевіряємо, чи файл не є null і чи є він екземпляром File
+    "A file is required",
+    (value) => value != null && value instanceof File
   ),
-  
 });
 
 const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
@@ -62,6 +60,7 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
               programTitle: "",
               programGoal: "",
               file: null,
+              description: "",
             }}
             validationSchema={validationSchema}
             onSubmit={(values, { setSubmitting, resetForm }) => {
@@ -71,6 +70,7 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
               }
               formData.append("title", values.programTitle);
               formData.append("goal", values.programGoal);
+              formData.append("description", values.description); // Додайте опис до formData
 
               dispatch(createProgram(formData));
               setSubmitting(false);
@@ -97,25 +97,36 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
                       <Image src={AddFolderIcon} alt="Add Photo" />
                     </span>
                     {file ? (
-                      <span className={styles.fileName}>{`${file.name} uploaded`}</span>
+                      <span
+                        className={styles.fileName}
+                      >{`${file.name.slice(0, 15)} uploaded`}</span>
                     ) : (
-                      <span className={styles.fileName}>Upload Cover Photo</span>
+                      <span className={styles.fileName}>
+                        Upload Cover Photo
+                      </span>
                     )}
                   </div>
-            
                 </label>
-                <ErrorMessage name="file" component="div" className={styles.error} />
+                <ErrorMessage
+                  name="file"
+                  component="div"
+                  className={styles.error}
+                />
                 <label htmlFor="programTitle" className={styles.inputTitle}>
                   Program Title
                 </label>
-                
+
                 <Field
                   id="programTitle"
                   name="programTitle"
                   placeholder="Program Title"
                   className={styles.textField}
                 />
-                <ErrorMessage name="programTitle" component="div" className={styles.error} />
+                <ErrorMessage
+                  name="programTitle"
+                  component="div"
+                  className={styles.error}
+                />
 
                 <label htmlFor="programGoal" className={styles.inputTitle}>
                   Goal
@@ -126,7 +137,28 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
                   placeholder="Program Goal"
                   className={styles.textField}
                 />
-                <ErrorMessage name="programGoal" component="div" className={styles.error} />
+                <ErrorMessage
+                  name="programGoal"
+                  component="div"
+                  className={styles.error}
+                />
+                <label
+                  htmlFor="programDescription"
+                  className={styles.inputTitle}
+                >
+                  Program description
+                </label>
+                <Field
+                  id="programDescription"
+                  name="description"
+                  placeholder="Enter a description"
+                  className={styles.textField}
+                />
+                <ErrorMessage
+                  name="description"
+                  component="div"
+                  className={styles.error}
+                />
 
                 <button
                   type="submit"

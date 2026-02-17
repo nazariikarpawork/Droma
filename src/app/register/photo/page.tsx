@@ -27,7 +27,7 @@ const Photo = () => {
     const file = event.target.files?.[0];
     if (file) {
       console.log("File selected:", file);
-      setAvatar(file); // Тепер ми зберігаємо сам файл
+      setAvatar(file); 
     } else {
       console.log("No file selected");
     }

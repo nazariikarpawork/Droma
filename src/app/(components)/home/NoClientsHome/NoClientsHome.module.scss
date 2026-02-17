@@ -1,0 +1,33 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%; // Це забезпечить, що контейнер займає мінімальну висоту всього вікна перегляду
+  }
+
+  .noClientHomeText{
+    color: var(--grey, #838383);
+    font-family: Poppins;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 400;
+    margin-top: 32px;
+    max-width: 420px;
+    text-align: center;
+  }
+
+ 
+
+  @media (max-width: 500px) {
+    .noClientHomeText{
+        margin-top: 20px;
+        font-size: 16px;
+      }
+      .imageBox{
+        svg{
+            width: 96px;
+            height: 96px;
+        }
+      }
+  }

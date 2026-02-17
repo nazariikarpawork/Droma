@@ -21,20 +21,26 @@ const CoachModal: React.FC<ProgramModalProps> = ({
   // Select the userInfo from the state
   const userInfo = useSelector((state) => state.user.userInfo);
   const isLoading = useSelector((state) => state.user.isLoading);
+// console.log(userInfo, 'ddd1')
 
-  useEffect(() => {
-    if (isModalActive) {
-      dispatch(fetchUserInfo())
-        .unwrap()
-        .then(() => setIsLoading(false)) // Set loading to false when data is fetched
-        .catch(() => setIsLoading(false)); // Also set to false on error
-    }
-  }, [isModalActive, dispatch]);
+useEffect(() => {
+  if (isModalActive) {
+    dispatch(fetchUserInfo());
+  }
+}, [dispatch, isModalActive]);
+
+
+useEffect(() => {
+
+
+    dispatch(fetchUserInfo());
+
+}, [dispatch]);
 
   // You can directly use isLoading from the store if it's available
-  if (isLoading) {
-    return <div>Loading...</div>; // Or any other loading indicator
-  }
+  // if (isLoading) {
+  //   return <div>Loading...</div>; // Or any other loading indicator
+  // }
 
 
   return (

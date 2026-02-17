@@ -7,6 +7,7 @@ import { deleteAudioTrack } from "@/redux/audio/audio.slice";
 import TrackPopUp from "../TrackPopUp/TrackPopUp";
 import EditTrackModal from "../EditTrackModal/EditTrackModal";
 import DeleteTrackModal from "../DeleteTrackModal/DeleteTrackModal";
+import NoAudio from "../NoAudio/NoAudio";
 
 type Track = {
   _id: string;
@@ -75,49 +76,79 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
     };
   }, [tracks]);
 
+  const truncateString = (str: string, num: number) => {
+    if (str.length > num) {
+      return str.slice(0, num) + "...";
+    } else {
+      return str;
+    }
+  };
+
   return (
-    <div className={styles.audioTrackList}>
-      {tracks.map((track, index) => (
-        <div key={track._id} className={styles.audioTrackItem}>
-          <button
-            className={styles.playButton}
-            onClick={() => togglePlay(track._id)}
-          >
-            {playingTrackId === track._id ? <StopAudio /> : <PlayAudio />}
-          </button>
-          <div className={styles.details}>
-            <div className={styles.title}>{track.trackName}</div>
-            <div className={styles.duration}>{track.duration}</div>
-            <div className={styles.pace}>{track.paceTitle}</div>
-            <div className={styles.intensity}>{track.intensityTitle}</div>
-            <div className={styles.intensity}>{track.distanceTitle}</div>
-            <div className={styles.distance}>
-              <div className={styles.popUpBox}>
-                {showPopup && modalTrackId === track._id && (
-                  <TrackPopUp
-                    onEdit={() => {
-                      setShowEditModal(true);
-                      setModalTrackId(track._id);
-                      setShowPopup(false);
-                    }}
-                    onDelete={() => {
-                      setShowDeleteModal(true);
-                      setShowPopup(false);
-                    }}
-                    onClose={() => setShowPopup(false)}
-                  />
-                )}
-              </div>
-              <button
-                className={styles.threeDotsButton}
-                onClick={() => handleThreeDotsClick(track._id)}
-              >
-                <DotsButton />
-              </button>
-            </div>
+    <>
+      {tracks.length === 0 ? (
+        <NoAudio text="No audio with this name were found" showAddBtn={false} />
+      ) : (
+        <div className={styles.audioTrackList}>
+          <div className={styles.audioTrackListHeader}>
+            <div></div>
+            <div className={styles.headerTitle}>Track title</div>
+            <div className={styles.headerDuration}>Duration</div>
+            <div className={styles.headerPace}>Pace</div>
+            <div className={styles.headerIntensity}>Intensity</div>
+            <div className={styles.headerDistance}>Distance</div>
           </div>
+          {tracks.map((track, index) => (
+            <div
+              key={track._id}
+              className={`${styles.audioTrackItem} ${
+                index === 0 ? styles.firstTrackItem : ""
+              }`}
+            >
+              <button
+                className={styles.playButton}
+                onClick={() => togglePlay(track._id)}
+              >
+                {playingTrackId === track._id ? <StopAudio /> : <PlayAudio />}
+              </button>
+              <div className={styles.details}>
+                <div className={styles.title}>
+                  {truncateString(track.trackName, 20)}
+                </div>
+                <div className={styles.duration}>{track.duration}</div>
+                <div className={styles.pace}>{track.paceTitle}</div>
+                <div className={styles.intensity}>{track.intensityTitle}</div>
+                <div className={styles.distance}>{track.distanceTitle}</div>
+                <div className={styles.dots}>
+                  <div className={styles.popUpBox}>
+                    {showPopup && modalTrackId === track._id && (
+                      <TrackPopUp
+                        onEdit={() => {
+                          setShowEditModal(true);
+                          setModalTrackId(track._id);
+                          setShowPopup(false);
+                        }}
+                        onDelete={() => {
+                          setShowDeleteModal(true);
+                          setShowPopup(false);
+                        }}
+                        onClose={() => setShowPopup(false)}
+                      />
+                    )}
+                  </div>
+                  <button
+                    className={styles.threeDotsButton}
+                    onClick={() => handleThreeDotsClick(track._id)}
+                  >
+                    <DotsButton />
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
-      ))}
+      )}
+
       <EditTrackModal
         isOpen={showEditModal}
         toggleModal={() => setShowEditModal(false)}
@@ -129,7 +160,7 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
         toggleModal={() => setShowDeleteModal(false)}
         trackId={modalTrackId}
       />
-    </div>
+    </>
   );
 };
 

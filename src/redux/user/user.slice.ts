@@ -1,5 +1,6 @@
 "use client";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import Cookie from 'js-cookie';
 
 interface UserInfo {
   id: string;
@@ -9,6 +10,8 @@ interface UserInfo {
   accessToken: string;
   refreshToken?: string; // Додайте refreshToken
 }
+
+
 
 interface UserState {
   userInfo: UserInfo | null;
@@ -61,7 +64,6 @@ export const fetchUserInfo = createAsyncThunk(
       );
 
       const data = await response.json();
-
       if (!response.ok) {
         throw new Error(data.message || "Failed to fetch user info");
       }
@@ -73,6 +75,21 @@ export const fetchUserInfo = createAsyncThunk(
   }
 );
 
+// export const loginUser = createAsyncThunk<
+//   UserInfo,
+//   { email: string; password: string }
+// >("user/loginUser", async (credentials, thunkAPI) => {
+//   const response = await fetchAuth(
+//     "https://droma-app-backend.onrender.com/api/auth/login",
+//     credentials
+//   );
+//   // console.log(response, 'DATA')
+//   localStorage.setItem("token", response.accessToken);
+//   localStorage.setItem("refreshToken", response.refreshToken);
+//   // console.log(response, 'ddd')
+//   return response;
+// });
+
 export const loginUser = createAsyncThunk<
   UserInfo,
   { email: string; password: string }
@@ -81,10 +98,11 @@ export const loginUser = createAsyncThunk<
     "https://droma-app-backend.onrender.com/api/auth/login",
     credentials
   );
-  // console.log(response, 'DATA')
-  localStorage.setItem("token", response.accessToken);
-  localStorage.setItem("refreshToken", response.refreshToken);
-  // console.log(response, 'ddd')
+
+  // Store tokens in cookies instead of localStorage
+  Cookie.set('token', response.accessToken, { expires: 7 }); // Expires in 7 days
+  Cookie.set('refreshToken', response.refreshToken, { expires: 7 });
+    console.log(response, 'login data')
   return response;
 });
 
@@ -111,6 +129,7 @@ export const uploadAvatar = createAsyncThunk(
 
     const result = await response.json();
     if (!response.ok)
+    console.log(formData, 'dataUpload')
       throw new Error(result.message || "Помилка при завантаженні зображення");
     return result;
   }
@@ -172,9 +191,12 @@ export const userSlice = createSlice({
       })
       .addCase(loginUser.fulfilled, (state, action) => {
         state.isLoading = false;
+        console.log(action.payload, 'login data')
         state.userInfo = {
           ...action.payload,
           token: action.payload.accessToken,
+          id: action.payload.user.trainerId,
+          refreshToken: action.payload.refreshToken,
         };
       })
       .addCase(loginUser.rejected, (state, action) => {
@@ -229,8 +251,8 @@ export const userSlice = createSlice({
       })
       .addCase(fetchUserInfo.fulfilled, (state, action) => {
         state.isLoading = false;
-        console.log("Action payload:", action.payload);
         state.userInfo = { ...state.userInfo, id: action.payload._id };
+        console.log('Дані користувача:', action.payload);
       })
       .addCase(fetchUserInfo.rejected, (state, action) => {
         state.isLoading = false;

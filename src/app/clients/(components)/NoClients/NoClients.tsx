@@ -1,11 +1,18 @@
 import { Client } from "@/app/(svg)/AllSvg";
 import styles from './NoClient.module.scss'
 
-const NoClients: React.FC = () => {
+interface Text{
+  text: string
+}
+
+const NoClients: React.FC<Text> = ({text}) => {
   return (
     <div className={styles.container}>
-      <Client />
-      <p className={styles.noClientText}>You have no clients yet</p>
+      <div className={styles.imageBox}>
+        <Client/>
+      </div>
+      
+      <p className={styles.noClientText}>{text}</p>
     </div>
   );
 };

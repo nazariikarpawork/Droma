@@ -1,4 +1,3 @@
-// ProgramsList.js
 "use client";
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -22,7 +21,6 @@ const usePrograms = () => {
   React.useEffect(() => {
     dispatch(fetchTrainerPrograms());
   }, [dispatch]);
-  console.log("ALL", programs)
   return { programs, isLoading };
 };
 
@@ -64,21 +62,33 @@ const ProgramsList: React.FC<ProgramsListProps> = ({
   };
   if (!isLoading && isProgramsArray && programs.length === 0) {
     return (
-      <div  className={styles.container}>
-        <List />
+      <div className={styles.container}>
+        <div className={styles.imageBox}>
+          <List/>
+        </div>
+
         <p className={styles.noProgramText}>You have no Programs yet</p>
         <button onClick={toggleModal} className={styles.addButton}>
-              <Image
-                src={AddIcon}
-                alt="Add"
-                width="24"
-                height="24"
-                style={{ marginRight: "8px", marginBottom: "1px" }}
-              />
-              <p>Add Program</p>
-            </button>
+          <Image
+            src={AddIcon}
+            alt="Add"
+            width="24"
+            height="24"
+            style={{ marginRight: "8px", marginBottom: "1px" }}
+          />
+          <p>Add Program</p>
+        </button>
 
         <ProgramModal isOpen={modalIsOpen} toggleModal={toggleModal} />
+      </div>
+    );
+  }
+
+  if (sortedPrograms.length === 0) {
+    return (
+      <div className={styles.container}>
+        <List />
+        <p className={styles.noProgramText}>No programs with this name were found</p>
       </div>
     );
   }

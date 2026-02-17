@@ -1,27 +1,32 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./header.module.scss";
 import MockCoachIcon from "../../../../public/images/Photo.svg";
 import Logo from "../../../../public/images/logo/dromaLogo.png";
 import { NavigationMenu, Logout, CoachModal } from "@/app/(components)";
 import dynamic from "next/dynamic";
+import { useDispatch } from "react-redux";
+import { fetchUserInfo } from "@/redux/user/user.slice";
 
 const Header: React.FC = () => {
+  const dispatch = useDispatch();
+
   const [isMenuActive, setMenuActive] = useState(false);
   const [isModalActive, setModalActive] = useState(false);
 
   const toggleMenu = () => setMenuActive(!isMenuActive);
   const toggleModal = () => setModalActive(!isModalActive);
 
-  
   const burgerMenuClasses = `${styles.burgerMenu} ${
     isMenuActive ? styles.active : ""
   }`;
   const sideMenuClasses = `${styles.sideMenu} ${
     isMenuActive ? styles.active : ""
   }`;
+
+
 
   return (
     <header className={styles.header}>
@@ -54,7 +59,7 @@ const Header: React.FC = () => {
         <div className={sideMenuClasses}>
           <NavigationMenu onNavigate={toggleMenu} />
           <div className={styles.ddd}>
-          <Logout onNavigate={toggleMenu} />
+            <Logout onNavigate={toggleMenu} />
           </div>
         </div>
       </div>
@@ -62,5 +67,6 @@ const Header: React.FC = () => {
     </header>
   );
 };
+
 export default dynamic(() => Promise.resolve(Header), { ssr: false });
 // export default Header;

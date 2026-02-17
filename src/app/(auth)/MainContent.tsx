@@ -2,7 +2,7 @@ import React, { ReactNode } from "react";
 import dynamic from "next/dynamic";
 
 interface MainContentProps {
-  children: ReactNode; // Використовуйте ReactNode для пропсу children
+  children: ReactNode; 
 }
 
 const MainContent: React.FC<MainContentProps> = ({ children }) => {

@@ -131,3 +131,63 @@
 
 
 
+
+@media (max-width: 500px) {
+    .modalContent {
+        // padding: 48px;
+        padding-left: 24px;
+        padding-right: 0px;
+        padding-top: 16px;
+        padding-bottom: 32px;
+        display: flex;
+        flex-direction: column;
+        font-family: 'Poppins', sans-serif;
+        width: 290px;
+    }
+    .inputTitle {
+
+        margin-top: 10px;
+
+    }
+  }
+  
+
+  @media (max-width: 374px) {
+    .modalContent {
+        // padding: 48px;
+        padding-left: 24px;
+        padding-right: 0px;
+        padding-top: 12px;
+        padding-bottom: 24px;
+        display: flex;
+        flex-direction: column;
+        font-family: 'Poppins', sans-serif;
+        width: 270px;
+    }
+  }
+
+  @media (max-width: 340px) {
+    .modalContent {
+        // padding: 48px;
+        // padding-left: 12px;
+        // padding-right: -12px;
+        padding-top: 16px;
+        padding-bottom: 32px;
+        display: flex;
+        flex-direction: column;
+        font-family: 'Poppins', sans-serif;
+        width: 250px;
+    }
+    .uploadField {
+
+        margin-top: 32px;
+        padding: 16px 40px;
+        border: 1px solid #ccc;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+    }
+  }
+  

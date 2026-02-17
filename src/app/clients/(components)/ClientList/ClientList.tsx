@@ -3,57 +3,50 @@ import styles from "./ClientList.module.scss";
 import Image from "next/image";
 import Photo from "../../../../../public/images/Photo.png";
 import Link from "next/link";
-import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "@/redux/store";
-import {Client, fetchAllClients} from "../../../../redux/client/client.slice"
-import { useEffect } from "react";
 import React from "react";
+import { Client } from "@/redux/program/program.slice";
+import NoClients from "../NoClients/NoClients";
 
-const ClientsList: React.FC = () => {
-  const dispatch = useDispatch();
-  const fetchedClients = useSelector((state: RootState) => state.client.clients) as Client[];
-  const isLoading = useSelector((state: RootState) => state.client.isLoading);
+interface ClientsListProps {
+  clients: Client[];
+}
 
-  useEffect(() => {
-    dispatch(fetchAllClients());
-  }, [dispatch]);
-
+const ClientsList: React.FC<ClientsListProps> = ({ clients }) => {
   const formatClientNameForUrl = (name: string) => {
-    return name.toLowerCase().replace(/\s+/g, '-');
+    return name.toLowerCase().replace(/\s+/g, "-");
   };
 
-  console.log("Clients:", fetchedClients);
-
-  if (isLoading) {
-    return <div className={styles.loading}>Loading...</div>;
+  if (!clients || clients.length === 0) {
+    return <NoClients text="No clients with this name were found" />;
   }
 
   return (
     <div className={styles.clientList}>
-      {fetchedClients.users && fetchedClients.users.length > 0 ? (
-        fetchedClients.users.map((client, index) => (
-          <div key={index} className={styles.clientCard}>
-            <Image src={Photo} alt="Client Photo" width={64} height={64} />
-            <h4 className={styles.clientName}>{client.profile.fullname}</h4>
-            <p className={styles.clientAge}>{client.age} y.o.</p>
-            <hr className={styles.customHr} />
-            {/* Припустимо, що інші поля існують у вашому об'єкті client */}
-            <p className={styles.yearsOfTraining}>
-              {client.yearsOfTraining} Years of training
-            </p>
-            <Link
-              href={`/clients/${formatClientNameForUrl(client.profile.fullname)}`}
-              passHref
-              className={styles.clientBtn}
-            >
-              View activity
-            </Link>
-          </div>
-        ))
-      ) : (
-        <div>No clients available.</div>
-      )}
+      {clients.map((client, index) => (
+        <div key={index} className={styles.clientCard}>
+          <Image src={Photo} alt="Client Photo" width={64} height={64} />
+          <h4 className={styles.clientName}>{client.user.profile.fullname}</h4>
+          <p className={styles.clientAge}>{client.age}</p>
+          <hr className={styles.customHr} />
+          <p className={styles.yearsOfTraining}>
+            {client.yearsOfTraining === null
+              ? "Not started training yet"
+              : `${client.yearsOfTraining} Years of training`}
+          </p>
+
+          <Link
+            href={`/clients/${formatClientNameForUrl(
+              client.user.profile.fullname
+            )}`}
+            passHref
+            className={styles.clientBtn}
+          >
+            View activity
+          </Link>
+        </div>
+      ))}
     </div>
   );
 };
- export default React.memo(ClientsList)
+
+export default React.memo(ClientsList);

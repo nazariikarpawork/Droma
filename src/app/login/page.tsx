@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
-import { loginUser } from "../../redux/user/user.slice";
+import { fetchUserInfo, loginUser } from "../../redux/user/user.slice";
 import { RootState } from "../../redux/store";
 import styles from "./login.module.scss";
 import Link from "next/link";

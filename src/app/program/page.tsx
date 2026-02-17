@@ -33,10 +33,8 @@ const Program: NextPage = () => {
   const handleSearch = (searchText: string) => {
     setSearchText(searchText);
   };
-  console.log(programsCount, "programCount");
 
   if (programsCount === 0) {
-    console.log(programsCount, "programCount");
     return <ProgramsList sortOption={sortOption} searchText={searchText} />;
   } else {
     return (

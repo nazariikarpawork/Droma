@@ -26,11 +26,27 @@
     justify-content: center;
     align-items: center;
     width: 205px;
+    p{
+      text-wrap: nowrap;
+    }
   }
-  .noProgramText{
+  .noAudioText{
     color: var(--grey, #838383);
     font-family: Poppins;
     font-size: 24px;
     font-style: normal;
     font-weight: 400;
+  }
+
+  @media (max-width: 500px) {
+    .noAudioText{
+        margin-top: 20px;
+        font-size: 16px;
+      }
+      .imageBox{
+        svg{
+            width: 96px;
+            height: 96px;
+        }
+      }
   }

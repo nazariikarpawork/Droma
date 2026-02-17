@@ -4,18 +4,21 @@ import programReducer from './program/program.slice';
 import clientReducer, { fetchNewClientsThisWeek } from './client/client.slice';
 import passwordReducer from './forgot/forgot.slice';
 import audioReducer from './audio/audio.slice'; 
+import Cookie from 'js-cookie';
 
 const isBrowser = typeof window !== 'undefined';
-const savedToken = isBrowser ? localStorage.getItem('token') : null;
+// const savedToken = isBrowser ? localStorage.getItem('token') : null;
+const savedToken = isBrowser ? Cookie.get('token') : null;
 
 const preloadedUserState = {
   userInfo: savedToken
     ? {
         token: savedToken,
-        id: 'id', // Adjust this to ensure it correctly represents the trainer's ID
-        name: 'name',
-        email: 'email',
-        accessToken: 'your_access_token',
+        id: '',
+        name: '',
+        email: '',
+        accessToken: '',
+        refreshToken: '',
       }
     : null,
   isRegistrationComplete: false,

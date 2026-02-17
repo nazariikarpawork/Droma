@@ -57,11 +57,10 @@ const AudioTracks: NextPage = () => {
 
   const filteredTracks = getSortedTracks();
 
-  console.log(filteredTracks);
   return (
     <>
       {audio.audioCount === 0 || null ? (
-        <NoAudio />
+        <NoAudio text="You have no Audio tracks yet" showAddBtn={true} />
       ) : (
         <>
           <Title text="My Audio Tracks" number={audio.audioCount} />

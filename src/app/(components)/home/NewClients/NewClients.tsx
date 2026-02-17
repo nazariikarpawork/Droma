@@ -5,9 +5,16 @@ import Photo from "../../../../../public/images/Photo.png";
 import Image from "next/image";
 import { Title } from "../../../(components)/index";
 
-const NewClients:React.FC = () => {
+const NewClients:React.FC = ({newClientsThisWeek}) => {
+
+  // console.log(newClientsThisWeek, 'newClientsThisWeek')
+
   const clients = [
-    { name: "Mary John", age: 21, goal: "Lose weight", program: "Couch to 5K" },
+    { 
+      name: "Mary John", 
+      age: 21, goal: "Lose weight", 
+      program: "Couch to 5K" 
+    },
     {
       name: "Aleena Golden",
       age: 33,

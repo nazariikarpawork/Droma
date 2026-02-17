@@ -1,5 +1,3 @@
-
-
 export const customStyles = {
     content: {
       top: "50%",
@@ -10,7 +8,6 @@ export const customStyles = {
       transform: "translate(-50%, -50%)",
       borderRadius: "24px",
       backgroundColor: 'white',
-     
     },
     overlay: {
       backgroundColor: 'rgba(34, 54, 66, 0.3)',

@@ -22,7 +22,6 @@ export default function RootLayout({
     <ReduxProvider>
       <html lang="en">
         <body className={styles.container}>
-
           <Auth>{children}</Auth>
         </body>
       </html>

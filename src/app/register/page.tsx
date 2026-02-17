@@ -99,6 +99,8 @@ const Register: NextPage = () => {
           registerUser({ ...formData, fullname: formData.fullName })
         );
         unwrapResult(response);
+        localStorage.setItem('userEmail', formData.email);
+        localStorage.setItem('userPassword', formData.password);
         router.push("/register/photo");
       } catch (error) {
         console.error(error);

@@ -9,6 +9,8 @@ import Modal from "react-modal";
 import CloseIcon from "../../../../public/images/close.svg";
 import { customStyles } from "@/app/(styles)/customStyles";
 import { clearUser } from "../../../redux/user/user.slice";
+import { clearClients } from "@/redux/client/client.slice";
+import Cookie from 'js-cookie';
 
 const Logout: React.FC<{ onNavigate?: () => void }> = ({ onNavigate }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -21,10 +23,15 @@ const Logout: React.FC<{ onNavigate?: () => void }> = ({ onNavigate }) => {
 
   const handleLogout = () => {
     // Очищення localStorage
-    localStorage.removeItem("token");
-    localStorage.removeItem("refreshToken");
+    // localStorage.removeItem("token");
+    // localStorage.removeItem("refreshToken");
+
+    Cookie.remove('token');
+    Cookie.remove('refreshToken');
+
     // Очищення Redux стану
     dispatch(clearUser());
+    dispatch(clearClients());
 
     // Закриття модального вікна
     toggleModal();

@@ -138,7 +138,8 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
                     {fileName ? (
                       <span
                         className={styles.fileName}
-                      >{`${fileName} uploaded`}</span>
+                      >{`${fileName.slice(0, 15)} uploaded`}
+                      </span>
                     ) : (
                       <span className={styles.fileName}>Upload audio file</span>
                     )}
