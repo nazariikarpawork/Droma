@@ -17,6 +17,7 @@ export default function ProgramDetails() {
     if (programId) {
       dispatch(fetchTrainerProgramById(programId));
     }
+    
   }, [programId, dispatch]);
 
   const currentProgram = useSelector((state) => state.program.currentProgram);

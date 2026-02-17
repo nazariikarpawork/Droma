@@ -1,0 +1,133 @@
+.closeIcon {
+    float: right;
+    background: none;
+    border: none;
+    justify-content: flex-end;
+    align-self:flex-end;
+}
+// .modalBox{
+//     padding: 48px;
+// }
+.modalContent {
+    // padding: 48px;
+    padding-left: 48px;
+    padding-right: 24px;
+    padding-top: 24px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Poppins', sans-serif;
+}
+
+.textField {
+    margin-top: 8px;
+    padding: 16px;
+    color: var(--grey, #838383);
+
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 22px;
+    border-radius: 12px;
+    border: 1px solid #C8C8C8;
+}
+
+.inputTitle {
+    color: var(--dark, #1D1617);
+
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin-top: 24px;
+    &:first-child{
+        margin-top: 32px;
+    }
+}
+
+.formikBox {
+    display: flex;
+    flex-direction: column;
+}
+
+.submitButton {
+    margin-top: 32px;
+    padding: 16px 40px;
+    border-radius: 12px;
+    background: var(--accent, #3B5A6D);
+    color: #FFF;
+    text-align: center;
+
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    border: none;
+    border: 1px solid #3B5A6D;
+}
+
+.cancelButton{
+    margin-top: 32px;
+    padding: 16px 40px;
+    border-radius: 12px;
+    background: white;
+    color: #3B5A6D;
+    text-align: center;
+
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    border: 1px solid #3B5A6D;
+}
+
+.modalTitle {
+    color: #1D1617;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 120%;
+}
+
+.buttonsBox{
+    display: flex;
+    justify-content: space-between;
+}
+
+.uploadField {
+
+    margin-top: 32px;
+    padding: 16px 40px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.uploadButton {
+    color: #1D1617;
+    text-align: center;
+
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.plusIcon {
+    margin-right: 8px;
+    margin-top: 3px;
+}
+
+.fileName {}
+
+
+

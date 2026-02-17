@@ -433,3 +433,118 @@ export const Audio = () => {
     </>
   );
 };
+
+export const PlayAudio = () => {
+  return (
+    <>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="24"
+        viewBox="0 0 20 24"
+        fill="none"
+      >
+        <path
+          d="M20.25 9.89283C21.5833 10.6626 21.5833 12.5871 20.25 13.3569L6.56249 21.2594C5.22916 22.0292 3.5625 21.0669 3.5625 19.5273L3.5625 3.72237C3.5625 2.18277 5.22917 1.22052 6.5625 1.99032L20.25 9.89283Z"
+          fill="white"
+        />
+      </svg>
+    </>
+  );
+};
+
+
+export const StopAudio = () => {
+  return (
+    <>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 22 24"
+        fill="none"
+      >
+        <path
+          d="M8.07339 2.18204H6.10975C5.58897 2.18204 5.08951 2.38892 4.72125 2.75717C4.353 3.12543 4.14612 3.62488 4.14612 4.14567V19.8548C4.14612 20.3756 4.353 20.875 4.72125 21.2433C5.08951 21.6115 5.58897 21.8184 6.10975 21.8184H8.07339C8.59418 21.8184 9.09364 21.6115 9.46189 21.2433C9.83014 20.875 10.037 20.3756 10.037 19.8548V4.14567C10.037 3.62488 9.83014 3.12543 9.46189 2.75717C9.09364 2.38892 8.59418 2.18204 8.07339 2.18204ZM17.8916 2.18204H15.9279C15.4071 2.18204 14.9077 2.38892 14.5394 2.75717C14.1712 3.12543 13.9643 3.62488 13.9643 4.14567V19.8548C13.9643 20.3756 14.1712 20.875 14.5394 21.2433C14.9077 21.6115 15.4071 21.8184 15.9279 21.8184H17.8916C18.4124 21.8184 18.9118 21.6115 19.2801 21.2433C19.6483 20.875 19.8552 20.3756 19.8552 19.8548V4.14567C19.8552 3.62488 19.6483 3.12543 19.2801 2.75717C18.9118 2.38892 18.4124 2.18204 17.8916 2.18204Z"
+          fill="white"
+        />
+      </svg>
+    </>
+  );
+};
+
+
+export const DotsButton = () => {
+  return (
+    <>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="4"
+        height="4"
+        viewBox="0 0 4 4"
+        fill="none"
+        style={{ marginRight: "4px" }} // Adding margin to the right of the first two dots
+      >
+        <circle cx="2" cy="2" r="2" fill="#838383" />
+      </svg>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="4"
+        height="4"
+        viewBox="0 0 4 4"
+        fill="none"
+        style={{ marginRight: "4px" }} // Adding margin to the right of the second dot
+      >
+        <circle cx="2" cy="2" r="2" fill="#838383" />
+      </svg>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="4"
+        height="4"
+        viewBox="0 0 4 4"
+        fill="none"
+      >
+        <circle cx="2" cy="2" r="2" fill="#838383" />
+      </svg>
+    </>
+  );
+};
+
+export const EditIcon = () => {
+  return (
+    <>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+      >
+        <path
+          d="M13.2594 3.60022L5.04936 12.2902C4.73936 12.6202 4.43936 13.2702 4.37936 13.7202L4.00936 16.9602C3.87936 18.1302 4.71936 18.9302 5.87936 18.7302L9.09936 18.1802C9.54936 18.1002 10.1794 17.7702 10.4894 17.4302L18.6994 8.74022C20.1194 7.24022 20.7594 5.53022 18.5494 3.44022C16.3494 1.37022 14.6794 2.10022 13.2594 3.60022Z"
+          stroke="#1D1617"
+          strokeWidth="1.5"
+          strokeMiterlimit="10"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M11.8906 5.0498C12.3206 7.8098 14.5606 9.9198 17.3406 10.1998"
+          stroke="#1D1617"
+          strokeWidth="1.5"
+          strokeMiterlimit="10"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M3 22H21"
+          stroke="#1D1617"
+          strokeWidth="1.5"
+          strokeMiterlimit="10"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </>
+  );
+};

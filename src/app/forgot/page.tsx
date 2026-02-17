@@ -10,6 +10,7 @@ import Image from "next/image";
 import Logo from "../../../public/images/logo/TFLogo.png";
 import { NextPage } from "next";
 import { AuthLogoBanner } from "../(components)";
+import Link from "next/link";
 
 const ForgotPassword: NextPage = () => {
   const router = useRouter();
@@ -78,6 +79,12 @@ const ForgotPassword: NextPage = () => {
           <button className={styles.loginBtn} type="submit">
             Continue
           </button>
+          <p className={styles.registerText}>
+          Have an account?
+          <Link className={styles.registedLink} href="/login">
+            Login
+          </Link>
+        </p>
         </form>
       </div>
     </div>

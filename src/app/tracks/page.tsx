@@ -1,40 +1,80 @@
-"use client"
-import React, { useEffect, useState } from "react";
+"use client";
+import React, { useEffect, useState, useCallback } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { NextPage } from "next";
-import SearchSortAdd from "../(components)/SearchSortAdd/SearchSortAdd";
-import TrackModal from "../tracks/(components)/TracksModal/TracksModal";
-import { Title } from "../(components)";
+import { SearchSortAdd, Title } from "../(components)/index";
+import TrackModal from "./(components)/TracksModal/TracksModal";
 import NoAudio from "./(components)/NoAudio/NoAudio";
-import AudioTrackList from './(components)/TracksList/TracksList'; // Додайте імпорт для нового компонента
+import AudioTrackList from "./(components)/TracksList/TracksList";
 import { fetchAllAudioTracks } from "@/redux/audio/audio.slice";
+import TrackList from "./(components)/TracksList/TracksList";
 
 const AudioTracks: NextPage = () => {
-  const [modalIsOpen, setModalIsOpen] = useState<boolean>(false);
+  const [modalIsOpen, setModalIsOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortOption, setSortOption] = useState("");
   const dispatch = useDispatch();
-  const audio = useSelector((state: any) => state.audioTracks.tracks);
+  const { tracks: audio, isTrackCreated } = useSelector(
+    (state) => state.audioTracks
+  );
+
+  const sortOptions = [
+    { value: "latest", label: "Latest first" },
+    { value: "oldest", label: "Oldest first" },
+    { value: "alphabetical", label: "Alphabetical A-Z" },
+  ];
+
+  type AudioTrack = {
+    createdAt: string;
+    trackName: string;
+  };
 
   useEffect(() => {
     dispatch(fetchAllAudioTracks());
-  }, [dispatch]);
+  }, [dispatch, isTrackCreated]);
 
-  const toggleModal = () => {
-    setModalIsOpen(!modalIsOpen);
-  };
+  const getSortedTracks = useCallback(() => {
+    let sortedTracks = [...(audio.audios ?? [])];
+    const sortFunctions = {
+      latest: (a: AudioTrack, b: AudioTrack) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+      oldest: (a: AudioTrack, b: AudioTrack) =>
+        new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
+      alphabetical: (a: AudioTrack, b: AudioTrack) =>
+        a.trackName.localeCompare(b.trackName),
+    };
+    sortedTracks.sort(sortFunctions[sortOption] || (() => 0));
+    return sortedTracks.filter((track) =>
+      track.trackName.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  }, [audio.audios, searchQuery, sortOption]);
 
-  console.log(audio, 'audio')
+  const toggleModal = () => setModalIsOpen((prev) => !prev);
+  const handleSearch = (query: string) => setSearchQuery(query.toLowerCase());
+  const handleSortChange = (event: {
+    target: { value: React.SetStateAction<string> };
+  }) => setSortOption(event.target.value);
 
+  const filteredTracks = getSortedTracks();
+
+  console.log(filteredTracks);
   return (
     <>
-      {audio.audioCount === 0 ? (
+      {audio.audioCount === 0 || null ? (
         <NoAudio />
       ) : (
         <>
-          <Title text='My Audio Tracks' number={audio.audioCount} />
-          <SearchSortAdd showAddButton={true} onAddClick={toggleModal} />
+          <Title text="My Audio Tracks" number={audio.audioCount} />
+          <SearchSortAdd
+            showAddButton
+            onAddClick={toggleModal}
+            onSort={handleSortChange}
+            sortOptions={sortOptions}
+            selectedSortOption={sortOption}
+            onSearch={handleSearch}
+          />
           <TrackModal isOpen={modalIsOpen} toggleModal={toggleModal} />
-          <AudioTrackList tracks={audio.audios} />
-
+          <TrackList tracks={filteredTracks} />
         </>
       )}
     </>

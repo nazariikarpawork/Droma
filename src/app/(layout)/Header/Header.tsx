@@ -15,6 +15,7 @@ const Header: React.FC = () => {
   const toggleMenu = () => setMenuActive(!isMenuActive);
   const toggleModal = () => setModalActive(!isModalActive);
 
+  
   const burgerMenuClasses = `${styles.burgerMenu} ${
     isMenuActive ? styles.active : ""
   }`;

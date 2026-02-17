@@ -7,6 +7,7 @@ interface UserInfo {
   email: string;
   token: string;
   accessToken: string;
+  refreshToken?: string; // Додайте refreshToken
 }
 
 interface UserState {
@@ -34,8 +35,43 @@ const fetchAuth = async (url: string, body: Object) => {
   const data = await response.json();
 
   if (!response.ok) throw new Error(data.message || "Сталася помилка");
+
   return data;
 };
+
+export const fetchUserInfo = createAsyncThunk(
+  "user/fetchUserInfo",
+  async (_, thunkAPI) => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      throw new Error("Invalid email or password. Please try again.");
+    }
+
+    try {
+      const response = await fetch(
+        "https://droma-app-backend.onrender.com/api/user/me",
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to fetch user info");
+      }
+
+      return data;
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.message);
+    }
+  }
+);
 
 export const loginUser = createAsyncThunk<
   UserInfo,
@@ -45,7 +81,10 @@ export const loginUser = createAsyncThunk<
     "https://droma-app-backend.onrender.com/api/auth/login",
     credentials
   );
-  localStorage.setItem("token", response.accessToken); // Зберігання токена
+  // console.log(response, 'DATA')
+  localStorage.setItem("token", response.accessToken);
+  localStorage.setItem("refreshToken", response.refreshToken);
+  // console.log(response, 'ddd')
   return response;
 });
 
@@ -61,7 +100,7 @@ export const registerUser = createAsyncThunk<
 
 export const uploadAvatar = createAsyncThunk(
   "user/uploadAvatar",
-  async (formData: FormData, thunkAPI) => { // Explicitly defining the type of formData as FormData
+  async (formData: FormData, thunkAPI) => {
     const response = await fetch(
       "https://droma-app-backend.onrender.com/api/uploadAvatar",
       {
@@ -77,12 +116,48 @@ export const uploadAvatar = createAsyncThunk(
   }
 );
 
+export const refreshToken = createAsyncThunk(
+  "user/refreshToken",
+  async (_, thunkAPI) => {
+    const refreshToken = localStorage.getItem("refreshToken");
+    console.log(refreshToken, "refreshToken");
+    if (!refreshToken) {
+      throw new Error("No refresh token available");
+    }
+
+    try {
+      const response = await fetch(
+        "https://droma-app-backend.onrender.com/api/refresh-token",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${refreshToken}`,
+          },
+        }
+      );
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Unable to refresh token");
+      }
+
+      console.log(response, "responceRefresh");
+
+      localStorage.setItem("token", data.accessToken);
+      localStorage.setItem("refreshToken", data.refreshToken);
+
+      return data;
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.message);
+    }
+  }
+);
 
 export const userSlice = createSlice({
   name: "user",
   initialState,
   reducers: {
-    // Reducer for cleaning user data
     clearUser: (state) => {
       state.userInfo = null;
       state.isLoading = false;
@@ -101,13 +176,11 @@ export const userSlice = createSlice({
           ...action.payload,
           token: action.payload.accessToken,
         };
-        // localStorage.setItem('token', action.payload.accessToken);
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
         state.errorMessage = "Invalid email or password. Please try again.";
-        // state.errorMessage = action.error.message || "Invalid email or password. Please try again.";
       })
       .addCase(registerUser.pending, (state) => {
         state.isLoading = true;
@@ -127,13 +200,44 @@ export const userSlice = createSlice({
       })
       .addCase(uploadAvatar.fulfilled, (state, action: any) => {
         state.isLoading = false;
-        // state.userInfo.avatarUrl = action.payload.avatarUrl;
       })
       .addCase(uploadAvatar.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
         state.errorMessage =
           action.error.message || "Помилка при завантаженні зображення";
+      })
+      .addCase(refreshToken.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(refreshToken.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.userInfo = {
+          ...state.userInfo,
+          token: action.payload.accessToken,
+        };
+      })
+      .addCase(refreshToken.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.errorMessage = action.error.message || "Не вдалося оновити токен";
+      })
+      .addCase(fetchUserInfo.pending, (state) => {
+        state.isLoading = true;
+        state.isError = false;
+        state.errorMessage = "";
+      })
+      .addCase(fetchUserInfo.fulfilled, (state, action) => {
+        state.isLoading = false;
+        console.log("Action payload:", action.payload);
+        state.userInfo = { ...state.userInfo, id: action.payload._id };
+      })
+      .addCase(fetchUserInfo.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.errorMessage =
+          action.error.message ||
+          "Не вдалося отримати інформацію про користувача";
       });
   },
 });

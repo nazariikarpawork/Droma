@@ -14,25 +14,47 @@ import Photo from "../register/photo/page";
 import MainContent from "./MainContent";
 import dynamic from "next/dynamic";
 import { clearUser } from "@/redux/user/user.slice";
+import { refreshToken } from "@/redux/program/program.slice";
 
 const Auth: React.FC<{ children: any }> = ({ children }) => {
   const dispatch = useDispatch();
   const router = useRouter();
   const userInfo = useSelector((state: RootState) => state.user.userInfo);
   const pathname = usePathname();
-
-  useEffect(() => {
-    const checkAuthState = async () => {
-      const token = localStorage.getItem("token");
-      console.log("see token for autn", token);
-      if (!token) {
-        dispatch(clearUser());
-      } else {
-      }
-    };
-
-    checkAuthState();
-  }, [dispatch, pathname, router]);
+  
+  
+  // useEffect(() => {
+  //   const checkAuthState = async () => {
+  //     const token = localStorage.getItem("token");
+  
+  //     if (!token) {
+  //       dispatch(clearUser());
+  //     } else {
+  //       try {
+  //         // Відправте тестовий запит на сервер, щоб перевірити дійсність токена
+  //         // Наприклад, запит на отримання профілю користувача
+  //         const response = await fetch('https://droma-app-backend.onrender.com/api/user/me', {
+  //           headers: {
+  //             'Authorization': `Bearer ${token}`
+  //           }
+  //         });
+  
+  //         if (!response.ok) {
+  //           throw new Error('Token not valid');
+  //         }
+  //       } catch (error) {
+  //         try {
+  //           await dispatch(refreshToken()).unwrap();
+  //         } catch (error) {
+  //           dispatch(clearUser());
+  //         }
+  //       }
+  //     }
+  //   };
+  
+  //   checkAuthState();
+  // }, [dispatch, pathname, router]);
+  
 
   if (!userInfo) {
     if (pathname === "/login") {

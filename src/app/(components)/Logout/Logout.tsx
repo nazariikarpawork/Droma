@@ -8,7 +8,7 @@ import LogoutImg from "../../../../public/images/logout.svg";
 import Modal from "react-modal";
 import CloseIcon from "../../../../public/images/close.svg";
 import { customStyles } from "@/app/(styles)/customStyles";
-import { clearUser } from "../../../redux/user/user.slice"; // Імпортуйте відповідний action
+import { clearUser } from "../../../redux/user/user.slice";
 
 const Logout: React.FC<{ onNavigate?: () => void }> = ({ onNavigate }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -22,7 +22,7 @@ const Logout: React.FC<{ onNavigate?: () => void }> = ({ onNavigate }) => {
   const handleLogout = () => {
     // Очищення localStorage
     localStorage.removeItem("token");
-
+    localStorage.removeItem("refreshToken");
     // Очищення Redux стану
     dispatch(clearUser());
 

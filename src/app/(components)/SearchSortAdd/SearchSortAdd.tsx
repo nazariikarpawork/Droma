@@ -1,4 +1,3 @@
-// SearchSortAdd.js
 import React, { useState } from "react";
 import styles from "./SearchSortAdd.module.scss";
 import AddIcon from "../../../../public/images/Plus.svg";

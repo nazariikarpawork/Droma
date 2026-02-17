@@ -21,7 +21,7 @@ const MyClients: NextPage = () => {
         <>
           <Title text="My Clients" number={fetchedClients.userCount} />
           <SearchSortAdd showAddButton={false} />
-          <ClientsList />
+          <ClientsList  />
         </>
       )}
     </>

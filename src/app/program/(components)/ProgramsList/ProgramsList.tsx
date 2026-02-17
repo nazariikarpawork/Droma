@@ -22,7 +22,7 @@ const usePrograms = () => {
   React.useEffect(() => {
     dispatch(fetchTrainerPrograms());
   }, [dispatch]);
-
+  console.log("ALL", programs)
   return { programs, isLoading };
 };
 

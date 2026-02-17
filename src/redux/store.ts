@@ -1,7 +1,7 @@
-import { configureStore } from '@reduxjs/toolkit';
-import userReducer from './user/user.slice';
+import { configureStore, getDefaultMiddleware } from '@reduxjs/toolkit';
+import userReducer, { fetchUserInfo, refreshToken } from './user/user.slice';
 import programReducer from './program/program.slice';
-import clientReducer from './client/client.slice';
+import clientReducer, { fetchNewClientsThisWeek } from './client/client.slice';
 import passwordReducer from './forgot/forgot.slice';
 import audioReducer from './audio/audio.slice'; 
 
@@ -12,7 +12,7 @@ const preloadedUserState = {
   userInfo: savedToken
     ? {
         token: savedToken,
-        id: 'id',
+        id: 'id', // Adjust this to ensure it correctly represents the trainer's ID
         name: 'name',
         email: 'email',
         accessToken: 'your_access_token',
@@ -30,12 +30,35 @@ export const store = configureStore({
     program: programReducer,
     client: clientReducer,
     password: passwordReducer,
-    audioTracks: audioReducer, // Added the audio reducer here
+    audioTracks: audioReducer,
   },
   preloadedState: {
     user: preloadedUserState,
   },
+  middleware: (getDefaultMiddleware) =>
+  getDefaultMiddleware().concat([
+    /* Middleware to handle authorization errors */
+    ({ dispatch, getState }) => next => action => {
+      const result = next(action);
+      if (action.type === 'user/fetchUserInfo/rejected') {
+        const error = action.error?.message || '';
+        if (error.includes('authorization')) { // Check the error message for an authorization issue
+          dispatch(refreshToken()).then(() => {
+            // Reattempt the fetchUserInfo action
+            dispatch(fetchUserInfo());
+
+            // Optionally, refresh the page if needed
+            // window.location.reload();
+          });
+        }
+      }
+      return result;
+    }
+  ]),
 });
+
+// Dispatch fetchUserInfo on store initialization
+store.dispatch(fetchUserInfo());
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;

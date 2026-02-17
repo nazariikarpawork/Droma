@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import {Client, fetchAllClients} from "../../../../redux/client/client.slice"
 import { useEffect } from "react";
+import React from "react";
 
 const ClientsList: React.FC = () => {
   const dispatch = useDispatch();
@@ -55,4 +56,4 @@ const ClientsList: React.FC = () => {
     </div>
   );
 };
- export default ClientsList
+ export default React.memo(ClientsList)

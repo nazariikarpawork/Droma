@@ -40,8 +40,6 @@ const initialState: ProgramState = {
   errorMessage: "",
 };
 
-
-
 export const createProgram = createAsyncThunk(
   "program/create",
   async (formData: FormData, { getState, dispatch, rejectWithValue }) => {
@@ -76,10 +74,45 @@ export const createProgram = createAsyncThunk(
   }
 );
 
+export const refreshToken = createAsyncThunk(
+  "user/refreshToken",
+  async (_, thunkAPI) => {
+    const refreshToken = localStorage.getItem("refreshToken");
+    console.log(refreshToken, 'refreshToken')
+    if (!refreshToken) {
+      throw new Error("No refresh token available");
+    }
+
+    try {
+      const response = await fetch("https://droma-app-backend.onrender.com/api/refresh-token", { 
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${refreshToken}`, // Включення refreshToken як Bearer token
+        },
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Unable to refresh token");
+      }
+
+      console.log(response, 'responceRefresh')
+
+      localStorage.setItem("token", data.accessToken);
+      localStorage.setItem("refreshToken", data.refreshToken);
+
+      return data;
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.message);
+    }
+  }
+);
+
+
 export const fetchTrainerPrograms = createAsyncThunk(
   "program/fetchTrainerPrograms",
-  async (_, { getState, rejectWithValue }) => {
-    
+  async (_, { getState, dispatch, rejectWithValue }) => {
     const token = (getState() as RootState).user.userInfo?.token;
 
     // Перевірка на наявність токена
@@ -99,7 +132,31 @@ export const fetchTrainerPrograms = createAsyncThunk(
       );
 
       if (!response.ok) {
-        throw new Error("Network response was not ok");
+        if (response.status === 401) {
+          // Якщо помилка 401 (неавторизований), спробуйте оновити токен
+          const refreshAction = await dispatch(refreshToken());
+          if (refreshToken.fulfilled.match(refreshAction)) {
+            // Якщо оновлення токена успішне, повторіть запит
+            const newToken = (getState() as RootState).user.userInfo?.token;
+            const newResponse = await fetch(
+              "https://droma-app-backend.onrender.com/api/getTrainerPrograms",
+              {
+                method: "GET",
+                headers: {
+                  Authorization: `Bearer ${newToken}`,
+                },
+              }
+            );
+            if (!newResponse.ok) throw new Error("Network response was not ok after refresh");
+            return await newResponse.json();
+          } else {
+            // Якщо оновлення токена не вдалося
+            return rejectWithValue("Не вдалося оновити токен");
+          }
+        } else {
+          // Для інших помилок мережі
+          throw new Error("Network response was not ok");
+        }
       }
 
       return await response.json();
@@ -173,9 +230,6 @@ export const fetchTrainerProgramById = createAsyncThunk(
   }
 );
 
-
-
-
 const programSlice = createSlice({
   name: "program",
   initialState,
@@ -229,11 +283,26 @@ const programSlice = createSlice({
       .addCase(fetchTrainerProgramById.fulfilled, (state, action) => {
         state.isLoading = false;
         state.currentProgram = action.payload;
-      })      
+      })
       .addCase(fetchTrainerProgramById.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
         state.errorMessage = action.payload as string;
+      })
+      .addCase(refreshToken.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(refreshToken.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.userInfo = {
+          ...state.userInfo,
+          token: action.payload.accessToken,
+        };
+      })
+      .addCase(refreshToken.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.errorMessage = action.error.message || "Не вдалося оновити токен";
       });
   },
 });

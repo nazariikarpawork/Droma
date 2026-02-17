@@ -9,3 +9,33 @@
     font-family: 'Poppins', sans-serif;
     padding: 20px 48px 20px 48px ;
 }
+
+.profilePicture {
+    position: relative;
+    margin-bottom: 20px;
+  }
+  
+  .changePhotoButton {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    // Add more styling...
+  }
+  
+  .userInfoForm {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .input {
+    margin-bottom: 10px;
+    // Add more styling...
+  }
+  
+  .changePasswordButton {
+    // Add styling for the button...
+  }
+  
+  .saveButton {
+    // Add styling for the button...
+  }

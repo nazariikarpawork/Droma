@@ -2,23 +2,25 @@
 import { NextPage } from "next";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import styles from "./register.module.scss";
-import { AuthLogoBanner, PasswordInput } from "../(components)";
+import { AuthLogoBanner, PasswordInput } from "../(components)/index";
 import Image from "next/image";
 import Logo from "../../../public/images/logo/TFLogo.png";
 import { useDispatch } from "react-redux";
-import { loginUser, registerUser } from "@/redux/user/user.slice";
+import { registerUser } from "@/redux/user/user.slice";
 import { unwrapResult } from "@reduxjs/toolkit";
 
 const Register: NextPage = () => {
   const dispatch = useDispatch();
   const router = useRouter();
 
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
 
   const [errors, setErrors] = useState({
     fullName: "",
@@ -27,65 +29,80 @@ const Register: NextPage = () => {
     confirmPassword: "",
   });
 
-  const validateFields = () => {
-    let newErrors = {
-      fullName: "",
-      email: "",
-      password: "",
-      confirmPassword: "",
-    };
+  const [touched, setTouched] = useState({
+    fullName: false,
+    email: false,
+    password: false,
+    confirmPassword: false,
+  });
 
-    if (!fullName) newErrors.fullName = "Please enter your full name";
-
-    if (!email) {
-      newErrors.email = "Please enter your email";
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
-      newErrors.email = "Invalid email format";
+  const validateField = (name, value) => {
+    switch (name) {
+      case 'fullName':
+        if (!value) return "Please enter your full name";
+        break;
+      case 'email':
+        if (!value) return "Please enter your email";
+        else if (!/\S+@\S+\.\S+/.test(value)) return "Invalid email format";
+        break;
+      case 'password':
+        if (!value) return "Please create a password";
+        else if (value.length < 6) return "Password must be at least 6 characters";
+        else if (!/[A-Z]/.test(value)) return "Password must contain at least one uppercase letter";
+        else if (!/\d/.test(value)) return "Password must contain at least one digit";
+        break;
+      case 'confirmPassword':
+        if (!value) return "Please confirm your password";
+        else if (value !== formData.password) return "Passwords do not match";
+        break;
+      default:
+        return "";
     }
-
-    if (!password) {
-      newErrors.password = "Please create a password";
-    } else if (password.length < 6) {
-      newErrors.password = "Password must be at least 6 characters";
-    } else if (!/[A-Z]/.test(password)) {
-      newErrors.password =
-        "Password must contain at least one uppercase letter";
-    } else if (!/\d/.test(password)) {
-      newErrors.password = "Password must contain at least one digit";
-    }
-
-    if (!confirmPassword) {
-      newErrors.confirmPassword = "Please confirm your password";
-    } else if (password !== confirmPassword) {
-      newErrors.confirmPassword = "Passwords do not match";
-    }
-
-    setErrors(newErrors);
-    return newErrors;
+    return "";
   };
 
-  useEffect(() => {
-    setErrors(validateFields());
-  }, [fullName, email, password, confirmPassword]);
-  const handleSubmit = async (event: { preventDefault: () => void; }) => {
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+
+    if (touched[name]) {
+      setErrors({ ...errors, [name]: validateField(name, value) });
+    }
+  };
+
+  const handleBlur = (e) => {
+    const { name, value } = e.target;
+    setTouched({ ...touched, [name]: true });
+    setErrors({ ...errors, [name]: validateField(name, value) });
+  };
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
-    // Виклик функції перевірки полів
-    const formErrors = validateFields();
+    const newErrors = Object.keys(formData).reduce((acc, fieldName) => {
+      acc[fieldName] = validateField(fieldName, formData[fieldName]);
+      return acc;
+    }, {});
 
-    // Перевірка чи немає помилок перед відправкою форми
-    if (Object.values(formErrors).every((msg) => msg === "")) {
+    setTouched({
+      fullName: true,
+      email: true,
+      password: true,
+      confirmPassword: true,
+    });
+
+    setErrors(newErrors);
+
+    if (Object.values(newErrors).every((error) => error === "")) {
       try {
         const response = await dispatch(
-          registerUser({ email, password, fullname: fullName })
+          registerUser({ ...formData, fullname: formData.fullName })
         );
-        const result = unwrapResult(response);
-        if (result) {
-          localStorage.setItem("userEmail", email);
-          localStorage.setItem("userPassword", password);
-          router.push("/register/photo");
-        }
-      } catch (error) {}
+        unwrapResult(response);
+        router.push("/register/photo");
+      } catch (error) {
+        console.error(error);
+      }
     }
   };
 
@@ -95,86 +112,77 @@ const Register: NextPage = () => {
       <div className={styles.login}>
         <Image className={styles.logo} src={Logo} alt="Logo" />
         <p className={styles.title}>Create Account</p>
-        <p className={styles.suptitle}>
-          Here you can create training programs, record audio for trainings and
-          track the progress of your clients
-        </p>
 
         <form onSubmit={handleSubmit} className={styles.loginForm}>
+          {/* Full Name Field */}
           <div className={styles.inputBox}>
-            <label className={styles.inputTitle} htmlFor="fullName">
-              Full Name
-            </label>
+            <label className={styles.inputTitle} htmlFor="fullName">Full Name</label>
             <input
               id="fullName"
+              name="fullName"
               type="text"
               placeholder="Enter your full name"
-              className={`${styles.inputField} ${
-                errors.fullName ? styles.inputError : ""
-              }`}
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
+              className={`${styles.inputField} ${errors.fullName ? styles.inputError : ""}`}
+              value={formData.fullName}
+              onChange={handleChange}
+              onBlur={handleBlur}
             />
-            {errors.fullName && (
-              <p className={styles.errorMessage}>{errors.fullName}</p>
-            )}
+            {touched.fullName && errors.fullName && <p className={styles.errorMessage}>{errors.fullName}</p>}
           </div>
+
+          {/* Email Field */}
           <div className={styles.inputBox}>
-            <label className={styles.inputTitle} htmlFor="email">
-              Email
-            </label>
+            <label className={styles.inputTitle} htmlFor="email">Email</label>
             <input
               id="email"
+              name="email"
               type="email"
               placeholder="Enter your email address"
-              className={`${styles.inputField} ${
-                errors.email ? styles.inputError : ""
-              }`}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              className={`${styles.inputField} ${errors.email ? styles.inputError : ""}`}
+              value={formData.email}
+              onChange={handleChange}
+              onBlur={handleBlur}
             />
-            {errors.email && (
-              <p className={styles.errorMessage}>{errors.email}</p>
-            )}
+            {touched.email && errors.email && <p className={styles.errorMessage}>{errors.email}</p>}
           </div>
+
+          {/* Password Fields */}
           <div className={styles.inputBox}>
-            <label className={styles.inputTitle} htmlFor="createPassword">
-              Create password
-            </label>
-            <PasswordInput
-            id="createPassword"
+            <label className={styles.inputTitle} htmlFor="password">Create Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
               placeholder="Enter password"
-              value={password}
-              onChange={setPassword}
-              error={errors.password}
+              className={`${styles.inputField} ${errors.password ? styles.inputError : ""}`}
+              value={formData.password}
+              onChange={handleChange}
+              onBlur={handleBlur}
             />
-            {errors.password && (
-              <p className={styles.errorMessage}>{errors.password}</p>
-            )}
+            {touched.password && errors.password && <p className={styles.errorMessage}>{errors.password}</p>}
           </div>
+
           <div className={styles.inputBox}>
-            <label className={styles.inputTitle} htmlFor="confirmPassword" >
-              Repeat password
-            </label>
-            <PasswordInput
-            id="confirmPassword"
+            <label className={styles.inputTitle} htmlFor="confirmPassword">Confirm Password</label>
+            <input
+              id="confirmPassword"
+              name="confirmPassword"
+              type="password"
               placeholder="Repeat your password"
-              value={confirmPassword}
-              onChange={setConfirmPassword}
-              error={errors.confirmPassword}
+              className={`${styles.inputField} ${errors.confirmPassword ? styles.inputError : ""}`}
+              value={formData.confirmPassword}
+              onChange={handleChange}
+              onBlur={handleBlur}
             />
-            {errors.confirmPassword && (
-              <p className={styles.errorMessage}>{errors.confirmPassword}</p>
-            )}
-            {/* {errors.confirmPassword && <p className={styles.errorMessage}>{errors.confirmPassword}</p>} */}
+            {touched.confirmPassword && errors.confirmPassword && <p className={styles.errorMessage}>{errors.confirmPassword}</p>}
           </div>
-          <button className={styles.loginBtn} type="submit">
-            Continue
-          </button>
+
+          <button className={styles.loginBtn} type="submit">Continue</button>
         </form>
+
         <p className={styles.registerText}>
-          Already have an account?
-          <Link href="/login" className={styles.registedLink}>
+          Did you remember your password?
+          <Link className={styles.registedLink} href="/login">
             Login
           </Link>
         </p>

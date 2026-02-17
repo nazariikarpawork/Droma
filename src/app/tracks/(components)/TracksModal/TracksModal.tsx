@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+"use client";
+import React, { useEffect, useState } from "react";
 import Modal from "react-modal";
 import styles from "./TracksModal.module.scss";
 import CloseIcon from "../../../../../public/images/close.svg";
@@ -7,6 +8,13 @@ import Image from "next/image";
 import { Form, Formik } from "formik";
 import { Title } from "@/app/(components)";
 import { customStyles } from "@/app/(styles)/customStyles";
+import {
+  createAudioTrack,
+  fetchDistanceId,
+  fetchIntensityId,
+  fetchPaceId,
+} from "@/redux/audio/audio.slice";
+import { useDispatch } from "react-redux";
 
 interface TrackModalProps {
   isOpen: boolean;
@@ -15,11 +23,74 @@ interface TrackModalProps {
 
 const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
   const [fileName, setFileName] = useState("");
+  const [audioFile, setAudioFile] = useState(null);
+  const [audioDuration, setAudioDuration] = useState(null);
+  const [paceOptions, setPaceOptions] = useState([]);
+  const [intensityOptions, setIntensityOptions] = useState([]);
+  const [distanceOptions, setDistanceOptions] = useState([]);
+
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (isOpen) {
+      dispatch(fetchPaceId()).then((response) => {
+        setPaceOptions(response.payload);
+      });
+      dispatch(fetchIntensityId()).then((response) => {
+        setIntensityOptions(response.payload);
+      });
+      dispatch(fetchDistanceId()).then((response) => {
+        setDistanceOptions(response.payload);
+      });
+    }
+  }, [isOpen, dispatch]);
 
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
       const file = event.target.files[0];
       setFileName(file.name);
+      setAudioFile(file);
+      handleAudioUpload(file); // Додаємо цю лінію для обробки файлу
+    }
+  };
+
+  const handleAudioUpload = (file: Blob) => {
+    const reader = new FileReader();
+    reader.readAsArrayBuffer(file);
+
+    reader.onload = async () => {
+      const arrayBuffer = reader.result;
+      const audioContext = new (window.AudioContext ||
+        window.webkitAudioContext)();
+      try {
+        const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
+        const duration = audioBuffer.duration;
+        setAudioDuration(duration); // Встановлюємо тривалість аудіо
+        console.log("Тривалість аудіофайлу:", duration);
+      } catch (error) {
+        console.error("Помилка при обробці аудіофайлу:", error);
+      }
+    };
+
+    reader.onerror = (error) => {
+      console.error("Помилка при читанні аудіофайлу:", error);
+    };
+  };
+
+  const handleSubmit = (values) => {
+    if (audioDuration !== null) {
+      const roundedDuration = Math.round(audioDuration);
+
+      const audioData = {
+        ...values,
+        audioFile,
+        duration: roundedDuration,
+      };
+
+      dispatch(createAudioTrack(audioData));
+      toggleModal();
+    } else {
+      console.error("Тривалість аудіо не встановлена");
     }
   };
 
@@ -41,14 +112,13 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
           </div>
           <Formik
             initialValues={{
-              audioUpload: null,
-              programPace: '',
-              programIntensity: '',
-              programDistance: '',
+              pace_id: "",
+              intensity_id: "",
+              distance_id: "",
             }}
             onSubmit={(values, { setSubmitting }) => {
+              handleSubmit(values);
               setSubmitting(false);
-              // Handle form submission
             }}
           >
             {({ values, handleChange, isSubmitting }) => (
@@ -66,7 +136,9 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
                       <Image src={AddFolderIcon} alt="Add Folder" />
                     </span>
                     {fileName ? (
-                      <span className={styles.fileName}>{`${fileName} uploaded`}</span>
+                      <span
+                        className={styles.fileName}
+                      >{`${fileName} uploaded`}</span>
                     ) : (
                       <span className={styles.fileName}>Upload audio file</span>
                     )}
@@ -78,17 +150,19 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
                 </label>
                 <select
                   id="programPace"
-                  name="programPace"
-                  value={values.programPace}
+                  name="pace_id"
+                  value={values.pace_id}
                   onChange={handleChange}
                   className={styles.textField}
                 >
                   <option value="" disabled hidden>
                     Select Pace
                   </option>
-                  <option value="goal">At goal pace</option>
-                  <option value="below">Below goal pace</option>
-                  <option value="above">Above goal pace</option>
+                  {paceOptions.map((option) => (
+                    <option key={option._id} value={option._id}>
+                      {option.title}
+                    </option>
+                  ))}
                 </select>
 
                 <label htmlFor="programIntensity" className={styles.inputTitle}>
@@ -96,17 +170,19 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
                 </label>
                 <select
                   id="programIntensity"
-                  name="programIntensity"
-                  value={values.programIntensity}
+                  name="intensity_id"
+                  value={values.intensity_id}
                   onChange={handleChange}
                   className={styles.textField}
                 >
                   <option value="" disabled hidden>
                     Select Intensity
                   </option>
-                  <option value="desired">At desired intensity</option>
-                  <option value="below">Below goal intensity</option>
-                  <option value="above">Above goal intensity</option>
+                  {intensityOptions.map((option) => (
+                    <option key={option._id} value={option._id}>
+                      {option.title}
+                    </option>
+                  ))}
                 </select>
 
                 <label htmlFor="programDistance" className={styles.inputTitle}>
@@ -114,17 +190,19 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
                 </label>
                 <select
                   id="programDistance"
-                  name="programDistance"
-                  value={values.programDistance}
+                  name="distance_id"
+                  value={values.distance_id}
                   onChange={handleChange}
                   className={styles.textField}
                 >
                   <option value="" disabled hidden>
                     Select Distance
                   </option>
-                  <option value="warmup">Warm-up (first 5 min)</option>
-                  <option value="middle">Middle</option>
-                  <option value="cooldown">Cool-down (last 10 min)</option>
+                  {distanceOptions.map((option) => (
+                    <option key={option._id} value={option._id}>
+                      {option.title}
+                    </option>
+                  ))}
                 </select>
 
                 <button
