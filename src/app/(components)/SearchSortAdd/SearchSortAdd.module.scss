@@ -19,6 +19,7 @@
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
+  height: 48px;
 }
 
 .searchInput {
@@ -67,6 +68,8 @@
 .sordAddBox {
   flex: 1;
   display: flex;
+  align-self: center;
+  height: 48px;
   justify-content: space-between;
 }
 

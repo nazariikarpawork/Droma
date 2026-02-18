@@ -6,7 +6,11 @@ import Image from "next/image";
 import styles from "./CoachModal.module.scss";
 import { customStyles } from "@/app/(styles)/customStyles";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchUserInfo } from "@/redux/user/user.slice";
+import { RootState } from "@/redux/store";
+import { Copy, Copied, ArrowRight } from "../../(svg)/AllSvg";
+import dynamic from "next/dynamic";
+import PasswordChange from "./PasswordChangeModal/PasswordChange";
+import { updateTrainerInfo } from "../../../redux/coach/coach.slice";
 
 interface ProgramModalProps {
   isModalActive: boolean;
@@ -18,74 +22,179 @@ const CoachModal: React.FC<ProgramModalProps> = ({
   toggleModal,
 }) => {
   const dispatch = useDispatch();
-  // Select the userInfo from the state
-  const userInfo = useSelector((state) => state.user.userInfo);
-  const isLoading = useSelector((state) => state.user.isLoading);
-// console.log(userInfo, 'ddd1')
 
-useEffect(() => {
-  if (isModalActive) {
-    dispatch(fetchUserInfo());
-  }
-}, [dispatch, isModalActive]);
+  const coachData = useSelector((state: RootState) => state.coach.data);
 
+  const [name, setName] = useState(coachData?.profile?.fullname || "");
+  const [avatar, setAvatar] = useState(coachData?.avatar || "");
+  const [avatarUrl, setAvatarUrl] = useState(coachData?.avatar || "");
+  const [email, setEmail] = useState(coachData?.email || "");
+  const [copyValue] = useState(coachData?.code || "");
 
-useEffect(() => {
+  useEffect(() => {
+    if (coachData) {
+      setName(coachData?.profile?.fullname || "");
+      setEmail(coachData.email || "");
+      setAvatar(coachData.avatar || "");
+      setAvatarUrl(coachData.avatar || "");
+    }
+  }, [coachData]);
 
+  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setName(e.target.value);
+  };
 
-    dispatch(fetchUserInfo());
+  const fileInputRef = React.createRef<HTMLInputElement>();
 
-}, [dispatch]);
+  const activateFileInput = () => {
+    fileInputRef.current?.click();
+  };
 
-  // You can directly use isLoading from the store if it's available
-  // if (isLoading) {
-  //   return <div>Loading...</div>; // Or any other loading indicator
-  // }
+  const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
+      setAvatar(file);
+      setAvatarUrl(URL.createObjectURL(file));
+    }
+  };
 
+  const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setEmail(e.target.value);
+  };
+
+  const handleSave = async () => {
+    const formData = new FormData();
+    formData.append("fullname", name);
+    // formData.append('email', email);
+    if (avatar instanceof File) {
+      formData.append("avatar", avatar);
+    }
+
+    dispatch(updateTrainerInfo(formData));
+    toggleModal();
+  };
+
+  const [isCopied, setIsCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(copyValue);
+      setIsCopied(true);
+      setTimeout(() => setIsCopied(false), 2000);
+    } catch (err) {
+      console.error("Failed to copy: ", err);
+    }
+  };
+
+  const [hasChanged, setHasChanged] = useState(false);
+
+  useEffect(() => {
+    setHasChanged(
+      name !== coachData?.profile?.fullname ||
+        email !== coachData?.email ||
+        avatar !== coachData?.avatar
+    );
+  }, [name, email, avatar, coachData]);
+
+  const [isPasswordChangeActive, setIsPasswordChangeActive] = useState(false);
+
+  const togglePasswordChange = () => {
+    setIsPasswordChangeActive(!isPasswordChangeActive);
+    toggleModal();
+  };
 
   return (
-    <Modal
-    isOpen={isModalActive}
-    onRequestClose={toggleModal}
-    contentLabel="Modal"
-    style={customStyles}
-    bodyOpenClassName={styles.bodyOpen}
-    ariaHideApp={false}
-  >
-    <button onClick={toggleModal} className={styles.closeIcon}>
-      <Image src={CloseIcon} alt="Close" width={24} height={24} />
-    </button>
-    <div className={styles.modalBody}>
-      <div className={styles.modalContent}>
-        <div style={{ textAlign: "center" }}>
+    <>
+      <Modal
+        isOpen={isModalActive}
+        onRequestClose={toggleModal}
+        contentLabel="Modal"
+        style={customStyles}
+        bodyOpenClassName={styles.bodyOpen}
+        ariaHideApp={false}
+      >
+        <button onClick={toggleModal} className={styles.closeIcon}>
+          <Image src={CloseIcon} alt="Close" width={24} height={24} />
+        </button>
+        <div className={styles.modalBody}>
           <h2 className={styles.title}>Personal information</h2>
-          <div className={styles.profilePicture}>
-            {/* <Image 
-              src="/path/to/user/profile/picture.jpg" // You need to update this path
-              alt="Profile Picture" 
-              width={100} 
-              height={100} 
-              className={styles.profileImage}
-            /> */}
-            <button className={styles.changePhotoButton}>Change photo</button>
+
+          <div className={styles.avatarBox}>
+            <div className={styles.avatarImgBox}>
+              <Image
+                className={styles.avatarImg}
+                src={avatarUrl}
+                alt="Avatar"
+                width="80"
+                height="80"
+              />
+            </div>
+
+            <div className={styles.avatarChange} onClick={activateFileInput}>
+              <p>Change photo</p>
+              <input
+                type="file"
+                ref={fileInputRef}
+                onChange={handleAvatarChange}
+                style={{ display: "none" }}
+              />
+            </div>
           </div>
-          <form className={styles.userInfoForm}>
-            <label htmlFor="fullName" className={styles.label}></label>
-            <input type="text" id="fullName" className={styles.input} defaultValue={userInfo.name} />
-            <label htmlFor="email" className={styles.label}>Email</label>
-            <input type="email" id="email" className={styles.input} defaultValue="email@email.com" />
-            
-            <label htmlFor="code" className={styles.label}>Code</label>
-            <input type="text" id="code" className={styles.input} defaultValue="12345678" />
-            
-            <button className={styles.changePasswordButton}>Change password</button>
-            <button type="submit" className={styles.saveButton}>Save</button>
-          </form>
+          <div className={styles.coachItem}>
+            <label className={styles.inputTitle}>Fullname</label>
+            <input
+              className={styles.input}
+              type="text"
+              value={name}
+              onChange={handleNameChange}
+              placeholder="Change Name"
+            />
+          </div>
+          <div className={styles.coachItem}>
+            <label className={styles.inputTitle}>Email</label>
+            <input
+              className={styles.input}
+              type="email"
+              value={email}
+              onChange={handleEmailChange}
+              placeholder="Change Email"
+            />
+          </div>
+          <div className={styles.coachItem}>
+            <label className={styles.inputTitle}>Code</label>
+            <div className={styles.copyContainer}>
+              <input
+                className={styles.copyInput}
+                type="text"
+                value={coachData?.code}
+                readOnly
+              />
+              <button className={styles.copyButton} onClick={handleCopy}>
+                {isCopied ? <Copied /> : <Copy />}
+              </button>
+            </div>
+          </div>
+          <div className={styles.changePassword} onClick={togglePasswordChange}>
+            Change Password <ArrowRight />
+          </div>
+          <button
+            className={`${styles.submitBtn} ${hasChanged ? styles.active : ""}`}
+            type="submit"
+            disabled={!hasChanged}
+            onClick={handleSave} // Додано обробник кліку
+          >
+            Save
+          </button>
         </div>
-      </div>
-    </div>
-  </Modal>
+      </Modal>
+      <PasswordChange
+        isModalActive={isPasswordChangeActive}
+        toggleModal={() => setIsPasswordChangeActive(false)}
+      />
+    </>
   );
 };
 
-export default CoachModal;
+export default dynamic(() => Promise.resolve(React.memo(CoachModal)), {
+  ssr: false,
+});

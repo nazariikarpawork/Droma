@@ -138,8 +138,20 @@
 }
 
 @media (max-width: 767px) {
+    .loginContainer{
+        display: flex;
+        justify-content: center;
+    }
+
     .login {
         margin-top: 200px;
+        
+        display: flex;
+        align-items: center;
+        justify-content: center; /* Додаємо для горизонтального центрування */
+        padding-left: 16px;
+        padding-right: 16px; /* Додано для симетричності */
+        margin-left: 0%;
     }
 
     .logo {

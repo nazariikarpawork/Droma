@@ -1,3 +1,4 @@
+
 "use client";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import Cookie from 'js-cookie';
@@ -10,8 +11,6 @@ interface UserInfo {
   accessToken: string;
   refreshToken?: string; // Додайте refreshToken
 }
-
-
 
 interface UserState {
   userInfo: UserInfo | null;
@@ -42,30 +41,68 @@ const fetchAuth = async (url: string, body: Object) => {
   return data;
 };
 
-export const fetchUserInfo = createAsyncThunk(
-  "user/fetchUserInfo",
-  async (_, thunkAPI) => {
+// export const fetchUserInfo = createAsyncThunk(
+//   "user/fetchUserInfo",
+//   async (_, thunkAPI) => {
+//     const token = localStorage.getItem("token");
+
+//     if (!token) {
+//       throw new Error("Invalid email or password. Please try again.");
+//     }
+
+//     try {
+//       const response = await fetch(
+//         "https://droma-app-backend.onrender.com/api/user/me",
+//         {
+//           method: "GET",
+//           headers: {
+//             "Content-Type": "application/json",
+//             Authorization: `Bearer ${token}`,
+//           },
+//         }
+//       );
+
+//       const data = await response.json();
+//       if (!response.ok) {
+//         throw new Error(data.message || "Failed to fetch user info");
+//       }
+
+//       return data;
+//     } catch (error) {
+//       return thunkAPI.rejectWithValue(error.message);
+//     }
+//   }
+// );
+
+export const changePassword = createAsyncThunk(
+  "user/changePassword",
+  async ({ currentPassword, newPassword, repeatNewPassword }: {
+    currentPassword: string;
+    newPassword: string;
+    repeatNewPassword: string;
+  }, thunkAPI) => {
     const token = localStorage.getItem("token");
 
     if (!token) {
-      throw new Error("Invalid email or password. Please try again.");
+      throw new Error("No access token available");
     }
 
     try {
       const response = await fetch(
-        "https://droma-app-backend.onrender.com/api/user/me",
+        "https://droma-app-backend.onrender.com/api/password/change",
         {
-          method: "GET",
+          method: "PUT",
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
           },
+          body: JSON.stringify({ currentPassword, newPassword, repeatNewPassword }),
         }
       );
 
       const data = await response.json();
       if (!response.ok) {
-        throw new Error(data.message || "Failed to fetch user info");
+        throw new Error(data.message || "Failed to change password");
       }
 
       return data;
@@ -75,6 +112,22 @@ export const fetchUserInfo = createAsyncThunk(
   }
 );
 
+
+export const loginUser = createAsyncThunk<
+  UserInfo,
+  { email: string; password: string }
+  >("user/loginUser", async (credentials, thunkAPI) => {
+  const response = await fetchAuth(
+    "https://droma-app-backend.onrender.com/api/auth/login",
+    credentials
+  );
+  // console.log(response, 'DATA')
+  localStorage.setItem("token", response.accessToken);
+  localStorage.setItem("refreshToken", response.refreshToken);
+  // console.log(response, 'ddd')
+  return response;
+});
+
 // export const loginUser = createAsyncThunk<
 //   UserInfo,
 //   { email: string; password: string }
@@ -83,28 +136,13 @@ export const fetchUserInfo = createAsyncThunk(
 //     "https://droma-app-backend.onrender.com/api/auth/login",
 //     credentials
 //   );
-//   // console.log(response, 'DATA')
-//   localStorage.setItem("token", response.accessToken);
-//   localStorage.setItem("refreshToken", response.refreshToken);
-//   // console.log(response, 'ddd')
+
+//   // Store tokens in cookies instead of localStorage
+//   Cookie.set('token', response.accessToken, { expires: 7 }); // Expires in 7 days
+//   Cookie.set('refreshToken', response.refreshToken, { expires: 7 });
+//     console.log(response, 'login data')
 //   return response;
 // });
-
-export const loginUser = createAsyncThunk<
-  UserInfo,
-  { email: string; password: string }
->("user/loginUser", async (credentials, thunkAPI) => {
-  const response = await fetchAuth(
-    "https://droma-app-backend.onrender.com/api/auth/login",
-    credentials
-  );
-
-  // Store tokens in cookies instead of localStorage
-  Cookie.set('token', response.accessToken, { expires: 7 }); // Expires in 7 days
-  Cookie.set('refreshToken', response.refreshToken, { expires: 7 });
-    console.log(response, 'login data')
-  return response;
-});
 
 export const registerUser = createAsyncThunk<
   UserInfo,
@@ -244,22 +282,38 @@ export const userSlice = createSlice({
         state.isError = true;
         state.errorMessage = action.error.message || "Не вдалося оновити токен";
       })
-      .addCase(fetchUserInfo.pending, (state) => {
+      // .addCase(fetchUserInfo.pending, (state) => {
+      //   state.isLoading = true;
+      //   state.isError = false;
+      //   state.errorMessage = "";
+      // })
+      // .addCase(fetchUserInfo.fulfilled, (state, action) => {
+      //   state.isLoading = false;
+      //   state.userInfo = {
+      //      ...state.userInfo, 
+      //      id: action.payload._id 
+      //       // name: action.payload._
+      //     };
+      //   console.log('Дані користувача:', action.payload);
+      // })
+      // .addCase(fetchUserInfo.rejected, (state, action) => {
+      //   state.isLoading = false;
+      //   state.isError = true;
+      //   state.errorMessage =
+      //     action.error.message ||
+      //     "Не вдалося отримати інформацію про користувача";
+      // })
+      .addCase(changePassword.pending, (state) => {
         state.isLoading = true;
-        state.isError = false;
-        state.errorMessage = "";
       })
-      .addCase(fetchUserInfo.fulfilled, (state, action) => {
+      .addCase(changePassword.fulfilled, (state) => {
         state.isLoading = false;
-        state.userInfo = { ...state.userInfo, id: action.payload._id };
-        console.log('Дані користувача:', action.payload);
+        // Можливо, ви хочете зробити щось після успішної зміни паролю
       })
-      .addCase(fetchUserInfo.rejected, (state, action) => {
+      .addCase(changePassword.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage =
-          action.error.message ||
-          "Не вдалося отримати інформацію про користувача";
+        state.errorMessage = action.error.message || "Помилка при зміні паролю";
       });
   },
 });

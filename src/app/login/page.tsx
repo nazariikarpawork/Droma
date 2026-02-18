@@ -17,21 +17,22 @@ const LoginPage: NextPage = () => {
   const dispatch = useDispatch();
   const userInfo = useSelector((state: RootState) => state.user);
 
-  const [email, setEmail] = useState<string>("");
-  const [password, setPassword] = useState<string>("");
-  // const [error, setError] = useState<string>("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [isSubmitted, setIsSubmitted] = useState(false); // Додайте цей рядок
 
   useEffect(() => {
     if (userInfo) {
+      // Перевірте, чи користувач вже увійшов в систему
       router.push("/");
     }
   }, [userInfo, router]);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
+    setIsSubmitted(true); // Встановлює стан при натисканні на кнопку
     dispatch(loginUser({ email, password }));
   };
-
   return (
     <div className={styles.loginContainer}>
       <AuthLogoBanner />
@@ -48,7 +49,7 @@ const LoginPage: NextPage = () => {
               id="email"
               placeholder="Enter your email address"
               className={
-                userInfo.errorMessage
+                isSubmitted && userInfo.errorMessage
                   ? `${styles.emailInput} ${styles.inputError}`
                   : styles.emailInput
               }
@@ -62,13 +63,17 @@ const LoginPage: NextPage = () => {
               Password:
             </label>
             <PasswordInput
-              id='password'
+              id="password"
               placeholder="Enter password"
               value={password}
               onChange={setPassword}
-              error={userInfo.errorMessage}
+              error={
+                userInfo.errorMessage && isSubmitted
+                  ? userInfo.errorMessage
+                  : ""
+              }
             />
-            {userInfo.errorMessage && (
+            {isSubmitted && userInfo.errorMessage && (
               <p className={styles.errorText}>{userInfo.errorMessage}</p>
             )}
           </div>

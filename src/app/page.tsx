@@ -32,7 +32,7 @@ const Home: NextPage = () => {
   const isLoading = useSelector((state) => state.client.isLoading);
   const userCount = useSelector((state) => state.client.clients.userCount);
 
-console.log(userInfo, 'userInfo123')
+// console.log(userInfo, 'userInfo123')
 
   useEffect(() => {
 

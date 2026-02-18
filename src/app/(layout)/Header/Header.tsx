@@ -7,11 +7,22 @@ import MockCoachIcon from "../../../../public/images/Photo.svg";
 import Logo from "../../../../public/images/logo/dromaLogo.png";
 import { NavigationMenu, Logout, CoachModal } from "@/app/(components)";
 import dynamic from "next/dynamic";
-import { useDispatch } from "react-redux";
-import { fetchUserInfo } from "@/redux/user/user.slice";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchCoachData } from "@/redux/coach/coach.slice";
+import React from "react";
+import { RootState } from "@/redux/store";
 
 const Header: React.FC = () => {
   const dispatch = useDispatch();
+  const coachData = useSelector((state: RootState) => state.coach.data);
+console.log(coachData, 'data1')
+  useEffect(() => {
+    dispatch(fetchCoachData())
+      .catch((error: any) => {
+        console.error("Помилка запиту:", error);
+      });
+  }, []);
+  
 
   const [isMenuActive, setMenuActive] = useState(false);
   const [isModalActive, setModalActive] = useState(false);
@@ -26,6 +37,7 @@ const Header: React.FC = () => {
     isMenuActive ? styles.active : ""
   }`;
 
+  
 
 
   return (
@@ -43,12 +55,17 @@ const Header: React.FC = () => {
         </Link>
         <div onClick={toggleModal} className={styles.header__account}>
           <Image
-            src={MockCoachIcon}
-            alt="Coach Icon"
+            src={coachData?.avatar}
+            alt="Avatar"
             className={styles.header__accountImage}
+            width={40} 
+            height={40}
           />
           <div className={styles.header__accountInfo}>
-            <p className={styles.header__accountName}>Coach Full Name</p>
+          <p className={styles.header__accountName}>
+            {coachData?.profile ? coachData.profile.fullname : 'Loading...'}
+          </p>
+
             <p className={styles.header__accountPosition}>
               Droma Fitness coach
             </p>
@@ -64,9 +81,10 @@ const Header: React.FC = () => {
         </div>
       </div>
       <CoachModal isModalActive={isModalActive} toggleModal={toggleModal} />
+
     </header>
   );
 };
 
-export default dynamic(() => Promise.resolve(Header), { ssr: false });
+export default dynamic(() => Promise.resolve(React.memo(Header)), { ssr: false });
 // export default Header;

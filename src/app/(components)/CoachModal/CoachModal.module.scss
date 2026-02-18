@@ -1,41 +1,140 @@
-.closeIcon{
-    background-color: transparent;
-    border: none;
-    float: right;
+.modalBody {
+  font-family: 'Poppins', sans-serif;
+  padding: 20px 28px 20px 28px;
+}
+
+.closeIcon {
+  background-color: transparent;
+  border: none;
+  float: right;
+}
+
+.title {
+  color: #1D1617;
+  text-align: center;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 120%;
+}
+
+.avatarImgBox{
+  margin-top: 32px;
+  text-align: center;
+  .avatarImg{
+    border-radius: 100%;
+    }
+}
+
+.avatarChange{
+  margin-top: 12px;
+  text-align: center;
+  
+  cursor: pointer;
+  p{
+    color: #3B5A6D;
+    font-weight: 500;
+    font-size: 16px;
+  }
+}
+
+
+.input {
+  padding: 16px;
+  border: 1px solid #C8C8C8;
+  border-radius: 12px;
+  width: 100%;
+  margin-top: 8px
+}
+
+.coachItem {
+  margin-top: 24px;
+}
+
+.changePassword {
+  margin-top: 32px;
+  margin-bottom: 32px;
+
+  padding: 16px;
+  border: 1px solid #C8C8C8;
+  border-radius: 12px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  cursor: pointer;
+}
+
+.copyContainer {
+  position: relative;
+  display: flex;
+  margin-top: 8px;
+}
+
+.copyInput {
+  padding: 10px;
+  margin-right: -1px;
+  border-radius: 4px 0 0 4px;
+  flex-grow: 1;
+  padding: 16px;
+  border: 1px solid #C8C8C8;
+  border-radius: 12px;
+}
+
+.copyButton {
+  padding: 10px;
+  border: none;
+  background: none;
+
+  cursor: pointer;
+  border-left: none;
+  border-radius: 0 4px 4px 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.copyButton svg {
+  height: 20px;
+}
+
+
+.submitBtn {
+  padding: 16px 40px;
+  width: 100%;
+  border-radius: 12px;
+
+  color: #E9E9E9;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+
+
+  background-color: #7E8C94;
+  border: none;
+  pointer-events: none;
+
 
 }
 
-.modalBody{
-    font-family: 'Poppins', sans-serif;
-    padding: 20px 48px 20px 48px ;
+.submitBtn.active {
+  background-color: #3B5A6D; /* Наприклад, синій колір для активної кнопки */
+  color: white; /* Змінити колір тексту, якщо потрібно */
+  cursor: pointer;
+  pointer-events: auto; /* Кнопка становится активной и кликабельной */
 }
 
-.profilePicture {
-    position: relative;
-    margin-bottom: 20px;
-  }
-  
-  .changePhotoButton {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    // Add more styling...
-  }
-  
-  .userInfoForm {
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .input {
-    margin-bottom: 10px;
-    // Add more styling...
-  }
-  
-  .changePasswordButton {
-    // Add styling for the button...
-  }
-  
-  .saveButton {
-    // Add styling for the button...
-  }
+
+
+// @media (max-width: 500px) {
+//   .modalBody{
+//     width: 375px;
+//   }
+// }
+
+// @media (max-width: 375px) {
+//   .modalBody{
+//     width: 303px;
+//   }
+// }

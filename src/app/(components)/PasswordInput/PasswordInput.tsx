@@ -1,8 +1,8 @@
 "use client";
 import React, { useState } from "react";
 import styles from "./PasswordInput.module.scss";
-import EyeIcon from "../../../../public/eye.svg";
-import OpenedEyeIcon from "../../../../public/eye-slash.svg";
+import { EyeIcon, OpenedEyeIcon }from "../../(svg)/AllSvg";
+// import OpenedEyeIcon from "../../../../public/eye-slash.svg";
 import Image from "next/image";
 
 interface PasswordInputProps {
@@ -45,9 +45,9 @@ const PasswordInput: React.FC<PasswordInputProps> = ({
         className={styles.eyeButton}
       >
         {isPasswordVisible ? (
-          <Image src={OpenedEyeIcon} alt="Показати" />
+          <OpenedEyeIcon/>
         ) : (
-          <Image src={EyeIcon} alt="Приховати" />
+          <EyeIcon />
         )}
       </button>
     </div>

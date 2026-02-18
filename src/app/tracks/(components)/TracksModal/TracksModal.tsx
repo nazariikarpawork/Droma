@@ -86,7 +86,7 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
         audioFile,
         duration: roundedDuration,
       };
-
+      console.log(audioData, 'audioData')
       dispatch(createAudioTrack(audioData));
       toggleModal();
     } else {

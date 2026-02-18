@@ -75,7 +75,6 @@ export const createAudioTrack = createAsyncThunk(
     if (!token) {
       return rejectWithValue("Токен не знайдено");
     }
-
     try {
       const formData = new FormData();
       formData.append("audio", audioData.audioFile);
@@ -83,7 +82,7 @@ export const createAudioTrack = createAsyncThunk(
       formData.append("intensity_id", audioData.intensity_id);
       formData.append("distance_id", audioData.distance_id);
       formData.append("duration", audioData.duration);
-
+      console.log(formData, 'formData')
       const response = await fetch(
         "https://droma-app-backend.onrender.com/api/createAudioTrack",
         {
@@ -94,8 +93,9 @@ export const createAudioTrack = createAsyncThunk(
           body: formData,
         }
       );
-
+      console.log(formData, 'formData')
       if (!response.ok) {
+        console.log(formData, 'formData')
         throw new Error("Network response was not ok");
       }
 

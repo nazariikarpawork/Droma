@@ -42,7 +42,6 @@ const Photo = () => {
 
       try {
         await dispatch(uploadAvatar(formData));
-
         const loginResult = await dispatch(loginUser({ email, password }));
         const result = unwrapResult(loginResult);
 
