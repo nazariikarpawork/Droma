@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import styles from "./header.module.scss";
 import MockCoachIcon from "../../../../public/images/Photo.svg";
 import Logo from "../../../../public/images/logo/dromaLogo.png";
-import { NavigationMenu, Logout, CoachModal } from "@/app/(components)";
+import { NavigationMenu, Logout, CoachModal, Loader } from "@/app/(components)";
 import dynamic from "next/dynamic";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchCoachData } from "@/redux/coach/coach.slice";
@@ -15,14 +15,17 @@ import { RootState } from "@/redux/store";
 const Header: React.FC = () => {
   const dispatch = useDispatch();
   const coachData = useSelector((state: RootState) => state.coach.data);
-console.log(coachData, 'data1')
+  const [isLoading, setIsLoading] = useState(true);
+
+  // console.log(coachData, "data1");
   useEffect(() => {
     dispatch(fetchCoachData())
+      .then(() => setIsLoading(false))
       .catch((error: any) => {
         console.error("Помилка запиту:", error);
+        setIsLoading(false);
       });
-  }, []);
-  
+  }, [dispatch]);
 
   const [isMenuActive, setMenuActive] = useState(false);
   const [isModalActive, setModalActive] = useState(false);
@@ -37,9 +40,6 @@ console.log(coachData, 'data1')
     isMenuActive ? styles.active : ""
   }`;
 
-  
-
-
   return (
     <header className={styles.header}>
       <div className={styles.header__content}>
@@ -51,20 +51,29 @@ console.log(coachData, 'data1')
           </div>
         </div>
         <Link href={"/"} className={styles.header__logo}>
-          <Image src={Logo} alt="Logo" width={48} height={48} />
+          <Image src={Logo} alt="" width={48} height={48} />
         </Link>
         <div onClick={toggleModal} className={styles.header__account}>
-          <Image
-            src={coachData?.avatar}
-            alt="Avatar"
-            className={styles.header__accountImage}
-            width={40} 
-            height={40}
-          />
+          <div className={styles.header__imgBox}>
+            {isLoading ? (
+              <div style={{ marginRight: "16px" }}>
+                <Loader />
+              </div>
+            ) : (
+              // Тут може бути ваш індикатор завантаження
+              <Image
+                src={coachData?.avatar}
+                alt=""
+                className={styles.header__accountImage}
+                width={40}
+                height={40}
+              />
+            )}
+          </div>
           <div className={styles.header__accountInfo}>
-          <p className={styles.header__accountName}>
-            {coachData?.profile ? coachData.profile.fullname : 'Loading...'}
-          </p>
+            <p className={styles.header__accountName}>
+              {coachData?.profile ? coachData.profile.fullname : ""}
+            </p>
 
             <p className={styles.header__accountPosition}>
               Droma Fitness coach
@@ -81,10 +90,11 @@ console.log(coachData, 'data1')
         </div>
       </div>
       <CoachModal isModalActive={isModalActive} toggleModal={toggleModal} />
-
     </header>
   );
 };
 
-export default dynamic(() => Promise.resolve(React.memo(Header)), { ssr: false });
+export default dynamic(() => Promise.resolve(React.memo(Header)), {
+  ssr: false,
+});
 // export default Header;

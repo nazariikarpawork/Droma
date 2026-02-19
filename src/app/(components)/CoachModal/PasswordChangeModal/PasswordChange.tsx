@@ -45,7 +45,9 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({
     }
 
     if (currentPassword === newPassword) {
-      setPasswordError("Your new password cannot be the same as your current password");
+      setPasswordError(
+        "Your new password cannot be the same as your current password"
+      );
       return;
     }
 
@@ -54,7 +56,6 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({
       return;
     }
 
-    // Continue with password change process
     try {
       const result = await dispatch(
         changePassword({
@@ -78,7 +79,6 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({
     }
   };
 
-
   return (
     <Modal
       isOpen={isModalActive}
@@ -101,7 +101,9 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({
             onChange={setCurrentPassword}
             placeholder="Enter your current password"
           />
-          {oldPasswordError && <div className={styles.error}>{oldPasswordError}</div>} 
+          {oldPasswordError && (
+            <div className={styles.error}>{oldPasswordError}</div>
+          )}
         </div>
         <div className={styles.inputItem}>
           <label>Create new password</label>
@@ -113,20 +115,24 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({
           />
         </div>
         <div className={styles.inputItem}>
-  <label>Repeat new password</label>
-  <PasswordInput
-    id="repeat-new-password"
-    value={repeatNewPassword}
-    onChange={setRepeatNewPassword}
-    placeholder="Repeat your new password"
-  />
-  <div className={`${styles.error} ${passwordError ? styles.visible : ''}`}>
-    {passwordError}
-  </div>
-</div>
+          <label>Repeat new password</label>
+          <PasswordInput
+            id="repeat-new-password"
+            value={repeatNewPassword}
+            onChange={setRepeatNewPassword}
+            placeholder="Repeat your new password"
+          />
+          <div
+            className={`${styles.error} ${passwordError ? styles.visible : ""}`}
+          >
+            {passwordError}
+          </div>
+        </div>
 
         <button
-          className={`${styles.submitBtn} ${isButtonActive ? styles.active : ''}`}
+          className={`${styles.submitBtn} ${
+            isButtonActive ? styles.active : ""
+          }`}
           type="submit"
           onClick={handlePasswordChange}
           disabled={!isButtonActive}

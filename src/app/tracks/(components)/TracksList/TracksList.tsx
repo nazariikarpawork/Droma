@@ -35,7 +35,25 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
     Map<string, HTMLAudioElement>
   >(new Map());
 
-  const popupRef = useRef(null);
+
+  const listRef = useRef(); // Змінено на listRef для кращої читабельності
+
+
+  // Функція для перевірки кліку за межами поп-апу
+  const handleClickOutside = (event) => {
+    if (showPopup && listRef.current && !listRef.current.contains(event.target)) {
+      setShowPopup(false);
+    }
+};
+
+
+  // Підключення та відключення обробника подій
+  useEffect(() => {
+      document.addEventListener('mousedown', handleClickOutside);
+      return () => {
+          document.removeEventListener('mousedown', handleClickOutside);
+      };
+  }, []);
 
   const togglePlay = (trackId: string) => {
     const currentAudio = audioElements.get(trackId);
@@ -58,8 +76,11 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
   };
 
   const handleDelete = (trackId: string) => {
-    dispatch(deleteAudioTrack(trackId));
-    setShowDeleteModal(false);
+    dispatch(deleteAudioTrack(trackId))
+      .then(setShowDeleteModal(false))
+      .then(() => {
+        dispatch(fetchAllAudioTracks());
+      });
   };
 
   useEffect(() => {
@@ -89,63 +110,72 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
       {tracks.length === 0 ? (
         <NoAudio text="No audio with this name were found" showAddBtn={false} />
       ) : (
-        <div className={styles.audioTrackList}>
-          <div className={styles.audioTrackListHeader}>
-            <div></div>
-            <div className={styles.headerTitle}>Track title</div>
-            <div className={styles.headerDuration}>Duration</div>
-            <div className={styles.headerPace}>Pace</div>
-            <div className={styles.headerIntensity}>Intensity</div>
-            <div className={styles.headerDistance}>Distance</div>
-          </div>
-          {tracks.map((track, index) => (
-            <div
-              key={track._id}
-              className={`${styles.audioTrackItem} ${
-                index === 0 ? styles.firstTrackItem : ""
-              }`}
-            >
-              <button
-                className={styles.playButton}
-                onClick={() => togglePlay(track._id)}
-              >
-                {playingTrackId === track._id ? <StopAudio /> : <PlayAudio />}
-              </button>
-              <div className={styles.details}>
-                <div className={styles.title}>
-                  {truncateString(track.trackName, 20)}
-                </div>
-                <div className={styles.duration}>{track.duration}</div>
-                <div className={styles.pace}>{track.paceTitle}</div>
-                <div className={styles.intensity}>{track.intensityTitle}</div>
-                <div className={styles.distance}>{track.distanceTitle}</div>
-                <div className={styles.dots}>
-                  <div className={styles.popUpBox}>
-                    {showPopup && modalTrackId === track._id && (
-                      <TrackPopUp
-                        onEdit={() => {
-                          setShowEditModal(true);
-                          setModalTrackId(track._id);
-                          setShowPopup(false);
-                        }}
-                        onDelete={() => {
-                          setShowDeleteModal(true);
-                          setShowPopup(false);
-                        }}
-                        onClose={() => setShowPopup(false)}
-                      />
-                    )}
-                  </div>
-                  <button
-                    className={styles.threeDotsButton}
-                    onClick={() => handleThreeDotsClick(track._id)}
-                  >
-                    <DotsButton />
-                  </button>
-                </div>
-              </div>
-            </div>
-          ))}
+        <div className={styles.audioTrackList} onClick={() => setShowPopup(false)}>
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th className={styles.headerTitle}>Track title</th>
+                <th className={styles.headerDuration}>Duration</th>
+                <th className={styles.headerPace}>Pace</th>
+                <th className={styles.headerIntensity}>Intensity</th>
+                <th className={styles.headerDistance}>Distance</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {tracks.map((track, index) => (
+                <tr
+                  key={track._id}
+                  className={`${index === 0 ? styles.firstTrackItem : ""}`}
+                >
+                  <td>
+                    <button
+                      className={styles.playButton}
+                      onClick={() => togglePlay(track._id)}
+                    >
+                      {playingTrackId === track._id ? (
+                        <StopAudio />
+                      ) : (
+                        <PlayAudio />
+                      )}
+                    </button>
+                  </td>
+                  <td>{truncateString(track.trackName, 14)}</td>
+                  <td>{track.duration}</td>
+                  <td>{track.paceTitle}</td>
+                  <td>{track.intensityTitle}</td>
+                  <td>{track.distanceTitle}</td>
+                  <td onClick={(e) => e.stopPropagation()}>
+                    <div className={styles.dots}>
+                      <div className={styles.popUpBox}>
+                        {showPopup && modalTrackId === track._id && (
+                          <TrackPopUp
+                            onEdit={() => {
+                              setShowEditModal(true);
+                              setModalTrackId(track._id);
+                              setShowPopup(false);
+                            }}
+                            onDelete={() => {
+                              setShowDeleteModal(true);
+                              setShowPopup(false);
+                            }}
+                            onClose={() => setShowPopup(false)}
+                          />
+                        )}
+                      </div>
+                      <button
+                        className={styles.threeDotsButton}
+                        onClick={() => handleThreeDotsClick(track._id)}
+                      >
+                        <DotsButton />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
 

@@ -25,6 +25,14 @@
     width: 100%;
 }
 
+
+.loaderWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 20px;
+  }
+
 .loginForm {
     margin-top: 48px;
 
@@ -183,6 +191,21 @@
         line-height: 140%;
         margin-top: 16px;
     }
+
+    .registerText {
+        width: 100%;
+        text-align: center;
+    
+        color: #000;
+        font-family: Inter;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+    
+        margin-top: 16px;
+        padding-bottom: 10px;
+    }
+    
 }
 
 

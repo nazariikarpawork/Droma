@@ -9,16 +9,17 @@ import styles from "./forgotPassword.module.scss";
 import Image from "next/image";
 import Logo from "../../../public/images/logo/TFLogo.png";
 import { NextPage } from "next";
-import { AuthLogoBanner } from "../(components)";
+import { AuthLogoBanner, Loader } from "../(components)";
 import Link from "next/link";
 
 const ForgotPassword: NextPage = () => {
   const router = useRouter();
-  const dispatch = useDispatch<AppDispatch>(); // Використання типізованого dispatch
+  const dispatch = useDispatch<AppDispatch>();
   const userInfo = useSelector((state: RootState) => state.user.userInfo);
 
   const [email, setEmail] = useState<string>("");
-  const [errorMessage, setErrorMessage] = useState<string | null>(null); // Додано стан для відображення повідомлення про помилку
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false); // Оголошення стану isLoading
 
   useEffect(() => {
     if (userInfo) {
@@ -28,13 +29,13 @@ const ForgotPassword: NextPage = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setErrorMessage(null); // Скидання повідомлення про помилку перед новою спробою відправки
+    setErrorMessage(null);
+    setIsLoading(true); // Встановлення isLoading в true перед відправкою запиту
+
     try {
       const actionResult = await dispatch(sendCode({ email }));
       const result = unwrapResult(actionResult);
-      console.log("Request successful", result.payload);
 
-      // Збереження електронної пошти в Local Storage
       localStorage.setItem("userEmail", email);
 
       router.push("/forgot/code");
@@ -42,7 +43,9 @@ const ForgotPassword: NextPage = () => {
       console.error("Request failed", rejectedValueOrSerializedError);
       setErrorMessage(
         "Failed to send code. Please check your email and try again."
-      ); // Встановлення повідомлення про помилку у разі невдачі
+      );
+    } finally {
+      setIsLoading(false); // Після завершення запиту встановлення isLoading в false
     }
   };
 
@@ -76,15 +79,23 @@ const ForgotPassword: NextPage = () => {
               <p className={styles.errorMessage}>{errorMessage}</p>
             )}
           </div>
-          <button className={styles.loginBtn} type="submit">
-            Continue
+          <button className={styles.loginBtn} type="submit" disabled={isLoading}>
+          <div className={styles.loaderWrapper}>
+            {isLoading ? (
+              
+                <Loader/>
+          
+            ) : (
+              "Continue"
+            )}
+                </div>
           </button>
           <p className={styles.registerText}>
-          Have an account?
-          <Link className={styles.registedLink} href="/login">
-            Login
-          </Link>
-        </p>
+            Have an account?
+            <Link className={styles.registedLink} href="/login">
+              Login
+            </Link>
+          </p>
         </form>
       </div>
     </div>

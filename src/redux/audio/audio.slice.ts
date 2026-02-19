@@ -11,7 +11,7 @@ import { RootState } from "../store";
 interface AudioTrack {
   audioFile: string;
   createdAt: string;
-  id: any
+  id: any;
 }
 
 interface AudioState {
@@ -19,9 +19,9 @@ interface AudioState {
   isLoading: boolean;
   isError: boolean;
   errorMessage: string;
-  paceId: null,
-  intensityId: null,
-  distanceId: null,
+  paceId: null;
+  intensityId: null;
+  distanceId: null;
 }
 
 const initialState: AudioState = {
@@ -31,7 +31,7 @@ const initialState: AudioState = {
   errorMessage: "",
   paceId: null,
   intensityId: null,
-  distanceId: null
+  distanceId: null,
 };
 
 export const fetchAllAudioTracks = createAsyncThunk(
@@ -45,7 +45,7 @@ export const fetchAllAudioTracks = createAsyncThunk(
 
     try {
       const response = await fetch(
-        "https://droma-app-backend.onrender.com/api/getTrainersAudioTracks",
+        "https://backend-wn2t.onrender.com/api/getTrainersAudioTracks",
         {
           method: "GET",
           headers: {
@@ -57,7 +57,6 @@ export const fetchAllAudioTracks = createAsyncThunk(
       if (!response.ok) {
         throw new Error("Network response was not ok");
       }
-
       return await response.json();
     } catch (error) {
       return rejectWithValue(
@@ -82,9 +81,9 @@ export const createAudioTrack = createAsyncThunk(
       formData.append("intensity_id", audioData.intensity_id);
       formData.append("distance_id", audioData.distance_id);
       formData.append("duration", audioData.duration);
-      console.log(formData, 'formData')
+      // console.log(formData, "formData");
       const response = await fetch(
-        "https://droma-app-backend.onrender.com/api/createAudioTrack",
+        "https://backend-wn2t.onrender.com/api/createAudioTrack",
         {
           method: "POST",
           headers: {
@@ -93,9 +92,9 @@ export const createAudioTrack = createAsyncThunk(
           body: formData,
         }
       );
-      console.log(formData, 'formData')
+      // console.log(formData, "formData");
       if (!response.ok) {
-        console.log(formData, 'formData')
+        // console.log(formData, "formData");
         throw new Error("Network response was not ok");
       }
 
@@ -123,7 +122,7 @@ export const deleteAudioTrack = createAsyncThunk(
 
     try {
       const response = await fetch(
-        `https://droma-app-backend.onrender.com/api/deleteAudioTrack/${trackId}`,
+        `https://backend-wn2t.onrender.com/api/deleteAudioTrack/${trackId}`,
         {
           method: "DELETE",
           headers: {
@@ -154,19 +153,22 @@ export const fetchPaceId = createAsyncThunk(
     }
 
     try {
-      const response = await fetch("https://droma-app-backend.onrender.com/api/getPace", {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      const response = await fetch(
+        "https://backend-wn2t.onrender.com/api/getPace",
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
       if (!response.ok) {
         throw new Error("Network response was not ok");
       }
 
       const data = await response.json();
-      console.log(data, 'Pace Data'); // Логування отриманих даних
+      // console.log(data, "Pace Data"); // Логування отриманих даних
       return data;
     } catch (error) {
       return rejectWithValue(
@@ -175,7 +177,6 @@ export const fetchPaceId = createAsyncThunk(
     }
   }
 );
-
 
 export const fetchIntensityId = createAsyncThunk(
   "audioTracks/fetchIntensityId",
@@ -186,19 +187,22 @@ export const fetchIntensityId = createAsyncThunk(
     }
 
     try {
-      const response = await fetch("https://droma-app-backend.onrender.com/api/getAudioIntensity", {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      const response = await fetch(
+        "https://backend-wn2t.onrender.com/api/getAudioIntensity",
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
       if (!response.ok) {
         throw new Error("Network response was not ok");
       }
 
       const data = await response.json();
-      console.log(data, 'Intensity Data'); // Логування отриманих даних
+      // console.log(data, "Intensity Data"); // Логування отриманих даних
       return data;
     } catch (error) {
       return rejectWithValue(
@@ -207,7 +211,6 @@ export const fetchIntensityId = createAsyncThunk(
     }
   }
 );
-
 
 export const fetchDistanceId = createAsyncThunk(
   "audioTracks/fetchDistanceId",
@@ -218,19 +221,22 @@ export const fetchDistanceId = createAsyncThunk(
     }
 
     try {
-      const response = await fetch("https://droma-app-backend.onrender.com/api/getDistance", {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      const response = await fetch(
+        "https://backend-wn2t.onrender.com/api/getDistance",
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
       if (!response.ok) {
         throw new Error("Network response was not ok");
       }
 
       const data = await response.json(); // Очікування даних від response.json()
-      console.log(data, 'Distance Data'); // Логування отриманих даних
+      // console.log(data, "Distance Data"); // Логування отриманих даних
       return data; // Повернення даних
     } catch (error) {
       return rejectWithValue(
@@ -241,40 +247,39 @@ export const fetchDistanceId = createAsyncThunk(
 );
 
 export const updateAudioTrack = createAsyncThunk(
-  'audio/updateAudioTrack',
+  "audio/updateAudioTrack",
   async (updateData, { getState, rejectWithValue }) => {
     const { id, pace_id, intensity_id, distance_id } = updateData;
     const token = getState().user.userInfo?.token;
 
-
     if (!token) {
-      return rejectWithValue('Token not found');
+      return rejectWithValue("Token not found");
     }
 
     try {
-      const response = await fetch(`https://droma-app-backend.onrender.com/api/updateAudioTrack/${id}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
-        body: JSON.stringify({ pace_id, intensity_id, distance_id })
-      });
+      const response = await fetch(
+        `https://backend-wn2t.onrender.com/api/updateAudioTrack/${id}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ pace_id, intensity_id, distance_id }),
+        }
+      );
 
       if (!response.ok) {
-
-        console.log(updateData, 'daa')
-        throw new Error('Network response was not ok');
+        // console.log(updateData, "daa");
+        throw new Error("Network response was not ok");
       }
 
       return await response.json();
     } catch (error) {
-      return rejectWithValue(error.message || 'Unknown error');
+      return rejectWithValue(error.message || "Unknown error");
     }
   }
 );
-
-
 
 const audioSlice = createSlice({
   name: "audioTracks",
@@ -286,15 +291,18 @@ const audioSlice = createSlice({
         state.isLoading = true;
         state.isError = false;
         state.errorMessage = "";
+        // console.log('Данні до пушу', state.tracks)
       })
       .addCase(createAudioTrack.fulfilled, (state, action) => {
         state.isLoading = false;
-        fetchAllAudioTracks();
-      })
+        state.isError = false;
+      })      
       .addCase(createAudioTrack.rejected, (state, action) => {
+
         state.isLoading = false;
         state.isError = true;
         state.errorMessage = action.payload as string;
+
       })
       .addCase(fetchAllAudioTracks.pending, (state) => {
         state.isLoading = true;
@@ -328,7 +336,7 @@ const audioSlice = createSlice({
         state.isError = true;
         state.errorMessage = action.payload as string;
       })
-      
+
       // PaceId, IntensityId, DistanceId
 
       .addCase(fetchPaceId.pending, (state) => {
@@ -348,7 +356,7 @@ const audioSlice = createSlice({
       })
       .addCase(fetchIntensityId.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.intensityId = action.payload; 
+        state.intensityId = action.payload;
       })
       .addCase(fetchIntensityId.rejected, (state, action) => {
         state.isLoading = false;
@@ -360,7 +368,7 @@ const audioSlice = createSlice({
       })
       .addCase(fetchDistanceId.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.distanceId = action.payload; 
+        state.distanceId = action.payload;
       })
       .addCase(fetchDistanceId.rejected, (state, action) => {
         state.isLoading = false;
@@ -379,7 +387,9 @@ const audioSlice = createSlice({
         state.isLoading = false;
         // Оновлення списку аудіодоріжок, якщо це необхідно
         // Наприклад, знайдіть і оновіть відповідну доріжку в масиві state.tracks
-        const index = state.tracks.findIndex(track => track.id === action.payload.id);
+        const index = state.tracks.findIndex(
+          (track) => track.id === action.payload.id
+        );
         if (index !== -1) {
           state.tracks[index] = action.payload;
         }
@@ -387,10 +397,10 @@ const audioSlice = createSlice({
       .addCase(updateAudioTrack.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.error.message ? action.error.message : "Сталася помилка при оновленні аудіодоріжки";
-      })
-      
-      ;
+        state.errorMessage = action.error.message
+          ? action.error.message
+          : "Сталася помилка при оновленні аудіодоріжки";
+      });
   },
 });
 

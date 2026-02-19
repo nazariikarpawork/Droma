@@ -19,7 +19,7 @@ export const sendCode = createAsyncThunk(
   async ({ email }: ForgotPasswordArgs, { rejectWithValue }) => {
     try {
       const response = await fetch(
-        "https://droma-app-backend.onrender.com/api/password/forgot/sendCode",
+        "https://backend-wn2t.onrender.com/api/password/forgot/sendCode",
         {
           method: "POST",
           headers: {
@@ -48,7 +48,7 @@ export const verifyCode = createAsyncThunk(
   async ({ code }: VerifyCodeArgs, { rejectWithValue }) => {
     try {
       const response = await fetch(
-        "https://droma-app-backend.onrender.com/api/password/verificateCode",
+        "https://backend-wn2t.onrender.com/api/password/verificateCode",
         {
           method: "POST",
           headers: {
@@ -75,10 +75,10 @@ export const verifyCode = createAsyncThunk(
 export const resetPassword = createAsyncThunk(
   "password/resetPassword",
   async ({ email, newPassword }: ResetPasswordArgs, { rejectWithValue }) => {
-    console.log(email, newPassword, "dick");
+    // console.log(email, newPassword, "dick");
     try {
       const response = await fetch(
-        "https://droma-app-backend.onrender.com/api/password/resetPassword",
+        "https://backend-wn2t.onrender.com/api/password/resetPassword",
         {
           method: "POST",
           headers: {
@@ -90,7 +90,7 @@ export const resetPassword = createAsyncThunk(
       );
 
       if (!response.ok) {
-        console.log(email, newPassword, "dick");
+        // console.log(email, newPassword, "dick");
         throw new Error("Failed to reset password");
       }
 

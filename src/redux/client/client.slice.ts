@@ -10,7 +10,7 @@ interface ProgramState {
   clients: Client[];
   topClients: Client[];
   newClientsThisWeek: Client[];
-  thisWeekStat: any
+  thisWeekStat: any;
   isLoading: boolean;
   isError: boolean;
   errorMessage: string;
@@ -63,24 +63,23 @@ const createClientThunk = (type: string, url: string) =>
 
 export const fetchAllClients = createClientThunk(
   "fetchAllClients",
-  "https://droma-app-backend.onrender.com/api/getAllTrainerUsers"
+  "https://backend-wn2t.onrender.com/api/getAllTrainerUsers"
 );
 
 export const fetchThisWeek = createClientThunk(
   "thisWeek",
-  "https://droma-app-backend.onrender.com/api/getNewClientsThisWeekStats"
+  "https://backend-wn2t.onrender.com/api/getNewClientsThisWeekStats"
 );
 
 export const fetchTopClients = createClientThunk(
   "fetchTopClients",
-  "https://droma-app-backend.onrender.com/api/users/top"
+  "https://backend-wn2t.onrender.com/api/users/top"
 );
 
 export const fetchNewClientsThisWeek = createClientThunk(
   "fetchNewClientsThisWeek",
-  "https://droma-app-backend.onrender.com/api/getNewClientsThisWeek"
+  "https://backend-wn2t.onrender.com/api/getNewClientsThisWeek"
 );
-
 
 const clientSlice = createSlice({
   name: "client",
@@ -89,8 +88,8 @@ const clientSlice = createSlice({
     clearClients: (state) => {
       state.clients = [];
       state.topClients = [];
-      state.newClientsThisWeek= [];
-      state.thisWeekStat = []
+      state.newClientsThisWeek = [];
+      state.thisWeekStat = [];
       state.isLoading = false;
       state.isError = false;
       state.errorMessage = "";
@@ -110,7 +109,10 @@ const clientSlice = createSlice({
       };
     };
 
-    const handleRejected = (state: ProgramState, action: PayloadAction<string | undefined>) => {
+    const handleRejected = (
+      state: ProgramState,
+      action: PayloadAction<string | undefined>
+    ) => {
       state.isLoading = false;
       state.isError = true;
       state.errorMessage = action.payload ?? "An unknown error occurred";
@@ -118,20 +120,22 @@ const clientSlice = createSlice({
 
     builder
       .addCase(fetchAllClients.pending, handlePending)
-      .addCase(fetchAllClients.fulfilled, handleFulfilled('clients'))
+      .addCase(fetchAllClients.fulfilled, handleFulfilled("clients"))
       .addCase(fetchAllClients.rejected, handleRejected)
       .addCase(fetchThisWeek.pending, handlePending)
-      .addCase(fetchThisWeek.fulfilled, handleFulfilled('thisWeekStat'))
+      .addCase(fetchThisWeek.fulfilled, handleFulfilled("thisWeekStat"))
       .addCase(fetchThisWeek.rejected, handleRejected)
 
       .addCase(fetchTopClients.pending, handlePending)
-      .addCase(fetchTopClients.fulfilled, handleFulfilled('topClients'))
+      .addCase(fetchTopClients.fulfilled, handleFulfilled("topClients"))
       .addCase(fetchTopClients.rejected, handleRejected)
 
       .addCase(fetchNewClientsThisWeek.pending, handlePending)
-      .addCase(fetchNewClientsThisWeek.fulfilled, handleFulfilled('newClientsThisWeek'))
+      .addCase(
+        fetchNewClientsThisWeek.fulfilled,
+        handleFulfilled("newClientsThisWeek")
+      )
       .addCase(fetchNewClientsThisWeek.rejected, handleRejected);
-
   },
 });
 

@@ -1,22 +1,60 @@
-"use client";
 import React from "react";
 import { Doughnut } from "react-chartjs-2";
 import "chart.js/auto";
 import styles from "./PopularProgramChart.module.scss";
 import { Title } from "../..";
 
-const PopularProgramChart: React.FC = () => {
+interface PopularProgram {
+  title: string;
+  percentage: number;
+}
+
+interface PopularProgramChartProps {
+  popularPrograms: object;
+  mostPopularPrograms: PopularProgram[];
+}
+
+const PopularProgramChart: React.FC<PopularProgramChartProps> = ({
+  popularPrograms,
+}) => {
+  // console.log(popularPrograms, "popularPrograms");
+
+  const isProgramsArray = Array.isArray(popularPrograms);
+  
+  const adjustPercentages = (programs: any[]) => {
+    const roundedPercentages = programs.map((program: { percentage: number; }) => Math.round(program.percentage));
+    let difference = 100 - roundedPercentages.reduce((sum, num) => sum + num, 0);
+    
+    return roundedPercentages.map((rounded, index) => {
+      if (difference > 0 && rounded > 0) {
+        roundedPercentages[index] += 1;
+        difference -= 1;
+      } else if (difference < 0 && rounded < 100) {
+        roundedPercentages[index] -= 1;
+        difference += 1;
+      }
+      return roundedPercentages[index];
+    });
+  };
+  
+  const chartLabels = isProgramsArray
+    ? popularPrograms.map((program, index) => {
+        const adjustedPercentages = adjustPercentages(popularPrograms);
+        return `${adjustedPercentages[index]}% ${program.title}`;
+      })
+    : [];
+  
+  const chartData = isProgramsArray
+    ? popularPrograms.map((program) => program.percentage)
+    : [];
+
+
   const data = {
-    labels: [
-      "Your First ½ Marathon",
-      "10k race",
-      "Couch to 5K",
-      "Achieving a PR",
-    ],
+    labels: chartLabels,
     datasets: [
       {
-        label: "# of Votes",
-        data: [41, 14, 19, 26],
+        label: "",
+        data: chartData,
         backgroundColor: ["#4BC0C0", "#FF6384", "#FFCD56", "#36A2EB"],
         hoverBackgroundColor: ["#4BC0C0", "#FF6384", "#FFCD56", "#36A2EB"],
         borderWidth: 0,
@@ -30,7 +68,7 @@ const PopularProgramChart: React.FC = () => {
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        position: "bottom", // Ensure this value is one of the allowed types
+        position: "bottom",
         labels: {
           boxWidth: 12,
           usePointStyle: true,
@@ -46,7 +84,7 @@ const PopularProgramChart: React.FC = () => {
         enabled: true,
       },
     },
-};
+  };
 
   return (
     <div className={styles.box}>

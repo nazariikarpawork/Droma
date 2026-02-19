@@ -4,16 +4,18 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import styles from "./register.module.scss";
-import { AuthLogoBanner, PasswordInput } from "../(components)/index";
+import { AuthLogoBanner, Loader, PasswordInput } from "../(components)/index";
 import Image from "next/image";
 import Logo from "../../../public/images/logo/TFLogo.png";
 import { useDispatch } from "react-redux";
 import { registerUser } from "@/redux/user/user.slice";
 import { unwrapResult } from "@reduxjs/toolkit";
+import { ThreeDots } from "react-loader-spinner";
 
 const Register: NextPage = () => {
   const dispatch = useDispatch();
   const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -82,6 +84,10 @@ const Register: NextPage = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
+    // Перед відправленням запиту встановіть isLoading в true
+
+    setIsLoading(true);
+
     const newErrors = Object.keys(formData).reduce((acc, fieldName) => {
       acc[fieldName] = validateField(fieldName, formData[fieldName]);
       return acc;
@@ -107,7 +113,13 @@ const Register: NextPage = () => {
         router.push("/register/photo");
       } catch (error) {
         console.error(error);
+      } finally {
+        // Після відправлення запиту встановіть isLoading в false
+        setIsLoading(false);
       }
+    } else {
+      // Якщо є помилки валідації, також встановіть isLoading в false
+      setIsLoading(false);
     }
   };
 
@@ -206,8 +218,14 @@ const Register: NextPage = () => {
             )}
           </div>
 
-          <button className={styles.loginBtn} type="submit">
-            Continue
+          <button
+            className={styles.loginBtn}
+            type="submit"
+            disabled={isLoading}
+          >
+            <div className={styles.loaderWrapper}>
+              {isLoading ? <Loader /> : "Continue"}
+            </div>
           </button>
         </form>
 

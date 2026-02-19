@@ -24,7 +24,13 @@ const ClientsList: React.FC<ClientsListProps> = ({ clients }) => {
     <div className={styles.clientList}>
       {clients.map((client, index) => (
         <div key={index} className={styles.clientCard}>
-          <Image src={Photo} alt="Client Photo" width={64} height={64} />
+          <Image
+            src={client.avatar}
+            alt="Client Photo"
+            width={64}
+            height={64}
+            className={styles.clientAvatar} // Додаємо клас для стилізації
+          />
           <h4 className={styles.clientName}>{client.user.profile.fullname}</h4>
           <p className={styles.clientAge}>{client.age}</p>
           <hr className={styles.customHr} />

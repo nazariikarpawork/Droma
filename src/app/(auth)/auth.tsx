@@ -21,24 +21,23 @@ const Auth: React.FC<{ children: any }> = ({ children }) => {
   const router = useRouter();
   const userInfo = useSelector((state: RootState) => state.user.userInfo);
   const pathname = usePathname();
-  
-  
+
   // useEffect(() => {
   //   const checkAuthState = async () => {
   //     const token = localStorage.getItem("token");
-  
+
   //     if (!token) {
   //       dispatch(clearUser());
   //     } else {
   //       try {
   //         // Відправте тестовий запит на сервер, щоб перевірити дійсність токена
   //         // Наприклад, запит на отримання профілю користувача
-  //         const response = await fetch('https://droma-app-backend.onrender.com/api/user/me', {
+  //         const response = await fetch('https://backend-wn2t.onrender.com/api/user/me', {
   //           headers: {
   //             'Authorization': `Bearer ${token}`
   //           }
   //         });
-  
+
   //         if (!response.ok) {
   //           throw new Error('Token not valid');
   //         }
@@ -51,10 +50,9 @@ const Auth: React.FC<{ children: any }> = ({ children }) => {
   //       }
   //     }
   //   };
-  
+
   //   checkAuthState();
   // }, [dispatch, pathname, router]);
-  
 
   if (!userInfo) {
     if (pathname === "/login") {

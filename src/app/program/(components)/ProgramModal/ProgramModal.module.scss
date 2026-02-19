@@ -31,10 +31,15 @@
 }
 
 .error {
-    color: red; 
-    margin-top: 4px; 
-    font-size: 14px; 
+    height: 20px; 
+    color: red;
+    margin-top: 4px;
+    font-size: 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: center; 
 }
+
 
 .errorField {
     border: 1px solid red; 

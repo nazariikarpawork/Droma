@@ -23,21 +23,26 @@ export interface CreateProgramData {
   image: string;
 }
 
-// Додавання типу для стану програми
 interface ProgramState {
   programs: Program[];
+  popularPrograms: Program[];
   currentProgram: Program | null;
   isLoading: boolean;
+  isPopularProgramsLoading: boolean;
   isError: boolean;
   errorMessage: string;
+  popularProgramsError: string;
 }
 
 const initialState: ProgramState = {
   programs: [],
+  popularPrograms: [],
   currentProgram: null,
   isLoading: false,
+  isPopularProgramsLoading: false,
   isError: false,
   errorMessage: "",
+  popularProgramsError: "",
 };
 
 export const createProgram = createAsyncThunk(
@@ -46,7 +51,7 @@ export const createProgram = createAsyncThunk(
     try {
       const token = (getState() as RootState).user.userInfo?.token;
       const response = await fetch(
-        "https://droma-app-backend.onrender.com/api/createProgram",
+        "https://backend-wn2t.onrender.com/api/createProgram",
         {
           method: "POST",
           headers: {
@@ -78,26 +83,29 @@ export const refreshToken = createAsyncThunk(
   "user/refreshToken",
   async (_, thunkAPI) => {
     const refreshToken = localStorage.getItem("refreshToken");
-    console.log(refreshToken, 'refreshToken')
+    // console.log(refreshToken, "refreshToken");
     if (!refreshToken) {
       throw new Error("No refresh token available");
     }
 
     try {
-      const response = await fetch("https://droma-app-backend.onrender.com/api/refresh-token", { 
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${refreshToken}`, // Включення refreshToken як Bearer token
-        },
-      });
+      const response = await fetch(
+        "https://backend-wn2t.onrender.com/api/refresh-token",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${refreshToken}`, // Включення refreshToken як Bearer token
+          },
+        }
+      );
       const data = await response.json();
 
       if (!response.ok) {
         throw new Error(data.message || "Unable to refresh token");
       }
 
-      console.log(response, 'responceRefresh')
+      // console.log(response, "responceRefresh");
 
       localStorage.setItem("token", data.accessToken);
       localStorage.setItem("refreshToken", data.refreshToken);
@@ -108,7 +116,6 @@ export const refreshToken = createAsyncThunk(
     }
   }
 );
-
 
 export const fetchTrainerPrograms = createAsyncThunk(
   "program/fetchTrainerPrograms",
@@ -122,7 +129,7 @@ export const fetchTrainerPrograms = createAsyncThunk(
 
     try {
       const response = await fetch(
-        "https://droma-app-backend.onrender.com/api/getTrainerPrograms",
+        "https://backend-wn2t.onrender.com/api/getTrainerPrograms",
         {
           method: "GET",
           headers: {
@@ -139,7 +146,7 @@ export const fetchTrainerPrograms = createAsyncThunk(
             // Якщо оновлення токена успішне, повторіть запит
             const newToken = (getState() as RootState).user.userInfo?.token;
             const newResponse = await fetch(
-              "https://droma-app-backend.onrender.com/api/getTrainerPrograms",
+              "https://backend-wn2t.onrender.com/api/getTrainerPrograms",
               {
                 method: "GET",
                 headers: {
@@ -147,7 +154,8 @@ export const fetchTrainerPrograms = createAsyncThunk(
                 },
               }
             );
-            if (!newResponse.ok) throw new Error("Network response was not ok after refresh");
+            if (!newResponse.ok)
+              throw new Error("Network response was not ok after refresh");
             return await newResponse.json();
           } else {
             // Якщо оновлення токена не вдалося
@@ -179,7 +187,7 @@ export const deleteProgram = createAsyncThunk(
 
     try {
       const response = await fetch(
-        `https://droma-app-backend.onrender.com/api/deleteProgram/${programId}`,
+        `https://backend-wn2t.onrender.com/api/deleteProgram/${programId}`,
         {
           method: "DELETE",
           headers: {
@@ -209,7 +217,7 @@ export const fetchTrainerProgramById = createAsyncThunk(
     }
 
     try {
-      const url = `https://droma-app-backend.onrender.com/api/getTrainerProgramsById/${programId}`;
+      const url = `https://backend-wn2t.onrender.com/api/getTrainerProgramsById/${programId}`;
       const response = await fetch(url, {
         method: "GET",
         headers: {
@@ -230,10 +238,49 @@ export const fetchTrainerProgramById = createAsyncThunk(
   }
 );
 
+export const fetchPopularPrograms = createAsyncThunk(
+  "program/fetchPopularPrograms",
+  async (_, { getState, rejectWithValue }) => {
+    const token = (getState() as RootState).user.userInfo?.token;
+
+    if (!token) {
+      return rejectWithValue("Токен не знайдено");
+    }
+
+    try {
+      const response = await fetch(
+        "https://backend-wn2t.onrender.com/api/popularPrograms",
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
+      }
+
+      const data = await response.json();
+      // console.log(data, "ddd"); // Виведення даних у консоль
+      return data;
+    } catch (error) {
+      return rejectWithValue(
+        error instanceof Error ? error.message : "Unknown error"
+      );
+    }
+  }
+);
+
 const programSlice = createSlice({
   name: "program",
   initialState,
-  reducers: {},
+  reducers: {
+    clearCurrentProgram: (state) => {
+      state.currentProgram = null;
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(createProgram.pending, (state) => {
@@ -303,8 +350,25 @@ const programSlice = createSlice({
         state.isLoading = false;
         state.isError = true;
         state.errorMessage = action.error.message || "Не вдалося оновити токен";
+      })
+      .addCase(fetchPopularPrograms.pending, (state) => {
+        state.isPopularProgramsLoading = true;
+        state.isError = false;
+        state.errorMessage = "";
+        state.popularProgramsError = "";
+      })
+      .addCase(fetchPopularPrograms.fulfilled, (state, action) => {
+        state.isPopularProgramsLoading = false;
+        state.popularPrograms = action.payload;
+      })
+      .addCase(fetchPopularPrograms.rejected, (state, action) => {
+        state.isPopularProgramsLoading = false;
+        state.isError = true;
+        state.popularProgramsError = action.payload as string;
       });
   },
 });
+
+export const { clearCurrentProgram } = programSlice.actions;
 
 export default programSlice.reducer;

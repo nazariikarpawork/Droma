@@ -21,6 +21,13 @@
     margin-left: 6%;
 }
 
+.loaderWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 20px;
+  }
+
 .loginForm {
     width: 100%;
 }

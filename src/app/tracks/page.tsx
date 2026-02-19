@@ -31,7 +31,7 @@ const AudioTracks: NextPage = () => {
 
   useEffect(() => {
     dispatch(fetchAllAudioTracks());
-  }, [dispatch, isTrackCreated]);
+  }, [dispatch]);
 
   const getSortedTracks = useCallback(() => {
     let sortedTracks = [...(audio.audios ?? [])];

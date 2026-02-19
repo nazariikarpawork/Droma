@@ -10,6 +10,7 @@ import { Title } from "@/app/(components)";
 import { customStyles } from "@/app/(styles)/customStyles";
 import {
   createAudioTrack,
+  fetchAllAudioTracks,
   fetchDistanceId,
   fetchIntensityId,
   fetchPaceId,
@@ -66,7 +67,7 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
         const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
         const duration = audioBuffer.duration;
         setAudioDuration(duration); // Встановлюємо тривалість аудіо
-        console.log("Тривалість аудіофайлу:", duration);
+        // console.log("Тривалість аудіофайлу:", duration);
       } catch (error) {
         console.error("Помилка при обробці аудіофайлу:", error);
       }
@@ -80,19 +81,36 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
   const handleSubmit = (values) => {
     if (audioDuration !== null) {
       const roundedDuration = Math.round(audioDuration);
-
+  
       const audioData = {
         ...values,
         audioFile,
         duration: roundedDuration,
       };
-      console.log(audioData, 'audioData')
-      dispatch(createAudioTrack(audioData));
-      toggleModal();
+
+
+      // Диспетчеризація створення аудіо-доріжки
+      dispatch(createAudioTrack(audioData))
+        .then(toggleModal())
+        .then(() => {
+
+          // Успішне додавання аудіо-доріжки
+          // Тут можна викликати функцію оновлення
+          dispatch(fetchAllAudioTracks());
+        })
+        .catch((error) => {
+          dispatch(fetchAllAudioTracks());
+          // Обробка помилок
+          console.error("Помилка під час додавання аудіо-доріжки: ", error);
+        });
     } else {
+      dispatch(fetchAllAudioTracks());
       console.error("Тривалість аудіо не встановлена");
     }
+
+     
   };
+  
 
   return (
     <Modal

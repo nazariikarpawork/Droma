@@ -11,19 +11,22 @@ import Image from "next/image";
 import Logo from "../../../../public/images/logo/TFLogo.png";
 import Link from "next/link";
 import { verifyCode } from "@/redux/forgot/forgot.slice";
+import { ThreeDots } from "react-loader-spinner";
 
 const Code: NextPage = () => {
   const [code, setCode] = useState(new Array(6).fill(""));
   const dispatch = useDispatch();
   const router = useRouter();
   const isCodeVerified = useSelector((state: RootState) => state.password.isCodeVerified);
+  const [isLoading, setIsLoading] = useState(false); // Оголошення стану isLoading
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     const fullCode = code.join('');
+    setIsLoading(true);
     const response = await dispatch(verifyCode({ code: fullCode }));
-  
-    console.log(response.payload, response.payload.message);
+    setIsLoading(false);
+    // console.log(response.payload, response.payload.message);
   
     // Перевіряємо, чи відповідь від сервера містить певне успішне повідомлення
     if (response.payload && response.payload.message === 'Verification code was successfully confirmed') {
@@ -94,7 +97,24 @@ const Code: NextPage = () => {
           </div>
           {/* <Link href="/forgot/code/newPassword"> */}
             <button className={styles.loginBtn} type="submit">
-              Continue
+            <div className={styles.loaderWrapper}>
+            {isLoading ? (
+          
+                <ThreeDots
+                  visible={true}
+                  height="30"
+                  width="30"
+                  color="#fff"
+                  radius="9"
+                  ariaLabel="three-dots-loading"
+                  wrapperStyle={{}}
+                  wrapperClass=""
+                />
+          
+            ) : (
+              "Continue"
+            )}
+                </div>
             </button>
           {/* </Link> */}
         </form>

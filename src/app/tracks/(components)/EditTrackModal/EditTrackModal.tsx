@@ -48,8 +48,6 @@ const EditTrackModal: React.FC<EditTrackModalProps> = ({
 
 
   const handleSubmit = (values) => {
-    console.log("trackId:", trackId);
-    console.log("Дані для відправки:", { ...values, id: trackId });
     dispatch(updateAudioTrack({ ...values, id: trackId }));
     toggleModal();
   };

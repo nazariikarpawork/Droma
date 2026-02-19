@@ -16,15 +16,11 @@ interface ProgramModalProps {
   isOpen: boolean;
   toggleModal: () => void;
 }
-
 const validationSchema = Yup.object({
-  programTitle: Yup.string().required("Program Title is required"),
-  programGoal: Yup.string().required("Goal is required"),
-  file: Yup.mixed().test(
-    "file",
-    "A file is required",
-    (value) => value != null && value instanceof File
-  ),
+  programTitle: Yup.string().required("Enter Program title"),
+  programGoal: Yup.string().required("Enter program goal"),
+  description: Yup.string().required("Enter program description"),
+  file: Yup.string().required("Upload Cover photo of a program"),
 });
 
 const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {

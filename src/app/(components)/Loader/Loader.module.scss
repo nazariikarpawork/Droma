@@ -1,0 +1,14 @@
+.loader {
+    border: 3px solid rgba(255, 255, 255, 0.3); // Зовнішній край лоадера, світло-сірий колір
+    border-top: 3px solid grey; // Верхня частина лоадера, синій колір
+    border-radius: 50%; // Кругла форма
+    width: 30px; // Ширина лоадера
+    height: 30px; // Висота лоадера
+    animation: spin 2s linear infinite; // Анімація обертання
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  

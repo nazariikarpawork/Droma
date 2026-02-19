@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../../../redux/store";
 import styles from "./newPassword.module.scss";
 import { NextPage } from "next";
-import { AuthLogoBanner, PasswordInput } from "../../../(components)";
+import { AuthLogoBanner, Loader, PasswordInput } from "../../../(components)";
 import Image from "next/image";
 import Logo from '../../../../../public/images/logo/TFLogo.png'
 import { resetPassword } from "@/redux/forgot/forgot.slice";
@@ -18,6 +18,7 @@ const NewPassword: NextPage = () => {
   const userInfo = useSelector((state: RootState) => state.user.userInfo);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false); // Оголошення стану isLoading
 
   useEffect(() => {
     if (userInfo) {
@@ -39,26 +40,36 @@ const NewPassword: NextPage = () => {
       return;
     }
 
+    // Встановлення isLoading в true перед відправкою запиту
+    setIsLoading(true);
+
     try {
       const response = await dispatch(resetPassword({ email: emailFromStorage, newPassword: password }));
-      console.log(emailFromStorage, password);
-      console.log("Password change successful", response);
+      // console.log(emailFromStorage, password);
+      // console.log("Password change successful", response);
       router.push("/login");
     } catch (error) {
       console.error("Failed to change password", error);
+    } finally {
+      // Встановлення isLoading в false після завершення запиту
+      setIsLoading(false);
     }
   };
 
   return (
     <div className={styles.loginContainer}>
-      <AuthLogoBanner/>
+      <AuthLogoBanner />
       <div className={styles.login}>
         <Image className={styles.logo} src={Logo} alt="Logo" />
         <p className={styles.title}>New password</p>
-        <p className={styles.suptitle}>Please enter something you will remember</p>
+        <p className={styles.suptitle}>
+          Please enter something you will remember
+        </p>
         <form className={styles.loginForm} onSubmit={handleSubmit}>
           <div className={styles.inputBox}>
-            <label className={styles.inputTitle} htmlFor="newPassword">Create password</label>
+            <label className={styles.inputTitle} htmlFor="newPassword">
+              Create password
+            </label>
             <PasswordInput
               id="newPassword" // Додаємо id тут
               placeholder="Enter new password"
@@ -66,8 +77,10 @@ const NewPassword: NextPage = () => {
               onChange={(value) => setPassword(value)}
             />
           </div>
-          <div className={styles.inputBox} style={{marginTop:'32px'}}>
-            <label className={styles.inputTitle} htmlFor="confirmNewPassword">Repeat password</label>
+          <div className={styles.inputBox} style={{ marginTop: "32px" }}>
+            <label className={styles.inputTitle} htmlFor="confirmNewPassword">
+              Repeat password
+            </label>
             <PasswordInput
               id="confirmNewPassword" // Додаємо id тут
               placeholder="Repeat your password"
@@ -75,7 +88,15 @@ const NewPassword: NextPage = () => {
               onChange={(value) => setConfirmPassword(value)}
             />
           </div>
-          <button className={styles.loginBtn} type="submit">Continue</button>
+          <button
+            className={styles.loginBtn}
+            type="submit"
+            disabled={isLoading}
+          >
+            <div className={styles.loaderWrapper}>
+              {isLoading ? <Loader /> : "Continue"}
+            </div>
+          </button>
         </form>
       </div>
     </div>

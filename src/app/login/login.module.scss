@@ -92,6 +92,15 @@
     color: white;
 }
 
+/* Відцентрування лоадера */
+.loaderWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 20px;
+  }
+  
+
 .forgotPassword {
     width: 100%;
     text-align: right;

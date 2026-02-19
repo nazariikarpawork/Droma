@@ -1,17 +1,17 @@
-"use client";
 import React from "react";
 import styles from "./ProgramHeader.module.scss";
+import { BackNav } from "@/app/(components)";
 
-const ProgramHeader: React.FC<{}> = () => {
+const ProgramHeader: React.FC<{ title: string }> = ({ title }) => {
   return (
-    <>
-      <div className={styles.breadcrumb}>
-        <span>My Programs</span>
-        <span className={styles.divider}>/</span>
-        <span className={styles.programTitle}>Program title</span>
-      </div>
-    </>
+    <div className={styles.header}>
+      <BackNav
+        backText={"My Programs"}
+        backPath={"/program"}
+        currentText={title} 
+      />
+    </div>
   );
 };
 
-export default ProgramHeader;
+export default React.memo(ProgramHeader);

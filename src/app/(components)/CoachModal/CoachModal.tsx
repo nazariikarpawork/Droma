@@ -24,19 +24,19 @@ const CoachModal: React.FC<ProgramModalProps> = ({
   const dispatch = useDispatch();
 
   const coachData = useSelector((state: RootState) => state.coach.data);
-
   const [name, setName] = useState(coachData?.profile?.fullname || "");
+  const [copyValue, setCopyValue] = useState(coachData?.code) || "";
   const [avatar, setAvatar] = useState(coachData?.avatar || "");
   const [avatarUrl, setAvatarUrl] = useState(coachData?.avatar || "");
   const [email, setEmail] = useState(coachData?.email || "");
-  const [copyValue] = useState(coachData?.code || "");
 
   useEffect(() => {
     if (coachData) {
       setName(coachData?.profile?.fullname || "");
-      setEmail(coachData.email || "");
-      setAvatar(coachData.avatar || "");
-      setAvatarUrl(coachData.avatar || "");
+      setCopyValue(coachData?.code || "");
+      setEmail(coachData?.email || "");
+      setAvatar(coachData?.avatar || null);
+      setAvatarUrl(coachData?.avatar || "");
     }
   }, [coachData]);
 

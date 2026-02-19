@@ -25,6 +25,7 @@ const PasswordInput: React.FC<PasswordInputProps> = ({
   const togglePasswordVisibility = () => {
     setIsPasswordVisible(!isPasswordVisible);
   };
+  
   const inputClassName = error
     ? styles.inputPasswordFieldError
     : styles.inputPasswordField;

@@ -1,41 +1,38 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import styles from "./photo.module.scss";
-import { AuthLogoBanner } from "../../(components)/";
+import { AuthLogoBanner, Loader } from "../../(components)/";
 import Image from "next/image";
 import Logo from "../../../../public/images/logo/TFLogo.png";
 import { Camera } from "../../(svg)/AllSvg";
 import { uploadAvatar } from "@/redux/user/user.slice";
 import { useDispatch } from "react-redux";
-import { loginUser } from "@/redux/user/user.slice"; // Додайте імпорт
+import { loginUser } from "@/redux/user/user.slice";
 import { useRouter } from "next/navigation";
 import { unwrapResult } from "@reduxjs/toolkit";
 
 const Photo = () => {
   const [avatar, setAvatar] = useState(null);
-  const router = useRouter();
-  // const [email, setEmail]= useState('1234a@email.com'); // Електронна пошта задана статично
   const [email, setEmail] = useState(localStorage.getItem("userEmail") || "");
   const [password, setPassword] = useState(
     localStorage.getItem("userPassword") || ""
   );
+  const [isLoading, setIsLoading] = useState(false); // Додайте стан isLoading
   const fileInputRef = useRef(null);
   const dispatch = useDispatch();
+  const router = useRouter();
 
   const handleImageChange = (event) => {
-    console.log("File selection started");
     const file = event.target.files?.[0];
     if (file) {
-      console.log("File selected:", file);
-      setAvatar(file); 
-    } else {
-      console.log("No file selected");
+      setAvatar(file);
     }
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (avatar) {
+      setIsLoading(true); // Встановіть isLoading в true перед відправкою запиту
       const formData = new FormData();
       formData.append("avatar", avatar);
       formData.append("email", email);
@@ -46,28 +43,28 @@ const Photo = () => {
         const result = unwrapResult(loginResult);
 
         if (result) {
-          // localStorage.removeItem("login");
-          // localStorage.removeItem("password");
           router.push("/");
         } else {
           console.error("Login failed");
         }
       } catch (error) {
         console.error("Error loading photo:", error);
+      } finally {
+        setIsLoading(false); // Після завершення запиту встановіть isLoading в false
       }
     }
   };
 
   useEffect(() => {
-
     return () => {
       if (avatar) {
-        // URL.revokeObjectURL(avatar); 
+        // URL.revokeObjectURL(avatar);
       }
     };
   }, [avatar]);
 
   const triggerFileInput = () => fileInputRef.current.click();
+  
   return (
     <div className={styles.loginContainer}>
       <AuthLogoBanner />
@@ -98,8 +95,16 @@ const Photo = () => {
             accept="image/*"
             style={{ display: "none" }}
           />
-          <button type="submit" className={styles.loginBtn}>
-            Continue
+          <button type="submit" className={styles.loginBtn} disabled={isLoading}>
+          <div className={styles.loaderWrapper}>
+            {isLoading ? (
+       
+               <Loader/>
+            
+            ) : (
+              "Continue"
+            )}
+              </div>
           </button>
         </form>
       </div>

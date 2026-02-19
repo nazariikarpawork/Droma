@@ -5,6 +5,8 @@ import styles from "./DeleteTrackModal.module.scss";
 import Modal from "react-modal";
 import CloseIcon from "../../../../../public/images/close.svg";
 import { customStyles } from "@/app/(styles)/customStyles";
+import { useDispatch } from "react-redux";
+import { fetchAllAudioTracks } from "@/redux/audio/audio.slice";
 
 interface DeleteTrackModalProps {
   isOpen: boolean;
@@ -19,10 +21,14 @@ const DeleteTrackModal: React.FC<DeleteTrackModalProps> = ({
   trackId,
   onDelete,
 }) => {
+
+  const dispatch = useDispatch();
+
   const handleDelete = () => {
     if (trackId) {
       onDelete(trackId);
       toggleModal();
+      dispatch(fetchAllAudioTracks());
     }
   };
   return (

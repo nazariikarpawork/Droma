@@ -2,7 +2,6 @@
   position: absolute;
   display: flex;
   justify-content: flex-end;
-
 }
 
 .modalContent {
@@ -11,10 +10,11 @@
   padding: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   position: relative;
-  margin-top: 14px;
-  margin-right: 30px;
+  margin-top: 20px;
+  margin-right: 40px;
   background-color: #F9F9F9;
   border: 2px solid #E4E4E4;
+  z-index: 10;
 }
 
 .modalList {
@@ -41,8 +41,8 @@
   align-items: center;
   background-color: #F9F9F9;
   border: none;
-  padding: 5px 32px;
-  border-bottom: 1px solid #E4E4E4;
+  padding: 5px 20px;
+  border-bottom: 2px solid #E4E4E4;
 }
 
 .deleteBtn {
@@ -55,3 +55,9 @@
   border: none;
   padding: 5px 20px;
 }
+
+// @media (max-width: 500px) {
+//   .deleteBtn, .editBtn{
+//     font-size: 14px;
+//   }
+// }

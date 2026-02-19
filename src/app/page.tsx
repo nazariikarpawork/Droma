@@ -17,7 +17,7 @@ import {
   fetchTopClients,
 } from "@/redux/client/client.slice";
 import NoHomeClients from "./(components)/home/NoClientsHome/NoClientsHome";
-import { fetchUserInfo } from "@/redux/user/user.slice";
+import { fetchPopularPrograms } from "@/redux/program/program.slice";
 
 const Home: NextPage = () => {
   const dispatch = useDispatch();
@@ -29,6 +29,7 @@ const Home: NextPage = () => {
   const userInfo = useSelector(
     (state) => state.user.userInfo
   );
+  const popularPrograms = useSelector((state) => state.program.popularPrograms);
   const isLoading = useSelector((state) => state.client.isLoading);
   const userCount = useSelector((state) => state.client.clients.userCount);
 
@@ -51,11 +52,19 @@ const Home: NextPage = () => {
     if (!newClientsThisWeek || newClientsThisWeek.length === 0) {
       dispatch(fetchNewClientsThisWeek());
     }
+    
+    if (!popularPrograms || popularPrograms.length === 0) {
+      dispatch(fetchPopularPrograms());
+    }
+
+
   }, [dispatch]);
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <div></div>;
   }
+
+
 
   return (
     <>
@@ -69,7 +78,7 @@ const Home: NextPage = () => {
           <div className={styles.container}>
             <div className={styles.chartContainer}>
               <WeekStat thisWeekStat={thisWeekStat} />
-              <PopularProgramChart />
+              <PopularProgramChart popularPrograms={popularPrograms.mostPopularPrograms} />
             </div>
             <div className={styles.clientContainer}>
               <NewClients newClientsThisWeek={newClientsThisWeek} />

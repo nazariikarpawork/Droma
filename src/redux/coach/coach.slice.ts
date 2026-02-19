@@ -10,7 +10,7 @@ interface CoachData {
     fullname: string;
   };
   active: boolean;
-  clubs: any[]; 
+  clubs: any[];
   code: string;
   createdAt: string;
   updatedAt: string;
@@ -34,9 +34,13 @@ const initialState: CoachState = {
 
 const getToken = () => localStorage.getItem("token");
 
-const apiBaseURL = "https://droma-app-backend.onrender.com/api";
+const apiBaseURL = "https://backend-wn2t.onrender.com/api";
 
-const fetchWithToken = async (url: string, method: string = "GET", body?: any) => {
+const fetchWithToken = async (
+  url: string,
+  method: string = "GET",
+  body?: any
+) => {
   const token = getToken();
   if (!token) {
     throw new Error("Invalid token. Please log in.");
@@ -56,7 +60,7 @@ const fetchWithToken = async (url: string, method: string = "GET", body?: any) =
   const responseData = await response.json();
 
   if (!response.ok) {
-    throw new Error(responseData.message || 'An error occurred');
+    throw new Error(responseData.message || "An error occurred");
   }
 
   return responseData;
@@ -78,20 +82,19 @@ export const updateTrainerInfo = createAsyncThunk(
   async (formData: FormData, thunkAPI) => {
     try {
       const token = getToken();
-      const response = await fetch(
-        `${apiBaseURL}/updateTrainerInfo`, 
-        {
-          method: "PUT",
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-          body: formData,
-        }
-      );
+      const response = await fetch(`${apiBaseURL}/updateTrainerInfo`, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: formData,
+      });
 
       const responseData = await response.json();
       if (!response.ok) {
-        throw new Error(responseData.message || "Failed to update trainer info");
+        throw new Error(
+          responseData.message || "Failed to update trainer info"
+        );
       }
 
       thunkAPI.dispatch(fetchCoachData());
@@ -104,9 +107,24 @@ export const updateTrainerInfo = createAsyncThunk(
 
 export const changePassword = createAsyncThunk(
   "coach/changePassword",
-  async ({ currentPassword, newPassword, repeatNewPassword }: { currentPassword: string, newPassword: string, repeatNewPassword: string }, thunkAPI) => {
+  async (
+    {
+      currentPassword,
+      newPassword,
+      repeatNewPassword,
+    }: {
+      currentPassword: string;
+      newPassword: string;
+      repeatNewPassword: string;
+    },
+    thunkAPI
+  ) => {
     try {
-      return await fetchWithToken("password/change", "PUT", { currentPassword, newPassword, repeatNewPassword });
+      return await fetchWithToken("password/change", "PUT", {
+        currentPassword,
+        newPassword,
+        repeatNewPassword,
+      });
     } catch (error) {
       return thunkAPI.rejectWithValue(error.message);
     }
@@ -138,7 +156,8 @@ export const coachSlice = createSlice({
       .addCase(fetchCoachData.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.error.message || "Failed to fetch coach info";
+        state.errorMessage =
+          action.error.message || "Failed to fetch coach info";
       })
       .addCase(updateTrainerInfo.pending, (state) => {
         state.isLoading = true;
@@ -152,7 +171,8 @@ export const coachSlice = createSlice({
       .addCase(updateTrainerInfo.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.error.message || "Failed to update trainer info";
+        state.errorMessage =
+          action.error.message || "Failed to update trainer info";
       })
       .addCase(changePassword.pending, (state) => {
         state.isLoading = true;
@@ -167,7 +187,8 @@ export const coachSlice = createSlice({
       .addCase(changePassword.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.error.message || "Failed to change password";
+        state.errorMessage =
+          action.error.message || "Failed to change password";
       });
   },
 });

@@ -5,125 +5,294 @@
   padding: 40px;
   border-radius: 24px;
 
-  .audioTrackListHeader {
-    margin-left: 80px;
+  table {
+    width: 100%;
+    border-collapse: collapse;
 
-    display: flex;
-    align-items: center;
-    padding-bottom: 16px;
-    color:  #838383;
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 22px; 
+    th, td {
+      text-align: left;
+      padding: 8px;
+    }
 
-    .headerTitle { flex: 0 0 25%;  }
-    .headerDuration { flex: 0 0 12%; }
-    .headerPace { flex: 0 0 18%; }
-    .headerIntensity { flex: 0 0 20%; }
-    .headerDistance { flex: 0 0 25%; }
-    .headerOptions { display: none; }
-  }
-
-  .firstTrackItem {
-    border-top: 1px solid #e1e4e8;
-  }
-  .audioTrackItem {
-    display: flex;
-    align-items: center;
-    padding: 20px 0;
-    border-bottom: 1px solid #e1e4e8;
-
-    
-    .playButton {
-      flex: 0 0 64px;
-      height: 64px;
-      margin-right: 16px;
-      background: #3B5A6D;
-      border: none;
-      border-radius: 50%;
-      padding: 16px;
-      cursor: pointer;
-      box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1);
-
-      svg {
-        margin-top: 3px;
-        fill: white;
-        width: 24px;
-        height: 24px;
+    thead {
+      tr {
+        .headerTitle, .headerDuration, .headerPace, .headerIntensity, .headerDistance {
+          display: table-cell;
+        }
+      }
+      th{
+        color:  #838383;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
       }
     }
 
-    .details {
-      display: flex;
-      flex-grow: 1;
-      align-items: center;
-      justify-content: space-between;
-
-      .title { flex: 0 0 25%; }
-      .duration { flex: 0 0 11%; }
-      .pace { flex: 0 0 17%; }
-      .intensity { flex: 0 0 20%; }
-      .distance { flex: 0 0 22%; }
-      .popUpBox{flex: 0 0 3%; }
-      .threeDotsButton {
-        background: none;
-        border: none;
-        cursor: pointer;
-        padding: 0;
+    tbody {
+      .firstTrackItem {
+        border-top: 1px solid #e1e4e8;
       }
 
-      .popUpBox {
-        position: absolute;
-        right: 0;
-        top: 50%;
-        transform: translateY(-50%);
+      tr {
+        td:nth-child(2){
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 500;
+        }
+        td:nth-child(3),
+        td:nth-child(4),
+        td:nth-child(5),
+        td:nth-child(2){
+          color:#1D1617;
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 22px; 
+        }
+        
+        border-bottom: 1px solid #e1e4e8;
       }
     }
   }
 }
 
-.popUpBox {
-  position: relative;
-  width: 100%;
-  top: 0;
-  left: 0;
-  display: flex;
-  justify-content: flex-end;
+.threeDotsButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-wrap: nowrap;
+}
+
+.playButton {
+  flex: 0 0 64px;
+  height: 64px;
+  background: #3B5A6D;
+  border: none;
+  border-radius: 100%;
+  padding: 16px 20px 16px 20px;
+  cursor: pointer;
+
+  svg {
+    margin-top: 3px;
+    fill: white;
+    width: 24px;
+    height: 24px;
+  }
 }
 
 .dots{
-position: relative;
-height: 30px;
-}
-.threeDotsButton {
-  background-color: white;
-  border: none;
-  font-weight: 500;
-  color: gray;
+  position: relative;
+  height: 30px;
+  }
+
+  .popUpBox {
+    position: relative;
+    width: 100%;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+@media (min-width: 920px) and (max-width: 1100px) {
+  .audioTrackList table thead tr .headerPace, 
+  .audioTrackList table thead tr .headerIntensity, 
+  .audioTrackList table thead tr .headerDistance,
+  .audioTrackList table tbody tr td:nth-child(2),
+  .audioTrackList table tbody tr td:nth-child(3),
+  .audioTrackList table tbody tr td:nth-child(4),
+  .audioTrackList table tbody tr td:nth-child(5),
+  .audioTrackList table tbody tr td:nth-child(6){
+    font-size: 14px;
+  }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 920px) {
+  .audioTrackList table thead tr .headerPace, 
+  .audioTrackList table thead tr .headerIntensity, 
+  .audioTrackList table thead tr .headerDistance,
+  .audioTrackList table tbody tr td:nth-child(4),
+  .audioTrackList table tbody tr td:nth-child(5),
+  .audioTrackList table tbody tr td:nth-child(6){
+    display: none;
+    
+  }
+
+
+}
+
+@media (max-width: 500px) {
   .audioTrackList {
-    .audioTrackItem {
-      .playButton {
-        padding: 10px;
-        flex: 0 0 48px;
-      }
+    table tbody tr td:nth-child(2),
+    table tbody tr td:nth-child(3){
+      font-size: 14px;
+    }
+    padding: 20px;
+    font-size: 14px;
+  }
 
-      .details {
-        .title { flex: 0 0 30%; }
-        .duration { flex: 0 0 25%; }
-        .pace { flex: 0 0 25%; }
-        .intensity { display: none; }
-        .distance { display: none; }
-        .threeDotsButton { flex: 0 0 20%; }
-      }
+  .playButton {
+    flex: 0 0 40px;
+    height: 40px;
+    background: #3B5A6D;
+    border: none;
+    border-radius: 100%;
+    padding: 12px 12px 12px 12px;
+    cursor: pointer;
+  
+    svg {
+      margin-top: 0px;
+      // padding-bottom: px;
+      fill: white;
+      width: 16px;
+      height: 16px;
     }
   }
 }
 
+@media (max-width: 370px) {
+  .audioTrackList {
+    table tbody tr td:nth-child(2),
+    table tbody tr td:nth-child(3){
+      font-size: 14px;
+    }
+    padding: 10px;
+    font-size: 14px;
+  }
+}
 
+@media (max-width: 330px) {
+  .audioTrackList {
+    table tbody tr td:nth-child(2),
+    table tbody tr td:nth-child(3),
+    table thead tr .headerPace, 
+    table thead tr .headerIntensity, 
+    table thead tr .headerDistance{
+      font-size: 12px;
+    }
+    padding: 10px 5px 10px 5px;
+    font-size: 14px;
+  }
+}
+
+
+
+// ===========================================
+// .audioTrackList {
+//   width: 100%;
+//   margin-top: 32px;
+//   background-color: white;
+//   padding: 40px;
+//   border-radius: 24px;
+
+//   .audioTrackListHeader {
+//     margin-left: 80px;
+
+//     display: flex;
+//     align-items: center;
+//     padding-bottom: 16px;
+//     color:  #838383;
+//     font-size: 14px;
+//     font-style: normal;
+//     font-weight: 400;
+//     line-height: 22px; 
+
+//     .headerTitle { flex: 0 0 25%;  }
+//     .headerDuration { flex: 0 0 12%; }
+//     .headerPace { flex: 0 0 18%; }
+//     .headerIntensity { flex: 0 0 20%; }
+//     .headerDistance { flex: 0 0 25%; }
+//     .headerOptions { display: none; }
+//   }
+
+//   .firstTrackItem {
+//     border-top: 1px solid #e1e4e8;
+//   }
+//   .audioTrackItem {
+//     display: flex;
+//     align-items: center;
+//     padding: 20px 0;
+//     border-bottom: 1px solid #e1e4e8;
+
+    
+
+
+//     .details {
+//       display: flex;
+//       flex-grow: 1;
+//       align-items: center;
+//       justify-content: space-between;
+
+//       .title { flex: 0 0 25%; }
+//       .duration { flex: 0 0 11%; }
+//       .pace { flex: 0 0 17%; }
+//       .intensity { flex: 0 0 20%; }
+//       .distance { flex: 0 0 22%; }
+//       .popUpBox{flex: 0 0 3%; }
+//       .threeDotsButton {
+//         background: none;
+//         border: none;
+//         cursor: pointer;
+//         padding: 0;
+//         text-wrap: nowrap;
+//       }
+
+//       .popUpBox {
+//         // height: 100vh;
+//         // width: 100vw;
+//         position: absolute;
+//         right: 0;
+//         top: 50%;
+//         transform: translateY(-50%);
+//       }
+//     }
+//   }
+// }
+
+
+
+// .dots{
+// position: relative;
+// height: 30px;
+// }
+// .threeDotsButton {
+//   background-color: white;
+//   border: none;
+//   font-weight: 500;
+//   color: gray;
+// }
+
+// @media (max-width: 1240px) {
+//   .headerPace, .headerIntensity, .headerDistance{
+//     display: none;
+//   }
+//   .pace, .intensity .distance{
+//     display: none;
+//   }
+// }
+
+// @media (max-width: 768px) {
+//   .audioTrackList {
+//     .audioTrackItem {
+//       .playButton {
+//         padding: 10px;
+//         flex: 0 0 48px;
+//       }
+
+//       .details {
+//         .title { flex: 0 0 30%; }
+//         .duration { flex: 0 0 25%; }
+//         .pace { flex: 0 0 25%; }
+//         .intensity { display: none; }
+//         .distance { display: none; }
+//         .threeDotsButton { flex: 0 0 20%; }
+//       }
+//     }
+//   }
+// }
+
+// =====================================================
 
 // You can add more media queries for different breakpoints as needed
 

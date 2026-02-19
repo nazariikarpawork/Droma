@@ -7,10 +7,13 @@ import { RootState } from "../../redux/store";
 import styles from "./login.module.scss";
 import Link from "next/link";
 import { NextPage } from "next";
-import { AuthLogoBanner, PasswordInput } from "../(components)";
+import { AuthLogoBanner, Loader, PasswordInput } from "../(components)";
 import Image from "next/image";
 import Logo from "../../../public/images/logo/TFLogo.png";
 import dynamic from "next/dynamic";
+import { ThreeDots } from "react-loader-spinner";
+
+// Імпортуємо інші залежності...
 
 const LoginPage: NextPage = () => {
   const router = useRouter();
@@ -19,20 +22,37 @@ const LoginPage: NextPage = () => {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [isSubmitted, setIsSubmitted] = useState(false); // Додайте цей рядок
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false); // Додаємо стан isLoading
 
   useEffect(() => {
     if (userInfo) {
-      // Перевірте, чи користувач вже увійшов в систему
       router.push("/");
     }
   }, [userInfo, router]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitted(true); // Встановлює стан при натисканні на кнопку
-    dispatch(loginUser({ email, password }));
+    setIsSubmitted(true);
+
+    // Перевіряємо, чи обидва поля заповнені перед відправленням запиту
+    if (!email || !password) {
+      console.error("Будь ласка, заповніть усі поля");
+      return;
+    }
+
+    setIsLoading(true);
+
+    try {
+      await dispatch(loginUser({ email, password }));
+      router.push("/");
+      setIsLoading(false);
+    } catch (error) {
+      setIsLoading(false);
+      console.error("Помилка при логіні:", error);
+    }
   };
+
   return (
     <div className={styles.loginContainer}>
       <AuthLogoBanner />
@@ -82,8 +102,14 @@ const LoginPage: NextPage = () => {
               Forgot password?
             </Link>
           </p>
-          <button className={styles.loginBtn} type="submit">
-            Log in
+          <button
+            className={styles.loginBtn}
+            type="submit"
+            disabled={isLoading}
+          >
+            <div className={styles.loaderWrapper}>
+              {isLoading ? <Loader /> : "Log in"}
+            </div>
           </button>
         </form>
         <p className={styles.registerText}>

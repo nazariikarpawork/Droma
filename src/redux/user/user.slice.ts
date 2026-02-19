@@ -1,7 +1,6 @@
-
 "use client";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import Cookie from 'js-cookie';
+import Cookie from "js-cookie";
 
 interface UserInfo {
   id: string;
@@ -9,7 +8,7 @@ interface UserInfo {
   email: string;
   token: string;
   accessToken: string;
-  refreshToken?: string; // Додайте refreshToken
+  refreshToken?: string; 
 }
 
 interface UserState {
@@ -52,7 +51,7 @@ const fetchAuth = async (url: string, body: Object) => {
 
 //     try {
 //       const response = await fetch(
-//         "https://droma-app-backend.onrender.com/api/user/me",
+//         "https://backend-wn2t.onrender.com/api/user/me",
 //         {
 //           method: "GET",
 //           headers: {
@@ -76,11 +75,18 @@ const fetchAuth = async (url: string, body: Object) => {
 
 export const changePassword = createAsyncThunk(
   "user/changePassword",
-  async ({ currentPassword, newPassword, repeatNewPassword }: {
-    currentPassword: string;
-    newPassword: string;
-    repeatNewPassword: string;
-  }, thunkAPI) => {
+  async (
+    {
+      currentPassword,
+      newPassword,
+      repeatNewPassword,
+    }: {
+      currentPassword: string;
+      newPassword: string;
+      repeatNewPassword: string;
+    },
+    thunkAPI
+  ) => {
     const token = localStorage.getItem("token");
 
     if (!token) {
@@ -89,14 +95,18 @@ export const changePassword = createAsyncThunk(
 
     try {
       const response = await fetch(
-        "https://droma-app-backend.onrender.com/api/password/change",
+        "https://backend-wn2t.onrender.com/api/password/change",
         {
           method: "PUT",
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
           },
-          body: JSON.stringify({ currentPassword, newPassword, repeatNewPassword }),
+          body: JSON.stringify({
+            currentPassword,
+            newPassword,
+            repeatNewPassword,
+          }),
         }
       );
 
@@ -112,13 +122,12 @@ export const changePassword = createAsyncThunk(
   }
 );
 
-
 export const loginUser = createAsyncThunk<
   UserInfo,
   { email: string; password: string }
-  >("user/loginUser", async (credentials, thunkAPI) => {
+>("user/loginUser", async (credentials, thunkAPI) => {
   const response = await fetchAuth(
-    "https://droma-app-backend.onrender.com/api/auth/login",
+    "https://backend-wn2t.onrender.com/api/auth/login",
     credentials
   );
   // console.log(response, 'DATA')
@@ -133,7 +142,7 @@ export const loginUser = createAsyncThunk<
 //   { email: string; password: string }
 // >("user/loginUser", async (credentials, thunkAPI) => {
 //   const response = await fetchAuth(
-//     "https://droma-app-backend.onrender.com/api/auth/login",
+//     "https://backend-wn2t.onrender.com/api/auth/login",
 //     credentials
 //   );
 
@@ -149,7 +158,7 @@ export const registerUser = createAsyncThunk<
   { email: string; password: string; fullname: string }
 >("user/registerUser", async (credentials, thunkAPI) => {
   return fetchAuth(
-    "https://droma-app-backend.onrender.com/api/auth/register/trainer",
+    "https://backend-wn2t.onrender.com/api/auth/register/trainer",
     credentials
   );
 });
@@ -158,7 +167,7 @@ export const uploadAvatar = createAsyncThunk(
   "user/uploadAvatar",
   async (formData: FormData, thunkAPI) => {
     const response = await fetch(
-      "https://droma-app-backend.onrender.com/api/uploadAvatar",
+      "https://backend-wn2t.onrender.com/api/uploadAvatar",
       {
         method: "POST",
         body: formData,
@@ -166,9 +175,9 @@ export const uploadAvatar = createAsyncThunk(
     );
 
     const result = await response.json();
-    if (!response.ok)
-    console.log(formData, 'dataUpload')
-      throw new Error(result.message || "Помилка при завантаженні зображення");
+    if (!response.ok) 
+    // console.log(formData, "dataUpload");
+    throw new Error(result.message || "Помилка при завантаженні зображення");
     return result;
   }
 );
@@ -184,7 +193,7 @@ export const refreshToken = createAsyncThunk(
 
     try {
       const response = await fetch(
-        "https://droma-app-backend.onrender.com/api/refresh-token",
+        "https://backend-wn2t.onrender.com/api/refresh-token",
         {
           method: "POST",
           headers: {
@@ -229,7 +238,7 @@ export const userSlice = createSlice({
       })
       .addCase(loginUser.fulfilled, (state, action) => {
         state.isLoading = false;
-        console.log(action.payload, 'login data')
+        console.log(action.payload, "login data");
         state.userInfo = {
           ...action.payload,
           token: action.payload.accessToken,
@@ -290,8 +299,8 @@ export const userSlice = createSlice({
       // .addCase(fetchUserInfo.fulfilled, (state, action) => {
       //   state.isLoading = false;
       //   state.userInfo = {
-      //      ...state.userInfo, 
-      //      id: action.payload._id 
+      //      ...state.userInfo,
+      //      id: action.payload._id
       //       // name: action.payload._
       //     };
       //   console.log('Дані користувача:', action.payload);

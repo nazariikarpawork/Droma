@@ -69,7 +69,7 @@ const MyClients: NextPage = () => {
   );
 
   const [searchQuery, setSearchQuery] = useState("");
-  const [sortOption, setSortOption] = useState("latest");
+  const [sortOption, setSortOption] = useState("");
 
   useEffect(() => {
     if (!fetchedClients ) {
