@@ -46,6 +46,13 @@ const NewClients: React.FC = ({ newClientsThisWeek }) => {
   //   },
   // ];
 
+  const Shortened = (title, maxLength = 15) => {
+    if (title.length > maxLength) {
+      return title.substring(0, maxLength) + '...';
+    }
+    return title;
+  };
+
   return (
     <div className={styles.newClientBox}>
       <Title text="New clients this week" />
@@ -90,7 +97,7 @@ const NewClients: React.FC = ({ newClientsThisWeek }) => {
                         <p className={styles.greytext}>{client.age}</p>
                       </div>
                     </td>
-                    <td className={styles.clientGoal}>{client.goal}</td>
+                    <td className={styles.clientGoal}>{Shortened(client.goal)}</td>
                     <td className={styles.clientProgram}>
                       <div>{client.program}</div>
                     </td>

@@ -16,6 +16,7 @@ const ClientsList: React.FC<ClientsListProps> = ({ clients }) => {
     return name.toLowerCase().replace(/\s+/g, "-");
   };
 
+
   if (!clients || clients.length === 0) {
     return <NoClients text="No clients with this name were found" />;
   }

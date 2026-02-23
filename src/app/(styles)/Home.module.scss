@@ -5,6 +5,7 @@
   align-items: flex-start;
   margin-top: 20px;
   flex-wrap: wrap;
+  width: 100%;
 }
 
 .chartContainer,
@@ -21,7 +22,8 @@
     margin-bottom: 20px
   }
   .clientContainer {
-   margin-top: 20px;
+    margin-top: 20px;
+    width: 700px;
   }
 }
 
