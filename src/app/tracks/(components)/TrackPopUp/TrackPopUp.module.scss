@@ -10,8 +10,8 @@
   padding: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   position: relative;
-  margin-top: 20px;
-  margin-right: 40px;
+  right: 20px;
+  top: 55px;
   background-color: #F9F9F9;
   border: 2px solid #E4E4E4;
   z-index: 10;
@@ -55,9 +55,3 @@
   border: none;
   padding: 5px 20px;
 }
-
-// @media (max-width: 500px) {
-//   .deleteBtn, .editBtn{
-//     font-size: 14px;
-//   }
-// }

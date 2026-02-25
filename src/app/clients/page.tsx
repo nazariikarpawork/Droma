@@ -7,6 +7,7 @@ import { fetchAllClients } from "@/redux/client/client.slice";
 import { SearchSortAdd, Title } from "../(components)";
 import ClientsList from "./(components)/ClientList/ClientList";
 import NoClients from "./(components)/NoClients/NoClients";
+import { clearClientData } from "@/redux/clientInfo/clientInfo.slice";
 
 type Client = {
   profile: any;
@@ -72,11 +73,15 @@ const MyClients: NextPage = () => {
   const [sortOption, setSortOption] = useState("");
 
   useEffect(() => {
-    if (!fetchedClients ) {
+    if (!fetchedClients) {
       dispatch(fetchAllClients());
     }
+
+    return () => {
+      dispatch(clearClientData());
+    };
   }, [dispatch, fetchedClients, clientCount]);
-  
+
   const sortedAndFilteredClients = useSortedFilteredClients(
     fetchedClients || [],
     sortOption,

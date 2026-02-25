@@ -21,16 +21,10 @@
     margin-left: 6%;
 }
 
-.loaderWrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 20px;
-  }
-
 .loginForm {
     width: 100%;
 }
+
 .loginForm {
     margin-top: 48px;
 
@@ -43,12 +37,13 @@
     }
 }
 
-.imgInput{
+.imgInput {
     cursor: pointer;
     display: flex;
     justify-content: center;
 }
-.avatar{
+
+.avatar {
     max-height: 140px;
     max-width: 140px;
     border-radius: 100%;
@@ -57,15 +52,22 @@
 }
 
 .camera {
-    display: flex;        /* Забезпечує вирівнювання вмісту */
-    justify-content: center; /* Центрує вміст по горизонталі */
-    align-items: center;     /* Центрує вміст по вертикалі */
-    padding: 42px;       /* Відступи всередині круга */
-    border-radius: 100%; /* Радіус для створення круглої форми */
-    background-color: #D9D9D9; /* Колір фону для круга */
-    cursor: pointer;     /* Змінює курсор при наведенні на елемент */
-   max-height: 140px;
-   max-width: 140px;
+    display: flex;
+    /* Забезпечує вирівнювання вмісту */
+    justify-content: center;
+    /* Центрує вміст по горизонталі */
+    align-items: center;
+    /* Центрує вміст по вертикалі */
+    padding: 42px;
+    /* Відступи всередині круга */
+    border-radius: 100%;
+    /* Радіус для створення круглої форми */
+    background-color: #D9D9D9;
+    /* Колір фону для круга */
+    cursor: pointer;
+    /* Змінює курсор при наведенні на елемент */
+    max-height: 140px;
+    max-width: 140px;
 }
 
 
@@ -109,30 +111,6 @@
     margin-top: 8px;
 }
 
-.loginBtn {
-    margin-top: 48px;
-    width: 100%;
-    padding: 16px 40px;
-    border-radius: 12px;
-    background: var(--accent, #3B5A6D);
-    border: none;
-    color: white;
-}
-
-.registerText {
-    width: 100%;
-    text-align: center;
-
-    color: #000;
-    font-family: Inter;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-
-    margin-top: 16px;
-    padding-bottom: 10px;
-}
-
 .registedLink {
     color: #000;
     margin-left: 8px;
@@ -166,12 +144,6 @@
     .loginContainer {
         padding-left: 16px;
     }
-
-
-    // .loginContainer{
-    //     padding-top: 100px;
-    //     padding-bottom: 64px;
-    // }
 
     .title {
         color: #3B5A6D;

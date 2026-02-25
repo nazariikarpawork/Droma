@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
 import { RootState } from "../store";
+
 interface Client {
   id: string;
   name: string;
@@ -33,10 +34,6 @@ const fetchData = async (url: string, token: string | undefined) => {
     method: "GET",
     headers: { Authorization: `Bearer ${token}` },
   });
-
-  // Виведення статусу відповіді та іншої інформації
-  // console.log("Response Status:", response.status);
-  // console.log("Response OK:", response.ok);
 
   if (!response.ok) throw new Error("Network response was not ok");
 
@@ -93,6 +90,7 @@ const clientSlice = createSlice({
       state.isLoading = false;
       state.isError = false;
       state.errorMessage = "";
+      state.trainerUser = null; // Очищаємо інформацію про користувача
     },
   },
   extraReducers: (builder) => {
@@ -118,25 +116,21 @@ const clientSlice = createSlice({
       state.errorMessage = action.payload ?? "An unknown error occurred";
     };
 
+    // Додавання обробки для нового Thunk
     builder
-      .addCase(fetchAllClients.pending, handlePending)
-      .addCase(fetchAllClients.fulfilled, handleFulfilled("clients"))
-      .addCase(fetchAllClients.rejected, handleRejected)
-      .addCase(fetchThisWeek.pending, handlePending)
-      .addCase(fetchThisWeek.fulfilled, handleFulfilled("thisWeekStat"))
-      .addCase(fetchThisWeek.rejected, handleRejected)
-
-      .addCase(fetchTopClients.pending, handlePending)
-      .addCase(fetchTopClients.fulfilled, handleFulfilled("topClients"))
-      .addCase(fetchTopClients.rejected, handleRejected)
-
-      .addCase(fetchNewClientsThisWeek.pending, handlePending)
-      .addCase(
-        fetchNewClientsThisWeek.fulfilled,
-        handleFulfilled("newClientsThisWeek")
-      )
-      .addCase(fetchNewClientsThisWeek.rejected, handleRejected);
-  },
+    .addCase(fetchAllClients.pending, handlePending)
+    .addCase(fetchAllClients.fulfilled, handleFulfilled('clients'))
+    .addCase(fetchAllClients.rejected, handleRejected)
+    .addCase(fetchThisWeek.pending, handlePending)
+    .addCase(fetchThisWeek.fulfilled, handleFulfilled('thisWeekStat'))
+    .addCase(fetchThisWeek.rejected, handleRejected)
+    .addCase(fetchTopClients.pending, handlePending)
+    .addCase(fetchTopClients.fulfilled, handleFulfilled('topClients'))
+    .addCase(fetchTopClients.rejected, handleRejected)
+    .addCase(fetchNewClientsThisWeek.pending, handlePending)
+    .addCase(fetchNewClientsThisWeek.fulfilled, handleFulfilled('newClientsThisWeek'))
+    .addCase(fetchNewClientsThisWeek.rejected, handleRejected)
+},
 });
 
 export const { clearClients } = clientSlice.actions;

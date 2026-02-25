@@ -9,8 +9,10 @@ import styles from "./forgotPassword.module.scss";
 import Image from "next/image";
 import Logo from "../../../public/images/logo/TFLogo.png";
 import { NextPage } from "next";
-import { AuthLogoBanner, Loader } from "../(components)";
+import { AuthLogoBanner, AuthSwitchPrompt, Loader } from "../(components)";
 import Link from "next/link";
+import ButtonWithLoader from "../(components)/AuthButtonWithLoader/AuthButtonWithLoader";
+import AuthHeader from "../(components)/AuthHeader/AuthHeader";
 
 const ForgotPassword: NextPage = () => {
   const router = useRouter();
@@ -45,7 +47,7 @@ const ForgotPassword: NextPage = () => {
         "Failed to send code. Please check your email and try again."
       );
     } finally {
-      setIsLoading(false); // Після завершення запиту встановлення isLoading в false
+      setIsLoading(false); 
     }
   };
 
@@ -53,11 +55,10 @@ const ForgotPassword: NextPage = () => {
     <div className={styles.loginContainer}>
       <AuthLogoBanner />
       <div className={styles.login}>
-        <Image className={styles.logo} src={Logo} alt="Logo" />
-        <p className={styles.title}>Forgot password</p>
-        <p className={styles.suptitle}>
-          Enter email address associated with your profile
-        </p>
+        <AuthHeader
+          titleText="Forgot password" 
+          suptitleText="Enter email address associated with your profile"
+        />
         <form className={styles.loginForm} onSubmit={handleSubmit}>
           <div className={styles.inputBox}>
             <label className={styles.inputTitle} htmlFor="email">
@@ -79,23 +80,10 @@ const ForgotPassword: NextPage = () => {
               <p className={styles.errorMessage}>{errorMessage}</p>
             )}
           </div>
-          <button className={styles.loginBtn} type="submit" disabled={isLoading}>
-          <div className={styles.loaderWrapper}>
-            {isLoading ? (
-              
-                <Loader/>
-          
-            ) : (
-              "Continue"
-            )}
-                </div>
-          </button>
-          <p className={styles.registerText}>
-            Have an account?
-            <Link className={styles.registedLink} href="/login">
-              Login
-            </Link>
-          </p>
+           <ButtonWithLoader isLoading={isLoading} type="submit" disabled={isLoading}>
+              Continue
+            </ButtonWithLoader>
+           <AuthSwitchPrompt text='Have an account?' linkText=' Login' linkHref='/login' />
         </form>
       </div>
     </div>

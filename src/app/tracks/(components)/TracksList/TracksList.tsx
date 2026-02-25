@@ -1,13 +1,14 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
 import styles from "./TracksList.module.scss";
-import { DotsButton, PlayAudio, StopAudio } from "@/app/(svg)/AllSvg";
+import { DotsButton, PlayAudio, StopAudio, Info } from "@/app/(svg)/AllSvg";
 import { useDispatch } from "react-redux/es/exports";
-import { deleteAudioTrack } from "@/redux/audio/audio.slice";
+import { deleteAudioTrack, fetchAllAudioTracks } from "@/redux/audio/audio.slice";
 import TrackPopUp from "../TrackPopUp/TrackPopUp";
 import EditTrackModal from "../EditTrackModal/EditTrackModal";
 import DeleteTrackModal from "../DeleteTrackModal/DeleteTrackModal";
 import NoAudio from "../NoAudio/NoAudio";
+import InfoPopUp from "../InfoPopUp/InfoPopUp";
 
 type Track = {
   _id: string;
@@ -35,25 +36,13 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
     Map<string, HTMLAudioElement>
   >(new Map());
 
+  const [showInfoPopUp, setShowInfoPopUp] = useState(false);
+  const [infoTrackId, setInfoTrackId] = useState<string | null>(null);
 
-  const listRef = useRef(); // Змінено на listRef для кращої читабельності
-
-
-  // Функція для перевірки кліку за межами поп-апу
-  const handleClickOutside = (event) => {
-    if (showPopup && listRef.current && !listRef.current.contains(event.target)) {
-      setShowPopup(false);
-    }
-};
-
-
-  // Підключення та відключення обробника подій
-  useEffect(() => {
-      document.addEventListener('mousedown', handleClickOutside);
-      return () => {
-          document.removeEventListener('mousedown', handleClickOutside);
-      };
-  }, []);
+  const handleInfoClick = (trackId: string) => {
+    setInfoTrackId(trackId);
+    setShowInfoPopUp(true);
+  };
 
   const togglePlay = (trackId: string) => {
     const currentAudio = audioElements.get(trackId);
@@ -110,7 +99,12 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
       {tracks.length === 0 ? (
         <NoAudio text="No audio with this name were found" showAddBtn={false} />
       ) : (
-        <div className={styles.audioTrackList} onClick={() => setShowPopup(false)}>
+        <div
+          className={styles.audioTrackList}
+          onClick={() => {
+            setShowPopup(false), setShowInfoPopUp(false);
+          }}
+        >
           <table>
             <thead>
               <tr>
@@ -143,33 +137,48 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
                   </td>
                   <td>{truncateString(track.trackName, 14)}</td>
                   <td>{track.duration}</td>
+
                   <td>{track.paceTitle}</td>
                   <td>{track.intensityTitle}</td>
                   <td>{track.distanceTitle}</td>
                   <td onClick={(e) => e.stopPropagation()}>
                     <div className={styles.dots}>
-                      <div className={styles.popUpBox}>
-                        {showPopup && modalTrackId === track._id && (
-                          <TrackPopUp
-                            onEdit={() => {
-                              setShowEditModal(true);
-                              setModalTrackId(track._id);
-                              setShowPopup(false);
-                            }}
-                            onDelete={() => {
-                              setShowDeleteModal(true);
-                              setShowPopup(false);
-                            }}
-                            onClose={() => setShowPopup(false)}
+                      <div className={styles.iconContainer}>
+                        <button
+                          className={styles.infoIcon}
+                          onClick={() => handleInfoClick(track._id)}
+                        >
+                          <Info />
+                        </button>
+                        {showInfoPopUp && infoTrackId === track._id && (
+                          <InfoPopUp
+                            pace={track.paceTitle}
+                            intensity={track.intensityTitle}
+                            distance={track.distanceTitle}
+                            onClose={() => setShowInfoPopUp(false)}
                           />
                         )}
+                        <button
+                          className={styles.threeDotsButton}
+                          onClick={() => handleThreeDotsClick(track._id)}
+                        >
+                          <DotsButton />
+                        </button>
                       </div>
-                      <button
-                        className={styles.threeDotsButton}
-                        onClick={() => handleThreeDotsClick(track._id)}
-                      >
-                        <DotsButton />
-                      </button>
+                      {showPopup && modalTrackId === track._id && (
+                        <TrackPopUp
+                          onEdit={() => {
+                            setShowEditModal(true);
+                            setModalTrackId(track._id);
+                            setShowPopup(false);
+                          }}
+                          onDelete={() => {
+                            setShowDeleteModal(true);
+                            setShowPopup(false);
+                          }}
+                          onClose={() => setShowPopup(false)}
+                        />
+                      )}
                     </div>
                   </td>
                 </tr>

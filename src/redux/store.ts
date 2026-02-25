@@ -5,6 +5,7 @@ import clientReducer, { fetchNewClientsThisWeek } from './client/client.slice';
 import passwordReducer from './forgot/forgot.slice';
 import audioReducer from './audio/audio.slice';
 import coachReducer, { fetchCoachData } from './coach/coach.slice'; // Додано імпорт для coachSlice
+import clientInfoReducer from './clientInfo/clientInfo.slice';
 
 const isBrowser = typeof window !== 'undefined';
 const savedToken = isBrowser ? localStorage.getItem('token') : null;
@@ -17,7 +18,7 @@ const preloadedUserState = {
         name: '',
         email: '',
         refreshToken: '',
-      }
+      } 
     : null,
   isRegistrationComplete: false,
   isLoading: false,
@@ -33,6 +34,7 @@ export const store = configureStore({
     password: passwordReducer,
     audioTracks: audioReducer,
     coach: coachReducer, 
+    clientInfo: clientInfoReducer,
   },
   preloadedState: {
     user: preloadedUserState,

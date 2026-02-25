@@ -1,0 +1,27 @@
+.btn {
+    font-family: "Poppins", sans-serif;
+    margin-top: 48px;
+    padding: 16px 40px;
+    
+    width: 100%;
+    border-radius: 12px;
+
+    background:  #3B5A6D;
+    color: white;
+
+    border: none;
+}
+.loaderWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    height: 20px;
+  }
+
+  @media (max-width: 767px) {
+    .btn {
+        padding: 12px 24px; /* Зменшення відступів для кнопки */
+        font-size: 14px; /* Зменшення розміру шрифту для тексту кнопки */
+    }
+  }

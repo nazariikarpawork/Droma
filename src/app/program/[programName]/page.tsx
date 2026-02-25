@@ -22,7 +22,6 @@ export default function ProgramDetails() {
       dispatch(fetchTrainerProgramById(programId));
     }
 
-    // Додаємо функцію очищення, яка буде викликатись при демонтажі компонента
     return () => {
       dispatch(clearCurrentProgram());
     };

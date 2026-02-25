@@ -1,0 +1,43 @@
+.logo {
+    display: none;
+}
+
+.suptitle {
+    color: #3B5A6D;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 140%;
+    margin-top: 16px;
+}
+
+.title {
+    color: #3B5A6D;
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 600;
+}
+@media (max-width: 767px) {
+    .logo {
+        display: block;
+        margin: 32px auto;
+        height: 120px;
+        width: 120px;
+    }
+    
+    .title {
+        color: #3B5A6D;
+        font-size: 24px;
+        font-style: normal;
+        font-weight: 600;
+    }
+
+    .suptitle {
+        color: #3B5A6D;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 140%;
+        margin-top: 16px;
+    }
+}

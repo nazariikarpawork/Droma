@@ -10,7 +10,7 @@ interface TrackPopUpProps {
 
 const TrackPopUp: React.FC<TrackPopUpProps> = ({ onEdit, onDelete, onClose }) => {
   return (
-    <div className={styles.modal}>
+    <div className={styles.modal} onClick={onClose}>
       <div className={styles.modalContent}>
         <div className={styles.modalList}>
           <button className={styles.editBtn} onClick={onEdit}>

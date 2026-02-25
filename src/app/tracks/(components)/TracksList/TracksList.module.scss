@@ -62,6 +62,7 @@
   cursor: pointer;
   padding: 0;
   text-wrap: nowrap;
+  margin-bottom: 10px;
 }
 
 .playButton {
@@ -151,32 +152,73 @@
   }
 }
 
-@media (max-width: 370px) {
+@media (max-width: 380px) {
   .audioTrackList {
     table tbody tr td:nth-child(2),
     table tbody tr td:nth-child(3){
       font-size: 14px;
     }
     padding: 10px;
-    font-size: 14px;
+    font-size: 12x;
   }
 }
 
-@media (max-width: 330px) {
+@media (max-width: 350px) {
   .audioTrackList {
     table tbody tr td:nth-child(2),
     table tbody tr td:nth-child(3),
-    table thead tr .headerPace, 
-    table thead tr .headerIntensity, 
+    table thead tr .headerDuration, 
+    table thead tr .headerTitle, 
     table thead tr .headerDistance{
       font-size: 12px;
     }
     padding: 10px 5px 10px 5px;
-    font-size: 14px;
+    font-size: 12px;
   }
 }
 
 
+.audioTrackList table tbody tr td .infoAndDots {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.audioTrackList table tbody tr td .infoIcon {
+  display: block; /* Show the icon */
+  margin-right: 10px; /* Adjust spacing as needed */
+  background-color: transparent;
+  border: none;
+
+}
+
+/* Hide the info icon for screens wider than 920px */
+@media (min-width: 921px) {
+  .audioTrackList table tbody tr td .infoIcon {
+    display: none;
+  }
+}
+.dots {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* Adjust this as needed */
+  
+}
+
+.iconContainer {
+  display: flex;
+  align-items: center;
+  // gap: 8px; /* This sets the space between the icons */
+}
+
+/* ... existing @media queries ... */
+
+@media (max-width: 920px) {
+  .audioTrackList table tbody tr td .infoIcon {
+    display: block; /* Show the Info icon only at 920px or less */
+  }
+}
 
 // ===========================================
 // .audioTrackList {

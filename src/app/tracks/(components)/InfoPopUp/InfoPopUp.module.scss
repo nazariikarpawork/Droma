@@ -1,0 +1,45 @@
+.modal {
+    position: absolute;
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  .modalContent {
+    width: 200px;
+    background: white;
+    border-radius: 8px;
+    padding: 16px; 
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    position: relative;
+    top: 95px;
+    right: 175px;
+    background-color: #F9F9F9;
+    border: 2px solid #E4E4E4;
+    z-index: 10;
+    width: 100%;
+  }
+  
+  .modalList {
+    display: flex;
+    width: 140px;
+    flex-direction: column;
+  }
+  
+  .modalItem:not(:last-child) {
+    margin-bottom: 12px; 
+  }
+  
+  .modalTitle {
+
+    font-size: 12px;
+    color: #838383;
+    margin: 0 0 4px 0; 
+    font-weight: normal;
+  }
+  
+  .modalValue {
+    font-size: 14px; 
+    color: #000;
+    margin: 0; 
+  }
+  

@@ -82,24 +82,7 @@
     line-height: normal;
 }
 
-.loginBtn {
-    margin-top: 32px;
-    width: 100%;
-    padding: 16px 40px;
-    border-radius: 12px;
-    background: var(--accent, #3B5A6D);
-    border: none;
-    color: white;
-}
 
-/* Відцентрування лоадера */
-.loaderWrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 20px;
-  }
-  
 
 .forgotPassword {
     width: 100%;
@@ -109,7 +92,7 @@
 
 .forgotPasswordText {
     color: #3B5A6D;
-    font-family: Inter;
+    font-family: "Inter", sans-serif;
     font-size: 16px;
     font-style: normal;
     font-weight: 500;
@@ -120,7 +103,7 @@
     text-align: center;
 
     color: #000;
-    font-family: Inter;
+    font-family: "Inter", sans-serif;
     font-size: 16px;
     font-style: normal;
     font-weight: 400;
@@ -137,64 +120,64 @@
 .logo {
     display: none;
 }
+
 @media (max-width: 767px) {
     .loginContainer {
         display: flex;
-        flex-direction: column; /* Змінено для вертикального вирівнювання */
+        flex-direction: column;
+        /* Змінено для вертикального вирівнювання */
         align-items: center;
         justify-content: center;
-        padding: 0 16px; /* Додано відступи з обох боків */
+        padding: 0 16px;
+        /* Додано відступи з обох боків */
     }
 
     .login {
-        margin: 0 auto; /* Центрування та видалення зайвого відступу */
+        margin: 0 auto;
+        /* Центрування та видалення зайвого відступу */
         display: flex;
         flex-direction: column;
         align-items: center;
-        width: 100%; /* Встановлення ширини на 100% */
-        padding: 0 16px; /* Додано внутрішні відступи для вмісту */
+        width: 100%;
+        /* Встановлення ширини на 100% */
+        padding: 0 16px;
+        /* Додано внутрішні відступи для вмісту */
     }
 
     .logo {
         display: block;
-        margin: 32px auto; 
-height: 120px;
-width: 120px;
-}
+        margin: 32px auto;
+        height: 120px;
+        width: 120px;
+    }
 
-.title {
-    font-size: 24px; /* Зменшення розміру шрифту для заголовка */
-    margin-top: 16px; /* Оптимізація верхнього відступу */
-}
+    .title {
+        font-size: 24px;
+        /* Зменшення розміру шрифту для заголовка */
+        margin-top: 16px;
+        /* Оптимізація верхнього відступу */
+    }
 
-.suptitle {
-    font-size: 14px; /* Зменшення розміру шрифту для підзаголовка */
-    margin-top: 8px; /* Оптимізація верхнього відступу */
-}
+    .suptitle {
+        font-size: 14px;
+        /* Зменшення розміру шрифту для підзаголовка */
+        margin-top: 8px;
+        /* Оптимізація верхнього відступу */
+    }
 
-.loginForm {
-    margin-top: 24px; /* Зменшення верхнього відступу форми */
-}
+    .loginForm {
+        margin-top: 24px;
+        /* Зменшення верхнього відступу форми */
+    }
 
-.inputBox {
-    margin-bottom: 16px; /* Оптимізація нижнього відступу для елементів форми */
-}
+    .inputBox {
+        margin-bottom: 16px;
+        /* Оптимізація нижнього відступу для елементів форми */
+    }
 
-.loginBtn {
-    padding: 12px 24px; /* Зменшення відступів для кнопки */
-    font-size: 14px; /* Зменшення розміру шрифту для тексту кнопки */
-}
 
-.forgotPassword {
-    margin-top: 16px; /* Оптимізація верхнього відступу для посилання "Забули пароль?" */
-}
+    .forgotPassword {
+        margin-top: 16px;
+    }
 
-.forgotPasswordText, .registerText, .registedLink {
-    font-size: 14px; /* Зменшення розміру шрифту для додаткових текстових елементів */
-}
-
-.registerText {
-    margin-top: 16px; /* Оптимізація верхнього відступу */
-    padding-bottom: 16px; /* Оптимізація нижнього відступу */
-}
 }

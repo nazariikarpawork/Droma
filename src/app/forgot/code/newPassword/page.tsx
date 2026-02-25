@@ -6,11 +6,11 @@ import { RootState } from "../../../../redux/store";
 import styles from "./newPassword.module.scss";
 import { NextPage } from "next";
 import { AuthLogoBanner, Loader, PasswordInput } from "../../../(components)";
-import Image from "next/image";
-import Logo from '../../../../../public/images/logo/TFLogo.png'
 import { resetPassword } from "@/redux/forgot/forgot.slice";
+import ButtonWithLoader from "@/app/(components)/AuthButtonWithLoader/AuthButtonWithLoader";
+import AuthHeader from "@/app/(components)/AuthHeader/AuthHeader";
 
-const EMAIL_KEY = 'userEmail';
+const EMAIL_KEY = "userEmail";
 
 const NewPassword: NextPage = () => {
   const router = useRouter();
@@ -19,7 +19,8 @@ const NewPassword: NextPage = () => {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false); // Оголошення стану isLoading
-
+  const emailFromStorage = localStorage.getItem(EMAIL_KEY);
+  console.log(emailFromStorage, "emailFromStorage");
   useEffect(() => {
     if (userInfo) {
       router.push("/");
@@ -29,6 +30,7 @@ const NewPassword: NextPage = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const emailFromStorage = localStorage.getItem(EMAIL_KEY);
+    console.log(emailFromStorage, "emailFromStorage");
 
     if (!emailFromStorage) {
       console.error("Email not found in storage");
@@ -39,19 +41,19 @@ const NewPassword: NextPage = () => {
       console.error("Passwords do not match");
       return;
     }
-
-    // Встановлення isLoading в true перед відправкою запиту
     setIsLoading(true);
-
     try {
-      const response = await dispatch(resetPassword({ email: emailFromStorage, newPassword: password }));
-      // console.log(emailFromStorage, password);
-      // console.log("Password change successful", response);
+      const response = await dispatch(
+        resetPassword({ email: emailFromStorage, newPassword: password })
+      );
+      console.log(emailFromStorage, password);
+      console.log("Password change successful", response);
+      console.log("Password change successful", response);
+
       router.push("/login");
     } catch (error) {
       console.error("Failed to change password", error);
     } finally {
-      // Встановлення isLoading в false після завершення запиту
       setIsLoading(false);
     }
   };
@@ -60,18 +62,17 @@ const NewPassword: NextPage = () => {
     <div className={styles.loginContainer}>
       <AuthLogoBanner />
       <div className={styles.login}>
-        <Image className={styles.logo} src={Logo} alt="Logo" />
-        <p className={styles.title}>New password</p>
-        <p className={styles.suptitle}>
-          Please enter something you will remember
-        </p>
+        <AuthHeader
+          titleText="New password"
+          suptitleText="Please enter something you will remember"
+        />
         <form className={styles.loginForm} onSubmit={handleSubmit}>
           <div className={styles.inputBox}>
             <label className={styles.inputTitle} htmlFor="newPassword">
               Create password
             </label>
             <PasswordInput
-              id="newPassword" // Додаємо id тут
+              id="newPassword"
               placeholder="Enter new password"
               value={password}
               onChange={(value) => setPassword(value)}
@@ -82,21 +83,19 @@ const NewPassword: NextPage = () => {
               Repeat password
             </label>
             <PasswordInput
-              id="confirmNewPassword" // Додаємо id тут
+              id="confirmNewPassword"
               placeholder="Repeat your password"
               value={confirmPassword}
               onChange={(value) => setConfirmPassword(value)}
             />
           </div>
-          <button
-            className={styles.loginBtn}
+          <ButtonWithLoader
+            isLoading={isLoading}
             type="submit"
             disabled={isLoading}
           >
-            <div className={styles.loaderWrapper}>
-              {isLoading ? <Loader /> : "Continue"}
-            </div>
-          </button>
+            Continue
+          </ButtonWithLoader>
         </form>
       </div>
     </div>

@@ -4,13 +4,20 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import styles from "./register.module.scss";
-import { AuthLogoBanner, Loader, PasswordInput } from "../(components)/index";
+import {
+  AuthLogoBanner,
+  AuthSwitchPrompt,
+  Loader,
+  PasswordInput,
+} from "../(components)/index";
 import Image from "next/image";
 import Logo from "../../../public/images/logo/TFLogo.png";
 import { useDispatch } from "react-redux";
 import { registerUser } from "@/redux/user/user.slice";
 import { unwrapResult } from "@reduxjs/toolkit";
 import { ThreeDots } from "react-loader-spinner";
+import ButtonWithLoader from "../(components)/AuthButtonWithLoader/AuthButtonWithLoader";
+import AuthHeader from "../(components)/AuthHeader/AuthHeader";
 
 const Register: NextPage = () => {
   const dispatch = useDispatch();
@@ -127,9 +134,10 @@ const Register: NextPage = () => {
     <div className={styles.loginContainer}>
       <AuthLogoBanner />
       <div className={styles.login}>
-        <Image className={styles.logo} src={Logo} alt="Logo" />
-        <p className={styles.title}>Create Account</p>
-
+        <AuthHeader
+          titleText="Create Account" 
+          suptitleText="Here you can create training programs, record audio for trainings and track the progress of your clients" 
+        />
         <form onSubmit={handleSubmit} className={styles.loginForm}>
           {/* Full Name Field */}
           <div className={styles.inputBox}>
@@ -217,24 +225,19 @@ const Register: NextPage = () => {
               <p className={styles.errorMessage}>{errors.confirmPassword}</p>
             )}
           </div>
-
-          <button
-            className={styles.loginBtn}
+          <ButtonWithLoader
+            isLoading={isLoading}
             type="submit"
             disabled={isLoading}
           >
-            <div className={styles.loaderWrapper}>
-              {isLoading ? <Loader /> : "Continue"}
-            </div>
-          </button>
+            Continue
+          </ButtonWithLoader>
         </form>
-
-        <p className={styles.registerText}>
-          Did you remember your password?
-          <Link className={styles.registedLink} href="/login">
-            Login
-          </Link>
-        </p>
+        <AuthSwitchPrompt
+          text="Remember your password?"
+          linkText="Login"
+          linkHref="/login"
+        />
       </div>
     </div>
   );

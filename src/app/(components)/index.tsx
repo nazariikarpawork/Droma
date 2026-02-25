@@ -13,3 +13,6 @@ export { default as TopActiveClients } from "./home/TopActiveClients/TopActiveCl
 export { default as NewClients } from "./home/NewClients/NewClients";
 export { default as WeekStat } from "./home/WeekStat/WeekStat";
 export { default as PopularProgramChart } from "./home/PopularProgramChart/PopularProgramChart";
+//auth global component
+export { default as AuthSwitchPrompt } from "./AuthSwitchPrompt/AuthSwitchPrompt";
+export { default as AuthButtonWithLoader}  from "./AuthButtonWithLoader/AuthButtonWithLoader"

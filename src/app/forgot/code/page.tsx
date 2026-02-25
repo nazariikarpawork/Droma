@@ -12,6 +12,8 @@ import Logo from "../../../../public/images/logo/TFLogo.png";
 import Link from "next/link";
 import { verifyCode } from "@/redux/forgot/forgot.slice";
 import { ThreeDots } from "react-loader-spinner";
+import ButtonWithLoader from "@/app/(components)/AuthButtonWithLoader/AuthButtonWithLoader";
+import AuthHeader from "@/app/(components)/AuthHeader/AuthHeader";
 
 const Code: NextPage = () => {
   const [code, setCode] = useState(new Array(6).fill(""));
@@ -38,7 +40,7 @@ const Code: NextPage = () => {
     }
   };
   
-  
+  // const emailFromStorage = localStorage.getItem(userEmi);
 
   const handleChange = (element, index) => {
     const newCode = [...code];
@@ -69,16 +71,21 @@ const Code: NextPage = () => {
       setCode(newCode);
     }
   };
+  // const suptitleText = `We’ve sent a code to your email address ${emailFromStorage}`;
 
   return (
     <div className={styles.loginContainer}>
       <AuthLogoBanner />
       <div className={styles.login}>
-        <Image className={styles.logo} src={Logo} alt="Logo" />
+        {/* <Image className={styles.logo} src={Logo} alt="Logo" />
         <p className={styles.title}>Verification code</p>
         <p className={styles.suptitle}>
           We’ve sent a code to your email address email@email.com
-        </p>
+        </p> */}
+         <AuthHeader
+          titleText="Verification code" 
+          suptitleText = 'We’ve sent a code to your email address'
+          />
         <form className={styles.loginForm} onSubmit={handleSubmit}>
           <div className={styles.codeInputContainer}>
             {code.map((digit, index) => (
@@ -96,7 +103,7 @@ const Code: NextPage = () => {
             ))}
           </div>
           {/* <Link href="/forgot/code/newPassword"> */}
-            <button className={styles.loginBtn} type="submit">
+            {/* <button className={styles.loginBtn} type="submit">
             <div className={styles.loaderWrapper}>
             {isLoading ? (
           
@@ -115,7 +122,10 @@ const Code: NextPage = () => {
               "Continue"
             )}
                 </div>
-            </button>
+            </button> */}
+            <ButtonWithLoader isLoading={isLoading} type="submit" disabled={isLoading}>
+            Continue
+            </ButtonWithLoader>
           {/* </Link> */}
         </form>
       </div>

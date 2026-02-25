@@ -1,0 +1,60 @@
+.weekContainer {
+  display: flex;
+  justify-content: flex-start; /* Вирівнюйте елементи від лівого краю */
+  align-items: flex-start; /* Вирівнюйте елементи від верхнього краю */
+  flex-wrap: wrap; /* Дозволяє елементам переноситися на новий рядок при потребі */
+  gap: 20px; /* Додає простір між елементами */
+  margin-top: 20px;
+}
+
+  
+  .weekBox {
+    background: #FFFFFF;
+    border-radius: 10px;
+    text-align: center;
+    padding: 40px 32px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    max-width: 350px;
+    &:hover {
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+  }
+  
+  .weekNumber {
+    font-size: 36px;
+    font-weight: bold;
+    color: #333333;
+  
+    sup {
+      font-size: 16px;
+      font-weight: normal;
+      // vertical-align: bottom;
+    }
+  }
+  
+  .weekTitle {
+    font-size: 24px;
+    color: #666666;
+    margin: 10px 0;
+  }
+  
+  .weekStatus {
+    font-size: 16px;
+    color: #4CAF50;
+    margin-bottom: 20px;
+  }
+  
+  .resultsButton {
+    background: #F0F0F0;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  
+    &:hover {
+      background: #E0E0E0;
+    }
+  }
+  

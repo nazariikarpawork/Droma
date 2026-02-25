@@ -7,13 +7,18 @@ import { RootState } from "../../redux/store";
 import styles from "./login.module.scss";
 import Link from "next/link";
 import { NextPage } from "next";
-import { AuthLogoBanner, Loader, PasswordInput } from "../(components)";
+import {
+  AuthLogoBanner,
+  AuthSwitchPrompt,
+  Loader,
+  PasswordInput,
+} from "../(components)";
 import Image from "next/image";
 import Logo from "../../../public/images/logo/TFLogo.png";
 import dynamic from "next/dynamic";
 import { ThreeDots } from "react-loader-spinner";
-
-// Імпортуємо інші залежності...
+import ButtonWithLoader from "../(components)/AuthButtonWithLoader/AuthButtonWithLoader";
+import AuthHeader from "../(components)/AuthHeader/AuthHeader";
 
 const LoginPage: NextPage = () => {
   const router = useRouter();
@@ -57,9 +62,13 @@ const LoginPage: NextPage = () => {
     <div className={styles.loginContainer}>
       <AuthLogoBanner />
       <div className={styles.login}>
-        <Image className={styles.logo} src={Logo} alt="Logo" />
+        {/* <Image className={styles.logo} src={Logo} alt="Logo" />
         <p className={styles.title}>Log in</p>
-        <p className={styles.suptitle}>Welcome back to Droma Fitness!</p>
+        <p className={styles.suptitle}>Welcome back to Droma Fitness!</p> */}
+        <AuthHeader
+          titleText="Log in" // Передаємо текст для заголовка
+          suptitleText="Welcome back to Droma Fitness!" // Передаємо текст для підзаголовка
+        />
         <form className={styles.loginForm} onSubmit={handleSubmit}>
           <div className={styles.inputBox}>
             <label className={styles.inputTitle} htmlFor="email">
@@ -102,22 +111,19 @@ const LoginPage: NextPage = () => {
               Forgot password?
             </Link>
           </p>
-          <button
-            className={styles.loginBtn}
+          <ButtonWithLoader
+            isLoading={isLoading}
             type="submit"
             disabled={isLoading}
           >
-            <div className={styles.loaderWrapper}>
-              {isLoading ? <Loader /> : "Log in"}
-            </div>
-          </button>
+            Log in
+          </ButtonWithLoader>
         </form>
-        <p className={styles.registerText}>
-          Don’t have an account?
-          <Link className={styles.registedLink} href="/register">
-            Sign up
-          </Link>
-        </p>
+        <AuthSwitchPrompt
+          text="Don’t have an account?"
+          linkText="Sign up"
+          linkHref="/register"
+        />
       </div>
     </div>
   );

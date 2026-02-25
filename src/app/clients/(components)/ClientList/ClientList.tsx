@@ -1,7 +1,5 @@
-"use client";
 import styles from "./ClientList.module.scss";
 import Image from "next/image";
-import Photo from "../../../../../public/images/Photo.png";
 import Link from "next/link";
 import React from "react";
 import { Client } from "@/redux/program/program.slice";
@@ -12,10 +10,9 @@ interface ClientsListProps {
 }
 
 const ClientsList: React.FC<ClientsListProps> = ({ clients }) => {
-  const formatClientNameForUrl = (name: string) => {
-    return name.toLowerCase().replace(/\s+/g, "-");
-  };
-
+  // const formatClientNameForUrl = (name: string) => {
+  //   return name.toLowerCase().replace(/\s+/g, "-");
+  // };
 
   if (!clients || clients.length === 0) {
     return <NoClients text="No clients with this name were found" />;
@@ -30,7 +27,7 @@ const ClientsList: React.FC<ClientsListProps> = ({ clients }) => {
             alt="Client Photo"
             width={64}
             height={64}
-            className={styles.clientAvatar} // Додаємо клас для стилізації
+            className={styles.clientAvatar}
           />
           <h4 className={styles.clientName}>{client.user.profile.fullname}</h4>
           <p className={styles.clientAge}>{client.age}</p>
@@ -40,11 +37,19 @@ const ClientsList: React.FC<ClientsListProps> = ({ clients }) => {
               ? "Not started training yet"
               : `${client.yearsOfTraining} Years of training`}
           </p>
-
+          {/* {client.yearsOfTraining === null ? (
+            <div className={styles.clientBtn}>Not activity yet</div>
+          ) : (
+            <Link
+              href={`/clients/${client.user._id}`}
+              passHref
+              className={styles.clientBtn}
+            >
+              View activity
+            </Link>
+          )} */}
           <Link
-            href={`/clients/${formatClientNameForUrl(
-              client.user.profile.fullname
-            )}`}
+            href={`/clients/${client.user._id}`}
             passHref
             className={styles.clientBtn}
           >
