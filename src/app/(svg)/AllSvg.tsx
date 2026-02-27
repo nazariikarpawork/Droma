@@ -453,7 +453,6 @@ export const PlayAudio = () => {
   );
 };
 
-
 export const StopAudio = () => {
   return (
     <>
@@ -472,7 +471,6 @@ export const StopAudio = () => {
     </>
   );
 };
-
 
 export const DotsButton = () => {
   return (
@@ -658,7 +656,6 @@ export const ArrowRight = () => {
   );
 };
 
-
 export const OpenedEyeIcon = () => {
   return (
     <>
@@ -761,7 +758,6 @@ export const EyeIcon = () => {
   );
 };
 
-
 export const Info = () => {
   return (
     <>
@@ -780,3 +776,64 @@ export const Info = () => {
     </>
   );
 };
+
+export const AddIcon = () => {
+  return (
+    <>
+      <svg
+        width="17"
+        height="16"
+        viewBox="0 0 17 16"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M4.5 8H12.5"
+          stroke="#3B5A6D"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M8.5 12V4"
+          stroke="#838383"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </>
+  );
+};
+
+
+export const CloseIcon = () => {
+  return (
+    <>
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M3.99805 3.99902L11.9987 11.9997"
+          stroke="#97A1A7"
+          strokeWidth="0.85727"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M3.99935 11.9997L12 3.99902"
+          stroke="#97A1A7"
+          strokeWidth="0.85727"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </>
+  );
+};
+
+

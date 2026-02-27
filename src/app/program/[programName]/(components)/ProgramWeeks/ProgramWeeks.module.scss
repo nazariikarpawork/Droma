@@ -1,211 +1,229 @@
-.program{
+.program {
   margin-top: 40px;
+  margin-bottom: 40px;
 }
 
-.container {
+.table {
   width: 100%;
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.weekTitle {
-  background-color: #3B5A6D;
-  padding: 16px 17px;
-  border-top-left-radius: 8px;
-  border-bottom-left-radius: 8px;
-  color: white;
-  flex: 1; /* Added to ensure equal distribution of space */
-}
-
-.weekDay {
-  flex: 1; /* Ensure each weekday takes equal space */
+.dayContent {
   display: flex;
   flex-direction: column;
-
-  .weekDayTitle {
-    background-color: #3B5A6D;
-    padding: 16px 24px;
-    color: white;
-    width: 100%; /* Make sure the title stretches to full width of the day */
-  }
-
-  &:last-child .weekDayTitle {
-    border-top-right-radius: 8px;
-    border-bottom-right-radius: 8px;
-  }
+  justify-content: space-between; 
+  height: 100%; 
+  border-radius: 8px; 
+  width: 100%; 
+  box-sizing: border-box;
 }
 
-.addButton {
-  display: block;
-  width: max-content;
-  margin: 20px auto;
-  padding: 10px 20px;
-  background-color: #333;
-  color: #fff;
+
+.dayInput {
+  width: 100%; 
+  border: 1px solid #ccc; 
+  border-radius: 6px; 
+  padding: 5px; 
+  margin-bottom: 10px; 
   border: none;
+  resize: none;
+}
+
+
+.audioBtn, .editBtn {
+  width: 100%; 
   border-radius: 4px;
-  cursor: pointer;
+  padding: 5px 10px; 
+  margin-bottom: 10px;
+  border: 1px solid  #3B5A6D;
+  padding: 8px 0px 8px 0px;
+  display: flex;
+  align-items: center;  
+  font-weight: 12px;
+  text-wrap: nowrap;
+  svg{
+    width: 16px;
+    height: 16px;
+  }
+
+
+  cursor: pointer; 
+
+  background-color: white;
+
+
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+}
+
+// .editBtn {
+//   svg{
+//     width: 16px;
+//     height: 16px;
+//   }
+// }
+
+// .audioBtn{
+//   svg{
+//     width: 16px;
+//     height: 16px;
+//   }
+// }
+
+.table th,
+.table td {
+  text-align: center;
+  padding: 8px 16px;
+  border: 1px solid #eaeaea;
+  background-color: #f4f4f4;
+  .audioBtn, .editBtn {
+    font-size: 12px;
+  }
+}
+
+.table th {
+  background-color: #3B5A6D;
+  color: #fff;
+  font-weight: 400;
+  font-size: 16px;
+}
+
+.table td {
+  background-color: #ffffff;
+  flex: 1;
+  height: 100%;
+}
+
+
+.addWeek{
+  margin-top: 16px;
+  padding: 24px 32px;
+  border: 1px solid #DDDDDD;
+  background-color: white;
+  color: #3B5A6D;
+  border-radius: 16px;
+  max-width: 163px;
+  text-wrap: nowrap;
+  display: flex;
+  align-items: center;
+  svg{
+    // margin-right: 2px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.adaptiveDayName, .adaptiveWeekName{
+  display: none;
 }
 
 
 
+@media (max-width: 1330px) {
+  .table th,
+  .table td {
+    text-align: center;
+    padding: 7px 11px;
+  }
+}
 
+@media (max-width: 1250px) {
+  .table th,
+  .table td {
+    text-align: center;
+    padding: 7px 5px;
+    font-size: 14px;
+  }
+}
 
+@media (max-width: 1105px) {
+  .table th,
+  .table td {
+    text-align: center;
+    padding: 7px 5px;
+    font-size: 14px;
+    .audioBtn, .editBtn {
+      font-size: 10px;
+    }
+  }
+}
 
+@media (max-width: 1060px) {
+  .table th,
+  .table td {
+    text-align: center;
+    padding: 7px 5px;
+    font-size: 12px;
+    .audioBtn, .editBtn {
+      font-size: 10px;
+    }
+  }
+}
 
+@media (max-width: 1000px) {
+  .table {
+    display: block; 
+  }
 
-// .container {
-//   margin-top: 40px;
-//   background-color: #f4f4f4;
+  .table thead {
+    display: none; 
+  }
 
-//   margin: auto;
-//   width: 100%;
-  
-//   border-radius: 8px;
-// }
+  .table tbody {
+    display: block;
+  }
 
-// .week {
-//   display: flex;
-//   flex-direction: row;
-//   flex-wrap: wrap;
-//   border-radius: 8px;
-// }
+  .table tr {
+    display: block;
+    margin-bottom: 20px;
+  }
 
+  .table td {
+    display: flex; /* Змінено з block на flex для вирівнювання вмісту */
+    flex-direction: column; /* Для впорядкування елементів вертикально */
+    border: none; /* Видалити рамки між днями */
+  }
 
+  .table td:before {
+    content: attr(data-day);
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: left;
+  }
 
-// .weekHeader, .dayHeader {
-//   background-color: #3B5A6D;
-//   font-size: 16px;
-//   font-style: normal;
-//   font-weight: 500;
-//   color: white;
-//   // padding: 16px 17px;
-// }
+  .dayContent {
+    /* Якщо потрібно, додайте специфічні стилі */
+  }
 
+  .adaptiveDayName, .adaptiveWeekName{
+    display: block;
+  }
 
-// .weekNumber {
+  .adaptiveWeekName{
+    margin-right: 5px;
+  }
 
-// }
+  .adaptiveDayName{
+    background-color: #3B5A6D;
+  }
 
+  .weekNumber{
+    text-wrap: nowrap;
+    display: flex;
+    justify-content: center;
+    align-self: center;
+  }
 
-// .days {
-//   width: 100%;
-//   display: flex;
-//   flex-direction: row;
-//   flex-wrap: wrap;
-//   border-radius: 16px;
-// }
+  .buttonsBox {
+    margin-top: auto; 
+  }
+}
 
-// .addButton {
-//   display: block;
-//   width: max-content;
-//   margin: 20px auto;
-//   padding: 10px 20px;
-//   background-color: #333;
-//   color: #fff;
-//   border: none;
-//   border-radius: 4px;
-//   cursor: pointer;
-// }
-
-
-
-// ===============================================
-
-
-//   .table {
-//     width: 100%;
-//     border-collapse: collapse;
-//     background-color: #ffffff;
-//     border-radius: 16px;
-//     overflow: hidden;
-//     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-
-//     th,
-//     td {
-//       text-align: center;
-//       padding: 8px 16px;
-//       border-bottom: 1px solid #eaeaea;
-//       position: relative;
-//     }
-
-//     th {
-//       background-color: #3B5A6D;
-//       color: #fff;
-//       font-size: 16px;
-//       font-weight: 400;
-//       padding: 16px 24px;
-
-//       &:first-child {
-//         padding: 16px 17px;
-//       }
-
-//       &:not(:last-child)::after {
-//         content: "";
-//         position: absolute;
-//         right: 0;
-//         top: 0;
-//         bottom: 0;
-//         width: 1px;
-//         background-color: #fff;
-//       }
-//     }
-
-//     td:not(:last-child)::after {
-//       content: "";
-//       position: absolute;
-//       right: 0;
-//       top: 0;
-//       bottom: 0;
-//       width: 1px;
-//       background-color: #d1d1d1; 
-//     }
-
-//     tr:last-child td {
-//       border-bottom: none;
-//     }
-
-//     input {
-//       border: 1px solid #ccc;
-//       border-radius: 4px;
-//       padding: 8px;
-//       width: 100%;
-//       box-sizing: border-box;
-//     }
-//   }
-
-
-//     &:hover {
-//       background-color: darken(#333, 10%);
-//     }
-//   }
-
-
-//   @media (max-width: 375px) {
-//     .table {
-//       // th {
-//       //   display: none; /* Hide table headers */
-//       // }
-
-//       td {
-//         display: block; /* Stack cells vertically */
-//         text-align: left; /* Align text to the left */
-//         padding: 8px 0; /* Adjust padding */
-//       }
-
-//       td:not(:last-child)::after {
-//         display: none; /* Remove cell dividers */
-//       }
-
-//       tr {
-//         border-bottom: 1px solid #eaeaea; /* Add divider between rows */
-//         margin-bottom: 16px; /* Add spacing between days */
-//       }
-
-//       /* Add any additional styling needed for the layout */
-//     }
-
-//     /* You may need additional styling here to handle the look and feel */
-//     /* of the inputs, buttons, and other elements within the cell. */
-//   }
+.buttonsBox {
+  margin-top: auto; 
+}

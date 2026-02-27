@@ -14,7 +14,6 @@ export default function ClientDetails() {
   const dispatch = useDispatch();
   const clientData = useSelector((state) => state.clientInfo.clientData);
 
-
   const pathname = usePathname();
   
   const userId = useMemo(() => {
@@ -48,9 +47,9 @@ export default function ClientDetails() {
       <div className={styles.container}>
         <div className={styles.profileProgramBox}>
           <ClientProfile
-            goal=""
-            pace={clientData.user.profile.averagePace.pace}
-            imageUrl={clientData.avatar}
+            goal={clientData.user.programId.goal}
+            pace={`${clientData.goalPace.value} ${clientData.goalPace.type}`}
+            imageUrl={clientData.user.profile.avatar}
             name={clientData.user.profile.fullname}
             age={clientData.age}
           />

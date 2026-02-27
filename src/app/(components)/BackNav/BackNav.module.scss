@@ -25,3 +25,16 @@
     font-style: normal;
     font-weight: 400;
 }
+
+@media (max-width: 481px) {
+    .backLink, .slash, .currentPage{
+        font-size: 14px;
+    }
+}
+
+
+@media (max-width: 381px) {
+    .backLink, .slash, .currentPage{
+        font-size: 12px;
+    }
+}

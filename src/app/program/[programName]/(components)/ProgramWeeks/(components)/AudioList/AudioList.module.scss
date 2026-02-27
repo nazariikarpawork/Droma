@@ -1,0 +1,33 @@
+.audioTracksList {
+    margin-top: auto;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+    .audioList {
+      padding: 4px 8px;
+      margin-bottom: 8px;
+      border: 1px solid #D7E1E7;
+      border-radius: 8px;
+      width: 100%;
+      font-size: 10px;
+      font-weight: 500;
+      color: #3B5A6D;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+  
+    }
+
+    span{
+        height: 16px;
+        width: 16px;
+    }
+    @media (max-width: 1400px) {
+      .audioList {
+        padding: 2px 4px;
+      }
+    }
+  }

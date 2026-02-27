@@ -11,6 +11,8 @@ import { Title } from "@/app/(components)";
 import { customStyles } from "@/app/(styles)/customStyles";
 import { useDispatch } from "react-redux";
 import { createProgram } from "@/redux/program/program.slice";
+import { useRouter } from "next/navigation";
+import { combineReducers } from "@reduxjs/toolkit";
 
 interface ProgramModalProps {
   isOpen: boolean;
@@ -26,7 +28,7 @@ const validationSchema = Yup.object({
 const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
   const dispatch = useDispatch();
   const [file, setFile] = useState<File | null>(null);
-
+  const router = useRouter(); // Використання useRouter
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
       const selectedFile = event.target.files[0];
@@ -59,18 +61,40 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
               description: "",
             }}
             validationSchema={validationSchema}
-            onSubmit={(values, { setSubmitting, resetForm }) => {
+            onSubmit={async (values, { setSubmitting, resetForm }) => {
               const formData = new FormData();
               if (file) {
                 formData.append("image", file);
               }
               formData.append("title", values.programTitle);
               formData.append("goal", values.programGoal);
-              formData.append("description", values.description); // Додайте опис до formData
+              formData.append("description", values.description);
+            
+              try {
+                // Чекаємо на завершення запиту на створення програми
+                const result = await dispatch(createProgram(formData)).unwrap();
+                console.log(result, 'result')
+                // Якщо створення програми було успішним, виконуємо запит на отримання списку програм
+                // router.push(`/`);
+                // Перенаправляємо користувача на сторінку вибраної програми за ID
+                // Замініть "65d85fe246f2a8f9a769e190" на `result._id`, якщо відповідь містить ID створеної програми
+                router.push(`/program/${result.program._id}?test=true`);
+                // router.push({
+                //   pathname: `/program/${result.program._id}`,
+                //   query: {edit: true },
+                // })
+                console.log('good')
+              } catch (error) {
+                console.error("Failed to create program", error);
+                // Тут може бути обробка помилок
+                // router.push(`/`);|
+                console.log('fail')
+                // Після успішного створення програми
+                // router.push(`/program/${result.program._id}?edit=true`);
 
-              dispatch(createProgram(formData));
+              }
+            
               setSubmitting(false);
-
               resetForm();
               setFile(null);
               toggleModal();

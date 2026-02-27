@@ -1,0 +1,258 @@
+.closeIcon {
+    float: right;
+    background: none;
+    border: none;
+}
+
+.ReactModal__Body--open {
+    overflow: hidden;
+}
+
+.suptitle {
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    text-align: center;
+    max-width: 381px;
+}
+
+.modalContent {
+    margin-top: 8px;
+    padding-left: 48px;
+    padding-right: 24px;
+    padding-top: 24px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Poppins', sans-serif;
+}
+
+.textField {
+    padding: 16px;
+    color: #838383;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 22px;
+    border-radius: 12px;
+    border: 1px solid #C8C8C8;
+}
+
+.error {
+    height: 20px;
+    color: red;
+    margin-top: 4px;
+    font-size: 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.errorField {
+    border: 1px solid red;
+}
+
+.inputTitle {
+    color: #1D1617;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin-top: 24px;
+
+    &:first-child {
+        margin-top: 32px;
+    }
+}
+
+.formikBox {
+    display: flex;
+    flex-direction: column;
+}
+
+.submitButton {
+    margin-top: 32px;
+    padding: 16px 40px;
+    border-radius: 12px;
+    background: #3B5A6D;
+    color: #FFF;
+    text-align: center;
+
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    border: none;
+}
+
+.modalTitle {
+    color: #1D1617;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 120%;
+}
+
+.uploadField {
+    margin-top: 32px;
+
+    padding: 16px 40px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.uploadButton {
+    color: #1D1617;
+    text-align: center;
+
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.plusIcon {
+    margin-right: 8px;
+    margin-top: 3px;
+}
+
+.fileName {}
+
+
+// Checkbox and Form styles
+$checkbox-color: #3B5A6D;
+$checkbox-border-color: #d1d3d4;
+
+.list{
+    margin-top: 32px;
+    .trackLabel{
+        &:last-child{
+            border-bottom: 1px solid #DFE6EB;
+        }
+    }
+}
+
+.trackLabel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    margin: 8px 0;
+    border-top: 1px solid #DFE6EB;
+    cursor: pointer;
+.checkNameBox{
+    display: flex;
+    align-items: center;
+    .trackName{
+        margin-left: 16px;
+    }
+}
+    .realCheckbox {
+        display: none;
+
+        &+.customCheckbox {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            height: 20px;
+            width: 20px;
+            border: 2px solid $checkbox-border-color;
+            border-radius: 4px;
+            position: relative;
+            cursor: pointer;
+            background-color: #FFF;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        &:checked+.customCheckbox {
+            background-color: $checkbox-color;
+            border-color: $checkbox-color;
+            background-image: url('../../../../../../../../public/images/Vector.svg');
+        }
+    }
+}
+
+.addButton{
+    margin-top: 32px;
+    width: 100%;
+    padding-top: 16px;
+    padding-bottom: 16px;
+
+    font-weight: 600;
+    font-size: 16px;
+    color: white;
+    background-color: #3B5A6D;
+    border: none;
+    border-radius: 12px;
+}
+
+
+
+// Adaptive Style
+@media (max-width: 500px) {
+    .modalContent {
+
+        padding-left: 24px;
+        padding-right: 0px;
+        padding-top: 16px;
+        padding-bottom: 32px;
+        display: flex;
+        flex-direction: column;
+        font-family: 'Poppins', sans-serif;
+        width: 290px;
+    }
+
+    .inputTitle {
+        margin-top: 10px;
+    }
+}
+
+
+@media (max-width: 374px) {
+    .modalContent {
+
+        padding-left: 24px;
+        padding-right: 0px;
+        padding-top: 12px;
+        padding-bottom: 24px;
+        display: flex;
+        flex-direction: column;
+        font-family: 'Poppins', sans-serif;
+        width: 270px;
+    }
+}
+
+@media (max-width: 340px) {
+    .modalContent {
+        padding-top: 16px;
+        padding-bottom: 32px;
+        display: flex;
+        flex-direction: column;
+        font-family: 'Poppins', sans-serif;
+        width: 250px;
+    }
+
+    .uploadField {
+        margin-top: 32px;
+        padding: 16px 40px;
+        border: 1px solid #ccc;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+    }
+}

@@ -18,7 +18,6 @@ const PopularProgramChart: React.FC<PopularProgramChartProps> = ({
   popularPrograms,
 }) => {
   // console.log(popularPrograms, "popularPrograms");
-
   const isProgramsArray = Array.isArray(popularPrograms);
   
   const adjustPercentages = (programs: any[]) => {

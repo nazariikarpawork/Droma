@@ -1,27 +1,55 @@
-import { useState } from "react";
-import styles from "./ProgramWeeks.module.scss"; // Ensure you have a corresponding SCSS module.
+"use client";
+import { useEffect, useState, FC } from "react";
+import styles from "./ProgramWeeks.module.scss";
+import { AddIcon, CloseIcon, Edit, EditIcon } from "@/app/(svg)/AllSvg";
+import SetIntensityModal from "./(components)/SetIntensityModal/SetIntensityModal";
+import SelectAudioModal from "./(components)/AddAudioModal/SelectAudioModal";
+import { deleteAudioForDay } from "@/redux/program/program.slice";
+import { useDispatch } from "react-redux";
+import EditIntensityModal from "./(components)/EditIntensityModal/EditIntensityModal";
+import ShortenedText from "@/app/(components)/ShortenedText/ShortenedText";
+import AudioList from "./(components)/AudioList/AudioList";
 
-const ProgramWeeks = () => {
-  const [weeks, setWeeks] = useState([
-    { weekNumber: 1, days: Array(7).fill("") },
-  ]);
+interface ProgramWeeksProps {
+  programId: string;
+  weeks: Week[];
+  onEdit: boolean;
+  setOnEdit: boolean;
+}
 
-  const addWeek = () => {
-    setWeeks([
-      ...weeks,
-      { weekNumber: weeks.length + 1, days: Array(7).fill("") },
-    ]);
-  };
+const ProgramWeeks: FC<ProgramWeeksProps> = ({
+  programId,
+  weeks: initialWeeks,
+  onEdit,
+  setOnEdit,
+}) => {
+  const [weeks, setWeeks] = useState<Week[]>([]);
+  console.log(weeks, "weeks");
+  const [editableCell, setEditableCell] = useState<{ [key: string]: boolean }>(
+    {}
+  );
+  const dispatch = useDispatch();
+  const [isAudioModalActive, setAudioModalActive] = useState(false);
+  const [isSetIntensityModalActive, setSetIntensityModalActive] =
+    useState(false);
+  const [isEditIntensityModalActive, setEditIntensityModalActive] =
+    useState(false);
 
-  const handleDayChange = (
-    weekIndex: number,
-    dayIndex: number,
-    newValue: string
-  ) => {
-    const newWeeks = [...weeks];
-    newWeeks[weekIndex].days[dayIndex] = newValue;
-    setWeeks(newWeeks);
-  };
+  const toggleAudioModal = () => setAudioModalActive(!isAudioModalActive);
+  const toggleSetIntensityModal = () =>
+    setSetIntensityModalActive(!isSetIntensityModalActive);
+  const toggleEditIntensityModal = () =>
+    setEditIntensityModalActive(!isEditIntensityModalActive);
+
+  const [selectedDayInfo, setSelectedDayInfo] = useState({
+    programId: null,
+    weekNumber: null,
+    dayName: "",
+  });
+
+  useEffect(() => {
+    setWeeks(initialWeeks);
+  }, [initialWeeks]);
 
   const daysOfWeek = [
     "Monday",
@@ -33,95 +61,199 @@ const ProgramWeeks = () => {
     "Sunday",
   ];
 
+  const toggleEditability = (weekIndex: number, dayIndex: number) => {
+    const key = `week-${weekIndex}-day-${dayIndex}`;
+    setEditableCell((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const handleAddWeek = () => {
+    const newWeekNumber =
+      weeks.length > 0 ? weeks[weeks.length - 1].week_number + 1 : 1;
+    const newWeek = {
+      week_number: newWeekNumber,
+      days: Array(7).fill({ exercise_description: "", audioTracks: [] }),
+    };
+    setWeeks([...weeks, newWeek]);
+  };
+  const updateExerciseDescription = (weekIndex, dayIndex, newDescription) => {
+    setWeeks((weeks) =>
+      weeks.map((week, wIndex) => {
+        if (wIndex === weekIndex) {
+          return {
+            ...week,
+            days: week.days.map((day, dIndex) => {
+              if (dIndex === dayIndex) {
+                return { ...day, exercise_description: newDescription };
+              }
+              return day;
+            }),
+          };
+        }
+        return week;
+      })
+    );
+  };
+
+  // const Shortened = (title, maxLength = 10) => {
+  //   if (title.length > maxLength) {
+  //     return title.substring(0, maxLength) + "...";
+  //   }
+  //   return title;
+  // };
+
+
+
   return (
     <>
-     <div className={styles.program}>
-      {weeks.map((week, weekIndex) => (
-        <div key={`week-${weekIndex}`} className={styles.container}> 
-          <div className={styles.weekBox}>
-            <div className={styles.weekTitle}>Week</div>
-            <div className={styles.weekNumber}>{week.weekNumber}</div>
+      <div className={styles.program}>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th className={styles.weekTitle}>Week</th>
+              {daysOfWeek.map((dayName, index) => (
+                // <th key={`header-${index}`}>{dayName}</th>
+                <th key={`header-${index}`}>{dayName}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {weeks.map((week, weekIndex) => (
+              <tr key={`week-${week.week_number}`}>
+                <td className={styles.weekA}>
+                  <div className={styles.weekNumber}>
+                    <span className={styles.adaptiveWeekName}>Week</span>{" "}
+                    {week.week_number}
+                  </div>
+                </td>
+                {week.days.map((day, dayIndex) => {
+                  const key = `week-${weekIndex}-day-${dayIndex}`;
+                  return (
+                    <>
+                      <td className={styles.adaptiveDayName}>{day.week_day}</td>
+                      <td key={key}>
+                        <div className={styles.dayContent}>
+                          <div className={styles.textarea}>
+                            <textarea
+                              className={styles.dayInput}
+                              value={day.exercise_description}
+                              readOnly={!onEdit}
+                              onChange={(e) =>
+                                updateExerciseDescription(
+                                  weekIndex,
+                                  dayIndex,
+                                  e.target.value
+                                )
+                              }
+                            />
+                          </div>
+                          <div className={styles.buttonsBox}>
+                            <div className={styles.audioTracksList}>
+                              <AudioList
+                                audioTracks={day.audioTracks}
+                                programId={programId}
+                                weekNumber={week.week_number}
+                                dayName={daysOfWeek[dayIndex]}
+                              />
+                            </div>
+                            <button
+                              className={styles.audioBtn}
+                              onClick={() => {
+                                setSelectedDayInfo({
+                                  programId,
+                                  weekNumber: week.week_number,
+                                  dayName: daysOfWeek[dayIndex],
+                                });
+                                toggleAudioModal();
+                              }}
+                            >
+                              <AddIcon /> Add Audio
+                            </button>
+                            {day.intensity_id ? (
+                              <button
+                                className={styles.editBtn}
+                                onClick={toggleEditIntensityModal}
+                              >
+                                <EditIcon />
+                                Edit Intensity
+                              </button>
+                            ) : (
+                              <button
+                                className={styles.audioBtn}
+                                onClick={toggleSetIntensityModal}
+                              >
+                                <AddIcon /> Set Intensity
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      </td>
+                    </>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {onEdit && (
+          <div className={styles.addWeek} onClick={handleAddWeek}>
+            <AddIcon /> Add week
           </div>
-          {week.days.map((day, dayIndex) => (
-            <div key={`day-${weekIndex}-${dayIndex}`} className={styles.weekDay}> 
-              <div className={styles.weekDayTitle}>
-                {daysOfWeek[dayIndex]}
-              </div>
-              <div className={styles.weekDayContent}>CONTENT</div>
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
-    <button className={styles.addButton} onClick={addWeek}>
-      + Add week
-    </button>
-
+        )}
+      </div>
+      <SetIntensityModal
+        isModalActive={isSetIntensityModalActive}
+        toggleModal={toggleSetIntensityModal}
+      />
+      <EditIntensityModal
+        isModalActive={isEditIntensityModalActive}
+        toggleModal={toggleEditIntensityModal}
+      />
+      <SelectAudioModal
+        isModalActive={isAudioModalActive}
+        toggleModal={toggleAudioModal}
+        programId={selectedDayInfo.programId}
+        weekNumber={selectedDayInfo.weekNumber}
+        dayName={selectedDayInfo.dayName}
+      />
     </>
-    // <>
-
-    //   <div className={styles.container}>
-    //     {weeks.map((week, weekIndex) => (
-    //       <div key={weekIndex} className={styles.week}>
-    //         <div className={styles.days}>
-    //           <div className={styles.weekBox}>
-    //             <div className={styles.weekHeader}>WEEK </div>
-    //             <div>{week.weekNumber}</div>
-    //           </div>
-    //           {week.days.map((day, dayIndex) => (
-    //             <div key={dayIndex} className={styles.day}>
-    //               <div className={styles.dayHeader}>
-    //                 <span>{daysOfWeek[dayIndex]}</span>
-    //               </div>
-    //               <input
-    //                 placeholder={`Write down the program for ${daysOfWeek[dayIndex]}`}
-    //                 value={day}
-    //                 onChange={(e) =>
-    //                   handleDayChange(weekIndex, dayIndex, e.target.value)
-    //                 }
-    //               />
-    //             </div>
-    //           ))}
-    //         </div>
-    //       </div>
-    //     ))}
-    //   </div>
-    // <button className={styles.addButton} onClick={addWeek}>
-    //   + Add week
-    // </button>
-    // </>
   );
 };
 
 export default ProgramWeeks;
 
 {
-  /* <table className={styles.table}>
-        <thead>
-          <tr>
-            <th>Week</th>
-            <th>Monday</th>
-            <th>Tuesday</th>
-            <th>Wednesday</th>
-            <th>Thursday</th>
-            <th>Friday</th>
-            <th>Saturday</th>
-            <th>Sunday</th>
-          </tr>
-        </thead>
-        <tbody>
-          {weeks.map(weekNumber => (
-            <tr key={weekNumber}>
-              <td>{weekNumber}</td>
-              <td><input placeholder="Write down the program for this day" /></td>
-              <td><input placeholder="Write down the program for this day" /></td>
-              <td><input placeholder="Write down the program for this day" /></td>
-              <td><input placeholder="Write down the program for this day" /></td>
-              <td><input placeholder="Write down the program for this day" /></td>
-              <td><input placeholder="Write down the program for this day" /></td>
-              <td><input placeholder="Write down the program for this day" /></td>
-            </tr>
-          ))}
-        </tbody>
-      </table> */
+  /* <textarea
+                          className={styles.dayInput}
+                          value={day.exercise_description}
+                          readOnly={!editableCell[key]}
+                          onChange={(e) =>
+                            updateExerciseDescription(
+                              weekIndex,
+                              dayIndex,
+                              e.target.value
+                            )
+                          }
+                        /> */
 }
+// const updateExerciseDescription = (
+//   programId: number,
+//   dayIndex: number,
+//   newDescription: string
+// ) => {
+//   setWeeks((currentWeeks) =>
+//     currentWeeks.map((week, wIndex) => {
+//       if (wIndex === weekIndex) {
+//         return {
+//           ...week,
+//           days: week.days.map((day, dIndex) => {
+//             if (dIndex === dayIndex) {
+//               return { ...day, exercise_description: newDescription };
+//             }
+//             return day;
+//           }),
+//         };
+//       }
+//       return week;
+//     })
+//   );
+// };

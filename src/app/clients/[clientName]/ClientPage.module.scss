@@ -3,14 +3,21 @@
     flex-direction: row;
     justify-content: space-between;
     // align-items: center;
-    flex-wrap: wrap;
-    padding-top: 40px;
-    padding-bottom: 40px;
+    // flex-wrap: wrap;
+    padding-top: 20px;
+    // padding-bottom: 40px;
 }
 
 .profileProgramBox{
-   
+   max-width: 340px;
+   min-width: 320px;
+   width: 100%;
 }
 
 .numberProgressBox{
+    margin-left: 40px;
+    max-width: 1000px;
+    min-width: 450px;
+    // min-width: 700px;
+    //   width: 100%;
 }

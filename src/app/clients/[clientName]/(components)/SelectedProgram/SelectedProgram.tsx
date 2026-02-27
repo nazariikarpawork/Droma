@@ -6,13 +6,7 @@ import Link from "next/link";
 import { Title } from "@/app/(components)";
 import { usePathname } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
-
-const Shortened = (title: string | undefined, maxLength = 21) => {
-  if (title && title.length > maxLength) {
-    return title.substring(0, maxLength) + "...";
-  }
-  return title;
-};
+import ShortenedText from "@/app/(components)/ShortenedText/ShortenedText";
 
 
 interface SelectedProgramProps {
@@ -40,10 +34,12 @@ function SelectedProgram({ programId, programTitle, programGoal, programCode }: 
           />
         </div>
         <div className={styles.programContent}>
-          <h3 className={styles.programTitle}>{Shortened(programTitle)}</h3>
+          <h3 className={styles.programTitle}>
+            <ShortenedText title={programTitle} maxLength={21} />
+          </h3>
           <p className={styles.programInfo}>
             <span>Goal:</span>
-            {Shortened(programGoal)}
+            <ShortenedText title={programGoal} maxLength={21} />
           </p>
           <p className={styles.programInfo}>
             <span>Code:</span> {programCode}

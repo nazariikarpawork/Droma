@@ -1,0 +1,31 @@
+// Checkbox.module.scss
+$checkbox-color: #3B5A6D;
+$checkbox-border-color: #d1d3d4;
+
+.checkboxContainer {
+  .realCheckbox {
+    display: none;
+
+    & + .customCheckbox {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      height: 20px;
+      width: 20px;
+      border: 2px solid $checkbox-border-color;
+      border-radius: 4px;
+      position: relative;
+      cursor: pointer;
+      background-color: #FFF;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    &:checked + .customCheckbox {
+      background-color: $checkbox-color;
+      border-color: $checkbox-color;
+      // Make sure the path to the check image is correct
+      background-image: url('../../../../public/images/Vector.svg');
+    }
+  }
+}

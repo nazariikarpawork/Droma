@@ -2,7 +2,7 @@ import React from 'react';
 import styles from './WeeksList.module.scss';
 
 function WeeksList() {
-  // Створіть масив з даними для кожного тижня
+
   const weeksData = [
     { weekNumber: 1, weekStatus: 'Completed' },
     { weekNumber: 2, weekStatus: 'In Progress' },
@@ -10,7 +10,6 @@ function WeeksList() {
     { weekNumber: 3, weekStatus: 'Not Started' },
     { weekNumber: 3, weekStatus: 'Not Started' },
     { weekNumber: 3, weekStatus: 'Not Started' },
-    // Додайте дані для інших тижнів, якщо потрібно
   ];
 
   return (

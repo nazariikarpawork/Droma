@@ -4,34 +4,35 @@ import { Title } from "@/app/(components)";
 import ProgramDeleteModal from "../ProgramDeleteModal/ProgramDeleteModal";
 import { Edit } from "@/app/(svg)/AllSvg";
 
-const ProgramToolkit: React.FC<{ title: string; programId: string }> = ({
-  title,
-  programId,
-}) => {
-
+const ProgramToolkit: React.FC<{
+  title: string;
+  programId: string;
+  onEdit: boolean;
+  setOnEdit;
+}> = ({ title, programId, onEdit, setOnEdit }) => {
   const Shortened = (title, maxLength = 25) => {
     if (title.length > maxLength) {
-      return title.substring(0, maxLength) + '...';
+      return title.substring(0, maxLength) + "...";
     }
     return title;
   };
 
-  const [editMode, setEditMode] = useState(false);
-
   const handleEdit = () => {
-    setEditMode(true);
+    setOnEdit(true);
   };
 
   const handleDone = () => {
-    setEditMode(false);
+    setOnEdit(false);
   };
 
   return (
     <>
       <div className={styles.toolBox}>
         <Title text={Shortened(title)} />
+
+        
         <div className={styles.buttonsBox}>
-          {editMode ? (
+          {onEdit ? (
             <>
               <button onClick={handleDone} className={styles.doneBtn}>
                 Done
