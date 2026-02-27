@@ -1,14 +1,21 @@
 import React from 'react';
-import styles from './Checkbox.module.scss'; // You'll need to create this file for your styles
+import styles from './Checkbox.module.scss'; 
 
-const Checkbox = ({ id, checked, onChange, className, style }) => {
+interface CheckboxProps {
+  id: string;
+  checked: boolean;
+  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  className?: string;
+}
+
+const Checkbox: React.FC<CheckboxProps> = ({ id, checked, onChange, className = '' }) => {
   return (
-    <div className={`${styles.checkboxContainer} ${className}`} style={style}>
+    <div className={`${styles.checkboxContainer} ${className}`}>
       <input
         id={id}
         type="checkbox"
         className={styles.realCheckbox}
-        checked={checked || false}
+        checked={checked}
         onChange={onChange}
       />
       <div className={styles.customCheckbox}></div>

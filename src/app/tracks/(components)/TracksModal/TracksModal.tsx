@@ -6,7 +6,7 @@ import CloseIcon from "../../../../../public/images/close.svg";
 import AddFolderIcon from "../../../../../public/images/folder-add.svg";
 import Image from "next/image";
 import { Form, Formik } from "formik";
-import { Title } from "@/app/(components)";
+import { Title, CustomSelect } from "@/app/(components)";
 import { customStyles } from "@/app/(styles)/customStyles";
 import {
   createAudioTrack,
@@ -35,13 +35,28 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
   useEffect(() => {
     if (isOpen) {
       dispatch(fetchPaceId()).then((response) => {
-        setPaceOptions(response.payload);
+        setPaceOptions(
+          response.payload.map((option) => ({
+            value: option._id,
+            label: option.title,
+          }))
+        );
       });
       dispatch(fetchIntensityId()).then((response) => {
-        setIntensityOptions(response.payload);
+        setIntensityOptions(
+          response.payload.map((option) => ({
+            value: option._id,
+            label: option.title,
+          }))
+        );
       });
       dispatch(fetchDistanceId()).then((response) => {
-        setDistanceOptions(response.payload);
+        setDistanceOptions(
+          response.payload.map((option) => ({
+            value: option._id,
+            label: option.title,
+          }))
+        );
       });
     }
   }, [isOpen, dispatch]);
@@ -51,7 +66,7 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
       const file = event.target.files[0];
       setFileName(file.name);
       setAudioFile(file);
-      handleAudioUpload(file); // Додаємо цю лінію для обробки файлу
+      handleAudioUpload(file); 
     }
   };
 
@@ -81,19 +96,17 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
   const handleSubmit = (values) => {
     if (audioDuration !== null) {
       const roundedDuration = Math.round(audioDuration);
-  
+
       const audioData = {
         ...values,
         audioFile,
         duration: roundedDuration,
       };
 
-
       // Диспетчеризація створення аудіо-доріжки
       dispatch(createAudioTrack(audioData))
         .then(toggleModal())
         .then(() => {
-
           // Успішне додавання аудіо-доріжки
           // Тут можна викликати функцію оновлення
           dispatch(fetchAllAudioTracks());
@@ -107,10 +120,7 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
       dispatch(fetchAllAudioTracks());
       console.error("Тривалість аудіо не встановлена");
     }
-
-     
   };
-  
 
   return (
     <Modal
@@ -135,11 +145,10 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
               distance_id: "",
             }}
             onSubmit={(values, { setSubmitting }) => {
-              handleSubmit(values);
-              setSubmitting(false);
+              handleSubmit(values, setSubmitting);
             }}
           >
-            {({ values, handleChange, isSubmitting }) => (
+            {({ setFieldValue, values, isSubmitting }) => (
               <Form className={styles.formikBox}>
                 <label htmlFor="audioUpload" className={styles.uploadField}>
                   <input
@@ -154,76 +163,65 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
                       <Image src={AddFolderIcon} alt="Add Folder" />
                     </span>
                     {fileName ? (
-                      <span
-                        className={styles.fileName}
-                      >{`${fileName.slice(0, 15)} uploaded`}
+                      <span className={styles.fileName}>
+                        {`${fileName.slice(0, 15)} uploaded`}
                       </span>
                     ) : (
                       <span className={styles.fileName}>Upload audio file</span>
                     )}
                   </div>
                 </label>
-
                 <label htmlFor="programPace" className={styles.inputTitle}>
                   Pace
                 </label>
-                <select
-                  id="programPace"
-                  name="pace_id"
-                  value={values.pace_id}
-                  onChange={handleChange}
-                  className={styles.textField}
-                >
-                  <option value="" disabled hidden>
-                    Select Pace
-                  </option>
-                  {paceOptions.map((option) => (
-                    <option key={option._id} value={option._id}>
-                      {option.title}
-                    </option>
-                  ))}
-                </select>
+                <CustomSelect
+                  options={paceOptions}
+                  onChange={(option) =>
+                    setFieldValue("pace_id", option ? option.value : "")
+                  }
+                  value={
+                    paceOptions.find(
+                      (option) => option.value === values.pace_id
+                    ) || null
+                  }
+                  noOptionText="No pace found"
+                  placeholder="Select Pace"
+                />
 
                 <label htmlFor="programIntensity" className={styles.inputTitle}>
                   Intensity
                 </label>
-                <select
-                  id="programIntensity"
-                  name="intensity_id"
-                  value={values.intensity_id}
-                  onChange={handleChange}
-                  className={styles.textField}
-                >
-                  <option value="" disabled hidden>
-                    Select Intensity
-                  </option>
-                  {intensityOptions.map((option) => (
-                    <option key={option._id} value={option._id}>
-                      {option.title}
-                    </option>
-                  ))}
-                </select>
+
+                <CustomSelect
+                  options={intensityOptions}
+                  onChange={(option) =>
+                    setFieldValue("intensity_id", option ? option.value : "")
+                  }
+                  value={
+                    intensityOptions.find(
+                      (option) => option.value === values.intensity_id
+                    ) || null
+                  }
+                  noOptionText="No intensity found"
+                  placeholder="Select Intensity"
+                />
 
                 <label htmlFor="programDistance" className={styles.inputTitle}>
                   Distance
                 </label>
-                <select
-                  id="programDistance"
-                  name="distance_id"
-                  value={values.distance_id}
-                  onChange={handleChange}
-                  className={styles.textField}
-                >
-                  <option value="" disabled hidden>
-                    Select Distance
-                  </option>
-                  {distanceOptions.map((option) => (
-                    <option key={option._id} value={option._id}>
-                      {option.title}
-                    </option>
-                  ))}
-                </select>
-
+                <CustomSelect
+                  options={distanceOptions}
+                  onChange={(option) =>
+                    setFieldValue("distance_id", option ? option.value : "")
+                  }
+                  value={
+                    distanceOptions.find(
+                      (option) => option.value === values.distance_id
+                    ) || null
+                  }
+                  noOptionText="No distance found"
+                  placeholder="Select Distance"
+                />
                 <button
                   type="submit"
                   className={styles.submitButton}

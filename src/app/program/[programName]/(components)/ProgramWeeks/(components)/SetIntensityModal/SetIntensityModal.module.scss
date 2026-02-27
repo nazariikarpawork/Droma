@@ -9,47 +9,83 @@
 }
 
 .modalContent {
-    padding-left: 48px;
-    padding-right: 24px;
+    padding-left: 24px;
+    padding-right: 0px;
     padding-top: 24px;
     padding-bottom: 40px;
     display: flex;
     flex-direction: column;
     font-family: 'Poppins', sans-serif;
- width: 240px;
+    min-width: 240px;
 }
 
-// .formikBox{
-//     max-width: 240px;
-//     width: 100%;
-// }
+.intensityTitle {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 29px;
+    text-align: center;
+}
+
+.sprintsBox {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.sptintsText {
+    font-size: 14px;
+    font-weight: 400;
+}
 
 .textField {
-    margin-top: 8px;
-    padding: 16px;
-    color:  #838383;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 22px;
     border-radius: 12px;
     border: 1px solid #C8C8C8;
-    appearance: none;
+}
+
+.reactSelect {
+    background-color: red;
+    color: red;
+    padding: 100px;
+}
+
+.arrowFlipped {
+    background-image: url('../../../../../../../../public/images/arrowTop.svg');
 }
 
 .error {
-    height: 20px; 
+    height: 20px;
     color: red;
     margin-top: 4px;
     font-size: 14px;
     overflow: hidden;
     display: flex;
-    align-items: center; 
+    align-items: center;
 }
 
+.checkbox {
+    margin-right: 8px;
+}
+
+.sptintsText {
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0px;
+    text-align: left;
+}
+
+.inputTitle {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0em;
+    text-align: left;
+    margin-bottom: 8px;
+}
 
 .errorField {
-    border: 1px solid red; 
+    border: 1px solid red;
 }
 
 
@@ -69,13 +105,14 @@
 .formikBox {
     display: flex;
     flex-direction: column;
+    margin-top: 32px;
 }
 
 .submitButton {
     margin-top: 32px;
     padding: 16px 40px;
     border-radius: 12px;
-    background:  #3B5A6D;
+    background: #3B5A6D;
     color: #FFF;
     text-align: center;
 
@@ -142,17 +179,15 @@
         font-family: 'Poppins', sans-serif;
         width: 290px;
     }
+
     .inputTitle {
-
         margin-top: 10px;
-
     }
-  }
-  
+}
 
-  @media (max-width: 374px) {
+
+@media (max-width: 374px) {
     .modalContent {
-        // padding: 48px;
         padding-left: 24px;
         padding-right: 0px;
         padding-top: 12px;
@@ -162,13 +197,10 @@
         font-family: 'Poppins', sans-serif;
         width: 270px;
     }
-  }
+}
 
-  @media (max-width: 340px) {
+@media (max-width: 340px) {
     .modalContent {
-        // padding: 48px;
-        // padding-left: 12px;
-        // padding-right: -12px;
         padding-top: 16px;
         padding-bottom: 32px;
         display: flex;
@@ -176,6 +208,7 @@
         font-family: 'Poppins', sans-serif;
         width: 250px;
     }
+
     .uploadField {
 
         margin-top: 32px;
@@ -187,5 +220,4 @@
         justify-content: space-between;
         cursor: pointer;
     }
-  }
-  
+}

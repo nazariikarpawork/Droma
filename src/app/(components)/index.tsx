@@ -8,6 +8,8 @@ export { default as AuthLogoBanner } from "./AuthLogoBanner/AuthLogoBanner";
 export { default as PasswordInput } from "./PasswordInput/PasswordInput";
 export { default as BackNav } from "./BackNav/BackNav";
 export { default as Loader } from "./Loader/Loader";
+export { default as Checkbox } from "./Checkbox/Checkbox";
+export { default as CustomSelect} from "./CustomSelect/CustomSelect";
 //home page components
 export { default as TopActiveClients } from "./home/TopActiveClients/TopActiveClients";
 export { default as NewClients } from "./home/NewClients/NewClients";

@@ -806,7 +806,6 @@ export const AddIcon = () => {
   );
 };
 
-
 export const CloseIcon = () => {
   return (
     <>
@@ -836,4 +835,25 @@ export const CloseIcon = () => {
   );
 };
 
-
+export const SelectArrow = () => {
+  return (
+    <>
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M19.9201 9.00016L13.4001 15.5202C12.6301 16.2902 11.3701 16.2902 10.6001 15.5202L4.08008 9.00016"
+          stroke="#0C0507"
+          strokeWidth="1.5"
+          strokeMiterlimit="10"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </>
+  );
+};

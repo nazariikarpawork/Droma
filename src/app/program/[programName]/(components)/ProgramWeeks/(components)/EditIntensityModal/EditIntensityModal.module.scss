@@ -9,25 +9,39 @@
 }
 
 .modalContent {
-    padding-left: 48px;
-    padding-right: 24px;
+    padding-left: 24px;
+    padding-right: 0px;
     padding-top: 24px;
     padding-bottom: 40px;
     display: flex;
     flex-direction: column;
     font-family: 'Poppins', sans-serif;
- width: 240px;
+    min-width: 240px;
 }
 
-// .formikBox{
-//     max-width: 240px;
-//     width: 100%;
-// }
+.intensityTitle{
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 29px;
+    text-align: center;
+}
+
+.sprintsBox{
+    display: flex;
+    // justify-content: space-between;
+    flex-direction: row;
+    align-items: center;
+}
+
+.sptintsText{
+    font-size: 14px;
+    font-weight: 400;
+}
 
 .textField {
     margin-top: 8px;
     padding: 16px;
-    color:  #838383;
+    color:  #1D1617;
     font-size: 16px;
     font-style: normal;
     font-weight: 400;
@@ -35,6 +49,24 @@
     border-radius: 12px;
     border: 1px solid #C8C8C8;
     appearance: none;
+
+    -webkit-appearance: none;  /* Remove default arrow on WebKit browsers */
+    -moz-appearance: none;     /* Remove default arrow on Mozilla browsers */
+    appearance: none;          /* Remove default arrow on most browsers */
+    
+    background-image: url('../../../../../../../../public/images/arrowBottom.svg'); /* Path to your arrow image */
+    background-repeat: no-repeat;
+    background-position: right 10px center; /* Adjust as necessary */
+    background-size: 25px; /* Adjust size as necessary */
+    
+}
+
+
+// .arrow-flip {
+//     transform: rotate(180deg); /* Flips the background image */
+// }
+.arrowFlipped {
+    background-image: url('../../../../../../../../public/images/arrowTop.svg'); /* Path to your flipped arrow image */
 }
 
 .error {
@@ -46,7 +78,29 @@
     display: flex;
     align-items: center; 
 }
+.checkbox{
+    margin-right:8px;
+}
 
+.sptintsText{
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0px;
+    text-align: left;
+
+}
+
+.inputTitle{
+
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0em;
+    text-align: left;
+
+}
 
 .errorField {
     border: 1px solid red; 
@@ -69,6 +123,7 @@
 .formikBox {
     display: flex;
     flex-direction: column;
+    margin-top: 32px;
 }
 
 .submitButton {
@@ -166,9 +221,6 @@
 
   @media (max-width: 340px) {
     .modalContent {
-        // padding: 48px;
-        // padding-left: 12px;
-        // padding-right: -12px;
         padding-top: 16px;
         padding-bottom: 32px;
         display: flex;

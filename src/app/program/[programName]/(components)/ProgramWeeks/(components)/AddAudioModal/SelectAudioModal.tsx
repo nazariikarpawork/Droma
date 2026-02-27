@@ -5,10 +5,10 @@ import CloseIcon from "../../../../../../../../public/images/close.svg";
 import Image from "next/image";
 import styles from "./SelectAudioModal.module.scss";
 import { customStyles } from "@/app/(styles)/customStyles";
-import { Title } from "@/app/(components)";
+import { Title, Checkbox } from "@/app/(components)";
 import { fetchFreeAudioOnWeek, clearFreeAudio, addAudioForDay, fetchTrainerProgramById } from "@/redux/program/program.slice";
 import { useDispatch, useSelector } from "react-redux";
-import Checkbox from "@/app/(components)/Checkbox/CheckBox";
+// import Checkbox from ".";
 
 interface SelectAudioModalProps {
   isModalActive: boolean;
@@ -118,25 +118,6 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
                   Select an audio track for this training day from your
                   AudioTracks
                 </p>
-                {/* <div className={styles.list}>
-                  {freeAudio.map((track) => (
-                    <label key={track.id} className={styles.trackLabel}>
-                      <div className={styles.checkNameBox}>
-                        <input
-                          type="checkbox"
-                          className={styles.realCheckbox}
-                          checked={selectedTracks[track.id] || false}
-                          onChange={() => handleCheckboxChange(track.id)}
-                        />
-                        <div className={styles.customCheckbox}></div>
-                        <span className={styles.trackName}>
-                          {track.trackName}
-                        </span>
-                      </div>
-                      <span className={styles.duration}>{track.duration}</span>
-                    </label>
-                  ))}
-                </div> */}
                 <div className={styles.list}>
                   {freeAudio.map((track) => (
                     <label key={track.id} className={styles.trackLabel}>
@@ -144,7 +125,7 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
                         id={`track-${track.id}`}
                         checked={selectedTracks[track.id] || false}
                         onChange={() => handleCheckboxChange(track.id)}
-                        className={styles.customCheckboxStyle} // Add any additional classes if necessary
+                        className={styles.customCheckboxStyle}
                       />
                       <span className={styles.trackName}>
                         {track.trackName}
@@ -154,11 +135,9 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
                   ))}
                 </div>
               </div>
-              {/* <div className={styles.submitButtonBox}> */}
               <button type="submit" className={styles.addButton}>
                 Add
               </button>
-              {/* </div> */}
             </div>
           </form>
         </div>

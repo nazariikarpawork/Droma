@@ -1,17 +1,19 @@
 'use client';
-import React from 'react';
-import styles from './AudioList.module.scss'; // Adjust the path as necessary
-import { CloseIcon } from "@/app/(svg)/AllSvg"; // Adjust the import path as necessary
-import ShortenedText from "@/app/(components)/ShortenedText/ShortenedText"; // Adjust the import path as necessary
+import React, { useState } from 'react';
+import styles from './AudioList.module.scss'; 
+import { CloseIcon } from "@/app/(svg)/AllSvg";
+import ShortenedText from "@/app/(components)/ShortenedText/ShortenedText"; 
 import { useDispatch } from 'react-redux';
-import { deleteAudioForDay } from "@/redux/program/program.slice"; // Adjust the import path as necessary
+import { deleteAudioForDay } from "@/redux/program/program.slice";
 
 const AudioList = ({ audioTracks, programId, weekNumber, dayName }) => {
   const dispatch = useDispatch();
 
+  const [tracks, setTracks] = useState(audioTracks);
+
   const handleDeleteAudio = (event, audioId) => {
-    // event.stopPropagation(); // Prevent event bubbling
-    console.log("Deleting audio: ", audioId); // This log can be removed or adjusted as necessary
+    event.stopPropagation(); 
+    console.log("Deleting audio: ", audioId); 
     const audioData = {
       week: weekNumber,
       programId,
@@ -20,15 +22,17 @@ const AudioList = ({ audioTracks, programId, weekNumber, dayName }) => {
     };
 
     dispatch(deleteAudioForDay(audioData));
+
+    setTracks(tracks.filter((track: { id: any; }) => track.id !== audioId));
   };
 
   return (
     <div className={styles.audioTracksList}>
-      {audioTracks.map((audioTrack) => (
-        <div className={styles.audioList}  >
+      {tracks.map((audioTrack) => (
+        <div key={audioTrack.id} className={styles.audioList}>
           <ShortenedText title={audioTrack.trackName} maxLength={10} />
-          <span onClick={(event) => handleDeleteAudio(event, audioTrack.id)} >
-          <CloseIcon />
+          <span onClick={(event) => handleDeleteAudio(event, audioTrack.id)}>
+            <CloseIcon />
           </span>
         </div>
       ))}

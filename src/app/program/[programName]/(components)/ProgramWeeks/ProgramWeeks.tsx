@@ -1,20 +1,33 @@
 "use client";
 import { useEffect, useState, FC } from "react";
 import styles from "./ProgramWeeks.module.scss";
-import { AddIcon, CloseIcon, Edit, EditIcon } from "@/app/(svg)/AllSvg";
+import { AddIcon, EditIcon } from "@/app/(svg)/AllSvg";
 import SetIntensityModal from "./(components)/SetIntensityModal/SetIntensityModal";
 import SelectAudioModal from "./(components)/AddAudioModal/SelectAudioModal";
-import { deleteAudioForDay } from "@/redux/program/program.slice";
-import { useDispatch } from "react-redux";
 import EditIntensityModal from "./(components)/EditIntensityModal/EditIntensityModal";
-import ShortenedText from "@/app/(components)/ShortenedText/ShortenedText";
 import AudioList from "./(components)/AudioList/AudioList";
+import { updateProgram } from "@/redux/program/program.slice";
+import { useDispatch } from "react-redux";
+
+interface Day {
+  sprintsRecommended: boolean;
+  exercise_description: string;
+  audioTracks: any[];
+  week_day?: string;
+  intensity_id?: any;
+  intensity_title?: string;
+}
+
+interface Week {
+  week_number: number;
+  days: Day[];
+}
 
 interface ProgramWeeksProps {
   programId: string;
   weeks: Week[];
   onEdit: boolean;
-  setOnEdit: boolean;
+  setOnEdit: (value: boolean) => void;
 }
 
 const ProgramWeeks: FC<ProgramWeeksProps> = ({
@@ -25,31 +38,33 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
 }) => {
   const [weeks, setWeeks] = useState<Week[]>([]);
   console.log(weeks, "weeks");
-  const [editableCell, setEditableCell] = useState<{ [key: string]: boolean }>(
-    {}
-  );
-  const dispatch = useDispatch();
   const [isAudioModalActive, setAudioModalActive] = useState(false);
   const [isSetIntensityModalActive, setSetIntensityModalActive] =
     useState(false);
   const [isEditIntensityModalActive, setEditIntensityModalActive] =
     useState(false);
-
-  const toggleAudioModal = () => setAudioModalActive(!isAudioModalActive);
-  const toggleSetIntensityModal = () =>
-    setSetIntensityModalActive(!isSetIntensityModalActive);
-  const toggleEditIntensityModal = () =>
-    setEditIntensityModalActive(!isEditIntensityModalActive);
-
   const [selectedDayInfo, setSelectedDayInfo] = useState({
     programId: null,
     weekNumber: null,
     dayName: "",
   });
-
+  const [selectedDayIntensity, setSelectedDayIntensity] = useState({
+    sprintsRecommended: "",
+    intensityId: "",
+    title: "",
+  });
+  const [changedDescriptions, setChangedDescriptions] = useState([]);
+  const dispatch = useDispatch();
+  console.log(weeks, "weeks");
   useEffect(() => {
     setWeeks(initialWeeks);
   }, [initialWeeks]);
+
+  useEffect(() => {
+    if (!onEdit) {
+      saveProgramChanges();
+    }
+  }, [onEdit]);
 
   const daysOfWeek = [
     "Monday",
@@ -61,47 +76,63 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
     "Sunday",
   ];
 
-  const toggleEditability = (weekIndex: number, dayIndex: number) => {
-    const key = `week-${weekIndex}-day-${dayIndex}`;
-    setEditableCell((prev) => ({ ...prev, [key]: !prev[key] }));
-  };
-
   const handleAddWeek = () => {
     const newWeekNumber =
       weeks.length > 0 ? weeks[weeks.length - 1].week_number + 1 : 1;
-    const newWeek = {
+    const newWeek: Week = {
       week_number: newWeekNumber,
       days: Array(7).fill({ exercise_description: "", audioTracks: [] }),
     };
     setWeeks([...weeks, newWeek]);
   };
-  const updateExerciseDescription = (weekIndex, dayIndex, newDescription) => {
-    setWeeks((weeks) =>
-      weeks.map((week, wIndex) => {
-        if (wIndex === weekIndex) {
-          return {
+
+  const updateExerciseDescription = (
+    weekIndex: number,
+    dayIndex: number,
+    newDescription: string
+  ) => {
+    const updatedWeeks = weeks.map((week, wIndex) =>
+      wIndex === weekIndex
+        ? {
             ...week,
-            days: week.days.map((day, dIndex) => {
-              if (dIndex === dayIndex) {
-                return { ...day, exercise_description: newDescription };
-              }
-              return day;
-            }),
-          };
-        }
-        return week;
-      })
+            days: week.days.map((day, dIndex) =>
+              dIndex === dayIndex
+                ? { ...day, exercise_description: newDescription }
+                : day
+            ),
+          }
+        : week
     );
+    setWeeks(updatedWeeks);
+
+    const change = {
+      program_id: programId,
+      week_number: weekIndex + 1,
+      week_day: daysOfWeek[dayIndex],
+      exercise_description: newDescription,
+    };
+    setChangedDescriptions([
+      ...changedDescriptions.filter(
+        (description) =>
+          description.week_day !== change.week_day ||
+          description.week_number !== change.week_number
+      ),
+      change,
+    ]);
   };
 
-  // const Shortened = (title, maxLength = 10) => {
-  //   if (title.length > maxLength) {
-  //     return title.substring(0, maxLength) + "...";
-  //   }
-  //   return title;
-  // };
+  const saveProgramChanges = () => {
+    if (changedDescriptions.length > 0) {
+      dispatch(updateProgram(changedDescriptions));
+      setChangedDescriptions([]);
+    }
+  };
 
-
+  const toggleAudioModal = () => setAudioModalActive(!isAudioModalActive);
+  const toggleSetIntensityModal = () =>
+    setSetIntensityModalActive(!isSetIntensityModalActive);
+  const toggleEditIntensityModal = () =>
+    setEditIntensityModalActive(!isEditIntensityModalActive);
 
   return (
     <>
@@ -111,85 +142,102 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
             <tr>
               <th className={styles.weekTitle}>Week</th>
               {daysOfWeek.map((dayName, index) => (
-                // <th key={`header-${index}`}>{dayName}</th>
                 <th key={`header-${index}`}>{dayName}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {weeks.map((week, weekIndex) => (
-              <tr key={`week-${week.week_number}`}>
+              <tr key={week.id || weekIndex}>
                 <td className={styles.weekA}>
                   <div className={styles.weekNumber}>
                     <span className={styles.adaptiveWeekName}>Week</span>{" "}
                     {week.week_number}
                   </div>
                 </td>
-                {week.days.map((day, dayIndex) => {
-                  const key = `week-${weekIndex}-day-${dayIndex}`;
-                  return (
-                    <>
-                      <td className={styles.adaptiveDayName}>{day.week_day}</td>
-                      <td key={key}>
-                        <div className={styles.dayContent}>
-                          <div className={styles.textarea}>
-                            <textarea
-                              className={styles.dayInput}
-                              value={day.exercise_description}
-                              readOnly={!onEdit}
-                              onChange={(e) =>
-                                updateExerciseDescription(
-                                  weekIndex,
-                                  dayIndex,
-                                  e.target.value
-                                )
-                              }
-                            />
-                          </div>
-                          <div className={styles.buttonsBox}>
-                            <div className={styles.audioTracksList}>
-                              <AudioList
-                                audioTracks={day.audioTracks}
-                                programId={programId}
-                                weekNumber={week.week_number}
-                                dayName={daysOfWeek[dayIndex]}
-                              />
-                            </div>
-                            <button
-                              className={styles.audioBtn}
-                              onClick={() => {
-                                setSelectedDayInfo({
-                                  programId,
-                                  weekNumber: week.week_number,
-                                  dayName: daysOfWeek[dayIndex],
-                                });
-                                toggleAudioModal();
-                              }}
-                            >
-                              <AddIcon /> Add Audio
-                            </button>
-                            {day.intensity_id ? (
+                {week.days.map((day, dayIndex) => (
+                  <>
+                    <td className={styles.adaptiveDayName}>{day.week_day}</td>
+                    <td
+                      key={`week-${weekIndex}-day-${dayIndex}`}
+                      className={`${styles.dayColumn} ${styles.noVertical}`}
+                    >
+                      <div className={styles.dayContent}>
+                        <textarea
+                          className={styles.dayInput}
+                          value={day.exercise_description}
+                          readOnly={!onEdit}
+                          onChange={(e) => {
+                            const textarea = e.target;
+                            textarea.style.height = "auto";
+                            textarea.style.height =
+                              textarea.scrollHeight + "px";
+                            updateExerciseDescription(
+                              weekIndex,
+                              dayIndex,
+                              e.target.value
+                            );
+                          }}
+                          style={{ overflowY: "hidden" }}
+                        />
+
+                        <div className={styles.buttonsBox}>
+                          <AudioList
+                            audioTracks={day.audioTracks}
+                            programId={programId}
+                            weekNumber={week.week_number}
+                            dayName={daysOfWeek[dayIndex]}
+                          />
+                          <button
+                            className={styles.audioBtn}
+                            onClick={() => {
+                              setSelectedDayInfo({
+                                programId,
+                                weekNumber: week.week_number,
+                                dayName: daysOfWeek[dayIndex],
+                              });
+                              toggleAudioModal();
+                            }}
+                          >
+                            <AddIcon /> Add Audio
+                          </button>
+                          {onEdit &&
+                            (day.intensity_title ? (
                               <button
                                 className={styles.editBtn}
-                                onClick={toggleEditIntensityModal}
+                                onClick={() => {
+                                  setSelectedDayIntensity({
+                                    sprintsRecommended: day.sprintsRecommended,
+                                    intensityId: day.intensity_id,
+                                    intensityTitle: day.intensity_title,
+                                  });
+                                  console.log(selectedDayIntensity, "selected");
+                                  toggleEditIntensityModal();
+                                }}
+                                // onClick={toggleEditIntensityModal}
                               >
-                                <EditIcon />
-                                Edit Intensity
+                                <EditIcon /> Edit Intensity
                               </button>
                             ) : (
                               <button
                                 className={styles.audioBtn}
-                                onClick={toggleSetIntensityModal}
+                                onClick={() => {
+                                  setSelectedDayIntensity({
+                                    sprintsRecommended: day.sprintsRecommended,
+                                    intensityId: day.intensity_id,
+                                  });
+                                  console.log(selectedDayIntensity, "selected");
+                                  toggleSetIntensityModal();
+                                }}
                               >
                                 <AddIcon /> Set Intensity
                               </button>
-                            )}
-                          </div>
+                            ))}
                         </div>
-                      </td>
-                    </>
-                  );
-                })}
+                      </div>
+                    </td>
+                  </>
+                ))}
               </tr>
             ))}
           </tbody>
@@ -203,10 +251,15 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
       <SetIntensityModal
         isModalActive={isSetIntensityModalActive}
         toggleModal={toggleSetIntensityModal}
+        sprintsRecommended={selectedDayIntensity.sprintsRecommended}
+        intensityId={selectedDayIntensity.intensityId}
       />
       <EditIntensityModal
         isModalActive={isEditIntensityModalActive}
         toggleModal={toggleEditIntensityModal}
+        sprintsRecommended={selectedDayIntensity.sprintsRecommended}
+        intensityId={selectedDayIntensity.intensityId}
+        intensityTitle={selectedDayIntensity.intensityTitle}
       />
       <SelectAudioModal
         isModalActive={isAudioModalActive}
@@ -220,40 +273,3 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
 };
 
 export default ProgramWeeks;
-
-{
-  /* <textarea
-                          className={styles.dayInput}
-                          value={day.exercise_description}
-                          readOnly={!editableCell[key]}
-                          onChange={(e) =>
-                            updateExerciseDescription(
-                              weekIndex,
-                              dayIndex,
-                              e.target.value
-                            )
-                          }
-                        /> */
-}
-// const updateExerciseDescription = (
-//   programId: number,
-//   dayIndex: number,
-//   newDescription: string
-// ) => {
-//   setWeeks((currentWeeks) =>
-//     currentWeeks.map((week, wIndex) => {
-//       if (wIndex === weekIndex) {
-//         return {
-//           ...week,
-//           days: week.days.map((day, dIndex) => {
-//             if (dIndex === dayIndex) {
-//               return { ...day, exercise_description: newDescription };
-//             }
-//             return day;
-//           }),
-//         };
-//       }
-//       return week;
-//     })
-//   );
-// };

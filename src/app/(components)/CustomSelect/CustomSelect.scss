@@ -1,0 +1,63 @@
+.react-select {
+    &__control {
+        &--is-focused {
+            border-color: #C8C8C8 !important;
+            box-shadow: none !important;
+        }
+
+        color: #838383 !important;
+        border: 1px solid #C8C8C8 !important;
+        padding: 5px !important;
+        border-radius: 12px !important;
+        background-color: white;
+
+        .react-select__dropdown-indicator {
+            transition: transform 0.3s ease;
+            cursor: pointer !important;
+        }
+
+        &--menu-is-open .react-select__dropdown-indicator {
+            transform: rotate(180deg);
+        }
+    }
+
+    &__indicator-separator {
+        display: none !important;
+    }
+
+    &__menu {
+        color: #1D1617 !important;
+        border-radius: 16px !important;
+        border: none !important;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        margin-top: 8px !important;
+    }
+
+    &__menu-list {
+        padding: 0 !important;
+    }
+
+    &__option {
+        background-color: white !important;
+        border-bottom: 1px solid #ECECEC !important;
+        padding: 10px 20px !important;
+
+        &:hover {
+            background-color: #EEF9FF !important;
+        }
+
+        &:active {
+            background-color: #DCF3FF !important;
+        }
+
+        &--is-selected {
+            background-color: transparent !important;
+            color: #1D1617 !important;
+        }
+
+        &:last-of-type {
+            border-bottom: none !important;
+        }
+    }
+}

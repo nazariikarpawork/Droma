@@ -6,6 +6,7 @@ import {
   fetchTrainerProgramById,
   clearCurrentProgram,
   fetchFreeAudioOnWeek,
+  fetchAllProgramIntensity,
 } from "@/redux/program/program.slice";
 import ProgramHeader from "./(components)/ProgramHeader/ProgramHeader";
 import ProgramToolkit from "./(components)/ProgramToolkit/ProgramControlPanel";
@@ -18,13 +19,15 @@ export default function ProgramDetails() {
   
   const dispatch = useDispatch();
   const currentProgram = useSelector((state) => state.program.currentProgram);
+  console.log(currentProgram, 'cureentProgram')
   const [onEdit, setOnEdit] = useState(false)
   const [editMode, setEditMode] = useState(false);
   useEffect(() => {
     if (programId) {
       dispatch(fetchTrainerProgramById(programId));
-
     }
+    
+    dispatch(fetchAllProgramIntensity());
 
     return () => {
       dispatch(clearCurrentProgram());

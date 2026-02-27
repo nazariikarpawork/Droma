@@ -2,7 +2,7 @@
 import { BackNav, Title } from "@/app/(components)";
 import { usePathname } from "next/navigation";
 import React from "react";
-import styles from "./ClientPrograms.module.scss";
+import styles from "./ClientProgram.module.scss";
 import WeeksList from "./(components)/WeeksList/WeeksList";
 import { useDispatch, useSelector } from "react-redux";
 

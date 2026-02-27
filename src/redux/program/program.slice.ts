@@ -44,6 +44,7 @@ interface ProgramState {
   popularPrograms: Program[];
   currentProgram: Program | null;
   freeAudio: any;
+  intensities: any;
   isLoading: boolean;
   isPopularProgramsLoading: boolean;
   isError: boolean;
@@ -61,6 +62,7 @@ const initialState: ProgramState = {
   errorMessage: "",
   popularProgramsError: "",
   freeAudio: [],
+  intensities: [],
 };
 
 export const createProgram = createAsyncThunk(
@@ -359,7 +361,7 @@ export const deleteAudioForDay = createAsyncThunk(
   }
 );
 
-export const updateExerciseDescription = createAsyncThunk(
+export const updateProgram = createAsyncThunk(
   'program/updateExerciseDescription',
   async (updateData: UpdateExerciseDescriptionData, { getState, rejectWithValue }) => {
     try {
@@ -369,9 +371,9 @@ export const updateExerciseDescription = createAsyncThunk(
       }
 
       const response = await fetch(
-        'https://backend-wn2t.onrender.com/api/openProgram', // Replace with your actual update endpoint
+        'https://backend-wn2t.onrender.com/api/openProgram', 
         {
-          method: 'POST', // This should be 'PATCH' or 'PUT' if you are updating
+          method: 'POST', 
           headers: {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${token}`,
@@ -389,6 +391,39 @@ export const updateExerciseDescription = createAsyncThunk(
     } catch (error) {
       return rejectWithValue(
         error instanceof Error ? error.message : 'Unknown error'
+      );
+    }
+  }
+);
+
+export const fetchAllProgramIntensity = createAsyncThunk(
+  "program/fetchAllIntensity",
+  async (_, { getState, rejectWithValue }) => {
+    const token = (getState() as RootState).user.userInfo?.token;
+
+    if (!token) {
+      return rejectWithValue("Token not found");
+    }
+
+    try {
+      const response = await fetch(
+        "https://backend-wn2t.onrender.com/api/getAllProgramIntensity",
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
+      }
+
+      return await response.json();
+    } catch (error) {
+      return rejectWithValue(
+        error instanceof Error ? error.message : "Unknown error"
       );
     }
   }
@@ -444,7 +479,19 @@ const programSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-    .addCase(updateExerciseDescription.fulfilled, (state, action) => {
+    .addCase(fetchAllProgramIntensity.pending, (state) => {
+      state.isLoading = true;
+      state.error = null;
+    })
+    .addCase(fetchAllProgramIntensity.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.intensities = action.payload;
+    })
+    .addCase(fetchAllProgramIntensity.rejected, (state, action) => {
+      state.isLoading = false;
+      state.error = action.payload as string;
+    })
+    .addCase(updateProgram.fulfilled, (state, action) => {
       // Handle the state update upon successful update
       // For example, you might want to update the current program's exercise description
     })

@@ -1,10 +1,35 @@
 .program {
-  margin-top: 40px;
-  margin-bottom: 40px;
+  margin: 40px 0;
+}
+
+.noVertical {
+  vertical-align: baseline;
+  height: 100%;
+  
+}
+
+.dayContent {
+  height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.buttonsBox {
+  margin-top: auto;
+  position: relative;
+}
+
+.buttonsBox {
+  height: 100%;
+  margin-top: auto;
+  bottom: 0;
 }
 
 .table {
   width: 100%;
+  height: 100%;
   border-collapse: collapse;
   background-color: #ffffff;
   border-radius: 8px;
@@ -12,78 +37,34 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.dayContent {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between; 
-  height: 100%; 
-  border-radius: 8px; 
-  width: 100%; 
-  box-sizing: border-box;
-}
-
-
 .dayInput {
   width: 100%; 
-  border: 1px solid #ccc; 
   border-radius: 6px; 
   padding: 5px; 
   margin-bottom: 10px; 
   border: none;
   resize: none;
+  height: 200px;
 }
-
 
 .audioBtn, .editBtn {
   width: 100%; 
   border-radius: 4px;
-  padding: 5px 10px; 
+  padding: 8px;
   margin-bottom: 10px;
-  border: 1px solid  #3B5A6D;
-  padding: 8px 0px 8px 0px;
+  border: 1px solid #3B5A6D;
   display: flex;
-  align-items: center;  
-  font-weight: 12px;
-  text-wrap: nowrap;
-  svg{
-    width: 16px;
-    height: 16px;
-  }
-
-
-  cursor: pointer; 
-
-  background-color: white;
-
-
-  display: flex; 
-  align-items: center; 
+  align-items: center;
   justify-content: center;
+  font-size: 12px;
+  cursor: pointer;
+  background-color: white;
 }
 
-// .editBtn {
-//   svg{
-//     width: 16px;
-//     height: 16px;
-//   }
-// }
-
-// .audioBtn{
-//   svg{
-//     width: 16px;
-//     height: 16px;
-//   }
-// }
-
-.table th,
-.table td {
-  text-align: center;
+.table th, .table td {
   padding: 8px 16px;
   border: 1px solid #eaeaea;
   background-color: #f4f4f4;
-  .audioBtn, .editBtn {
-    font-size: 12px;
-  }
 }
 
 .table th {
@@ -94,13 +75,13 @@
 }
 
 .table td {
+  text-align: center;
   background-color: #ffffff;
   flex: 1;
   height: 100%;
 }
 
-
-.addWeek{
+.addWeek {
   margin-top: 16px;
   padding: 24px 32px;
   border: 1px solid #DDDDDD;
@@ -108,85 +89,47 @@
   color: #3B5A6D;
   border-radius: 16px;
   max-width: 163px;
-  text-wrap: nowrap;
   display: flex;
   align-items: center;
-  svg{
-    // margin-right: 2px;
-    width: 40px;
-    height: 40px;
-  }
 }
 
-.adaptiveDayName, .adaptiveWeekName{
+.adaptiveDayName, .adaptiveWeekName {
   display: none;
 }
 
-
-
-@media (max-width: 1330px) {
-  .table th,
-  .table td {
-    text-align: center;
-    padding: 7px 11px;
-  }
+.adaptiveDayName {
+  background-color: #3B5A6D;
 }
 
-@media (max-width: 1250px) {
-  .table th,
-  .table td {
+@media (max-width: 1330px), (max-width: 1250px), (max-width: 1105px), (max-width: 1060px) {
+  .table th, .table td {
     text-align: center;
     padding: 7px 5px;
-    font-size: 14px;
+    font-size: 12px; 
   }
-}
 
-@media (max-width: 1105px) {
-  .table th,
-  .table td {
-    text-align: center;
-    padding: 7px 5px;
-    font-size: 14px;
-    .audioBtn, .editBtn {
-      font-size: 10px;
-    }
-  }
-}
-
-@media (max-width: 1060px) {
-  .table th,
-  .table td {
-    text-align: center;
-    padding: 7px 5px;
-    font-size: 12px;
-    .audioBtn, .editBtn {
-      font-size: 10px;
-    }
+  .audioBtn, .editBtn {
+    font-size: 10px;
   }
 }
 
 @media (max-width: 1000px) {
   .table {
-    display: block; 
+    display: block;
   }
 
   .table thead {
-    display: none; 
+    display: none;
   }
 
-  .table tbody {
+  .table tbody, .table tr, .table td {
     display: block;
-  }
-
-  .table tr {
-    display: block;
-    margin-bottom: 20px;
   }
 
   .table td {
-    display: flex; /* Змінено з block на flex для вирівнювання вмісту */
-    flex-direction: column; /* Для впорядкування елементів вертикально */
-    border: none; /* Видалити рамки між днями */
+    display: flex;
+    flex-direction: column;
+    border: none;
   }
 
   .table td:before {
@@ -196,34 +139,13 @@
     text-align: left;
   }
 
-  .dayContent {
-    /* Якщо потрібно, додайте специфічні стилі */
-  }
-
-  .adaptiveDayName, .adaptiveWeekName{
+  .adaptiveDayName, .adaptiveWeekName {
     display: block;
   }
 
-  .adaptiveWeekName{
-    margin-right: 5px;
-  }
-
-  .adaptiveDayName{
-    background-color: #3B5A6D;
-  }
-
-  .weekNumber{
-    text-wrap: nowrap;
-    display: flex;
-    justify-content: center;
-    align-self: center;
-  }
-
   .buttonsBox {
-    margin-top: auto; 
+    margin-top: auto;
   }
 }
 
-.buttonsBox {
-  margin-top: auto; 
-}
+

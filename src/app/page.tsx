@@ -64,8 +64,6 @@ const Home: NextPage = () => {
     return <div></div>;
   }
 
-
-
   return (
     <>
       {userCount === 0 ? (

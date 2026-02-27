@@ -1,40 +1,72 @@
-"use client";
 import React, { useEffect, useState } from "react";
 import Modal from "react-modal";
-import CloseIcon from "../../../../../../../../public/images/close.svg";
 import Image from "next/image";
 import styles from "./EditIntensityModal.module.scss";
 import { customStyles } from "@/app/(styles)/customStyles";
-import { Title } from "@/app/(components)";
-import Checkbox from "@/app/(components)/Checkbox/CheckBox";
+import { Checkbox, CustomSelect } from "@/app/(components)";
+import { useSelector } from "react-redux";
 
 interface ProgramModalProps {
   isModalActive: boolean;
   toggleModal: () => void;
+  sprintsRecommended: boolean;
+  intensityId: string;
+  intensityTitle: string;
+}
+
+interface IntensityOption {
+  _id: string;
+  title: string;
 }
 
 const EditIntensityModal: React.FC<ProgramModalProps> = ({
   isModalActive,
   toggleModal,
+  sprintsRecommended,
+  intensityId,
+  intensityTitle,
 }) => {
-  const [isSprintsRecommended, setIsSprintsRecommended] = useState(false);
-  const [intensity, setIntensity] = useState('Aerobic');
+  const [isSprintsRecommended, setIsSprintsRecommended] = useState(sprintsRecommended);
+  // Змінено стан selectedIntensity для зберігання об'єкта з value і label
+  const [selectedIntensity, setSelectedIntensity] = useState<{ value: string; label: string } | null>(null);
+  const intensities = useSelector((state: any) => state.program.intensities);
 
-  const handleCheckboxChange = () => {
-    setIsSprintsRecommended(!isSprintsRecommended);
+  const options = intensities.map((intensity: IntensityOption) => ({
+    value: intensity._id,
+    label: intensity.title,
+  }));
+
+  useEffect(() => {
+    setIsSprintsRecommended(sprintsRecommended);
+
+    if (intensityId && intensityTitle) {
+      setSelectedIntensity({ value: intensityId, label: intensityTitle });
+    }
+  }, [sprintsRecommended, intensityId, intensityTitle, intensities]);
+
+  const handleCheckboxChange = () => setIsSprintsRecommended(prevState => !prevState);
+
+  const handleSelectChange = selectedOption => {
+    if (selectedOption) {
+      setSelectedIntensity({ value: selectedOption.value, label: selectedOption.label });
+    } else {
+      setSelectedIntensity(null);
+    }
   };
 
-  const handleSelectChange = (event) => {
-    setIntensity(event.target.value);
-  };
-
-  const handleSubmit = (event) => {
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    console.log({ isSprintsRecommended, intensity });
+    if (selectedIntensity) {
+      console.log({
+        isSprintsRecommended,
+        intensityId: selectedIntensity.value,
+        intensityTitle: selectedIntensity.label,
+      });
+    }
   };
+
   return (
-    <>
-      <Modal
+    <Modal
       isOpen={isModalActive}
       onRequestClose={toggleModal}
       contentLabel="Set Intensity Modal"
@@ -44,30 +76,30 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
     >
       <div className={styles.modalContainer}>
         <button onClick={toggleModal} className={styles.closeIcon}>
-          <Image src={CloseIcon} alt="Close" width={24} height={24} />
+          <Image src="/images/close.svg" alt="Close" width={24} height={24} />
         </button>
         <div className={styles.modalContent}>
-          <Title text="Edit Intensity" className={styles.modalTitle} />
+          <h2 className={styles.intensityTitle}>Edit Intensity</h2>
           <form onSubmit={handleSubmit} className={styles.formikBox}>
-            <Checkbox
-              id="sprints-recommended"
-              checked={isSprintsRecommended}
-              onChange={handleCheckboxChange}
-              label="Sprints recommended"
-              className={styles.checkbox}
-            />
-            <label htmlFor="intensity" className={styles.inputTitle}>Intensity</label>
-            <select
-              id="intensity"
-              className={styles.textField}
-              value={intensity}
+            <div className={styles.sprintsBox} onClick={handleCheckboxChange}>
+              <Checkbox
+                id="sprints-recommended"
+                checked={isSprintsRecommended}
+                onChange={handleCheckboxChange}
+                className={styles.checkbox}
+              />
+              <p className={styles.sptintsText}>Sprints recommended</p>
+            </div>
+            <label htmlFor="intensity" className={styles.inputTitle}>
+              Intensity
+            </label>
+            <CustomSelect
+              options={options}
               onChange={handleSelectChange}
-            >
-              <option value="">Select Intensity</option>
-              <option value="Aerobic">Aerobic</option>
-              <option value="Anaerobic">Anaerobic</option>
-              <option value="High Intensity">High Intensity</option>
-            </select>
+              value={selectedIntensity}
+              noOptionText="No intensity was found"
+              placeholder="Select Intensity"
+            />
             <button type="submit" className={styles.submitButton}>
               Save
             </button>
@@ -75,9 +107,7 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
         </div>
       </div>
     </Modal>
-
-    </>
   );
 };
 
-export default EditIntensityModal
+export default EditIntensityModal;
