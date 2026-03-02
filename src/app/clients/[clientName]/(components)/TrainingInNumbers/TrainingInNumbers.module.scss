@@ -1,6 +1,6 @@
-// TrainingInNumbers.module.scss
 .trainingStats {
     display: flex;
+    flex-direction: row;
     justify-content: space-around;
     background-color: transparent;
     border-radius: 10px;
@@ -11,9 +11,11 @@
     display: flex;
     justify-content: center;
     align-items: center;
+
     .statsItem {
         margin-right: 24px;
-        &:last-child{
+
+        &:last-child {
             margin-right: 0;
         }
     }
@@ -23,7 +25,7 @@
     // min-width: 200px;
     height: 166px;
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
     background-color: white;
     padding: 24px 16px;
 
@@ -32,7 +34,7 @@
     flex-direction: column;
     align-items: center;
     // margin: 0 15px;
-    
+
 }
 
 .statsNumber {
@@ -42,16 +44,75 @@
     font-size: 48px;
     font-style: normal;
     font-weight: 400;
-    line-height: 120%; 
-    margin-bottom: 12px;
+    line-height: 120%;
+    // margin-bottom: 12px;
 }
 
 .statsLabel {
     color: var(--grey, #838383);
-text-align: center;
-font-family: Poppins;
-font-size: 20px;
-font-style: normal;
-font-weight: 300;
-line-height: 120%;
+    text-align: center;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 120%;
+}
+
+
+@media (max-width: 1335px) {
+    .statsNumber {
+        font-size: 38px;
+    }
+
+    .statsLabel {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 1240px) {
+    .statsItem {}
+
+    .statsLabel {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 1193px) {
+    .trainingStats {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .statsBlock {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .statsItem {
+        padding: 16px;
+        width: 100%;
+        margin-right: 0;
+        // margin-bottom: 16px;
+        height: auto;
+    }
+
+    .statsItem:nth-child(2),
+    .statsItem:nth-child(3) {
+        width: calc(50% - 12px); /* subtract the 24px margin that was originally between the two items */
+    }
+    .statsItem:first-child {
+        margin-right: 0;
+        margin-bottom: 8px;
+    }
+    .statsItem:last-child {
+        margin-bottom: 0;
+    }
+}
+
+
+@media (max-width: 500px) {
+    .statsItem {}
+
+    .statsLabel {
+        font-size: 14px;
+    }
 }

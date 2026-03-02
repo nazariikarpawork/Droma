@@ -37,8 +37,13 @@
     }
 
     &__menu-list {
+        text-align: left !important;
         padding: 0 !important;
     }
+    &__menu-notice--no-options {
+        padding: 10px 20px !important;
+        text-align: left !important; /* Вирівнювання тексту по лівому краю */
+      }
 
     &__option {
         background-color: white !important;

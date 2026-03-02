@@ -29,6 +29,8 @@ type AudioTrackListProps = {
 };
 
 const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
+  const [localTracks, setLocalTracks] = useState(tracks);
+
   const dispatch = useDispatch();
   const [showEditModal, setShowEditModal] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
@@ -45,6 +47,34 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
   const handleInfoClick = (trackId: string) => {
     setInfoTrackId(trackId);
     setShowInfoPopUp(true);
+  };
+
+  const updateTrack = (trackId, updatedData) => {
+    setLocalTracks((currentTracks) => {
+      return currentTracks.map((track) => {
+        if (track._id === trackId) {
+          return {
+            ...track,
+            pace_id: {
+              ...track.pace_id,
+              title: updatedData.paceTitle,
+              _id: updatedData.pace_id,
+            },
+            intensity_id: {
+              ...track.intensity_id,
+              title: updatedData.intensityTitle,
+              _id: updatedData.intensity_id,
+            },
+            distance_id: {
+              ...track.distance_id,
+              title: updatedData.distanceTitle,
+              _id: updatedData.distance_id,
+            },
+          };
+        }
+        return track;
+      });
+    });
   };
 
   const togglePlay = (trackId: string) => {
@@ -97,6 +127,10 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
     }
   };
 
+  if (tracks == null) {
+    return <div>Loading...</div>; // Відображення індикатора завантаження
+  }
+
   return (
     <>
       {tracks.length === 0 ? (
@@ -121,7 +155,8 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
               </tr>
             </thead>
             <tbody>
-              {tracks.map((track, index) => (
+              {/* {tracks.map((track, index) => ( */}
+              {localTracks.map((track, index) => (
                 <tr
                   key={track._id}
                   className={`${index === 0 ? styles.firstTrackItem : ""}`}
@@ -159,6 +194,7 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
                             intensity={track.intensity_id.title}
                             distance={track.distance_id.title}
                             onClose={() => setShowInfoPopUp(false)}
+                            lastElements={tracks.length - index <= 3} // Calculate if it's one of the last three tracks
                           />
                         )}
                         <button
@@ -180,6 +216,7 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
                             setShowPopup(false);
                           }}
                           onClose={() => setShowPopup(false)}
+                          lastElement={index === tracks.length - 1} // Add this line to pass the prop conditionally
                         />
                       )}
                     </div>
@@ -213,6 +250,7 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
         initialDistanceId={
           tracks.find((track) => track._id === modalTrackId)?.distanceId
         }
+        onUpdate={updateTrack}
       />
 
       <DeleteTrackModal

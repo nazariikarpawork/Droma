@@ -26,6 +26,8 @@ manifest: '/public/site.webmanifest'
 
 const Auth = dynamic(() => import('./(auth)/auth'), { ssr: false });
 
+
+
 export default function RootLayout({
   children,
 }: {

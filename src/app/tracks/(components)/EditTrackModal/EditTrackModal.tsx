@@ -20,6 +20,7 @@ interface EditTrackModalProps {
   isOpen: boolean;
   toggleModal: () => void;
   trackId: string;
+  onUpdate: (trackId: string, updatedData: any) => void;
 }
 
 const EditTrackModal: React.FC<EditTrackModalProps> = ({
@@ -29,6 +30,7 @@ const EditTrackModal: React.FC<EditTrackModalProps> = ({
   initialPace,
   initialIntensity,
   initialDistance,
+  onUpdate,
 }) => {
   const [paceOptions, setPaceOptions] = useState([]);
   const [intensityOptions, setIntensityOptions] = useState([]);
@@ -47,7 +49,6 @@ const EditTrackModal: React.FC<EditTrackModalProps> = ({
           label: option.title,
         }));
         setPaceOptions(newPaceOptions);
-        // Тут ініціалізуємо selectedPace
         setSelectedPace(
           newPaceOptions.find((option) => option.label === initialPace) || null
         );
@@ -58,7 +59,6 @@ const EditTrackModal: React.FC<EditTrackModalProps> = ({
           label: option.title,
         }));
         setIntensityOptions(newIntensityOptions);
-        // Тут ініціалізуємо selectedIntensity
         setSelectedIntensity(
           newIntensityOptions.find(
             (option) => option.label === initialIntensity
@@ -71,7 +71,6 @@ const EditTrackModal: React.FC<EditTrackModalProps> = ({
           label: option.title,
         }));
         setDistanceOptions(newDistanceOptions);
-        // Тут ініціалізуємо selectedDistance
         setSelectedDistance(
           newDistanceOptions.find(
             (option) => option.label === initialDistance
@@ -82,8 +81,25 @@ const EditTrackModal: React.FC<EditTrackModalProps> = ({
   }, [isOpen, dispatch, initialPace, initialIntensity, initialDistance]);
 
   const handleSubmit = (values) => {
-    dispatch(updateAudioTrack({ ...values, id: trackId }));
-    toggleModal();
+    const updatedTrackData = {
+      pace_id: selectedPace ? selectedPace.value : "",
+      paceTitle: selectedPace ? selectedPace.label : "",
+      intensity_id: selectedIntensity ? selectedIntensity.value : "",
+      intensityTitle: selectedIntensity ? selectedIntensity.label : "",
+      distance_id: selectedDistance ? selectedDistance.value : "",
+      distanceTitle: selectedDistance ? selectedDistance.label : "",
+    };
+
+    dispatch(updateAudioTrack({ ...values, id: trackId }))
+      .then(() => {
+        onUpdate(trackId, updatedTrackData);
+      })
+      .catch((error: any) => {
+        console.error("Update failed:", error);
+      })
+      .finally(() => {
+        toggleModal();
+      });
   };
 
   return (

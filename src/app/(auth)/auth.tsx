@@ -77,10 +77,10 @@ const Auth: React.FC<{ children: any }> = ({ children }) => {
       <div className={styles.sideBarContainer}>
         <SideBar />
       </div>
-      <div className={styles.mainContainer}>
-        <Header />
-        <MainContent>{children}</MainContent>
-      </div>
+      {/* <div className={styles.mainContainer}> */}
+
+        <MainContent>        <Header />{children}</MainContent>
+      {/* </div> */}
     </>
   );
 };

@@ -6,12 +6,13 @@ interface TrackPopUpProps {
   onEdit: () => void;
   onDelete: () => void;
   onClose: () => void;
+  lastElement?: boolean;
 }
 
-const TrackPopUp: React.FC<TrackPopUpProps> = ({ onEdit, onDelete, onClose }) => {
+const TrackPopUp: React.FC<TrackPopUpProps> = ({ onEdit, onDelete, onClose, lastElement = false }) => {
   return (
     <div className={styles.modal} onClick={onClose}>
-      <div className={styles.modalContent}>
+      <div className={`${styles.modalContent} ${lastElement ? styles.lastElement : ''}`}> {/* Use the dynamic class name here */}
         <div className={styles.modalList}>
           <button className={styles.editBtn} onClick={onEdit}>
             <EditIcon /> Edit

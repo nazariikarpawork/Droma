@@ -8,6 +8,7 @@ import ProgramModal from "../ProgramModal/ProgramModal";
 import { List } from "@/app/(svg)/AllSvg";
 import AddIcon from "../../../../../public/images/Plus.svg";
 import Image from "next/image";
+import { PageContentLoader } from "@/app/(components)";
 interface ProgramsListProps {
   sortOption: string;
   searchText: string;
@@ -30,6 +31,10 @@ const ProgramsList: React.FC<ProgramsListProps> = ({
 }) => {
   const { programs, isLoading } = usePrograms();
   const [sortOrder, setSortOrder] = useState("latest");
+  const [modalIsOpen, setModalIsOpen] = useState<boolean>(false);
+  const toggleModal = () => {
+    setModalIsOpen(!modalIsOpen);
+  };
 
   const toggleSortOrder = (newOrder) => {
     setSortOrder(newOrder);
@@ -56,15 +61,12 @@ const ProgramsList: React.FC<ProgramsListProps> = ({
       a.title.localeCompare(b.title, "en", { sensitivity: "base" })
     );
   }
-  const [modalIsOpen, setModalIsOpen] = useState<boolean>(false);
-  const toggleModal = () => {
-    setModalIsOpen(!modalIsOpen);
-  };
+
   if (!isLoading && isProgramsArray && programs.length === 0) {
     return (
       <div className={styles.container}>
         <div className={styles.imageBox}>
-          <List/>
+          <List />
         </div>
 
         <p className={styles.noProgramText}>You have no Programs yet</p>
@@ -83,12 +85,18 @@ const ProgramsList: React.FC<ProgramsListProps> = ({
       </div>
     );
   }
+  
+  if (isLoading) {
+    return <PageContentLoader />;
+  }
 
   if (sortedPrograms.length === 0) {
     return (
       <div className={styles.container}>
         <List />
-        <p className={styles.noProgramText}>No programs with this name were found</p>
+        <p className={styles.noProgramText}>
+          No programs with this name were found
+        </p>
       </div>
     );
   }

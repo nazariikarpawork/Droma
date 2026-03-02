@@ -17,9 +17,12 @@
     flex-direction: column;
     align-items: center;
     border-radius: 24px;
+    position: relative;
+    margin-bottom: 16px;
 }
 
 .clientName {
+    padding-top: 38px; 
     color:  #1D1617;
     text-align: center;
     font-size: 16px;
@@ -28,12 +31,13 @@
     line-height: 120%;
 }
 .clientAvatar {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%; // Округлена форма
-    object-fit: cover; // Зберігаємо пропорції та вирівнюємо картинку
-    object-position: center center; // Вирівнюємо картинку по центру
-  }
+    position: absolute; 
+    top: -24px; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    // z-index: 10; /* Переконатися, що avatar перебуває над іншими елементами */
+    border-radius: 40px;
+}
   
   
 
@@ -86,8 +90,8 @@
     .clientList {
         display: flex;
         flex-wrap: wrap;
-        justify-content: space-around; /* Змінено на flex-start */
-        align-items: flex-start; /* Змінено на flex-start для кращого вирівнювання елементів */
+        justify-content: space-around; 
+        align-items: flex-start; 
         margin-top: 40px;
         gap: 24px;
         width: 100%;
@@ -119,3 +123,57 @@
 // }
 
 
+
+@media (max-width: 556px) {
+    .clientList {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 32px 16px;
+        width: 100%;
+        .clientCard {
+            width: 46%;
+        }
+    }
+    .clientAvatar {
+        width: 32px;
+        height: 32px;
+    }
+    .clientName {
+        padding-top: 8px; 
+        font-size: 12px;
+    }
+    .clientAvatar {
+        top: -12px; 
+    }
+    .clientAge{
+        font-size: 12px;
+        padding-bottom: 8px;
+    }
+    .yearsOfTraining {
+        font-size: 12px;
+        padding-top: 8px;
+    }
+    .clientBtn {
+        margin-top: 8px;
+        font-size: 14px;
+        padding: 8px 14px;
+        border-radius: 8px;
+    }
+    .clientCard {
+        margin-bottom: 0px;
+    }
+  }
+  
+  @media (max-width: 344px) {
+    .clientBtn {
+        font-size: 12px;
+        padding: 4px 14px;
+    }
+    .yearsOfTraining {
+        font-size: 10px;
+        padding-top: 8px;
+    }
+
+  }

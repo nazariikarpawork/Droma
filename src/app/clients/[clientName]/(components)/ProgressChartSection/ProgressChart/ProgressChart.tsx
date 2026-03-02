@@ -284,19 +284,24 @@ function ProgressChart() {
   return (
     <div className={styles.box}>
         
-      <div className={styles.buttonContainer}>
-        {["Today", "This week", "This month", "This year"].map((period) => (
-          <button
-            key={period}
-            className={`${styles.button} ${
-              activeChart === period ? styles.active : ""
-            }`}
-            onClick={() => setActiveChart(period)}
-          >
-            {period.charAt(0).toUpperCase() + period.slice(1)}
-          </button>
-        ))}
-      </div>
+        <div className={styles.buttonContainer}>
+  {[
+    { full: "Today", short: "Today" },
+    { full: "This week", short: "Week" },
+    { full: "This month", short: "Month" },
+    { full: "This year", short: "Year" },
+  ].map(({ full, short }) => (
+    <button
+      key={full}
+      data-period={full}
+      className={`${styles.button} ${activeChart === full ? styles.active : ""}`}
+      onClick={() => setActiveChart(full)}
+    >
+      <span className={styles.fullText}>{full}</span>
+      <span className={styles.shortText}>{short}</span>
+    </button>
+  ))}
+</div>
       <div className={styles.chartContainer}>
           <p className={styles.chartTitle}>{activeChart== 'Today' ? 'Time (min) per distance(mi)' : 'Distance (mi)'}</p>  
         {getChartComponent()}</div>

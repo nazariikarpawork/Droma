@@ -43,8 +43,9 @@ const SearchSortAdd: React.FC<SearchSortAddProps> = ({
           onChange={(e) => onSearch && onSearch(e.target.value)}
           className={styles.searchInput}
         />
-        <div className={styles.sortAddBox}>
-          <div className={styles.sortSelect}>
+        {/* <div className={styles.sortAddBox}> */}
+        <div className={`${styles.sortAddBox} ${showAddButton ? "": styles.onlySort }`}>
+        <div className={styles.sortSelect}>
             <CustomSelect
               options={sortOptions}
               onChange={handleSortChange}

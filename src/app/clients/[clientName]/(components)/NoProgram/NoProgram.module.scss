@@ -1,0 +1,68 @@
+.box{
+    margin-top: 40px;
+}
+
+.programCard {
+    margin-top: 16px;
+
+    width: 100%;
+    padding: 16px;
+    background-color: white;
+    // max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 24px;
+}
+
+.programImageBox {
+    text-align: center;
+    overflow: hidden;
+}
+
+.programImage {
+    max-width: 100%; 
+    // height: auto; /* Зберігає пропорції зображення */
+    border-radius: 12px; 
+}
+
+.programContent {
+    margin-top: 24px;
+    text-align: left;
+}
+
+.programTitle {
+    color: #3B5A6D;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 120%;
+    
+}
+
+.programInfo {
+    color: #3B5A6D;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    margin-top: 12px;
+
+    span {
+        color: #3B5A6D;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+    }
+}
+
+.programBtn {
+    margin-top: 24px;
+    padding: 16px 40px;
+    border-radius: 12px;
+    border: 1px solid #3B5A6D;
+    background: #3B5A6D;
+    color: #fff;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 500;
+}

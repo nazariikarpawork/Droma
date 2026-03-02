@@ -4,6 +4,7 @@ import Link from "next/link";
 import React from "react";
 import { Client } from "@/redux/program/program.slice";
 import NoClients from "../NoClients/NoClients";
+import { PageContentLoader } from "@/app/(components)";
 
 interface ClientsListProps {
   clients: Client[];
@@ -14,8 +15,12 @@ const ClientsList: React.FC<ClientsListProps> = ({ clients }) => {
   //   return name.toLowerCase().replace(/\s+/g, "-");
   // };
 
+  // if (!clients || clients.length === 0) {
+  //   return <NoClients text="No clients with this name were found" />;
+  // }
+  
   if (!clients || clients.length === 0) {
-    return <NoClients text="No clients with this name were found" />;
+    return <PageContentLoader />;
   }
 
   return (
@@ -31,10 +36,10 @@ const ClientsList: React.FC<ClientsListProps> = ({ clients }) => {
           />
           <h4 className={styles.clientName}>{client.user.profile.fullname}</h4>
           <p className={styles.clientAge}>{client.age}</p>
-          <hr className={styles.customHr} />
+          {/* <hr className={styles.customHr} /> */}
           <p className={styles.yearsOfTraining}>
             {client.yearsOfTraining === null
-              ? "Not started training yet"
+              ? "Not started yet"
               : `${client.yearsOfTraining} Years of training`}
           </p>
           {/* {client.yearsOfTraining === null ? (

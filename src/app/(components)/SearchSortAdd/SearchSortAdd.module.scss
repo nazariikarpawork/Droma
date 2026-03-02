@@ -44,10 +44,18 @@
   width: 100%;
   max-width: 200px;
 
+
   margin-right: 12px;
   /* half of 24px for spacing */
+
 }
 
+.onlySort{
+  width: 100%;
+  // max-width: 20px;
+  text-align: left;
+
+}
 .addButton {
   margin-left: auto;
   padding: 12px 32px;
@@ -142,7 +150,9 @@
     float: right;
     // flex-grow: 1;
     width: 135px;
-    margin-right: 10px;
+    // margin-right: auto;
+    // text-align: left;
+    // float: right;
     /* half of 24px for spacing */
   }
 

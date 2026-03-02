@@ -9,7 +9,7 @@
   padding-left: 16px;
   padding-right: 16px;
   padding-bottom: 16px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  // box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -100,6 +100,20 @@
   margin-bottom: 16px;
 }
 
+
+// @media (min-width: 1366px) {
+//   .userProfile {
+//     width: calc(25% - 40px); /* Відніміть відступи, якщо є */
+//     margin: 20px; /* Припустимо, що між елементами є відступи */
+//   }
+// }
+
+@media (max-width: 1440px) {
+  .userProfile {
+    width: calc(50% - 40px); /* Аналогічно відніміть відступи */
+    // margin: 20px;
+  }
+}
 
 @media (max-width: 1440px) {
   .clientsList {

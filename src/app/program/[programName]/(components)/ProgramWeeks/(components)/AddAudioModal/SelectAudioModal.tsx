@@ -28,6 +28,7 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
   programId,
   weekNumber,
   dayName,
+  onTracksSelected,
 }) => {
   const dispatch = useDispatch();
   const freeAudio = useSelector((state) => state.program.freeAudio);
@@ -60,40 +61,45 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
   const handleSubmit = (event) => {
     event.preventDefault();
     setLoading(true);
-
-    const selectedAudioIds = freeAudio
+  
+    // Збирання об'єктів із ідентифікатором та назвою для вибраних аудіотреків
+    const selectedTracksInfo = freeAudio
       .filter((track) => selectedTracks[track.id])
-      .map((track) => track.id);
-
+      .map((track) => ({ id: track.id, trackName: track.trackName }));
+  
     if (
       programId !== null &&
       weekNumber !== null &&
-      selectedAudioIds.length > 0
+      selectedTracksInfo.length > 0
     ) {
       dispatch(
         addAudioForDay({
           week: weekNumber,
           programId: programId.toString(),
           week_day: dayName,
-          audio_ids: selectedAudioIds,
+          audio_ids: selectedTracksInfo.map(track => track.id), // Використання лише ідентифікаторів для запиту
         })
       )
         .unwrap()
         .then(() => {
+          onTracksSelected(weekNumber, dayName, selectedTracksInfo); // Передача інформації про вибрані треки
           console.log("Audio added successfully");
-          dispatch(fetchTrainerProgramById(programId));
+          
+          // dispatch(fetchTrainerProgramById(programId));
           toggleModal();
           setSelectedTracks({});
         })
         .catch((error) => {
           console.error("Failed to add audio", error);
         })
-        .finally(() => setLoading(false)); // Set loading to false after submitting
+        .finally(() => setLoading(false));
     } else {
       console.log("No tracks selected or missing information");
       setLoading(false);
     }
   };
+
+  
 
   return (
     <>

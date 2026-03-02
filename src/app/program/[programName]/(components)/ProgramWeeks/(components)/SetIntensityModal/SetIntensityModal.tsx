@@ -23,6 +23,7 @@ const SetIntensityModal: React.FC<ProgramModalProps> = ({
   toggleModal,
   sprintsRecommended,
   intensityId,
+  onIntensityChange
 }) => {
   const [isSprintsRecommended, setIsSprintsRecommended] =
     useState(sprintsRecommended);
@@ -58,6 +59,10 @@ const SetIntensityModal: React.FC<ProgramModalProps> = ({
         intensityId: selectedIntensity.value,
         intensityTitle: selectedIntensity.label,
       });
+    }
+
+    if (selectedIntensity && onIntensityChange) {
+      onIntensityChange(selectedIntensity.value, selectedIntensity.label, isSprintsRecommended);
     }
   };
 

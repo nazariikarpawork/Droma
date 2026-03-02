@@ -6,16 +6,17 @@ import ClientProfile from "./(components)/ClientProfile/ClientProfile";
 import TrainingInNumbers from "./(components)/TrainingInNumbers/TrainingInNumbers";
 import { fetchClientInfo } from "@/redux/clientInfo/clientInfo.slice";
 import { usePathname } from "next/navigation";
-import { BackNav } from "@/app/(components)";
+import { BackNav, PageContentLoader } from "@/app/(components)";
 import SelectedProgram from "./(components)/SelectedProgram/SelectedProgram";
 import ProgressChartSection from "./(components)/ProgressChartSection/ProgressChartSection";
+import NoProgram from "./(components)/NoProgram/NoProgram";
 
 export default function ClientDetails() {
   const dispatch = useDispatch();
   const clientData = useSelector((state) => state.clientInfo.clientData);
 
   const pathname = usePathname();
-  
+
   const userId = useMemo(() => {
     const pathSegments = pathname.split("/");
     if (pathSegments.length > 2) {
@@ -24,6 +25,18 @@ export default function ClientDetails() {
     }
     return "";
   }, [pathname]);
+
+  const programDetails = useMemo(() => {
+    if (clientData && clientData.user && clientData.user.programId) {
+      return {
+        programId: clientData.user.programId._id || null, 
+        programTitle: clientData.user.programId.title,
+        programGoal: clientData.user.programId.goal,
+        programCode: clientData.user.programId.code,
+      };
+    }
+    return null; 
+  }, [clientData]);
 
   useEffect(() => {
     if (!clientData && userId) {
@@ -34,9 +47,20 @@ export default function ClientDetails() {
   console.log(clientData, "clientData");
 
   if (!clientData) {
-    return <div>Loading client information...</div>;
+    return <PageContentLoader />;
   }
 
+  const pace = () => {
+    if (
+      clientData &&
+      clientData.goalPace &&
+      clientData.goalPace.value != null &&
+      clientData.goalPace.type != null
+    ) {
+      return `${clientData.goalPace.value} ${clientData.goalPace.type}`;
+    }
+    return ""; 
+  };
   return (
     <>
       <BackNav
@@ -47,22 +71,29 @@ export default function ClientDetails() {
       <div className={styles.container}>
         <div className={styles.profileProgramBox}>
           <ClientProfile
-            goal={clientData.user.programId.goal}
-            pace={`${clientData.goalPace.value} ${clientData.goalPace.type}`}
+            goal={
+              programDetails ? programDetails.programGoal : "No goal Selected"
+            }
+            pace={pace}
+            // pace={`${clientData.goalPace.value} ${clientData.goalPace.type}`}
             imageUrl={clientData.user.profile.avatar}
             name={clientData.user.profile.fullname}
             age={clientData.age}
           />
-          <SelectedProgram
-              programId={clientData.user.programId._id}
-              programTitle={clientData.user.programId.title}
-              programGoal={clientData.user.programId.goal}
-              programCode={clientData.user.programId.code}
-          />
+          {programDetails ? (
+            <SelectedProgram
+              programId={programDetails.programId}
+              programTitle={programDetails.programTitle}
+              programGoal={programDetails.programGoal}
+              programCode={programDetails.programCode}
+            />
+          ) : (
+            <NoProgram />
+          )}
         </div>
         <div className={styles.numberProgressBox}>
           <TrainingInNumbers />
-          <ProgressChartSection/>
+          <ProgressChartSection />
         </div>
       </div>
     </>

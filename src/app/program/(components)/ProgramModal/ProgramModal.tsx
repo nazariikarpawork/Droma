@@ -107,6 +107,7 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
                     type="file"
                     id="imageUpload"
                     style={{ display: "none" }}
+                    accept="image/jpeg, image/png"
                     onChange={(event) => {
                       handleFileSelect(event);
                       setFieldValue("file", event.currentTarget.files[0]);

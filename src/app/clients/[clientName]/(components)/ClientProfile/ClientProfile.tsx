@@ -3,15 +3,15 @@ import styles from "./ClientProfile.module.scss";
 import Image from "next/image";
 
 interface ClientProfileProps {
-  goal: string;
-  pace: string;
-  imageUrl: string;
-  name: string;
-  age: string;
+  goal?: string | null;
+  pace?: string;
+  imageUrl?: string;
+  name?: string;
+  age?: string;
 }
 
 const ClientProfile: React.FC<ClientProfileProps> = ({
-  goal,
+  goal = "",
   pace,
   imageUrl,
   name,

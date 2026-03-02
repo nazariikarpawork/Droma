@@ -38,3 +38,26 @@
       }
     }
   }
+
+  @media (max-width: 1000px) {
+    .audioTracksList {
+      width: 100%;
+      flex-direction: row;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    .audioItem {
+      width: 49%;
+    }
+    .audioItem {
+      font-size: 12px;
+    }
+  }
+  }
+
+  @media (max-width: 375px) {
+    .audioTracksList {
+    .audioItem {
+      font-size: 10px;
+    }
+  }
+  }

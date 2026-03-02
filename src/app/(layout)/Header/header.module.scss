@@ -1,9 +1,11 @@
 .header {
   padding: 16px 40px;
   font-family: 'Open Sans', sans-serif;
-
+  // height: 100px;
+  // width: 90%;
   &__content {
     width: 100%;
+    flex: 1;
     display: flex;
     justify-content: flex-end;
     align-items: center;
@@ -140,6 +142,7 @@
 
 @media (max-width: 768px) {
   .header {
+    overflow: hidden;
     padding: 5px 16px;
 
     &__content {
@@ -160,6 +163,7 @@
   }
 
   .menu {
+    overflow: hidden;
     display: block;
   }
 }

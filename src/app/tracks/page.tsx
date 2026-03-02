@@ -2,7 +2,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { NextPage } from "next";
-import { SearchSortAdd, Title } from "../(components)/index";
+import { PageContentLoader, SearchSortAdd, Title } from "../(components)/index";
 import TrackModal from "./(components)/TracksModal/TracksModal";
 import NoAudio from "./(components)/NoAudio/NoAudio";
 import AudioTrackList from "./(components)/TracksList/TracksList";
@@ -59,7 +59,7 @@ const AudioTracks: NextPage = () => {
 
   return (
     <>
-      {audio.audioCount === 0 || null ? (
+      {audio.audioCount === 0 ? (
         <NoAudio text="You have no Audio tracks yet" showAddBtn={true} />
       ) : (
         <>
@@ -73,7 +73,11 @@ const AudioTracks: NextPage = () => {
             onSearch={handleSearch}
           />
           <TrackModal isOpen={modalIsOpen} toggleModal={toggleModal} />
-          <TrackList tracks={filteredTracks} />
+          {audio.audios ? (
+            <TrackList tracks={filteredTracks} />
+          ) : (
+            <PageContentLoader/> 
+          )}
         </>
       )}
     </>

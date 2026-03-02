@@ -81,7 +81,7 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
       try {
         const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
         const duration = audioBuffer.duration;
-        setAudioDuration(duration); // Встановлюємо тривалість аудіо
+        setAudioDuration(duration); 
         // console.log("Тривалість аудіофайлу:", duration);
       } catch (error) {
         console.error("Помилка при обробці аудіофайлу:", error);
@@ -156,6 +156,7 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
                     id="audioUpload"
                     name="audioUpload"
                     style={{ display: "none" }}
+                    accept="audio/*"
                     onChange={handleFileSelect}
                   />
                   <div className={styles.uploadButton}>

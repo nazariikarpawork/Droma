@@ -62,9 +62,10 @@ function useSortedFilteredClients(
 
 const MyClients: NextPage = () => {
   const dispatch = useDispatch();
-  const { clients: fetchedClients } = useSelector(
-    (state: RootState) => state.client.clients
-  );
+  // const { clients: fetchedClients } = useSelector(
+  //   (state: RootState) => state.client.clients
+  // );
+  const { clients: fetchedClients, isLoading } = useSelector((state: RootState) => state.client.clients);
   const clientCount = useSelector(
     (state: RootState) => state.client.clients?.userCount
   );
@@ -92,9 +93,15 @@ const MyClients: NextPage = () => {
   const handleSortChange = (event: React.ChangeEvent<HTMLSelectElement>) =>
     setSortOption(event.target.value);
 
+
+    // if (isLoading) {
+    //   if (true) {
+    //   return <PageContentLoader />; // Індикатор завантаження
+    // }
   if (clientCount === 0) {
     return <NoClients text="You have no clients yet" />;
   }
+  
 
   return (
     <>

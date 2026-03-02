@@ -11,27 +11,30 @@
 .chartContainer,
 .clientContainer {
   width: 100%;
+
 }
 
 
-@media (max-width: 1023px) {
-  .container {
-    justify-content: center;
-  }
+// @media (max-width: 1100px) {
+//   .container {
+//     display: flex;
+//     flex-wrap: wrap;
+//     justify-content: center;
+//   }
+//   .chartContainer {
+    
+//     margin-bottom: 20px
+//   }
+//   .clientContainer {
+// // width: 100%;
+//     // margin-top: 20px;
+//     // width: 700px;
+//   }
+// }
+
+@media (min-width: 1050px) {
   .chartContainer {
-    margin-bottom: 20px
-  }
-  .clientContainer {
-    margin-top: 20px;
-    width: 700px;
-  }
-}
-
-@media (min-width: 768px) {
-
-
-  .chartContainer {
-    width: 40%;
+    width: 35%;
     min-width: 300px;
   }
 

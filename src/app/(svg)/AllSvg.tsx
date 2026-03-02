@@ -560,9 +560,9 @@ export const Home = () => {
         <path
           d="M61.638 19.4067L24.8063 48.1067C18.6563 52.8901 13.668 63.0717 13.668 70.7934V121.428C13.668 137.282 26.583 150.265 42.4363 150.265H121.566C137.42 150.265 150.335 137.282 150.335 121.497V71.7501C150.335 63.4817 144.8 52.8901 138.035 48.1751L95.8046 18.5867C86.238 11.8901 70.863 12.2317 61.638 19.4067Z"
           stroke="#C0C0C0"
-          stroke-width="10.25"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeWidth="10.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
       </svg>
     </>
@@ -871,9 +871,9 @@ export const SortArrow = () => {
         <path
           d="M10.5 3.75L6 8.25L1.5 3.75"
           stroke="#0F2429"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
       </svg>
     </>

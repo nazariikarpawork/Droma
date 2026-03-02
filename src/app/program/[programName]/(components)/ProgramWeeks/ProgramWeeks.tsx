@@ -37,6 +37,8 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
   onEdit,
   setOnEdit,
 }) => {
+  const [selectedAudioTracks, setSelectedAudioTracks] = useState({});
+
   const [weeks, setWeeks] = useState<Week[]>([]);
   const [isAudioModalActive, setAudioModalActive] = useState(false);
   const [isSetIntensityModalActive, setSetIntensityModalActive] =
@@ -65,7 +67,7 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
       textarea.style.height = "auto";
       textarea.style.height = `${textarea.scrollHeight}px`;
     };
-    
+
     const textareas = document.querySelectorAll("textarea");
     textareas.forEach(adjustTextareaHeight);
   }, [weeks]);
@@ -85,16 +87,22 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
     "Saturday",
     "Sunday",
   ];
-
   const handleAddWeek = () => {
-    const newWeekNumber =
-      weeks.length > 0 ? weeks[weeks.length - 1].week_number + 1 : 1;
+    const newWeekNumber = weeks.length > 0 ? weeks[weeks.length - 1].week_number + 1 : 1;
+    const newDays = daysOfWeek.map((dayName) => ({
+        week_day: dayName,
+        exercise_description: "",
+        audioTracks: [],
+        sprintsRecommended: false, 
+        // Додайте інші необхідні властивості тут
+    }));
     const newWeek: Week = {
-      week_number: newWeekNumber,
-      days: Array(7).fill({ exercise_description: "", audioTracks: [] }),
+        week_number: newWeekNumber,
+        days: newDays,
     };
     setWeeks([...weeks, newWeek]);
-  };
+};
+
 
   const updateExerciseDescription = (
     weekIndex: number,
@@ -143,6 +151,126 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
     setSetIntensityModalActive(!isSetIntensityModalActive);
   const toggleEditIntensityModal = () =>
     setEditIntensityModalActive(!isEditIntensityModalActive);
+
+  const addSelectedTracksToDay = (weekNumber, dayName, selectedTracksInfo) => {
+    setWeeks((currentWeeks) => {
+      // Знаходимо відповідний тиждень та день
+      const weekIndex = currentWeeks.findIndex(
+        (w) => w.week_number === weekNumber
+      );
+      const dayIndex = currentWeeks[weekIndex]?.days.findIndex(
+        (d) => d.week_day === dayName
+      );
+
+      if (weekIndex === -1 || dayIndex === -1) {
+        console.log("Тиждень або день не знайдено");
+        return currentWeeks; // Повертаємо старий стан, якщо тиждень або день не знайдено
+      }
+
+      // Виводимо в консоль поточні треки для перевірки
+      console.log(
+        "Поточні треки:",
+        currentWeeks[weekIndex].days[dayIndex].audioTracks
+      );
+
+      // Створюємо новий масив треків із додаванням нових треків
+      const newTracks = [
+        ...currentWeeks[weekIndex].days[dayIndex].audioTracks,
+        ...selectedTracksInfo,
+      ];
+
+      // Виводимо в консоль новий масив треків для перевірки
+      console.log("Оновлені треки:", newTracks);
+
+      // Створюємо новий день з оновленими треками
+      const updatedDay = {
+        ...currentWeeks[weekIndex].days[dayIndex],
+        audioTracks: newTracks,
+      };
+
+      // Створюємо новий тиждень з оновленим днем
+      const updatedWeek = {
+        ...currentWeeks[weekIndex],
+        days: [
+          ...currentWeeks[weekIndex].days.slice(0, dayIndex),
+          updatedDay,
+          ...currentWeeks[weekIndex].days.slice(dayIndex + 1),
+        ],
+      };
+
+      // Створюємо новий масив тижнів з оновленим тижнем
+      const updatedWeeks = [
+        ...currentWeeks.slice(0, weekIndex),
+        updatedWeek,
+        ...currentWeeks.slice(weekIndex + 1),
+      ];
+
+      return updatedWeeks; // Повертаємо оновлений стан
+    });
+  };
+
+  const deleteTrackFromDay = (audioId, weekNumber, dayName) => {
+    setWeeks((currentWeeks) => {
+      const weekIndex = currentWeeks.findIndex(
+        (w) => w.week_number === weekNumber
+      );
+      const dayIndex = currentWeeks[weekIndex]?.days.findIndex(
+        (d) => d.week_day === dayName
+      );
+
+      if (weekIndex === -1 || dayIndex === -1) {
+        console.log("Не можна знайти вказаний день або тиждень.");
+        return currentWeeks;
+      }
+
+      const newAudioTracks = currentWeeks[weekIndex].days[
+        dayIndex
+      ].audioTracks.filter((track) => track.id !== audioId);
+      const newDay = {
+        ...currentWeeks[weekIndex].days[dayIndex],
+        audioTracks: newAudioTracks,
+      };
+      const newWeek = {
+        ...currentWeeks[weekIndex],
+        days: [
+          ...currentWeeks[weekIndex].days.slice(0, dayIndex),
+          newDay,
+          ...currentWeeks[weekIndex].days.slice(dayIndex + 1),
+        ],
+      };
+
+      return [
+        ...currentWeeks.slice(0, weekIndex),
+        newWeek,
+        ...currentWeeks.slice(weekIndex + 1),
+      ];
+    });
+  };
+
+  const updateDayIntensity = (weekNumber, dayName, sprintsRecommended, intensityId, intensityTitle) => {
+    setWeeks((currentWeeks) => {
+      return currentWeeks.map((week) => {
+        if (week.week_number === weekNumber) {
+          return {
+            ...week,
+            days: week.days.map((day) => {
+              if (day.week_day === dayName) {
+                return {
+                  ...day,
+                  sprintsRecommended,
+                  intensity_id: intensityId,
+                  intensity_title: intensityTitle,
+                };
+              }
+              return day;
+            }),
+          };
+        }
+        return week;
+      });
+    });
+  };
+  
 
   return (
     <>
@@ -201,6 +329,13 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
                             programId={programId}
                             weekNumber={week.week_number}
                             dayName={daysOfWeek[dayIndex]}
+                            onDeleteTrack={(audioId) =>
+                              deleteTrackFromDay(
+                                audioId,
+                                week.week_number,
+                                daysOfWeek[dayIndex]
+                              )
+                            }
                           />
                         </div>
                         <div className={styles.buttonBox}>
@@ -261,25 +396,34 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
           </div>
         )}
       </div>
+
       <SetIntensityModal
-        isModalActive={isSetIntensityModalActive}
-        toggleModal={toggleSetIntensityModal}
-        sprintsRecommended={selectedDayIntensity.sprintsRecommended}
-        intensityId={selectedDayIntensity.intensityId}
-      />
-      <EditIntensityModal
-        isModalActive={isEditIntensityModalActive}
-        toggleModal={toggleEditIntensityModal}
-        sprintsRecommended={selectedDayIntensity.sprintsRecommended}
-        intensityId={selectedDayIntensity.intensityId}
-        intensityTitle={selectedDayIntensity.intensityTitle}
-      />
+    isModalActive={isSetIntensityModalActive}
+    toggleModal={toggleSetIntensityModal}
+    sprintsRecommended={selectedDayIntensity.sprintsRecommended}
+    intensityId={selectedDayIntensity.intensityId}
+    onIntensityChange={(intensityId, intensityTitle, sprintsRecommended) => 
+      updateDayIntensity(selectedDayInfo.weekNumber, selectedDayInfo.dayName, sprintsRecommended, intensityId, intensityTitle)
+    }
+  />
+
+  <EditIntensityModal
+    isModalActive={isEditIntensityModalActive}
+    toggleModal={toggleEditIntensityModal}
+    sprintsRecommended={selectedDayIntensity.sprintsRecommended}
+    intensityId={selectedDayIntensity.intensityId}
+    intensityTitle={selectedDayIntensity.intensityTitle}
+    onIntensityChange={(intensityId, intensityTitle, sprintsRecommended) => 
+      updateDayIntensity(selectedDayInfo.weekNumber, selectedDayInfo.dayName, sprintsRecommended, intensityId, intensityTitle)
+    }
+  />
       <SelectAudioModal
         isModalActive={isAudioModalActive}
         toggleModal={toggleAudioModal}
         programId={selectedDayInfo.programId}
         weekNumber={selectedDayInfo.weekNumber}
         dayName={selectedDayInfo.dayName}
+        onTracksSelected={addSelectedTracksToDay}
       />
     </>
   );
