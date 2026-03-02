@@ -9,20 +9,21 @@
   flex-wrap: wrap;
 }
 
-.searchInput,
-.sortSelect {
+.searchInput{
   font-size: 16px;
-  border: 1px solid #cccccc;
+  // border: 1px solid #cccccc;
+  border: none;
   border-radius: 4px;
   outline: none;
   background-color: white;
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
-  height: 48px;
+  height: 50px;
 }
 
 .searchInput {
+  border-radius: 12px;
   padding: 12px 12px 12px 40px;
   background-image: url('../../../../public/images/Search.svg');
   background-repeat: no-repeat;
@@ -33,22 +34,18 @@
   flex-grow: 1;
 }
 
+
+// .sortSelect {
+//   max-height: 44px !important;
+// }
+
 .sortSelect {
-  padding: 12px 28px 12px 16px;
-  background-image: url('../../../../public/images/SortArrow.svg');
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  background-size: 12px;
-  // max-width: 160px;
+  // flex-grow: 1;
+  width: 100%;
+  max-width: 200px;
 
-
-  &:after {
-    content: '';
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-  }
+  margin-right: 12px;
+  /* half of 24px for spacing */
 }
 
 .addButton {
@@ -65,11 +62,11 @@
   align-items: center;
 }
 
-.sordAddBox {
+.sortAddBox {
   flex: 1;
   display: flex;
   align-self: center;
-  height: 48px;
+  height: 50px;
   justify-content: space-between;
 }
 

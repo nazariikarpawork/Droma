@@ -10,6 +10,8 @@ export { default as BackNav } from "./BackNav/BackNav";
 export { default as Loader } from "./Loader/Loader";
 export { default as Checkbox } from "./Checkbox/Checkbox";
 export { default as CustomSelect} from "./CustomSelect/CustomSelect";
+export { default as RotatingLoader} from "./RotatingLoader/RotatingLoader";
+export { default as PageContentLoader} from "./PageContentLoader/PageContentLoader";
 //home page components
 export { default as TopActiveClients } from "./home/TopActiveClients/TopActiveClients";
 export { default as NewClients } from "./home/NewClients/NewClients";

@@ -28,6 +28,11 @@
     font-family: 'Poppins', sans-serif;
 }
 
+.NoAudio {
+    color: #838383;
+    font-size: 14px;
+}
+
 .textField {
     padding: 16px;
     color: #838383;
@@ -134,10 +139,11 @@
 $checkbox-color: #3B5A6D;
 $checkbox-border-color: #d1d3d4;
 
-.list{
+.list {
     margin-top: 32px;
-    .trackLabel{
-        &:last-child{
+
+    .trackLabel {
+        &:last-child {
             border-bottom: 1px solid #DFE6EB;
         }
     }
@@ -152,13 +158,16 @@ $checkbox-border-color: #d1d3d4;
     margin: 8px 0;
     border-top: 1px solid #DFE6EB;
     cursor: pointer;
-.checkNameBox{
-    display: flex;
-    align-items: center;
-    .trackName{
-        margin-left: 16px;
+
+    .checkNameBox {
+        display: flex;
+        align-items: center;
+
+        .trackName {
+            margin-left: 16px;
+        }
     }
-}
+
     .realCheckbox {
         display: none;
 
@@ -185,7 +194,7 @@ $checkbox-border-color: #d1d3d4;
     }
 }
 
-.addButton{
+.addButton {
     margin-top: 32px;
     width: 100%;
     padding-top: 16px;

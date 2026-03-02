@@ -2,9 +2,6 @@
 import React, { useState } from "react";
 import styles from "./PasswordInput.module.scss";
 import { EyeIcon, OpenedEyeIcon }from "../../(svg)/AllSvg";
-// import OpenedEyeIcon from "../../../../public/eye-slash.svg";
-import Image from "next/image";
-
 interface PasswordInputProps {
   id: string;
   value: string;

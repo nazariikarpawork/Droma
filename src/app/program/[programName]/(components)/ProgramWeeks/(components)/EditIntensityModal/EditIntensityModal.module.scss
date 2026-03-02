@@ -19,93 +19,40 @@
     min-width: 240px;
 }
 
-.intensityTitle{
+.intensityTitle {
     font-size: 24px;
     font-weight: 600;
     line-height: 29px;
     text-align: center;
 }
 
-.sprintsBox{
+.sprintsBox {
     display: flex;
-    // justify-content: space-between;
     flex-direction: row;
     align-items: center;
 }
 
-.sptintsText{
-    font-size: 14px;
-    font-weight: 400;
+.checkbox {
+    margin-right: 8px;
 }
 
-.textField {
-    margin-top: 8px;
-    padding: 16px;
-    color:  #1D1617;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 22px;
-    border-radius: 12px;
-    border: 1px solid #C8C8C8;
-    appearance: none;
-
-    -webkit-appearance: none;  /* Remove default arrow on WebKit browsers */
-    -moz-appearance: none;     /* Remove default arrow on Mozilla browsers */
-    appearance: none;          /* Remove default arrow on most browsers */
-    
-    background-image: url('../../../../../../../../public/images/arrowBottom.svg'); /* Path to your arrow image */
-    background-repeat: no-repeat;
-    background-position: right 10px center; /* Adjust as necessary */
-    background-size: 25px; /* Adjust size as necessary */
-    
-}
-
-
-// .arrow-flip {
-//     transform: rotate(180deg); /* Flips the background image */
-// }
-.arrowFlipped {
-    background-image: url('../../../../../../../../public/images/arrowTop.svg'); /* Path to your flipped arrow image */
-}
-
-.error {
-    height: 20px; 
-    color: red;
-    margin-top: 4px;
-    font-size: 14px;
-    overflow: hidden;
-    display: flex;
-    align-items: center; 
-}
-.checkbox{
-    margin-right:8px;
-}
-
-.sptintsText{
+.sptintsText {
     cursor: pointer;
     font-size: 14px;
     font-weight: 400;
     line-height: 20px;
     letter-spacing: 0px;
     text-align: left;
-
 }
 
-.inputTitle{
-
+.inputTitle {
     font-size: 16px;
     font-weight: 400;
     line-height: 24px;
     letter-spacing: 0em;
     text-align: left;
-
+    margin-bottom: 8px;
 }
-
-.errorField {
-    border: 1px solid red; 
-}
-
 
 .inputTitle {
     color: #1D1617;
@@ -130,7 +77,7 @@
     margin-top: 32px;
     padding: 16px 40px;
     border-radius: 12px;
-    background:  #3B5A6D;
+    background: #3B5A6D;
     color: #FFF;
     text-align: center;
 
@@ -152,42 +99,8 @@
     line-height: 120%;
 }
 
-.uploadField {
-
-    margin-top: 32px;
-    padding: 16px 40px;
-    border: 1px solid #ccc;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-}
-
-.uploadButton {
-    color: #1D1617;
-    text-align: center;
-
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.plusIcon {
-    margin-right: 8px;
-    margin-top: 3px;
-}
-
-.fileName {}
-
-
 @media (max-width: 500px) {
     .modalContent {
-        // padding: 48px;
         padding-left: 24px;
         padding-right: 0px;
         padding-top: 16px;
@@ -197,17 +110,15 @@
         font-family: 'Poppins', sans-serif;
         width: 290px;
     }
+
     .inputTitle {
-
         margin-top: 10px;
-
     }
-  }
-  
+}
 
-  @media (max-width: 374px) {
+
+@media (max-width: 374px) {
     .modalContent {
-        // padding: 48px;
         padding-left: 24px;
         padding-right: 0px;
         padding-top: 12px;
@@ -217,9 +128,9 @@
         font-family: 'Poppins', sans-serif;
         width: 270px;
     }
-  }
+}
 
-  @media (max-width: 340px) {
+@media (max-width: 340px) {
     .modalContent {
         padding-top: 16px;
         padding-bottom: 32px;
@@ -228,8 +139,8 @@
         font-family: 'Poppins', sans-serif;
         width: 250px;
     }
-    .uploadField {
 
+    .uploadField {
         margin-top: 32px;
         padding: 16px 40px;
         border: 1px solid #ccc;
@@ -239,5 +150,4 @@
         justify-content: space-between;
         cursor: pointer;
     }
-  }
-  
+}

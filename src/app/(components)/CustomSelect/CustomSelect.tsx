@@ -1,7 +1,7 @@
 import React from 'react';
-import Select, { DropdownIndicatorProps, GroupBase, SingleValue, components } from 'react-select';
-import './CustomSelect.scss'
-import { SelectArrow } from '@/app/(svg)/AllSvg';
+import Select, { components as defaultComponents, StylesConfig } from 'react-select';
+import './CustomSelect.scss';
+import { SelectArrow, SortArrow } from '@/app/(svg)/AllSvg';
 
 interface Option {
   value: string;
@@ -10,47 +10,65 @@ interface Option {
 
 interface CustomSelectProps {
   options: Option[];
-  onChange: (option: SingleValue<Option>) => void;
-  value: Option | null; 
+  onChange: (option: Option | null) => void;
+  value: Option | null;
   noOptionText: string;
-  placeholder: string
+  placeholder: string;
+  sort?: boolean;
+  border?: boolean; // Control border display
+  colorBlack?: boolean;
 }
 
-const DropdownIndicator = (props: React.JSX.IntrinsicAttributes & DropdownIndicatorProps<unknown, boolean, GroupBase<unknown>>) => {
-    return (
-      <components.DropdownIndicator {...props}>
-        <SelectArrow />
-      </components.DropdownIndicator>
-    );
+const CustomDropdownIndicator = ({ sort, ...props }) => {
+  return (
+    <defaultComponents.DropdownIndicator {...props}>
+      {sort ? <SortArrow /> : <SelectArrow />}
+    </defaultComponents.DropdownIndicator>
+  );
+};
+
+const CustomSelect: React.FC<CustomSelectProps> = ({
+  options,
+  onChange,
+  value,
+  noOptionText,
+  placeholder,
+  sort = false,
+  border = true,
+  colorBlack = false,
+}) => {
+  const customComponents = {
+    DropdownIndicator: (props: React.JSX.IntrinsicAttributes & { [x: string]: any; sort: any; }) => <CustomDropdownIndicator sort={sort} {...props} />,
+  };
+
+  const customStyles: StylesConfig<Option, false> = {
+    control: (provided) => ({
+      ...provided,
+      border: !border ? '0' : provided.border,
+      boxShadow: !border ? 'none' : provided.boxShadow,
+      '&:hover': {
+        border: !border ? '0' : provided.border,
+      },
+    }),
+    placeholder: (provided) => ({
+      ...provided,
+      color: colorBlack ? '#0F2429' : '#838383', // Чорний колір, якщо colorBlack true, інакше - сірий
+    }),
   };
   
-
-const CustomSelect: React.FC<CustomSelectProps> = ({ options, onChange, value, noOptionText, placeholder }) => {
+  console.log(value, 'value')
   return (
     <Select
       options={options}
       onChange={onChange}
       value={value}
-      className="react-select-container"
+      className={`react-select-container ${!border ? 'no-border' : ''}`}
       classNamePrefix="react-select"
-      noOptionsMessage={()=> noOptionText}
-      components={{ DropdownIndicator }}
+      noOptionsMessage={() => noOptionText}
+      components={customComponents}
+      styles={customStyles}
       placeholder={placeholder}
     />
-
-    // How it looks in Web
-
-    // <div class="react-select-container">
-    //     <div class="react-select__control">
-    //         <div class="react-select__value-container">...</div>
-    //         <div class="react-select__indicators">...</div>
-    //     </div>
-    //     <div class="react-select__menu">
-    //         <div class="react-select__menu-list">
-    //         <div class="react-select__option">...</div>
-    //         </div>
-    //     </div>
-    // </div>
   );
 };
 

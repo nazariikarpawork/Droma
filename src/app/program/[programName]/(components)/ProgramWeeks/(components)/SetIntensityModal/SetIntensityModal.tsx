@@ -22,28 +22,31 @@ const SetIntensityModal: React.FC<ProgramModalProps> = ({
   isModalActive,
   toggleModal,
   sprintsRecommended,
-  intensityId
+  intensityId,
 }) => {
-  const [isSprintsRecommended, setIsSprintsRecommended] = useState(sprintsRecommended);
-  const [selectedIntensity, setSelectedIntensity] = useState<IntensityOption | null>(null);
-
+  const [isSprintsRecommended, setIsSprintsRecommended] =
+    useState(sprintsRecommended);
+  const [selectedIntensity, setSelectedIntensity] =
+    useState<IntensityOption | null>(null);
   const intensities = useSelector((state: any) => state.program.intensities);
 
-  // Перетворення даних для react-select
   const options = intensities.map((intensity: IntensityOption) => ({
     value: intensity._id,
-    label: intensity.title
+    label: intensity.title,
   }));
 
   useEffect(() => {
     setIsSprintsRecommended(sprintsRecommended);
-    const currentIntensity = options.find(option => option.value === intensityId);
+    const currentIntensity = options.find(
+      (option) => option.value === intensityId
+    );
     setSelectedIntensity(currentIntensity || null);
   }, [sprintsRecommended, intensityId, intensities]);
 
-  const handleCheckboxChange = () => setIsSprintsRecommended(prevState => !prevState);
+  const handleCheckboxChange = () =>
+    setIsSprintsRecommended((prevState) => !prevState);
 
-  const handleSelectChange = selectedOption => {
+  const handleSelectChange = (selectedOption) => {
     setSelectedIntensity(selectedOption);
   };
 
@@ -79,18 +82,25 @@ const SetIntensityModal: React.FC<ProgramModalProps> = ({
                 id="sprints-recommended"
                 checked={isSprintsRecommended}
                 onChange={handleCheckboxChange}
-                className={styles.checkbox} style={undefined}                />
+                className={styles.checkbox}
+                style={undefined}
+              />
               <p className={styles.sptintsText}>Sprints recommended</p>
             </div>
-            <label htmlFor="intensity" className={styles.inputTitle}>Intensity</label>
+            <label htmlFor="intensity" className={styles.inputTitle}>
+              Intensity
+            </label>
             <CustomSelect
-                options={options}
-                onChange={handleSelectChange}
-                value={selectedIntensity}
-                noOptionText='No intensity was found'
-                placeholder='Select Intensity'
-              />
-            <button type="submit" className={styles.submitButton}>Save</button>
+              options={options}
+              onChange={handleSelectChange}
+              value={selectedIntensity}
+              noOptionText="No intensity was found"
+              placeholder="Select Intensity"
+              sort={false}
+            />
+            <button type="submit" className={styles.submitButton}>
+              Save
+            </button>
           </form>
         </div>
       </div>

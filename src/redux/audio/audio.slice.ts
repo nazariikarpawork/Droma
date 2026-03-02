@@ -387,12 +387,12 @@ const audioSlice = createSlice({
         state.isLoading = false;
         // Оновлення списку аудіодоріжок, якщо це необхідно
         // Наприклад, знайдіть і оновіть відповідну доріжку в масиві state.tracks
-        const index = state.tracks.findIndex(
-          (track) => track.id === action.payload.id
-        );
-        if (index !== -1) {
-          state.tracks[index] = action.payload;
-        }
+        // const index = state.tracks.findIndex(
+        //   (track) => track.id === action.payload.id
+        // );
+        // if (index !== -1) {
+        //   state.tracks[index] = action.payload;
+        // }
       })
       .addCase(updateAudioTrack.rejected, (state, action) => {
         state.isLoading = false;

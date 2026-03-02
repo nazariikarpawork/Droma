@@ -1,13 +1,15 @@
 .react-select {
+   
     &__control {
         &--is-focused {
             border-color: #C8C8C8 !important;
             box-shadow: none !important;
         }
 
-        color: #838383 !important;
-        border: 1px solid #C8C8C8 !important;
-        padding: 5px !important;
+        min-height: 50px !important;
+        // color: #838383 !important;
+        // border: 1px solid #C8C8C8 !important;
+        padding: 4px !important;
         border-radius: 12px !important;
         background-color: white;
 

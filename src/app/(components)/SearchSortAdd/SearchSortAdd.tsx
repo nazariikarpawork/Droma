@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import styles from "./SearchSortAdd.module.scss";
 import AddIcon from "../../../../public/images/Plus.svg";
 import Image from "next/image";
+import { CustomSelect } from "../index";
 
 interface SearchSortAddProps {
   showAddButton?: boolean;
@@ -15,15 +16,21 @@ interface SearchSortAddProps {
 const SearchSortAdd: React.FC<SearchSortAddProps> = ({
   showAddButton = true,
   onSearch,
-  onSort,
-  onAddClick,
   sortOptions = [],
   selectedSortOption,
+  onAddClick,
+  onSort,
 }) => {
-  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const searchText = event.target.value;
-    if (onSearch) {
-      onSearch(searchText);
+  const [selectedOption, setSelectedOption] = useState<Option | null>(
+    sortOptions.find((option) => option.value === selectedSortOption) || null
+  );
+
+  const handleSortChange = (selectedOption) => {
+    if (selectedOption) {
+      if (typeof onSort === "function") {
+        onSort({ target: { value: selectedOption.value } } as any);
+      }
+      setSelectedOption(selectedOption);
     }
   };
 
@@ -33,24 +40,23 @@ const SearchSortAdd: React.FC<SearchSortAddProps> = ({
         <input
           type="text"
           placeholder="Search"
-          onChange={handleSearchChange}
+          onChange={(e) => onSearch && onSearch(e.target.value)}
           className={styles.searchInput}
         />
-        <div className={styles.sordAddBox}>
-          <select
-            onChange={onSort}
-            value={selectedSortOption}
-            className={styles.sortSelect}
-          >
-            <option value="" disabled>
-              Sort by
-            </option>
-            {sortOptions.map((option) => (
-              <option value={option.value} key={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
+        <div className={styles.sortAddBox}>
+          <div className={styles.sortSelect}>
+            <CustomSelect
+              options={sortOptions}
+              onChange={handleSortChange}
+              value={selectedOption}
+              noOptionText="Not found"
+              placeholder="Sort by"
+              sort={true}
+              border={false}
+              colorBlack={true}
+            />
+          </div>
+
           {showAddButton && (
             <button onClick={onAddClick} className={styles.addButton}>
               <Image

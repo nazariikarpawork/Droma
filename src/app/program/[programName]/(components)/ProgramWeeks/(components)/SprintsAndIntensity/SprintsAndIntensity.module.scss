@@ -1,0 +1,83 @@
+.sprintsIntensityBox {
+  margin-bottom: 16px;
+  vertical-align: top;
+}
+
+.sprintsIntensityBox ul {
+  text-align: left;
+  list-style-type: none;
+  padding-left: 20px;
+  margin: 0;
+}
+
+.sprintsIntensityBox ul li {
+  position: relative;
+  padding-left: 0;
+  margin-left: 0;
+  margin-bottom: 15px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.sprintsIntensityBox ul li p {
+  font-size: 12px;
+  font-weight: 500;
+  position: relative;
+  padding-left: 0px;
+}
+
+.sprintsIntensityBox ul li::before {
+  content: '•';
+  position: absolute;
+  left: -15px;
+  top: 0;
+  line-height: 1;
+  font-weight: bold;
+  color: black;
+  font-size: inherit;
+}
+
+
+@media (max-width: 1430px) {
+  .sprintsIntensityBox ul {
+    padding-left: 5px;
+  }
+
+  .sprintsIntensityBox ul li::before {
+    left: -10px;
+  }
+}
+
+
+@media (max-width: 1150px) {
+  .sprintsIntensityBox ul li p {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .sprintsIntensityBox ul {
+    padding-left: 0px;
+  }
+
+  .sprintsIntensityBox ul li::before {
+    left: -6px;
+  }
+}
+
+
+@media (max-width: 1000px) {
+  .sprintsIntensityBox ul li p {
+    font-size: 12px;
+  }
+
+  .sprintsIntensityBox ul {
+    padding-left: 20px;
+  }
+
+  .sprintsIntensityBox ul li::before {
+    left: -15px;
+  }
+}

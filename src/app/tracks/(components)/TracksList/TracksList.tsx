@@ -3,7 +3,10 @@ import React, { useState, useEffect, useRef } from "react";
 import styles from "./TracksList.module.scss";
 import { DotsButton, PlayAudio, StopAudio, Info } from "@/app/(svg)/AllSvg";
 import { useDispatch } from "react-redux/es/exports";
-import { deleteAudioTrack, fetchAllAudioTracks } from "@/redux/audio/audio.slice";
+import {
+  deleteAudioTrack,
+  fetchAllAudioTracks,
+} from "@/redux/audio/audio.slice";
 import TrackPopUp from "../TrackPopUp/TrackPopUp";
 import EditTrackModal from "../EditTrackModal/EditTrackModal";
 import DeleteTrackModal from "../DeleteTrackModal/DeleteTrackModal";
@@ -138,9 +141,9 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
                   <td>{truncateString(track.trackName, 14)}</td>
                   <td>{track.duration}</td>
 
-                  <td>{track.paceTitle}</td>
-                  <td>{track.intensityTitle}</td>
-                  <td>{track.distanceTitle}</td>
+                  <td>{track.pace_id.title}</td>
+                  <td>{track.intensity_id.title}</td>
+                  <td>{track.distance_id.title}</td>
                   <td onClick={(e) => e.stopPropagation()}>
                     <div className={styles.dots}>
                       <div className={styles.iconContainer}>
@@ -152,9 +155,9 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
                         </button>
                         {showInfoPopUp && infoTrackId === track._id && (
                           <InfoPopUp
-                            pace={track.paceTitle}
-                            intensity={track.intensityTitle}
-                            distance={track.distanceTitle}
+                            pace={track.pace_id.title}
+                            intensity={track.intensity_id.title}
+                            distance={track.distance_id.title}
                             onClose={() => setShowInfoPopUp(false)}
                           />
                         )}
@@ -192,7 +195,26 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
         isOpen={showEditModal}
         toggleModal={() => setShowEditModal(false)}
         trackId={modalTrackId}
+        initialPace={
+          tracks.find((track) => track._id === modalTrackId)?.pace_id.title
+        }
+        initialIntensity={
+          tracks.find((track) => track._id === modalTrackId)?.intensity_id.title
+        }
+        initialDistance={
+          tracks.find((track) => track._id === modalTrackId)?.distance_id.title
+        }
+        initialPaceId={
+          tracks.find((track) => track._id === modalTrackId)?.paceId
+        }
+        initialIntensityId={
+          tracks.find((track) => track._id === modalTrackId)?.intensityId
+        }
+        initialDistanceId={
+          tracks.find((track) => track._id === modalTrackId)?.distanceId
+        }
       />
+
       <DeleteTrackModal
         onDelete={handleDelete}
         isOpen={showDeleteModal}

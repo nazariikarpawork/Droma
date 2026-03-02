@@ -32,36 +32,6 @@
     align-items: center;
 }
 
-.sptintsText {
-    font-size: 14px;
-    font-weight: 400;
-}
-
-.textField {
-    border-radius: 12px;
-    border: 1px solid #C8C8C8;
-}
-
-.reactSelect {
-    background-color: red;
-    color: red;
-    padding: 100px;
-}
-
-.arrowFlipped {
-    background-image: url('../../../../../../../../public/images/arrowTop.svg');
-}
-
-.error {
-    height: 20px;
-    color: red;
-    margin-top: 4px;
-    font-size: 14px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-}
-
 .checkbox {
     margin-right: 8px;
 }
@@ -83,11 +53,6 @@
     text-align: left;
     margin-bottom: 8px;
 }
-
-.errorField {
-    border: 1px solid red;
-}
-
 
 .inputTitle {
     color: #1D1617;
@@ -134,42 +99,8 @@
     line-height: 120%;
 }
 
-.uploadField {
-
-    margin-top: 32px;
-    padding: 16px 40px;
-    border: 1px solid #ccc;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-}
-
-.uploadButton {
-    color: #1D1617;
-    text-align: center;
-
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.plusIcon {
-    margin-right: 8px;
-    margin-top: 3px;
-}
-
-.fileName {}
-
-
 @media (max-width: 500px) {
     .modalContent {
-        // padding: 48px;
         padding-left: 24px;
         padding-right: 0px;
         padding-top: 16px;
@@ -210,7 +141,6 @@
     }
 
     .uploadField {
-
         margin-top: 32px;
         padding: 16px 40px;
         border: 1px solid #ccc;

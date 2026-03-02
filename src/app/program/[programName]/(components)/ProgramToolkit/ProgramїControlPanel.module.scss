@@ -2,9 +2,10 @@
     width: 100%;
     flex-direction: row;
     display: flex;
+    flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
+    // flex-wrap: wrap;
 }
 
 .buttonsBox {
@@ -31,7 +32,14 @@
     margin-right: 9px;
 }
 
-@media (max-width: 481px) {
+@media (max-width: 1000px) {
+    .doneBtn,
+    .editBtn {
+            height: 38px;
+        }
+}
+
+@media (max-width: 1000px) {
     .toolBox {
         width: 100%;
         flex-direction: column;

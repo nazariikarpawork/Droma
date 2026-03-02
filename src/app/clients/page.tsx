@@ -107,7 +107,7 @@ const MyClients: NextPage = () => {
         sortOptions={[
           { value: "latest", label: "Latest first" },
           { value: "oldest", label: "Oldest first" },
-          { value: "alphabetical", label: "Alphabetical A-Z" },
+          { value: "alphabetical", label: "Title A-Z" },
         ]}
         selectedSortOption={sortOption}
       />

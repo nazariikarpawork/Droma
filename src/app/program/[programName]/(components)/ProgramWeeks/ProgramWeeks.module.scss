@@ -5,7 +5,7 @@
 .noVertical {
   vertical-align: baseline;
   height: 100%;
-  
+
 }
 
 .dayContent {
@@ -13,18 +13,16 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
 }
 
-.buttonsBox {
-  margin-top: auto;
-  position: relative;
+.buttonBox {
+  max-height: 88px;
+  justify-content: flex-end;
 }
 
-.buttonsBox {
-  height: 100%;
+.audioList {
   margin-top: auto;
-  bottom: 0;
+  vertical-align: bottom;
 }
 
 .table {
@@ -38,30 +36,56 @@
 }
 
 .dayInput {
-  width: 100%; 
-  border-radius: 6px; 
-  padding: 5px; 
-  margin-bottom: 10px; 
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19.6px;
+  text-wrap: wrap;
+  border-radius: 6px;
+  padding: 5px;
+  margin-bottom: 10px;
   border: none;
   resize: none;
-  height: 200px;
+  outline: none;
+  height: 100%;
+  width: 100%;
+
+  &.active {
+    // cursor: pointer;
+    // border: 1px solid lightgray
+  }
+
+  margin-bottom: 12px;
 }
 
-.audioBtn, .editBtn {
-  width: 100%; 
+.audioBtn,
+.editBtn {
+  width: 100%;
   border-radius: 4px;
   padding: 8px;
   margin-bottom: 10px;
   border: 1px solid #3B5A6D;
+  color: #3B5A6D;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 12px;
   cursor: pointer;
+  height: 32px;
   background-color: white;
+  font-weight: 500;
+
+  svg {
+    width: 16px;
+    height: 16px;
+
+    color: #3B5A6D;
+    stroke: #3B5A6D;
+  }
 }
 
-.table th, .table td {
+.table th,
+.table td {
   padding: 8px 16px;
   border: 1px solid #eaeaea;
   background-color: #f4f4f4;
@@ -79,6 +103,7 @@
   background-color: #ffffff;
   flex: 1;
   height: 100%;
+
 }
 
 .addWeek {
@@ -93,7 +118,8 @@
   align-items: center;
 }
 
-.adaptiveDayName, .adaptiveWeekName {
+.adaptiveDayName,
+.adaptiveWeekName {
   display: none;
 }
 
@@ -101,28 +127,50 @@
   background-color: #3B5A6D;
 }
 
-@media (max-width: 1330px), (max-width: 1250px), (max-width: 1105px), (max-width: 1060px) {
-  .table th, .table td {
+@media (max-width: 1330px),
+(max-width: 1250px),
+(max-width: 1105px),
+(max-width: 1060px) {
+
+  .table th,
+  .table td {
     text-align: center;
     padding: 7px 5px;
-    font-size: 12px; 
+    font-size: 12px;
   }
 
-  .audioBtn, .editBtn {
+  .audioBtn,
+  .editBtn {
     font-size: 10px;
   }
 }
 
+@media (max-width: 1150px) {
+  .dayInput {
+    font-size: 12px;
+  }
+}
+
+
 @media (max-width: 1000px) {
+
+  .dayInput {
+    font-size: 14px;
+  }
+
   .table {
     display: block;
+    background-color: transparent;
+    box-shadow: none;
   }
 
   .table thead {
     display: none;
   }
 
-  .table tbody, .table tr, .table td {
+  .table tbody,
+  .table tr,
+  .table td {
     display: block;
   }
 
@@ -139,13 +187,68 @@
     text-align: left;
   }
 
-  .adaptiveDayName, .adaptiveWeekName {
+  .adaptiveDayName,
+  .adaptiveWeekName {
     display: block;
   }
 
   .buttonsBox {
     margin-top: auto;
   }
+
+  table tr.weekContainer {
+    td {
+      &:first-child {
+        padding-top: 16px;
+        padding-bottom: 16px;
+        border-top-left-radius: 16px;
+        border-top-right-radius: 16px;
+        background-color: #3B5A6D;
+        color: #fff;
+        border-bottom: 1px solid white;
+        font-size: 16px;
+
+        div {
+          text-wrap: nowrap;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          span {
+            margin-right: 5px;
+          }
+        }
+      }
+
+      &:nth-child(2),
+      &:nth-child(4),
+      &:nth-child(6),
+      &:nth-child(8),
+      &:nth-child(10),
+      &:nth-child(12),
+      &:nth-child(14) {
+        padding-top: 16px;
+        padding-bottom: 16px;
+        font-size: 16px;
+        background-color: #3B5A6D;
+        color: #fff;
+        border-bottom: 1px solid white;
+      }
+
+      &:last-child {
+        border-bottom-left-radius: 16px;
+        border-bottom-right-radius: 16px;
+      }
+
+      &::before {
+        display: none;
+      }
+    }
+
+    margin-bottom: 40px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
 }
-
-

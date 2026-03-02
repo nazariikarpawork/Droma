@@ -26,9 +26,12 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
   intensityId,
   intensityTitle,
 }) => {
-  const [isSprintsRecommended, setIsSprintsRecommended] = useState(sprintsRecommended);
-  // Змінено стан selectedIntensity для зберігання об'єкта з value і label
-  const [selectedIntensity, setSelectedIntensity] = useState<{ value: string; label: string } | null>(null);
+  const [isSprintsRecommended, setIsSprintsRecommended] =
+    useState(sprintsRecommended);
+  const [selectedIntensity, setSelectedIntensity] = useState<{
+    value: string;
+    label: string;
+  } | null>(null);
   const intensities = useSelector((state: any) => state.program.intensities);
 
   const options = intensities.map((intensity: IntensityOption) => ({
@@ -44,11 +47,15 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
     }
   }, [sprintsRecommended, intensityId, intensityTitle, intensities]);
 
-  const handleCheckboxChange = () => setIsSprintsRecommended(prevState => !prevState);
+  const handleCheckboxChange = () =>
+    setIsSprintsRecommended((prevState) => !prevState);
 
-  const handleSelectChange = selectedOption => {
+  const handleSelectChange = (selectedOption: { value: any; label: any }) => {
     if (selectedOption) {
-      setSelectedIntensity({ value: selectedOption.value, label: selectedOption.label });
+      setSelectedIntensity({
+        value: selectedOption.value,
+        label: selectedOption.label,
+      });
     } else {
       setSelectedIntensity(null);
     }
@@ -99,6 +106,7 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
               value={selectedIntensity}
               noOptionText="No intensity was found"
               placeholder="Select Intensity"
+              sort={false}
             />
             <button type="submit" className={styles.submitButton}>
               Save

@@ -5,10 +5,14 @@ import CloseIcon from "../../../../../../../../public/images/close.svg";
 import Image from "next/image";
 import styles from "./SelectAudioModal.module.scss";
 import { customStyles } from "@/app/(styles)/customStyles";
-import { Title, Checkbox } from "@/app/(components)";
-import { fetchFreeAudioOnWeek, clearFreeAudio, addAudioForDay, fetchTrainerProgramById } from "@/redux/program/program.slice";
+import { Title, Checkbox, RotatingLoader } from "@/app/(components)";
+import {
+  fetchFreeAudioOnWeek,
+  clearFreeAudio,
+  addAudioForDay,
+  fetchTrainerProgramById,
+} from "@/redux/program/program.slice";
 import { useDispatch, useSelector } from "react-redux";
-// import Checkbox from ".";
 
 interface SelectAudioModalProps {
   isModalActive: boolean;
@@ -25,22 +29,21 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
   weekNumber,
   dayName,
 }) => {
-  // console.log({ programId, weekNumber, dayName });
   const dispatch = useDispatch();
   const freeAudio = useSelector((state) => state.program.freeAudio);
   const [selectedTracks, setSelectedTracks] = useState({});
-
-  // console.log(freeAudio, "free");
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (isModalActive && programId && weekNumber !== null) {
+      setLoading(true);
       dispatch(
         fetchFreeAudioOnWeek({
           weekId: programId,
           weekNumber,
           weekDay: dayName,
         })
-      );
+      ).finally(() => setLoading(false));
     }
     return () => {
       dispatch(clearFreeAudio());
@@ -56,36 +59,41 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
 
   const handleSubmit = (event) => {
     event.preventDefault();
+    setLoading(true);
 
-    // Фільтрація вибраних треків
     const selectedAudioIds = freeAudio
-        .filter(track => selectedTracks[track.id])
-        .map(track => track.id);
+      .filter((track) => selectedTracks[track.id])
+      .map((track) => track.id);
 
-    // Перевірка, що programId і weekNumber не null і що є вибрані треки
-    if (programId !== null && weekNumber !== null && selectedAudioIds.length > 0) {
-        dispatch(addAudioForDay({
-            week: weekNumber,
-            programId: programId.toString(), // Перетворення на string, якщо ваш API цього вимагає
-            week_day: dayName,
-            audio_ids: selectedAudioIds
-        }))
-
-        .unwrap() // Використання unwrap для обробки помилок
+    if (
+      programId !== null &&
+      weekNumber !== null &&
+      selectedAudioIds.length > 0
+    ) {
+      dispatch(
+        addAudioForDay({
+          week: weekNumber,
+          programId: programId.toString(),
+          week_day: dayName,
+          audio_ids: selectedAudioIds,
+        })
+      )
+        .unwrap()
         .then(() => {
-            console.log("Audio added successfully");
-            dispatch(fetchTrainerProgramById(programId))
-            toggleModal(); // Закриття модального вікна після успішного запиту
-            setSelectedTracks({}); // Очищення вибраних треків
+          console.log("Audio added successfully");
+          dispatch(fetchTrainerProgramById(programId));
+          toggleModal();
+          setSelectedTracks({});
         })
         .catch((error) => {
-            console.error("Failed to add audio", error);
-        });
+          console.error("Failed to add audio", error);
+        })
+        .finally(() => setLoading(false)); // Set loading to false after submitting
     } else {
-        console.log("No tracks selected or missing information");
+      console.log("No tracks selected or missing information");
+      setLoading(false);
     }
-};
-
+  };
 
   return (
     <>
@@ -118,22 +126,36 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
                   Select an audio track for this training day from your
                   AudioTracks
                 </p>
-                <div className={styles.list}>
-                  {freeAudio.map((track) => (
-                    <label key={track.id} className={styles.trackLabel}>
-                      <Checkbox
-                        id={`track-${track.id}`}
-                        checked={selectedTracks[track.id] || false}
-                        onChange={() => handleCheckboxChange(track.id)}
-                        className={styles.customCheckboxStyle}
-                      />
-                      <span className={styles.trackName}>
-                        {track.trackName}
-                      </span>
-                      <span className={styles.duration}>{track.duration}</span>
-                    </label>
-                  ))}
-                </div>
+                {loading ? (
+                  <RotatingLoader height="56" width="56" />
+                ) : (
+                  <>
+                    <div className={styles.list}>
+                      {freeAudio.length === 0 ? (
+                        <p className={styles.NoAudio}>
+                          No free audio recordings were found for this day.
+                        </p>
+                      ) : (
+                        freeAudio.map((track) => (
+                          <label key={track.id} className={styles.trackLabel}>
+                            <Checkbox
+                              id={`track-${track.id}`}
+                              checked={selectedTracks[track.id] || false}
+                              onChange={() => handleCheckboxChange(track.id)}
+                              className={styles.customCheckboxStyle}
+                            />
+                            <span className={styles.trackName}>
+                              {track.trackName}
+                            </span>
+                            <span className={styles.duration}>
+                              {track.duration}
+                            </span>
+                          </label>
+                        ))
+                      )}
+                    </div>
+                  </>
+                )}
               </div>
               <button type="submit" className={styles.addButton}>
                 Add

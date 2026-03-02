@@ -3,6 +3,7 @@ import { NextPage } from "next";
 import styles from "./(styles)/Home.module.scss";
 import {
   NewClients,
+  PageContentLoader,
   PopularProgramChart,
   TopActiveClients,
   WeekStat,
@@ -61,7 +62,7 @@ const Home: NextPage = () => {
   }, [dispatch]);
 
   if (isLoading) {
-    return <div></div>;
+    return <PageContentLoader/>;
   }
 
   return (

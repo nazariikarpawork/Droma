@@ -41,7 +41,8 @@ const ProgramToolkit: React.FC<{
             </>
           ) : (
             <button onClick={handleEdit} className={styles.editBtn}>
-              <Edit /> Edit
+              <Edit /> 
+              Edit
             </button>
           )}
         </div>

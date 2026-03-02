@@ -8,6 +8,7 @@ import EditIntensityModal from "./(components)/EditIntensityModal/EditIntensityM
 import AudioList from "./(components)/AudioList/AudioList";
 import { updateProgram } from "@/redux/program/program.slice";
 import { useDispatch } from "react-redux";
+import SprintsAndIntensity from "./(components)/SprintsAndIntensity/SptintsAndIntensity";
 
 interface Day {
   sprintsRecommended: boolean;
@@ -37,7 +38,6 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
   setOnEdit,
 }) => {
   const [weeks, setWeeks] = useState<Week[]>([]);
-  console.log(weeks, "weeks");
   const [isAudioModalActive, setAudioModalActive] = useState(false);
   const [isSetIntensityModalActive, setSetIntensityModalActive] =
     useState(false);
@@ -55,10 +55,20 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
   });
   const [changedDescriptions, setChangedDescriptions] = useState([]);
   const dispatch = useDispatch();
-  console.log(weeks, "weeks");
+
   useEffect(() => {
     setWeeks(initialWeeks);
   }, [initialWeeks]);
+
+  useEffect(() => {
+    const adjustTextareaHeight = (textarea) => {
+      textarea.style.height = "auto";
+      textarea.style.height = `${textarea.scrollHeight}px`;
+    };
+    
+    const textareas = document.querySelectorAll("textarea");
+    textareas.forEach(adjustTextareaHeight);
+  }, [weeks]);
 
   useEffect(() => {
     if (!onEdit) {
@@ -148,7 +158,7 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
           </thead>
           <tbody>
             {weeks.map((week, weekIndex) => (
-              <tr key={week.id || weekIndex}>
+              <tr key={week.id || weekIndex} className={styles.weekContainer}>
                 <td className={styles.weekA}>
                   <div className={styles.weekNumber}>
                     <span className={styles.adaptiveWeekName}>Week</span>{" "}
@@ -164,14 +174,15 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
                     >
                       <div className={styles.dayContent}>
                         <textarea
-                          className={styles.dayInput}
+                          className={`${styles.dayInput} ${
+                            onEdit ? styles.active : ""
+                          }`}
                           value={day.exercise_description}
                           readOnly={!onEdit}
                           onChange={(e) => {
                             const textarea = e.target;
                             textarea.style.height = "auto";
-                            textarea.style.height =
-                              textarea.scrollHeight + "px";
+                            textarea.style.height = `${textarea.scrollHeight}px`;
                             updateExerciseDescription(
                               weekIndex,
                               dayIndex,
@@ -180,14 +191,19 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
                           }}
                           style={{ overflowY: "hidden" }}
                         />
-
-                        <div className={styles.buttonsBox}>
+                        <SprintsAndIntensity
+                          sprintsRecommended={day.sprintsRecommended}
+                          intensityTitle={day.intensity_title}
+                        />
+                        <div className={styles.audioList}>
                           <AudioList
                             audioTracks={day.audioTracks}
                             programId={programId}
                             weekNumber={week.week_number}
                             dayName={daysOfWeek[dayIndex]}
                           />
+                        </div>
+                        <div className={styles.buttonBox}>
                           <button
                             className={styles.audioBtn}
                             onClick={() => {
@@ -211,22 +227,19 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
                                     intensityId: day.intensity_id,
                                     intensityTitle: day.intensity_title,
                                   });
-                                  console.log(selectedDayIntensity, "selected");
                                   toggleEditIntensityModal();
                                 }}
-                                // onClick={toggleEditIntensityModal}
                               >
                                 <EditIcon /> Edit Intensity
                               </button>
                             ) : (
                               <button
-                                className={styles.audioBtn}
+                                className={styles.editBtn}
                                 onClick={() => {
                                   setSelectedDayIntensity({
                                     sprintsRecommended: day.sprintsRecommended,
                                     intensityId: day.intensity_id,
                                   });
-                                  console.log(selectedDayIntensity, "selected");
                                   toggleSetIntensityModal();
                                 }}
                               >

@@ -27,7 +27,7 @@ const Program: NextPage = () => {
   const sortOptions = [
     { value: "latest", label: "Latest first" },
     { value: "oldest", label: "Oldest first" },
-    { value: "alphabetical", label: "Alphabetical A-Z" },
+    { value: "alphabetical", label: "Title A-Z" },
   ];
 
   const handleSearch = (searchText: string) => {

@@ -186,6 +186,7 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
                   }
                   noOptionText="No pace found"
                   placeholder="Select Pace"
+                  sort={false}
                 />
 
                 <label htmlFor="programIntensity" className={styles.inputTitle}>
@@ -204,6 +205,7 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
                   }
                   noOptionText="No intensity found"
                   placeholder="Select Intensity"
+                  sort={false}
                 />
 
                 <label htmlFor="programDistance" className={styles.inputTitle}>
@@ -221,6 +223,7 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
                   }
                   noOptionText="No distance found"
                   placeholder="Select Distance"
+                  sort={false}
                 />
                 <button
                   type="submit"

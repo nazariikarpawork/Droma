@@ -2,13 +2,13 @@ import React, { useEffect, useState } from "react";
 import Modal from "react-modal";
 import styles from "./EditTrackModal.module.scss";
 import CloseIcon from "../../../../../public/images/close.svg";
-import AddFolderIcon from "../../../../../public/images/folder-add.svg";
 import Image from "next/image";
 import { Form, Formik } from "formik";
-import { Title } from "@/app/(components)";
+import { Title, CustomSelect } from "@/app/(components)";
 import { customStyles } from "@/app/(styles)/customStyles";
 import {
   createAudioTrack,
+  fetchAllAudioTracks,
   fetchDistanceId,
   fetchIntensityId,
   fetchPaceId,
@@ -26,32 +26,65 @@ const EditTrackModal: React.FC<EditTrackModalProps> = ({
   isOpen,
   toggleModal,
   trackId,
+  initialPace,
+  initialIntensity,
+  initialDistance,
 }) => {
   const [paceOptions, setPaceOptions] = useState([]);
   const [intensityOptions, setIntensityOptions] = useState([]);
   const [distanceOptions, setDistanceOptions] = useState([]);
+  const [selectedPace, setSelectedPace] = useState(null);
+  const [selectedIntensity, setSelectedIntensity] = useState(null);
+  const [selectedDistance, setSelectedDistance] = useState(null);
+
   const dispatch = useDispatch();
 
   useEffect(() => {
     if (isOpen) {
       dispatch(fetchPaceId()).then((response) => {
-        setPaceOptions(response.payload);
+        const newPaceOptions = response.payload.map((option) => ({
+          value: option._id,
+          label: option.title,
+        }));
+        setPaceOptions(newPaceOptions);
+        // Тут ініціалізуємо selectedPace
+        setSelectedPace(
+          newPaceOptions.find((option) => option.label === initialPace) || null
+        );
       });
       dispatch(fetchIntensityId()).then((response) => {
-        setIntensityOptions(response.payload);
+        const newIntensityOptions = response.payload.map((option) => ({
+          value: option._id,
+          label: option.title,
+        }));
+        setIntensityOptions(newIntensityOptions);
+        // Тут ініціалізуємо selectedIntensity
+        setSelectedIntensity(
+          newIntensityOptions.find(
+            (option) => option.label === initialIntensity
+          ) || null
+        );
       });
       dispatch(fetchDistanceId()).then((response) => {
-        setDistanceOptions(response.payload);
+        const newDistanceOptions = response.payload.map((option) => ({
+          value: option._id,
+          label: option.title,
+        }));
+        setDistanceOptions(newDistanceOptions);
+        // Тут ініціалізуємо selectedDistance
+        setSelectedDistance(
+          newDistanceOptions.find(
+            (option) => option.label === initialDistance
+          ) || null
+        );
       });
     }
-  }, [isOpen, dispatch]);
-
+  }, [isOpen, dispatch, initialPace, initialIntensity, initialDistance]);
 
   const handleSubmit = (values) => {
     dispatch(updateAudioTrack({ ...values, id: trackId }));
     toggleModal();
   };
-  
 
   return (
     <Modal
@@ -80,67 +113,49 @@ const EditTrackModal: React.FC<EditTrackModalProps> = ({
               setSubmitting(false);
             }}
           >
-            {({ values, handleChange, isSubmitting }) => (
+            {({ setFieldValue, values, isSubmitting }) => (
               <Form className={styles.formikBox}>
                 <label htmlFor="programPace" className={styles.inputTitle}>
                   Pace
                 </label>
-                <select
-                  id="programPace"
-                  name="pace_id"
-                  value={values.pace_id}
-                  onChange={handleChange}
-                  className={styles.textField}
-                >
-                  <option value="" disabled hidden>
-                    Select Pace
-                  </option>
-                  {paceOptions.map((option) => (
-                    <option key={option._id} value={option._id}>
-                      {option.title}
-                    </option>
-                  ))}
-                </select>
+                <CustomSelect
+                  options={paceOptions}
+                  onChange={(option) => {
+                    setFieldValue("pace_id", option ? option.value : "");
+                    setSelectedPace(option);
+                  }}
+                  value={selectedPace}
+                  noOptionText="No pace found"
+                  placeholder="Select Pace"
+                />
 
                 <label htmlFor="programIntensity" className={styles.inputTitle}>
                   Intensity
                 </label>
-                <select
-                  id="programIntensity"
-                  name="intensity_id"
-                  value={values.intensity_id}
-                  onChange={handleChange}
-                  className={styles.textField}
-                >
-                  <option value="" disabled hidden>
-                    Select Intensity
-                  </option>
-                  {intensityOptions.map((option) => (
-                    <option key={option._id} value={option._id}>
-                      {option.title}
-                    </option>
-                  ))}
-                </select>
+                <CustomSelect
+                  options={intensityOptions}
+                  onChange={(option) => {
+                    setFieldValue("intensity_id", option ? option.value : "");
+                    setSelectedIntensity(option);
+                  }}
+                  value={selectedIntensity}
+                  noOptionText="No intensity found"
+                  placeholder="Select Intensity"
+                />
 
                 <label htmlFor="programDistance" className={styles.inputTitle}>
                   Distance
                 </label>
-                <select
-                  id="programDistance"
-                  name="distance_id"
-                  value={values.distance_id}
-                  onChange={handleChange}
-                  className={styles.textField}
-                >
-                  <option value="" disabled hidden>
-                    Select Distance
-                  </option>
-                  {distanceOptions.map((option) => (
-                    <option key={option._id} value={option._id}>
-                      {option.title}
-                    </option>
-                  ))}
-                </select>
+                <CustomSelect
+                  options={distanceOptions}
+                  onChange={(option) => {
+                    setFieldValue("distance_id", option ? option.value : "");
+                    setSelectedDistance(option);
+                  }}
+                  value={selectedDistance}
+                  noOptionText="No distance found"
+                  placeholder="Select Distance"
+                />
 
                 <div className={styles.buttonsBox}>
                   <button

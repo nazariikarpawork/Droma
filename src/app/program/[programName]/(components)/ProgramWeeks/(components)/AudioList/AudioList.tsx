@@ -29,9 +29,9 @@ const AudioList = ({ audioTracks, programId, weekNumber, dayName }) => {
   return (
     <div className={styles.audioTracksList}>
       {tracks.map((audioTrack) => (
-        <div key={audioTrack.id} className={styles.audioList}>
-          <ShortenedText title={audioTrack.trackName} maxLength={10} />
-          <span onClick={(event) => handleDeleteAudio(event, audioTrack.id)}>
+        <div key={audioTrack.id} className={styles.audioItem}>
+          <ShortenedText title={audioTrack.trackName} maxLength={15} />
+          <span className={styles.closeIcon} onClick={(event) => handleDeleteAudio(event, audioTrack.id)}>
             <CloseIcon />
           </span>
         </div>
