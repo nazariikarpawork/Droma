@@ -8,7 +8,6 @@ import { usePathname } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
 import ShortenedText from "@/app/(components)/ShortenedText/ShortenedText";
 
-
 interface SelectedProgramProps {
   programId: string;
   programTitle: string;
@@ -16,7 +15,12 @@ interface SelectedProgramProps {
   programCode: string;
 }
 
-function SelectedProgram({ programId, programTitle, programGoal, programCode }: SelectedProgramProps) {
+function SelectedProgram({
+  programId,
+  programTitle,
+  programGoal,
+  programCode,
+}: SelectedProgramProps) {
   const pathname = usePathname();
   const programLink = `${pathname}/${programId}`;
 

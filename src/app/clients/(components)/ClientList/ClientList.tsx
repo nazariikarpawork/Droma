@@ -11,14 +11,6 @@ interface ClientsListProps {
 }
 
 const ClientsList: React.FC<ClientsListProps> = ({ clients }) => {
-  // const formatClientNameForUrl = (name: string) => {
-  //   return name.toLowerCase().replace(/\s+/g, "-");
-  // };
-
-  // if (!clients || clients.length === 0) {
-  //   return <NoClients text="No clients with this name were found" />;
-  // }
-  
   if (!clients || clients.length === 0) {
     return <PageContentLoader />;
   }
@@ -36,23 +28,11 @@ const ClientsList: React.FC<ClientsListProps> = ({ clients }) => {
           />
           <h4 className={styles.clientName}>{client.user.profile.fullname}</h4>
           <p className={styles.clientAge}>{client.age}</p>
-          {/* <hr className={styles.customHr} /> */}
           <p className={styles.yearsOfTraining}>
             {client.yearsOfTraining === null
               ? "Not started yet"
               : `${client.yearsOfTraining} Years of training`}
           </p>
-          {/* {client.yearsOfTraining === null ? (
-            <div className={styles.clientBtn}>Not activity yet</div>
-          ) : (
-            <Link
-              href={`/clients/${client.user._id}`}
-              passHref
-              className={styles.clientBtn}
-            >
-              View activity
-            </Link>
-          )} */}
           <Link
             href={`/clients/${client.user._id}`}
             passHref

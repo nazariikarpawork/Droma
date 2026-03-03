@@ -1,8 +1,8 @@
-import React from 'react';
-import styles from './Title.module.scss'
+import React from "react";
+import styles from "./Title.module.scss";
 type TitleProps = {
-  text: string; 
-  number?: number; 
+  text: string;
+  number?: number;
 };
 
 const Title: React.FC<TitleProps> = ({ text, number }) => {

@@ -1,6 +1,6 @@
 'use client'
 import React from 'react';
-import styles from './AuthButtonWithLoader.module.scss';
+import styles from './ButtonWithLoader.module.scss';
 import Loader from '../Loader/Loader'; // Make sure the path points directly to the Loader component file
 
 

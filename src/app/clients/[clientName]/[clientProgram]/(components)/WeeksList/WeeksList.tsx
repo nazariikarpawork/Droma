@@ -1,74 +1,126 @@
-import React from 'react';
-import Link from 'next/link'; // Import Link
-import styles from './WeeksList.module.scss';
-import { usePathname } from 'next/navigation';
+"use client";
+import React, { useEffect, useState } from "react";
+import styles from "./WeeksList.module.scss";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-function WeeksList() {
-  const url = usePathname()
-  console.log(url, 'url')
-  const weeksData = [
-    { weekNumber: 1, weekStatus: 'Completed' },
-    { weekNumber: 2, weekStatus: 'In Progress' },
-    { weekNumber: 3, weekStatus: 'Not Started' },
-    { weekNumber: 4, weekStatus: 'Not Started' },
-    { weekNumber: 5, weekStatus: 'Not Started' },
-    { weekNumber: 6, weekStatus: 'Not Started' },
-  ];
+function WeeksList({weeksData}) {
+  const url = usePathname();
 
   return (
-    <>
-      <div className={styles.weekContainer}>
-        {weeksData.map((week, index) => (
+    <div className={styles.weekContainer}>
+      {weeksData &&
+        weeksData.weeksSummaryArray.map((week, index) => (
           <div className={styles.weekBox} key={index}>
-            <div className={styles.weekNumber}>{week.weekNumber} <sup>{index === 0 ? 'st' : index === 1 ? 'nd' : 'th'}</sup></div>
+            <div className={styles.weekNumber}>
+              <span className={styles.number}>{week.week_number} </span>
+              <span className={styles.ordinalIndicators}>
+                {index === 0
+                  ? "st"
+                  : index === 1
+                  ? "nd"
+                  : index === 2
+                  ? "rd"
+                  : "th"}
+              </span>
+            </div>
             <div className={styles.weekTitle}>Week of training</div>
-            <div className={styles.weekStatus}>{week.weekStatus}</div>
-            {/* Update the button to include Link */}
-            <Link href={`${url}`} passHref>
-              <button className={styles.resultsButton}>View Results</button>
+            <div className={styles.weekStatus}>
+              {week.completed ? (
+                <p className={styles.completed}>Completed</p>
+              ) : (
+                <p className={styles.missed}>Missed</p>
+              )}
+            </div>
+            <Link href={`${url}/${week.week_number}`}>
+              <div
+                className={`${styles.resultsButton} ${
+                  week.completed ? styles.doneWeek : styles.missedWeek
+                }`}
+              >
+                View Results
+              </div>
             </Link>
           </div>
         ))}
-      </div>
-    </>
+    </div>
   );
 }
 
 export default WeeksList;
 
-
-
-
-// import React, { useEffect } from 'react';
-// import { useDispatch, useSelector } from 'react-redux';
-// import styles from './WeeksList.module.scss';
-// import { getAllProgramWeeks } from '@/redux/clientInfo/clientInfo.slice';
+// "use client";
+// import React, { useEffect, useState } from "react";
+// import { useDispatch, useSelector } from "react-redux";
+// import styles from "./WeeksList.module.scss";
+// import { getAllProgramWeeks } from "@/redux/clientInfo/clientInfo.slice";
+// import { PageContentLoader } from "@/app/(components)";
+// import Link from "next/link";
+// import { usePathname } from "next/navigation";
 
 // function WeeksList() {
 //   const dispatch = useDispatch();
-//   // Adjust the state path according to your Redux store setup
-//   const weeksData = useSelector(state => state.clientInfo.programWeeks);
-//   const isLoading = useSelector(state => state.clientInfo.isLoading);
-//   const isError = useSelector(state => state.clientInfo.isError);
-//   const errorMessage = useSelector(state => state.clientInfo.errorMessage);
-
+//   const weeksData = useSelector((state) => state.clientInfo.programWeeks);
+//   const currentUserId = useSelector(
+//     (state) => state.clientInfo.clientData.user._id
+//   ); // Додано: selector для поточного userId в Redux
+//   const isLoading = useSelector((state) => state.clientInfo.isLoading);
+//   const isError = useSelector((state) => state.clientInfo.isError);
+//   const errorMessage = useSelector((state) => state.clientInfo.errorMessage);
+//   const url = usePathname();
+//   console.log(currentUserId, "currentUserId");
+//   console.log();
 //   useEffect(() => {
-//     dispatch(getAllProgramWeeks(userId));
-//   }, [dispatch]);
+//     const pathParts = url.split("/");
+//     const extractedUserId = pathParts[pathParts.length - 2];
 
-//   if (isLoading) return <p>Loading...</p>;
+//     console.log(extractedUserId, "extractedUserId");
+//     if (extractedUserId !== currentUserId) {
+//       dispatch(getAllProgramWeeks(extractedUserId));
+//     }
+//   }, [dispatch, url, currentUserId]); // Додано currentUserId до залежностей
+
+//   if (isLoading) {
+//     return <PageContentLoader />;
+//   }
 //   if (isError) return <p>Error: {errorMessage}</p>;
 
 //   return (
 //     <div className={styles.weekContainer}>
-//       {weeksData && weeksData.map((week, index) => (
-//         <div className={styles.weekBox} key={index}>
-//           <div className={styles.weekNumber}>{week.weekNumber} <sup>{index === 0 ? 'st' : index === 1 ? 'nd' : index === 2 ? 'rd' : 'th'}</sup></div>
-//           <div className={styles.weekTitle}>Week of training</div>
-//           <div className={styles.weekStatus}>{week.weekStatus}</div>
-//           <button className={styles.resultsButton}>View Results</button>
-//         </div>
-//       ))}
+//       {weeksData &&
+//         weeksData.map((week, index) => (
+//           <div className={styles.weekBox} key={index}>
+//             <div className={styles.weekNumber}>
+//               <span className={styles.number}>{week.week_number} </span>
+//               <span className={styles.ordinalIndicators}>
+//                 {index === 0
+//                   ? "st"
+//                   : index === 1
+//                   ? "nd"
+//                   : index === 2
+//                   ? "rd"
+//                   : "th"}
+//               </span>
+//             </div>
+//             <div className={styles.weekTitle}>Week of training</div>
+//             <div className={styles.weekStatus}>
+//               {week.completed ? (
+//                 <p className={styles.completed}>Completed</p>
+//               ) : (
+//                 <p className={styles.missed}>Missed</p>
+//               )}
+//             </div>
+//             <Link href={`${url}/${week.week_number}`}>
+//               <div
+//                 className={`${styles.resultsButton} ${
+//                   week.completed ? styles.doneWeek : styles.missedWeek
+//                 }`}
+//               >
+//                 View Results
+//               </div>
+//             </Link>
+//           </div>
+//         ))}
 //     </div>
 //   );
 // }

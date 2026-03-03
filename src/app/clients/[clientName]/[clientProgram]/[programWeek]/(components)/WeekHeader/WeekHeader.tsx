@@ -1,0 +1,30 @@
+import { BackNav, Title } from "@/app/(components)";
+import React from "react";
+import styles from "./WeekHeader.module.scss";
+
+interface WeekHeaderProps {
+  data: any;
+}
+
+const WeekHeader: React.FC<WeekHeaderProps> = ({ data }) => {
+  console.log(data, "ddd");
+  return (
+    <div className={styles.weekHeader}>
+      <div className={styles.programNav}>
+        <BackNav
+          backText={"My Clients"}
+          backPath={"/clients"}
+          middleText={data?.clientInfo?.name ?? ""}
+          middleText2={"Weeks of the program"}
+          currentText={`Week ${data.currentWeek.week_number}`}
+        />
+      </div>
+      <div className={styles.programTitle}>
+        <Title text={`Week ${data.currentWeek.week_number}`} />
+      </div>
+      <p className={styles.weekDate}>10.10.23 - 17.10.23</p>
+    </div>
+  );
+};
+
+export default WeekHeader;

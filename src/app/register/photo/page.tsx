@@ -8,7 +8,7 @@ import { useDispatch } from "react-redux";
 import { loginUser } from "@/redux/user/user.slice";
 import { useRouter } from "next/navigation";
 import { unwrapResult } from "@reduxjs/toolkit";
-import ButtonWithLoader from "@/app/(components)/AuthButtonWithLoader/AuthButtonWithLoader";
+import ButtonWithLoader from "@/app/(components)/ButtonWithLoader/ButtonWithLoader";
 import AuthHeader from "@/app/(components)/AuthHeader/AuthHeader";
 
 const Photo = () => {
@@ -17,7 +17,7 @@ const Photo = () => {
   const [password, setPassword] = useState(
     localStorage.getItem("userPassword") || ""
   );
-  const [isLoading, setIsLoading] = useState(false); 
+  const [isLoading, setIsLoading] = useState(false);
   const fileInputRef = useRef(null);
   const dispatch = useDispatch();
   const router = useRouter();
@@ -50,7 +50,7 @@ const Photo = () => {
       } catch (error) {
         console.error("Error loading photo:", error);
       } finally {
-        setIsLoading(false); 
+        setIsLoading(false);
       }
     }
   };
@@ -70,8 +70,8 @@ const Photo = () => {
       <AuthLogoBanner />
       <div className={styles.login}>
         <AuthHeader
-          titleText="Upload Photo" 
-          suptitleText="Upload photo for your avatar" 
+          titleText="Upload Photo"
+          suptitleText="Upload photo for your avatar"
         />
         <form onSubmit={handleSubmit} className={styles.loginForm}>
           <div onClick={triggerFileInput} className={styles.imgInput}>

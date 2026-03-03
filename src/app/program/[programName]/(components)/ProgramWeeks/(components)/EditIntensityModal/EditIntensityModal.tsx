@@ -25,6 +25,9 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
   sprintsRecommended,
   intensityId,
   intensityTitle,
+  onIntensityChange,
+  weekNumber, // add weekNumber as a parameter
+  dayName,
 }) => {
   const [isSprintsRecommended, setIsSprintsRecommended] =
     useState(sprintsRecommended);
@@ -70,6 +73,20 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
         intensityTitle: selectedIntensity.label,
       });
     }
+    
+    if (selectedIntensity && onIntensityChange) {
+      console.log(weekNumber, "weekNumber");
+      console.log(dayName, "dayName");
+      onIntensityChange(
+        weekNumber,
+        dayName,
+        selectedIntensity.value,
+        selectedIntensity.label,
+        isSprintsRecommended,
+     
+      );
+    }
+    toggleModal();
   };
 
   return (

@@ -6,7 +6,7 @@ import Image from "next/image";
 import { Title } from "../../../(components)/index";
 
 const NewClients: React.FC = ({ newClientsThisWeek }) => {
-  console.log(newClientsThisWeek, 'newClientsThisWeek')
+  // console.log(newClientsThisWeek, 'newClientsThisWeek')
   // const clients = [
   //   {
   //     name: "Mary John",

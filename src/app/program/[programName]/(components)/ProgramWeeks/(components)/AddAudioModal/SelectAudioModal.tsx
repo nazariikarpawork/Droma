@@ -136,7 +136,7 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
                   <RotatingLoader height="56" width="56" />
                 ) : (
                   <>
-                    <div className={styles.list}>
+                    <div className={styles.scrollableTracksContainer}>
                       {freeAudio.length === 0 ? (
                         <p className={styles.NoAudio}>
                           No free audio recordings were found for this day.

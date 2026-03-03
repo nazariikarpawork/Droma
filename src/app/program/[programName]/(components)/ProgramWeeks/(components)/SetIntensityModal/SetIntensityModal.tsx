@@ -23,12 +23,12 @@ const SetIntensityModal: React.FC<ProgramModalProps> = ({
   toggleModal,
   sprintsRecommended,
   intensityId,
-  onIntensityChange
+  onIntensityChange,
+  weekNumber,
+  dayName,
 }) => {
-  const [isSprintsRecommended, setIsSprintsRecommended] =
-    useState(sprintsRecommended);
-  const [selectedIntensity, setSelectedIntensity] =
-    useState<IntensityOption | null>(null);
+  const [isSprintsRecommended, setIsSprintsRecommended] = useState(sprintsRecommended);
+  const [selectedIntensity, setSelectedIntensity] = useState<IntensityOption | null>(null);
   const intensities = useSelector((state: any) => state.program.intensities);
 
   const options = intensities.map((intensity: IntensityOption) => ({
@@ -44,11 +44,18 @@ const SetIntensityModal: React.FC<ProgramModalProps> = ({
     setSelectedIntensity(currentIntensity || null);
   }, [sprintsRecommended, intensityId, intensities]);
 
-  const handleCheckboxChange = () =>
-    setIsSprintsRecommended((prevState) => !prevState);
+  const handleCheckboxChange = () => setIsSprintsRecommended((prevState) => !prevState);
 
   const handleSelectChange = (selectedOption) => {
     setSelectedIntensity(selectedOption);
+  };
+
+  const clearStates = () => {
+    setSelectedIntensity(null);
+  };
+  const clearStatesAndToggleModal = () => {
+    clearStates();
+    toggleModal();
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -62,8 +69,24 @@ const SetIntensityModal: React.FC<ProgramModalProps> = ({
     }
 
     if (selectedIntensity && onIntensityChange) {
-      onIntensityChange(selectedIntensity.value, selectedIntensity.label, isSprintsRecommended);
+      console.log(weekNumber, "weekNumber");
+      console.log(dayName, "dayName");
+      onIntensityChange(
+        weekNumber,
+        dayName,
+        selectedIntensity.value,
+        selectedIntensity.label,
+        isSprintsRecommended
+      );
     }
+
+    if (selectedIntensity == null && onIntensityChange) {
+      console.log(weekNumber, "weekNumber");
+      console.log(dayName, "dayName");
+      onIntensityChange(weekNumber, dayName, null, null, isSprintsRecommended);
+    }
+
+    clearStatesAndToggleModal();
   };
 
   return (
@@ -76,7 +99,10 @@ const SetIntensityModal: React.FC<ProgramModalProps> = ({
       ariaHideApp={false}
     >
       <div className={styles.modalContainer}>
-        <button onClick={toggleModal} className={styles.closeIcon}>
+        <button
+          onClick={clearStatesAndToggleModal}
+          className={styles.closeIcon}
+        >
           <Image src="/images/close.svg" alt="Close" width={24} height={24} />
         </button>
         <div className={styles.modalContent}>

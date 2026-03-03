@@ -1,7 +1,6 @@
 "use client";
 import React, { useState } from "react";
 import { NextPage } from "next";
-// import SearchSortAdd from "../(components)";
 import ProgramModal from "./(components)/ProgramModal/ProgramModal";
 import { Title, SearchSortAdd } from "../(components)";
 import ProgramsList from "./(components)/ProgramsList/ProgramsList";

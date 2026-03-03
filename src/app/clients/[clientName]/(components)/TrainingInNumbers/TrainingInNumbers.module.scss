@@ -28,7 +28,7 @@
     justify-content: center;
     background-color: white;
     padding: 24px 16px;
-
+    // max-width: 222px;
     border-radius: 24px;
     display: flex;
     flex-direction: column;
@@ -39,8 +39,7 @@
 
 .statsNumber {
     color: var(--dark, #1D1617);
-    text-align: center;
-    font-family: Poppins;
+    text-align: center;    
     font-size: 48px;
     font-style: normal;
     font-weight: 400;
@@ -88,6 +87,7 @@
     }
 
     .statsItem {
+        max-width: 1000px;
         padding: 16px;
         width: 100%;
         margin-right: 0;

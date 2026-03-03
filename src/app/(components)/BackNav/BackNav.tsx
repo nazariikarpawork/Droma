@@ -41,16 +41,17 @@ const BackNav: React.FC<BackNavProps> = ({
   backText,
   backPath,
   middleText,
+  middleText2,
   currentText,
   onMiddleClick,
 }) => {
   const router = useRouter();
 
   const handleMiddleClick = () => {
-    if(onMiddleClick) {
+    if (onMiddleClick) {
       onMiddleClick();
     } else {
-      router.back(); 
+      router.back();
     }
   };
 
@@ -62,12 +63,20 @@ const BackNav: React.FC<BackNavProps> = ({
       <span className={styles.slash}> / </span>
       {middleText && (
         <>
-        <a onClick={handleMiddleClick} className={styles.backLink}>
-          {middleText}
-        </a>
-   
-      <span className={styles.slash}> / </span>
-      </>
+          <a onClick={handleMiddleClick} className={styles.backLink}>
+            {middleText}
+          </a>
+
+          <span className={styles.slash}> / </span>
+        </>
+      )}
+       {middleText2 && (
+        <>
+          <a onClick={() => handleMiddleClick} className={styles.backLink}>
+            {middleText2}
+          </a>
+          <span className={styles.slash}> / </span>
+        </>
       )}
       <span className={styles.currentPage}>{currentText}</span>
     </div>

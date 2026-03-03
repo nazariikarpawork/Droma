@@ -14,7 +14,7 @@ import NoProgram from "./(components)/NoProgram/NoProgram";
 export default function ClientDetails() {
   const dispatch = useDispatch();
   const clientData = useSelector((state) => state.clientInfo.clientData);
-
+  console.log(clientData, "clientData");
   const pathname = usePathname();
 
   const userId = useMemo(() => {
@@ -26,17 +26,17 @@ export default function ClientDetails() {
     return "";
   }, [pathname]);
 
-  const programDetails = useMemo(() => {
-    if (clientData && clientData.user && clientData.user.programId) {
-      return {
-        programId: clientData.user.programId._id || null, 
-        programTitle: clientData.user.programId.title,
-        programGoal: clientData.user.programId.goal,
-        programCode: clientData.user.programId.code,
-      };
-    }
-    return null; 
-  }, [clientData]);
+  // const programDetails = useMemo(() => {
+  //   if (clientData && clientData.user && clientData.user.programId) {
+  //     return {
+  //       programId: clientData.user.programId._id || null,
+  //       programTitle: clientData.user.programId.title,
+  //       programGoal: clientData.user.programId.goal,
+  //       programCode: clientData.user.programId.code,
+  //     };
+  //   }
+  //   return null;
+  // }, [clientData]);
 
   useEffect(() => {
     if (!clientData && userId) {
@@ -53,47 +53,57 @@ export default function ClientDetails() {
   const pace = () => {
     if (
       clientData &&
-      clientData.goalPace &&
-      clientData.goalPace.value != null &&
-      clientData.goalPace.type != null
+      clientData.Profile.goalPace &&
+      clientData.Profile.goalPace.value != null &&
+      clientData.Profile.goalPace.type != null
     ) {
-      return `${clientData.goalPace.value} ${clientData.goalPace.type}`;
+      return `${clientData.Profile.goalPace.value} ${clientData.Profile.goalPace.type}`;
     }
-    return ""; 
+    return "";
   };
+
+  // console.log({clientData.TrainingInNumbers.completedWorkouts}, "sdd");
   return (
     <>
       <BackNav
         backText={"My Clients"}
         backPath={"/clients"}
-        currentText={clientData.user.profile.fullname}
+        currentText={clientData.Profile.fullname}
       />
       <div className={styles.container}>
         <div className={styles.profileProgramBox}>
           <ClientProfile
-            goal={
-              programDetails ? programDetails.programGoal : "No goal Selected"
-            }
-            pace={pace}
+            goal="Become Faster"
+            // programDetails ? programDetails.programGoal : "No goal Selected"
+            // clientData.Profile.
+            goalPace={`${clientData.Profile.goalPace.pace} ${clientData.Profile.goalPace.units}`}
             // pace={`${clientData.goalPace.value} ${clientData.goalPace.type}`}
-            imageUrl={clientData.user.profile.avatar}
-            name={clientData.user.profile.fullname}
-            age={clientData.age}
+            imageUrl={clientData.Profile.avatar}
+            name={clientData.Profile.fullname}
           />
-          {programDetails ? (
+          {clientData.SelectedProgram.title ? (
             <SelectedProgram
-              programId={programDetails.programId}
-              programTitle={programDetails.programTitle}
-              programGoal={programDetails.programGoal}
-              programCode={programDetails.programCode}
+              programId={clientData.SelectedProgram.id}
+              programTitle={clientData.SelectedProgram.title}
+              programGoal={clientData.SelectedProgram.goal}
+              programCode={clientData.SelectedProgram.code}
             />
           ) : (
-            <NoProgram />
+            <NoProgram message={clientData.SelectedProgram.message} />
           )}
         </div>
         <div className={styles.numberProgressBox}>
-          <TrainingInNumbers />
-          <ProgressChartSection />
+          <TrainingInNumbers
+            monthOfTraining={clientData.TrainingInNumbers.monthsOfTraining}
+            completedWorkouts={
+              clientData.TrainingInNumbers.completedWorkoutsCount
+            }
+            averagePace={clientData.TrainingInNumbers.averagePace.pace}
+            // averagePace={`${clientData.TrainingInNumbers.averagePace.pace} ${clientData.TrainingInNumbers.averagePace.units}`}
+          />
+          <ProgressChartSection
+            data={clientData.Progress}
+          />
         </div>
       </div>
     </>

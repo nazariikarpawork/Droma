@@ -17,7 +17,7 @@ import Image from "next/image";
 import Logo from "../../../public/images/logo/TFLogo.png";
 import dynamic from "next/dynamic";
 import { ThreeDots } from "react-loader-spinner";
-import ButtonWithLoader from "../(components)/AuthButtonWithLoader/AuthButtonWithLoader";
+import ButtonWithLoader from "../(components)/ButtonWithLoader/ButtonWithLoader";
 import AuthHeader from "../(components)/AuthHeader/AuthHeader";
 
 const LoginPage: NextPage = () => {

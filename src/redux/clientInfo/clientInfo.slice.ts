@@ -73,6 +73,41 @@ export const getAllProgramWeeks = createAsyncThunk(
   }
 );
 
+export const fetchWeekOpen = createAsyncThunk(
+  "clientInfo/fetchWeekOpen",
+  async ({ userId, week }, { getState, dispatch, rejectWithValue }) => {
+    try {
+      const token = getToken();
+      const headers = {
+        "Content-Type": "application/json",
+      };
+
+      if (token) {
+        headers["Authorization"] = `Bearer ${token}`;
+      }
+
+      const response = await fetch(
+        `https://backend-wn2t.onrender.com/api/getWeekOpen/${userId}&${week}`,
+        {
+          method: "GET",
+          headers: headers,
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
+      }
+
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      return rejectWithValue(
+        error instanceof Error ? error.message : "Unknown error"
+      );
+    }
+  }
+);
+
 
 
 
@@ -120,6 +155,17 @@ const clientInfoSlice = createSlice({
         state.isLoading = false;
         state.isError = true;
         state.errorMessage = action.error.message || "Failed to fetch program weeks.";
+      })
+      .addCase(fetchWeekOpen.pending, (state) => {
+        // Handle pending state if needed
+      })
+      .addCase(fetchWeekOpen.fulfilled, (state, action) => {
+        // Handle successful fetch, e.g., update state with the fetched data
+      })
+      .addCase(fetchWeekOpen.rejected, (state, action) => {
+        // Handle failed fetch
+        state.isError = true;
+        state.errorMessage = action.error.message || "Failed to fetch week open data.";
       });
   },
 

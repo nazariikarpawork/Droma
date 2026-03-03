@@ -1,0 +1,83 @@
+.weekInfo {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-radius: 12px;
+  background-color: #FFFFFF;
+  height: auto;
+
+  td {
+    height: auto;
+    width: calc(100% / 7);
+    text-align: left;
+    vertical-align: top;
+
+
+    .dayName {
+      border-right: 1px solid #F4F4F4;
+    }
+
+    &:first-child {
+      .dayName {
+        border-top-left-radius: 12px;
+      }
+    }
+
+    &:last-child {
+      .dayName {
+        border-right: 0;
+        border-top-right-radius: 12px;
+      }
+    }
+  }
+
+  .dayName {
+    background-color: #3B5A6D;
+    color: #FFFFFF;
+    font-weight: 500;
+    text-align: center;
+    padding: 16px 0;
+  }
+
+  .dayContent {
+    flex: 1;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .dayDescription {
+    margin-top: 16px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    padding-bottom: 24px;
+    color: #1D1617;
+
+    border-bottom: 1px solid #F2F2F2;
+    
+  }
+
+  .status{
+    margin-top: 24px;
+    margin-bottom: 16px;
+
+    text-align: center;
+  }
+
+  .trainingData {
+    .dataHeader{
+      color: #3B5A6D;
+      font-size: 16px;
+      font-weight: 500;
+    }
+  }
+  
+}
+
+@media (max-width: 1000px) {
+  .weekInfo {
+    td {
+      width: 100%;
+      display: block;
+    }
+  }
+}

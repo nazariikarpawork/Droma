@@ -1,34 +1,43 @@
-// "use client";
-// import { BackNav, Title } from "@/app/(components)";
-// import { usePathname } from "next/navigation";
-// import React from "react";
-// import styles from "./ClientProgram.module.scss";
-// import WeeksList from "./(components)/WeeksList/WeeksList";
-// import { useDispatch, useSelector } from "react-redux";
+"use client";
+import React, { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
+import { fetchWeekOpen } from "../../../../../redux/clientInfo/clientInfo.slice"; // Змініть шлях до файлу вашого slice
+import styles from "../ClientProgram.module.scss";
+import { BackNav, PageContentLoader, Title } from "@/app/(components)";
+import WeekHeader from "./(components)/WeekHeader/WeekHeader";
+import WeekInfo from "./(components)/WeekInfo/WeekInfo";
 
-// function programWeek() {
-//   const pathname = usePathname();
-//   const dispatch = useDispatch();
-//   const clientData = useSelector((state) => state.clientInfo.clientData);
+function ProgramWeek({ userId = "65674bd9163a8db574e81f9c", week = "1" }) {
+  const dispatch = useDispatch();
+  const [weekData, setWeekData] = useState(null);
+  console.log(weekData, "week");
+  useEffect(() => {
+    const fetchData = async () => {
+      const actionResult = await dispatch(fetchWeekOpen({ userId, week }));
+      const data = actionResult.payload;
+      console.log(data, "data");
+      setWeekData(data);
+    };
 
-//   return (
-//     <div>
-//       <div className={styles.programNav}>
-//         <BackNav
-//           backText={"My Clients"}
-//           backPath={"/clients"}
-//           middleText={clientData?.user?.profile?.fullname ?? "Loading..."}
-//           currentText={"Weeks of the Program"}
-//         />
-//       </div>
-//       <div className={styles.programTitle}>
-//         <Title text="Weeks of the Program " />
-//       </div>
-//       <div>
-//         <WeeksList />
-//       </div>
-//     </div>
-//   );
-// }
+    fetchData().catch(console.error);
+  }, [dispatch, userId, week]);
 
-// export default ClientProgram;
+  // if(){
+  //   <PageContentLoader/>
+  // }
+
+  return (
+    <>
+      {weekData ? (
+        <>
+          <WeekHeader data={weekData} />
+          <WeekInfo weekData={weekData}/>
+        </>
+      ) : (
+        <PageContentLoader />
+      )}
+    </>
+  );
+}
+
+export default ProgramWeek;

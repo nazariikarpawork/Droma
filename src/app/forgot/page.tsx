@@ -11,7 +11,7 @@ import Logo from "../../../public/images/logo/TFLogo.png";
 import { NextPage } from "next";
 import { AuthLogoBanner, AuthSwitchPrompt, Loader } from "../(components)";
 import Link from "next/link";
-import ButtonWithLoader from "../(components)/AuthButtonWithLoader/AuthButtonWithLoader";
+import ButtonWithLoader from "../(components)/ButtonWithLoader/ButtonWithLoader";
 import AuthHeader from "../(components)/AuthHeader/AuthHeader";
 
 const ForgotPassword: NextPage = () => {
@@ -47,7 +47,7 @@ const ForgotPassword: NextPage = () => {
         "Failed to send code. Please check your email and try again."
       );
     } finally {
-      setIsLoading(false); 
+      setIsLoading(false);
     }
   };
 
@@ -56,7 +56,7 @@ const ForgotPassword: NextPage = () => {
       <AuthLogoBanner />
       <div className={styles.login}>
         <AuthHeader
-          titleText="Forgot password" 
+          titleText="Forgot password"
           suptitleText="Enter email address associated with your profile"
         />
         <form className={styles.loginForm} onSubmit={handleSubmit}>
@@ -80,10 +80,18 @@ const ForgotPassword: NextPage = () => {
               <p className={styles.errorMessage}>{errorMessage}</p>
             )}
           </div>
-           <ButtonWithLoader isLoading={isLoading} type="submit" disabled={isLoading}>
-              Continue
-            </ButtonWithLoader>
-           <AuthSwitchPrompt text='Have an account?' linkText=' Login' linkHref='/login' />
+          <ButtonWithLoader
+            isLoading={isLoading}
+            type="submit"
+            disabled={isLoading}
+          >
+            Continue
+          </ButtonWithLoader>
+          <AuthSwitchPrompt
+            text="Have an account?"
+            linkText=" Login"
+            linkHref="/login"
+          />
         </form>
       </div>
     </div>

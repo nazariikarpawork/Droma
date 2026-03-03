@@ -12,34 +12,40 @@ import Logo from "../../../../public/images/logo/TFLogo.png";
 import Link from "next/link";
 import { verifyCode } from "@/redux/forgot/forgot.slice";
 import { ThreeDots } from "react-loader-spinner";
-import ButtonWithLoader from "@/app/(components)/AuthButtonWithLoader/AuthButtonWithLoader";
+import ButtonWithLoader from "@/app/(components)/ButtonWithLoader/ButtonWithLoader";
 import AuthHeader from "@/app/(components)/AuthHeader/AuthHeader";
 
 const Code: NextPage = () => {
   const [code, setCode] = useState(new Array(6).fill(""));
   const dispatch = useDispatch();
   const router = useRouter();
-  const isCodeVerified = useSelector((state: RootState) => state.password.isCodeVerified);
+  const isCodeVerified = useSelector(
+    (state: RootState) => state.password.isCodeVerified
+  );
   const [isLoading, setIsLoading] = useState(false); // Оголошення стану isLoading
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    const fullCode = code.join('');
+    const fullCode = code.join("");
     setIsLoading(true);
     const response = await dispatch(verifyCode({ code: fullCode }));
     setIsLoading(false);
     // console.log(response.payload, response.payload.message);
-  
+
     // Перевіряємо, чи відповідь від сервера містить певне успішне повідомлення
-    if (response.payload && response.payload.message === 'Verification code was successfully confirmed') {
-      router.push('/forgot/code/newPassword');
+    if (
+      response.payload &&
+      response.payload.message ===
+        "Verification code was successfully confirmed"
+    ) {
+      router.push("/forgot/code/newPassword");
     } else {
       // Обробка ситуації, коли код не вірний
       console.error("Verification code is incorrect or failed to verify");
       // Тут можна додати логіку для повідомлення користувача про помилку
     }
   };
-  
+
   // const emailFromStorage = localStorage.getItem(userEmi);
 
   const handleChange = (element, index) => {
@@ -82,10 +88,10 @@ const Code: NextPage = () => {
         <p className={styles.suptitle}>
           We’ve sent a code to your email address email@email.com
         </p> */}
-         <AuthHeader
-          titleText="Verification code" 
-          suptitleText = 'We’ve sent a code to your email address'
-          />
+        <AuthHeader
+          titleText="Verification code"
+          suptitleText="We’ve sent a code to your email address"
+        />
         <form className={styles.loginForm} onSubmit={handleSubmit}>
           <div className={styles.codeInputContainer}>
             {code.map((digit, index) => (
@@ -103,7 +109,7 @@ const Code: NextPage = () => {
             ))}
           </div>
           {/* <Link href="/forgot/code/newPassword"> */}
-            {/* <button className={styles.loginBtn} type="submit">
+          {/* <button className={styles.loginBtn} type="submit">
             <div className={styles.loaderWrapper}>
             {isLoading ? (
           
@@ -123,9 +129,13 @@ const Code: NextPage = () => {
             )}
                 </div>
             </button> */}
-            <ButtonWithLoader isLoading={isLoading} type="submit" disabled={isLoading}>
+          <ButtonWithLoader
+            isLoading={isLoading}
+            type="submit"
+            disabled={isLoading}
+          >
             Continue
-            </ButtonWithLoader>
+          </ButtonWithLoader>
           {/* </Link> */}
         </form>
       </div>
@@ -137,4 +147,3 @@ export default Code;
 function dispatch(arg0: any) {
   throw new Error("Function not implemented.");
 }
-

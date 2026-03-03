@@ -1,14 +1,18 @@
-"use client";
-import React from "react";
+import React from 'react';
 import styles from "./ProgressChartSection.module.scss";
 import ProgressChart from "./ProgressChart/ProgressChart";
 import { Title } from "@/app/(components)";
 
-function ProgressChartSection() {
+interface ProgressChartSectionProps {
+  data: any;
+}
+
+const ProgressChartSection: React.FC<ProgressChartSectionProps> = ({ data }) => {
   return (
     <div className={styles.progressBox}>
-      <Title text="Progress"/>
-      <ProgressChart/>
+      <Title text="Progress" />
+      <ProgressChart data={data}/>
+      {/* <ProgressChart /> */}
     </div>
   );
 }

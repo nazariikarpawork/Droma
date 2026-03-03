@@ -11,6 +11,7 @@ import { RootState } from "@/redux/store";
 import dynamic from "next/dynamic";
 import { PasswordInput } from "../..";
 import { changePassword } from "@/redux/coach/coach.slice";
+import ButtonWithLoader from "../../ButtonWithLoader/ButtonWithLoader";
 
 interface PasswordChangeProps {
   isModalActive: boolean;

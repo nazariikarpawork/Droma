@@ -135,6 +135,7 @@ const CoachModal: React.FC<ProgramModalProps> = ({
               <input
                 type="file"
                 ref={fileInputRef}
+                accept="image/*"
                 onChange={handleAvatarChange}
                 style={{ display: "none" }}
               />

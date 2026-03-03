@@ -5,9 +5,11 @@ import Image from "next/image";
 import { Title } from "@/app/(components)";
 import ShortenedText from "@/app/(components)/ShortenedText/ShortenedText";
 
-interface NoProgramProps {}
+interface NoProgramProps {
+  message: 'string'
+}
 
-function NoProgram({}: NoProgramProps) {
+function NoProgram({message}: NoProgramProps) {
   return (
     <div className={styles.box}>
       <Title text="Selected Program" />
@@ -23,7 +25,7 @@ function NoProgram({}: NoProgramProps) {
         </div>
         <div className={styles.programContent}>
           <h3 className={styles.programTitle}>
-            <ShortenedText title="Program not selected" maxLength={21} />
+            <ShortenedText title={message} maxLength={21} />
           </h3>
         </div>
       </div>

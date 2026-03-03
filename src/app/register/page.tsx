@@ -16,7 +16,7 @@ import { useDispatch } from "react-redux";
 import { registerUser } from "@/redux/user/user.slice";
 import { unwrapResult } from "@reduxjs/toolkit";
 import { ThreeDots } from "react-loader-spinner";
-import ButtonWithLoader from "../(components)/AuthButtonWithLoader/AuthButtonWithLoader";
+import ButtonWithLoader from "../(components)/ButtonWithLoader/ButtonWithLoader";
 import AuthHeader from "../(components)/AuthHeader/AuthHeader";
 
 const Register: NextPage = () => {
@@ -135,8 +135,8 @@ const Register: NextPage = () => {
       <AuthLogoBanner />
       <div className={styles.login}>
         <AuthHeader
-          titleText="Create Account" 
-          suptitleText="Here you can create training programs, record audio for trainings and track the progress of your clients" 
+          titleText="Create Account"
+          suptitleText="Here you can create training programs, record audio for trainings and track the progress of your clients"
         />
         <form onSubmit={handleSubmit} className={styles.loginForm}>
           {/* Full Name Field */}

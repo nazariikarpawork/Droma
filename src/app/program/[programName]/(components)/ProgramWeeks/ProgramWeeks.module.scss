@@ -9,6 +9,8 @@
 }
 
 .dayContent {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
   height: 100%;
   flex: 1;
   display: flex;
@@ -36,6 +38,8 @@
 }
 
 .dayInput {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
   font-size: 14px;
   font-weight: 400;
   line-height: 19.6px;
@@ -56,6 +60,7 @@
 
   margin-bottom: 12px;
 }
+
 
 .audioBtn,
 .editBtn {
@@ -78,8 +83,6 @@
   svg {
     width: 16px;
     height: 16px;
-
-    color: #3B5A6D;
     stroke: #3B5A6D;
   }
 }
@@ -116,6 +119,9 @@
   max-width: 163px;
   display: flex;
   align-items: center;
+  svg{
+    stroke: #3B5A6D;
+  }
 }
 
 .adaptiveDayName,

@@ -13,6 +13,7 @@ import { useDispatch } from "react-redux";
 import { createProgram } from "@/redux/program/program.slice";
 import { useRouter } from "next/navigation";
 import { combineReducers } from "@reduxjs/toolkit";
+import ButtonWithLoader from "@/app/(components)/ButtonWithLoader/ButtonWithLoader";
 
 interface ProgramModalProps {
   isOpen: boolean;
@@ -28,7 +29,7 @@ const validationSchema = Yup.object({
 const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
   const dispatch = useDispatch();
   const [file, setFile] = useState<File | null>(null);
-  const router = useRouter(); // Використання useRouter
+  const router = useRouter();
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
       const selectedFile = event.target.files[0];
@@ -61,7 +62,10 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
               description: "",
             }}
             validationSchema={validationSchema}
-            onSubmit={async (values, { setSubmitting, resetForm }) => {
+            onSubmit={async (
+              values,
+              { setSubmitting, resetForm }
+            ) => {
               const formData = new FormData();
               if (file) {
                 formData.append("image", file);
@@ -69,31 +73,17 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
               formData.append("title", values.programTitle);
               formData.append("goal", values.programGoal);
               formData.append("description", values.description);
-            
+
               try {
-                // Чекаємо на завершення запиту на створення програми
                 const result = await dispatch(createProgram(formData)).unwrap();
-                console.log(result, 'result')
-                // Якщо створення програми було успішним, виконуємо запит на отримання списку програм
-                // router.push(`/`);
-                // Перенаправляємо користувача на сторінку вибраної програми за ID
-                // Замініть "65d85fe246f2a8f9a769e190" на `result._id`, якщо відповідь містить ID створеної програми
+                console.log(result, "result");
                 router.push(`/program/${result.program._id}?test=true`);
-                // router.push({
-                //   pathname: `/program/${result.program._id}`,
-                //   query: {edit: true },
-                // })
-                console.log('good')
+                console.log("good");
               } catch (error) {
                 console.error("Failed to create program", error);
-                // Тут може бути обробка помилок
-                // router.push(`/`);|
-                console.log('fail')
-                // Після успішного створення програми
-                // router.push(`/program/${result.program._id}?edit=true`);
-
+                console.log("fail");
               }
-            
+
               setSubmitting(false);
               resetForm();
               setFile(null);
@@ -118,9 +108,10 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
                       <Image src={AddFolderIcon} alt="Add Photo" />
                     </span>
                     {file ? (
-                      <span
-                        className={styles.fileName}
-                      >{`${file.name.slice(0, 15)} uploaded`}</span>
+                      <span className={styles.fileName}>{`${file.name.slice(
+                        0,
+                        15
+                      )} uploaded`}</span>
                     ) : (
                       <span className={styles.fileName}>
                         Upload Cover Photo
@@ -181,13 +172,20 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
                   className={styles.error}
                 />
 
-                <button
+                {/* <button
                   type="submit"
                   className={styles.submitButton}
                   disabled={isSubmitting}
                 >
                   Continue
-                </button>
+                </button> */}
+                <ButtonWithLoader
+                  isLoading={isSubmitting}
+                  type="submit"
+                  disabled={isSubmitting}
+                >
+                  Continue
+                </ButtonWithLoader>
               </Form>
             )}
           </Formik>

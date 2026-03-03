@@ -4,18 +4,17 @@ import Image from "next/image";
 
 interface ClientProfileProps {
   goal?: string | null;
-  pace?: string;
+  goalPace?: string;
   imageUrl?: string;
   name?: string;
-  age?: string;
+  // goalPace?: string;
 }
 
 const ClientProfile: React.FC<ClientProfileProps> = ({
   goal = "",
-  pace,
+  goalPace,
   imageUrl,
   name,
-  age,
 }) => {
   return (
     <div className={styles.profileContainer}>
@@ -25,12 +24,11 @@ const ClientProfile: React.FC<ClientProfileProps> = ({
             src={imageUrl}
             alt={name}
             className={styles.profileImage}
-            width={100}
-            height={100}
+            width={80}
+            height={80}
           />
         </div>
         <div className={styles.profileName}>{name}</div>
-        <div className={styles.profileAge}>{age}</div>
       </div>
 
       <div className={styles.profileItem}>
@@ -41,11 +39,11 @@ const ClientProfile: React.FC<ClientProfileProps> = ({
 
       <div className={styles.profileItem}>
         <div className={styles.profilePace}>
-          Goal Pace: <span>{pace}</span>
+          Goal Pace: <span>{goalPace}</span>
         </div>
       </div>
     </div>
   );
-}
+};
 
 export default ClientProfile;

@@ -7,7 +7,7 @@ import styles from "./newPassword.module.scss";
 import { NextPage } from "next";
 import { AuthLogoBanner, Loader, PasswordInput } from "../../../(components)";
 import { resetPassword } from "@/redux/forgot/forgot.slice";
-import ButtonWithLoader from "@/app/(components)/AuthButtonWithLoader/AuthButtonWithLoader";
+import ButtonWithLoader from "@/app/(components)/ButtonWithLoader/ButtonWithLoader";
 import AuthHeader from "@/app/(components)/AuthHeader/AuthHeader";
 
 const EMAIL_KEY = "userEmail";
