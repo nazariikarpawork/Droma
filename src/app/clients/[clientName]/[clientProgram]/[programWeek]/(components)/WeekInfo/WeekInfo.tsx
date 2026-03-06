@@ -27,7 +27,6 @@ const WeekInfo: React.FC<WeekInfoProps> = ({ weekData }) => {
     <table className={styles.weekInfo}>
       <tbody>
         {weekData.currentWeek.days.map((day, index) => (
-          <tr>
           <td key={index} className={styles.day}>
             <div className={styles.dayName}>{day.week_day}</div>
             <div className={styles.dayContent}>
@@ -45,7 +44,6 @@ const WeekInfo: React.FC<WeekInfoProps> = ({ weekData }) => {
               </div>
             </div>
           </td>
-          </tr>
         ))}
       </tbody>
     </table>
