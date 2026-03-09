@@ -29,6 +29,7 @@
     padding: 16px;
     text-align: left;
     height: 24px;
+    font-size: 16px;
     white-space: nowrap;
     background-color: transparent;
     border: none;
@@ -41,7 +42,7 @@
 
 .modalBody {
     width: 320px;
-    font-family: 'Poppins', sans-serif;
+    // font-family: 'Poppins', sans-serif;
   
     width: 300px; 
     margin: auto;
@@ -89,7 +90,7 @@
                 background-color: #fff;
                 color: var(--accent, #3B5A6D);
                 text-align: center;
-              font-family: "Poppins", sans-serif;
+            //   font-family: "Poppins", sans-serif;
                 font-size: 16px;
                 font-style: normal;
                 font-weight: 600;
@@ -98,6 +99,7 @@
             }
 
             .logoutBtn {
+                font-size: 16px;
                 background-color: #3B5A6D;
                 color: #fff;
             }

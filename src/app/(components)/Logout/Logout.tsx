@@ -10,7 +10,7 @@ import CloseIcon from "../../../../public/images/close.svg";
 import { customStyles } from "@/app/(styles)/customStyles";
 import { clearUser } from "../../../redux/user/user.slice";
 import { clearClients } from "@/redux/client/client.slice";
-import Cookie from 'js-cookie';
+import Cookie from "js-cookie";
 import { clearCoachData } from "@/redux/coach/coach.slice";
 
 const Logout: React.FC<{ onNavigate?: () => void }> = ({ onNavigate }) => {
@@ -42,14 +42,19 @@ const Logout: React.FC<{ onNavigate?: () => void }> = ({ onNavigate }) => {
     router.push("/login");
   };
 
-  const handleClick = (onNavigate: (() => void) | undefined, toggleModal: { (): void; (): void; }) => () => {
-    if (onNavigate) {
-      onNavigate();
-    }
-    if (toggleModal) {
-      toggleModal();
-    }
-  };
+  const handleClick =
+    (
+      onNavigate: (() => void) | undefined,
+      toggleModal: { (): void; (): void }
+    ) =>
+    () => {
+      if (onNavigate) {
+        onNavigate();
+      }
+      if (toggleModal) {
+        toggleModal();
+      }
+    };
 
   return (
     <>
