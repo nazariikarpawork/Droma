@@ -34,7 +34,7 @@ export default function RootLayout({
   return (
     <ReduxProvider>
       <html lang="en">
-        <body body className={`${styles.container} ${poppins.className}`}>
+        <body className={`${styles.container} ${poppins.className}`}>
           <Auth>{children}</Auth>
         </body>
       </html>
