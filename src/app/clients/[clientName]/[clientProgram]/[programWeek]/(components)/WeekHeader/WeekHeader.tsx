@@ -15,7 +15,8 @@ const WeekHeader: React.FC<WeekHeaderProps> = ({ data }) => {
           backText={"My Clients"}
           backPath={"/clients"}
           middleText={data?.clientInfo?.name ?? ""}
-          middleText2={"Weeks of the program"}
+          middlePath={`/clients/${data?.clientInfo?.id ?? ""}`}
+          secondMiddleText={"Weeks of the program"}
           currentText={`Week ${data.currentWeek.week_number}`}
         />
       </div>

@@ -26,7 +26,7 @@ const NotFound = () => {
   }, [seconds, router]);
 
   return (
-    <div>
+    <div className={styles.NotFoundBox}>
       <h3>404</h3>
       <p>Page not found</p>
       <p>Redirecting in {seconds} seconds...</p>

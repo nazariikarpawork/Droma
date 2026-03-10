@@ -12,6 +12,8 @@ function ClientProgram() {
   const isLoading = useSelector((state) => state.clientInfo.isLoading);
   const [userId, setUserId] = useState("");
 
+  console.log(weeksData, 'weekData')
+
   useEffect(() => {
     const pathParts = window.location.pathname.split("/");
     const extractedUserId = pathParts[pathParts.length - 2];
@@ -35,6 +37,7 @@ function ClientProgram() {
           backText={"My Clients"}
           backPath={"/clients"}
           middleText={weeksData?.clientInfo?.name ?? ""}
+          middlePath={`/clients/${weeksData?.clientInfo?.id ?? ""}`}
           currentText={"Weeks of the Program"}
         />
       </div>

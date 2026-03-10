@@ -151,9 +151,9 @@ $checkbox-border-color: #d1d3d4;
 
 .scrollableTracksContainer {
     max-height: 261px; /* Adjust based on the actual height of your track labels */
-    overflow-y: auto;
+    overflow-y: scroll;
     scrollbar-width: thin;
-    scrollbar-color: #838383 #e0e0e0; /* scrollbar thumb and track colors */
+    scrollbar-color: red; /* scrollbar thumb and track colors */
     
 }
 
@@ -168,14 +168,14 @@ $checkbox-border-color: #d1d3d4;
 }
 
 .scrollableTracksContainer::-webkit-scrollbar-track {
-    background: #e0e0e0;
+    background: red;
     margin-right: -10px;
 }
 
 .scrollableTracksContainer::-webkit-scrollbar-thumb {
-    background-color: #838383;
+    background-color: red;
     border-radius: 20px;
-    border: 3px solid #e0e0e0;
+    border: 3px solid red;
 }
 
 
@@ -251,7 +251,7 @@ $checkbox-border-color: #d1d3d4;
         padding-bottom: 32px;
         display: flex;
         flex-direction: column;
-        // font-family: 'Poppins', sans-serif;
+   
         width: 290px;
     }
 
@@ -270,7 +270,7 @@ $checkbox-border-color: #d1d3d4;
         padding-bottom: 24px;
         display: flex;
         flex-direction: column;
-        // font-family: 'Poppins', sans-serif;
+   
         width: 270px;
     }
 }
@@ -281,7 +281,7 @@ $checkbox-border-color: #d1d3d4;
         padding-bottom: 32px;
         display: flex;
         flex-direction: column;
-        // font-family: 'Poppins', sans-serif;
+        font-family: 'Poppins', sans-serif;
         width: 250px;
     }
 

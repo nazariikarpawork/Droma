@@ -99,8 +99,15 @@ dl {
 button,
 a,
 select,
-option {
+option,
+input,
+textarea {
+  font-family: inherit;
   cursor: pointer;
+}
+
+span{
+  font-family: inherit;
 }
 
 

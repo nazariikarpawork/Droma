@@ -4,14 +4,18 @@
   border-collapse: collapse;
   border-radius: 12px;
   background-color: #FFFFFF;
-  height: auto;
+
+  .day {
+    border: 1px solid #DDDDDD;
+   
+   
+  }
+
 
   td {
-    height: auto;
     width: calc(100% / 7);
     text-align: left;
     vertical-align: top;
-
 
     .dayName {
       border-right: 1px solid #F4F4F4;
@@ -31,6 +35,15 @@
     }
   }
 
+  .dayNameAdaptive {
+    display: none;
+    background-color: #3B5A6D;
+    color: #FFFFFF;
+    font-weight: 500;
+    text-align: center;
+    padding: 16px 0;
+  }
+
   .dayName {
     background-color: #3B5A6D;
     color: #FFFFFF;
@@ -41,8 +54,10 @@
 
   .dayContent {
     flex: 1;
+    height: 100%;
     padding-left: 12px;
     padding-right: 12px;
+ 
   }
 
   .dayDescription {
@@ -53,31 +68,102 @@
     color: #1D1617;
 
     border-bottom: 1px solid #F2F2F2;
-    
   }
 
-  .status{
+  .status {
     margin-top: 24px;
     margin-bottom: 16px;
-
     text-align: center;
   }
 
+  .statusCompleted {
+    color: green;
+  }
+
+  .statusMissed {
+    color: red;
+  }
+
+
   .trainingData {
-    .dataHeader{
+    .dataHeader {
       color: #3B5A6D;
-      font-size: 16px;
+      // font-size: 16px;
       font-weight: 500;
     }
   }
-  
 }
 
+@media (max-width: 1250px) {
+  .dayDescription {
+    font-size: 14px;
+  }
+  .trainingData {
+    font-size: 14px;
+    .dataHeader{
+      font-size: 14px;
+    }
+  }
+  .status{
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .dayName{
+    font-size: 14px;
+  }
+}
+
+
 @media (max-width: 1000px) {
+  .dayDescription {
+    font-size: 16px;
+  }
+  .trainingData {
+    font-size: 16px;
+    .dataHeader{
+      font-size: 16px;
+    }
+  }
+  .status{
+    font-size: 16px;
+  }
+
+
+
   .weekInfo {
     td {
       width: 100%;
       display: block;
+
+      .dayNameAdaptive {
+        display: block;
+        border-right: none;
+      }
+
+      .dayName {
+        display: none;
+      }
+
+      &:first-child {
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+
+        .dayNameAdaptive {
+          border-top-left-radius: 12px;
+          border-top-right-radius: 12px;
+        }
+      }
+      &:last-child {
+        border-bottom-left-radius: 12px;
+        border-bottom-right-radius: 12px;
+
+        .dayNameAdaptive {
+          border-bottom-left-radius: 12px;
+          border-bottom-right-radius: 12px;
+        }
+      }
     }
   }
 }

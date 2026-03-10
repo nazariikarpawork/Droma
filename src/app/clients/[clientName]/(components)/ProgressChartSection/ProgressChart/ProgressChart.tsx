@@ -320,10 +320,11 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
     },
   };
 
+  const currentData = ChartData[activeChart.toLowerCase()];
+
   const hasNonZeroData = (dataset) => {
     return dataset.some((value) => value > 0);
   };
-
   const getChartComponent = () => {
     const currentData = ChartData[activeChart.toLowerCase()];
 
@@ -366,11 +367,13 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
         ))}
       </div>
       <div className={styles.chartContainer}>
-        <p className={styles.chartTitle}>
-          {activeChart == "Today"
-            ? "Time (min) per distance(mi)"
-            : "Distance (mi)"}
-        </p>
+      {currentData && hasNonZeroData(currentData.datasets[0].data) && (
+          <p className={styles.chartTitle}>
+            {activeChart == "Today"
+              ? "Time (min) per distance(mi)"
+              : "Distance (mi)"}
+          </p>
+        )}
         {getChartComponent()}
       </div>
     </div>

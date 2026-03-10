@@ -20,6 +20,7 @@ interface SelectAudioModalProps {
   programId: number | null;
   weekNumber: number | null;
   dayName: string;
+  onTracksSelected: any;
 }
 
 const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
@@ -61,8 +62,7 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
   const handleSubmit = (event) => {
     event.preventDefault();
     setLoading(true);
-  
-    // Збирання об'єктів із ідентифікатором та назвою для вибраних аудіотреків
+
     const selectedTracksInfo = freeAudio
       .filter((track) => selectedTracks[track.id])
       .map((track) => ({ id: track.id, trackName: track.trackName }));
@@ -77,12 +77,12 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
           week: weekNumber,
           programId: programId.toString(),
           week_day: dayName,
-          audio_ids: selectedTracksInfo.map(track => track.id), // Використання лише ідентифікаторів для запиту
+          audio_ids: selectedTracksInfo.map(track => track.id), 
         })
       )
         .unwrap()
         .then(() => {
-          onTracksSelected(weekNumber, dayName, selectedTracksInfo); // Передача інформації про вибрані треки
+          onTracksSelected(weekNumber, dayName, selectedTracksInfo); 
           console.log("Audio added successfully");
           
           // dispatch(fetchTrainerProgramById(programId));
@@ -135,7 +135,7 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
                 {loading ? (
                   <RotatingLoader height="56" width="56" />
                 ) : (
-                  <>
+                  
                     <div className={styles.scrollableTracksContainer}>
                       {freeAudio.length === 0 ? (
                         <p className={styles.NoAudio}>
@@ -160,7 +160,7 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
                         ))
                       )}
                     </div>
-                  </>
+                  
                 )}
               </div>
               <button type="submit" className={styles.addButton}>

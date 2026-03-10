@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import styles from "./header.module.scss";
-import MockCoachIcon from "../../../../public/images/Photo.svg";
 import Logo from "../../../../public/images/logo/dromaLogo.png";
 import { NavigationMenu, Logout, CoachModal, Loader } from "@/app/(components)";
 import dynamic from "next/dynamic";
@@ -17,7 +16,6 @@ const Header: React.FC = () => {
   const coachData = useSelector((state: RootState) => state.coach.data);
   const [isLoading, setIsLoading] = useState(true);
 
-  // console.log(coachData, "data1");
   useEffect(() => {
     dispatch(fetchCoachData())
       .then(() => setIsLoading(false))
@@ -60,7 +58,6 @@ const Header: React.FC = () => {
                 <Loader />
               </div>
             ) : (
-              // Тут може бути ваш індикатор завантаження
               <Image
                 src={coachData?.avatar}
                 alt=""
@@ -97,4 +94,3 @@ const Header: React.FC = () => {
 export default dynamic(() => Promise.resolve(React.memo(Header)), {
   ssr: false,
 });
-// export default Header;

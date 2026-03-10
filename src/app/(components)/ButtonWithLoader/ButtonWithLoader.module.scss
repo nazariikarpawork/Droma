@@ -5,7 +5,8 @@
     
     width: 100%;
     border-radius: 12px;
-
+    font-size: 16px;
+    font-weight: 500;
     background:  #3B5A6D;
     color: white;
 
@@ -21,7 +22,7 @@
 
   @media (max-width: 767px) {
     .btn {
-        padding: 12px 24px; /* Зменшення відступів для кнопки */
-        font-size: 14px; /* Зменшення розміру шрифту для тексту кнопки */
+        padding: 12px 24px; 
+        font-size: 14px; 
     }
   }

@@ -1,10 +1,9 @@
 "use client";
 import React from "react";
 import styles from "./NewClients.module.scss";
-import Photo from "../../../../../public/images/Photo.png";
 import Image from "next/image";
 import { Title } from "../../../(components)/index";
-
+import Logo from "../../../../../public/images/logo/TFLogo.png"
 const NewClients: React.FC = ({ newClientsThisWeek }) => {
   // console.log(newClientsThisWeek, 'newClientsThisWeek')
   // const clients = [
@@ -47,7 +46,7 @@ const NewClients: React.FC = ({ newClientsThisWeek }) => {
   // ];
 
   const Shortened = (title, maxLength = 15) => {
-    if (title.length > maxLength) {
+    if (title?.length > maxLength) {
       return title.substring(0, maxLength) + '...';
     }
     return title;
@@ -76,17 +75,20 @@ const NewClients: React.FC = ({ newClientsThisWeek }) => {
               </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className={styles.tableBody}>
             {newClientsThisWeek.users && newClientsThisWeek.users.length > 0 ? (
               <>
-                {newClientsThisWeek.users.map((client, index) => (
+                {newClientsThisWeek.users.map((client, index) => {
+                   const avatarUrl = client.avatarUrl !== "" ? client.avatarUrl : Logo;
+
+                  return(
                   <tr key={index} className={styles.client}>
                     <td className={styles.client__initials}>
                       <div className={styles.client__avatar}>
                         <Image
                           width={40}
                           height={40}
-                          src={client.avatarUrl}
+                          src={avatarUrl}
                           alt="Photo"
                           className={styles.avatar} // Додайте цей className
                         />
@@ -97,12 +99,13 @@ const NewClients: React.FC = ({ newClientsThisWeek }) => {
                         <p className={styles.greytext}>{client.age}</p>
                       </div>
                     </td>
-                    <td className={styles.clientGoal}>{Shortened(client.goal)}</td>
+                    <td className={styles.clientGoal}>{Shortened(client?.goal)}</td>
                     <td className={styles.clientProgram}>
                       <div>{client.program}</div>
                     </td>
                   </tr>
-                ))}
+                  )
+})}
               </>
             ) : (
               <></>

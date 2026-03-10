@@ -1,11 +1,22 @@
-Н.newClientBox {
+.newClientBox {
   width: '100%';
   max-width: 800px;
 }
 
+// .tableBodyScroll {
+//   overflow-y: auto;
+//   max-height: 300px;
+//   /* Або будь-яка інша висота, яка вам підходить */
+// }
+
+.clientsTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
 .title {
   color: #3B5A6D;
-// font-family: "Poppins", sans-serif;
+  // font-family: "Poppins", sans-serif;
   font-size: 24px;
   font-style: normal;
   font-weight: 600;
@@ -14,22 +25,34 @@
 .tableBox {
   max-width: 700px;
   width: 100%;
-  padding: 26px 32px;
+  padding: 0 32px 26px 32px;
   margin-top: 16px;
   background: #ffffff;
   border-radius: 8px;
   box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  max-height: 470px;
 }
 
 .clientsTable {
   text-align: left;
   width: 100%;
   border-collapse: collapse;
+
 }
+
+.clientsTable th {
+  padding-top: 26px;
+  position: sticky;
+  top: 0;
+  background: white;
+  /* або будь-який інший колір, що пасує до вашого дизайну */
+  z-index: 1;
+}
+
 
 .greyHeadertext {
   color: var(--grey, #838383);
-// font-family: "Poppins", sans-serif;
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -39,11 +62,12 @@
 
 .greytext {
   color: var(--grey, #838383);
-// font-family: "Poppins", sans-serif;
+  // font-family: "Poppins", sans-serif;
   font-size: 12px;
   font-style: normal;
   font-weight: 400;
-  line-height: 16px; /* 133.333% */
+  line-height: 16px;
+  /* 133.333% */
 }
 
 .headertext {
@@ -53,6 +77,8 @@
   font-weight: 400;
   line-height: 16px;
 }
+
+
 
 .client {
   &:first-child {
@@ -72,11 +98,12 @@
     height: 40px;
     margin-right: 8px;
   }
-  
+
   .avatar {
-    border-radius: 50%; /* Зробіть картинку круглою */
+    border-radius: 50%;
+    /* Зробіть картинку круглою */
     object-fit: cover; // Зберігаємо пропорції та вирівнюємо картинку
-    object-position: center center; 
+    object-position: center center;
   }
 
   &__initials {
@@ -93,7 +120,7 @@
 
 .greyHeaderGoalText {
   color: var(--grey, #838383);
-font-family: "Poppins", sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -102,24 +129,31 @@ font-family: "Poppins", sans-serif;
   padding-bottom: 16px;
 }
 
-.clientGeneral{
-  h5{
+.clientGeneral {
+  h5 {
     color: var(--dark, #1D1617);
-font-family: "Poppins", sans-serif;
-font-size: 16px;
-font-style: normal;
-font-weight: 400;
-line-height: 22px; /* 137.5% */
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 22px;
   }
 }
 
-@media (max-width: 481px) {
+@media (max-width: 1386px) {
   .tableBox {
-
-    padding: 24px 16px;
-
+    max-height: 500px;
   }
 }
+
+
+// @media (max-width: 481px) {
+//   .tableBox {
+
+//     // padding: 24px 16px;
+
+//   }
+// }
 
 @media (max-width: 400px) {
   .clientGeneral {
@@ -155,7 +189,7 @@ line-height: 22px; /* 137.5% */
     }
   }
 
-  .client__initials{
+  .client__initials {
     white-space: nowrap;
   }
 }

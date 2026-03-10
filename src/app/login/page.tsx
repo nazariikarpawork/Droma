@@ -72,7 +72,7 @@ const LoginPage: NextPage = () => {
         <form className={styles.loginForm} onSubmit={handleSubmit}>
           <div className={styles.inputBox}>
             <label className={styles.inputTitle} htmlFor="email">
-              Email:
+              Email
             </label>
             <input
               id="email"
@@ -89,7 +89,7 @@ const LoginPage: NextPage = () => {
           </div>
           <div className={styles.inputBox}>
             <label className={styles.inputTitle} htmlFor="password">
-              Password:
+              Password
             </label>
             <PasswordInput
               id="password"
