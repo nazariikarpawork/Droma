@@ -153,6 +153,12 @@
 //   }
 // }
 
+@media (max-width: 1049px) {
+  .newClientBox{
+    margin-top: 20px ;
+  }
+}
+
 @media (max-width: 400px) {
   .clientGeneral {
     width: 100%;

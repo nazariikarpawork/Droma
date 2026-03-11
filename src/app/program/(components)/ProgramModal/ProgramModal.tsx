@@ -52,7 +52,7 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
         </button>
         <div className={styles.modalContent}>
           <div style={{ textAlign: "center" }}>
-            <Title text="Create new program" />
+            <Title black={true} text="Create new program" />
           </div>
           <Formik
             initialValues={{

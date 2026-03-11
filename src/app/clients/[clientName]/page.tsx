@@ -73,10 +73,12 @@ export default function ClientDetails() {
       <div className={styles.container}>
         <div className={styles.profileProgramBox}>
           <ClientProfile
-            goal="Become Faster"
+            goal={clientData.Profile.goal}
             // programDetails ? programDetails.programGoal : "No goal Selected"
             // clientData.Profile.
-            goalPace={`${clientData.Profile.goalPace.pace} ${clientData.Profile.goalPace.units}`}
+            goalPace= {clientData.Profile.goalPace.pace && clientData.Profile.goalPace.units
+              ? `${clientData.Profile.goalPace.pace} ${clientData.Profile.goalPace.units}`
+              : '-'}
             // pace={`${clientData.goalPace.value} ${clientData.goalPace.type}`}
             imageUrl={clientData.Profile.avatar}
             name={clientData.Profile.fullname}

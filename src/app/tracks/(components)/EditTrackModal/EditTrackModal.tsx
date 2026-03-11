@@ -116,7 +116,7 @@ const EditTrackModal: React.FC<EditTrackModalProps> = ({
         </button>
         <div className={styles.modalContent}>
           <div style={{ textAlign: "center" }}>
-            <Title text="Edit Audio Track" />
+            <Title black={true} text="Edit Audio Track" />
           </div>
           <Formik
             initialValues={{

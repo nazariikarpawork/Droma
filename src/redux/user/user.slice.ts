@@ -40,38 +40,38 @@ const fetchAuth = async (url: string, body: Object) => {
   return data;
 };
 
-// export const fetchUserInfo = createAsyncThunk(
-//   "user/fetchUserInfo",
-//   async (_, thunkAPI) => {
-//     const token = localStorage.getItem("token");
+export const fetchUserInfo = createAsyncThunk(
+  "user/fetchUserInfo",
+  async (_, thunkAPI) => {
+    const token = localStorage.getItem("token");
 
-//     if (!token) {
-//       throw new Error("Invalid email or password. Please try again.");
-//     }
+    if (!token) {
+      throw new Error("Invalid email or password. Please try again.");
+    }
 
-//     try {
-//       const response = await fetch(
-//         "https://backend-wn2t.onrender.com/api/user/me",
-//         {
-//           method: "GET",
-//           headers: {
-//             "Content-Type": "application/json",
-//             Authorization: `Bearer ${token}`,
-//           },
-//         }
-//       );
+    try {
+      const response = await fetch(
+        "https://backend-wn2t.onrender.com/api/user/me",
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
-//       const data = await response.json();
-//       if (!response.ok) {
-//         throw new Error(data.message || "Failed to fetch user info");
-//       }
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to fetch user info");
+      }
 
-//       return data;
-//     } catch (error) {
-//       return thunkAPI.rejectWithValue(error.message);
-//     }
-//   }
-// );
+      return data;
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.message);
+    }
+  }
+);
 
 export const changePassword = createAsyncThunk(
   "user/changePassword",
@@ -291,27 +291,27 @@ export const userSlice = createSlice({
         state.isError = true;
         state.errorMessage = action.error.message || "Не вдалося оновити токен";
       })
-      // .addCase(fetchUserInfo.pending, (state) => {
-      //   state.isLoading = true;
-      //   state.isError = false;
-      //   state.errorMessage = "";
-      // })
-      // .addCase(fetchUserInfo.fulfilled, (state, action) => {
-      //   state.isLoading = false;
-      //   state.userInfo = {
-      //      ...state.userInfo,
-      //      id: action.payload._id
-      //       // name: action.payload._
-      //     };
-      //   console.log('Дані користувача:', action.payload);
-      // })
-      // .addCase(fetchUserInfo.rejected, (state, action) => {
-      //   state.isLoading = false;
-      //   state.isError = true;
-      //   state.errorMessage =
-      //     action.error.message ||
-      //     "Не вдалося отримати інформацію про користувача";
-      // })
+      .addCase(fetchUserInfo.pending, (state) => {
+        state.isLoading = true;
+        state.isError = false;
+        state.errorMessage = "";
+      })
+      .addCase(fetchUserInfo.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.userInfo = {
+           ...state.userInfo,
+           id: action.payload._id
+            // name: action.payload._
+          };
+        console.log('Дані користувача:', action.payload);
+      })
+      .addCase(fetchUserInfo.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.errorMessage =
+          action.error.message ||
+          "Не вдалося отримати інформацію про користувача";
+      })
       .addCase(changePassword.pending, (state) => {
         state.isLoading = true;
       })

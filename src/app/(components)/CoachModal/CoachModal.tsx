@@ -11,6 +11,7 @@ import { Copy, Copied, ArrowRight } from "../../(svg)/AllSvg";
 import dynamic from "next/dynamic";
 import PasswordChange from "./PasswordChangeModal/PasswordChange";
 import { updateTrainerInfo } from "../../../redux/coach/coach.slice";
+import ButtonWithLoader from "../ButtonWithLoader/ButtonWithLoader";
 
 interface ProgramModalProps {
   isModalActive: boolean;
@@ -29,6 +30,7 @@ const CoachModal: React.FC<ProgramModalProps> = ({
   const [avatar, setAvatar] = useState(coachData?.avatar || "");
   const [avatarUrl, setAvatarUrl] = useState(coachData?.avatar || "");
   const [email, setEmail] = useState(coachData?.email || "");
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     if (coachData) {
@@ -63,15 +65,16 @@ const CoachModal: React.FC<ProgramModalProps> = ({
   };
 
   const handleSave = async () => {
+    setIsLoading(true);
     const formData = new FormData();
     formData.append("fullname", name);
-    // formData.append('email', email);
     if (avatar instanceof File) {
       formData.append("avatar", avatar);
     }
 
-    dispatch(updateTrainerInfo(formData));
+    await dispatch(updateTrainerInfo(formData));
     toggleModal();
+    setIsLoading(false);
   };
 
   const [isCopied, setIsCopied] = useState(false);
@@ -144,7 +147,7 @@ const CoachModal: React.FC<ProgramModalProps> = ({
           <div className={styles.coachItem}>
             <label className={styles.inputTitle}>Fullname</label>
             <input
-              className={styles.input}
+              className={styles.nameInput}
               type="text"
               value={name}
               onChange={handleNameChange}
@@ -154,12 +157,13 @@ const CoachModal: React.FC<ProgramModalProps> = ({
           <div className={styles.coachItem}>
             <label className={styles.inputTitle}>Email</label>
             <input
-              className={styles.input}
+              className={styles.emailInput}
               type="email"
               value={email}
               readOnly={true}
               onChange={handleEmailChange}
               placeholder="Change Email"
+              disabled={true}
             />
           </div>
           <div className={styles.coachItem}>
@@ -170,6 +174,7 @@ const CoachModal: React.FC<ProgramModalProps> = ({
                 type="text"
                 value={coachData?.code}
                 readOnly
+                disabled={true}
               />
               <button className={styles.copyButton} onClick={handleCopy}>
                 {isCopied ? <Copied /> : <Copy />}
@@ -179,14 +184,26 @@ const CoachModal: React.FC<ProgramModalProps> = ({
           <div className={styles.changePassword} onClick={togglePasswordChange}>
             Change Password <ArrowRight />
           </div>
-          <button
+          {/* <button
             className={`${styles.submitBtn} ${hasChanged ? styles.active : ""}`}
             type="submit"
             disabled={!hasChanged}
-            onClick={handleSave} // Додано обробник кліку
+            onClick={handleSave}
           >
             Save
-          </button>
+          </button> */}
+          <div
+            className={`${styles.submitBtn} ${hasChanged ? styles.active : ""}`}
+          >
+            <ButtonWithLoader
+              isLoading={isLoading}
+              disabled={!hasChanged || isLoading}
+              onClick={handleSave}
+              zeroMargins={true}
+            >
+              Save
+            </ButtonWithLoader>
+          </div>
         </div>
       </Modal>
       <PasswordChange

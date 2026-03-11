@@ -135,6 +135,7 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({
             isLoading={isLoading}
             disabled={!isButtonActive || isLoading}
             onClick={handlePasswordChange}
+            zeroMargins={true}
           >
             Change Password
           </ButtonWithLoader>

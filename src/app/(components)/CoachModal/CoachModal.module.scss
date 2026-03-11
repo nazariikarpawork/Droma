@@ -23,8 +23,8 @@
 
   .avatarImg {
     border-radius: 100%;
-    object-fit: fill; // Зберігаємо пропорції та вирівнюємо картинку
-    object-position: center center; // Вирівнюємо картинку по центру
+    object-fit: fill;
+    object-position: center center;
   }
 }
 
@@ -42,14 +42,22 @@
 }
 
 
-.input {
+.emailInput,
+.nameInput  {
   padding: 16px;
- font-family: inherit; 
+  font-family: inherit;
   border: 1px solid #C8C8C8;
+  background-color: white;
+  color: #1D1617;
   border-radius: 12px;
   width: 100%;
-  margin-top: 8px
+  margin-top: 8px;
+  cursor: auto;
+  font-size: 16px;
 }
+// .emailInput{
+//   cursor: auto;
+// }
 
 .coachItem {
   margin-top: 24px;
@@ -74,6 +82,7 @@
   position: relative;
   display: flex;
   margin-top: 8px;
+ 
 }
 
 .copyInput {
@@ -83,7 +92,10 @@
   flex-grow: 1;
   padding: 16px;
   border: 1px solid #C8C8C8;
+  background-color: white;
   border-radius: 12px;
+  color: #1D1617;
+  font-size: 16px;
 }
 
 .copyButton {
@@ -104,45 +116,29 @@
   height: 20px;
 }
 
-
 .submitBtn {
-  padding: 16px 40px;
-  width: 100%;
-  border-radius: 12px;
-
-  color: #E9E9E9;
-  text-align: center;
-  font-size: 16px;
-  font-weight: 600;
-
-
-  background-color: #7E8C94;
-  border: none;
-  pointer-events: none;
-
+  button {
+    background-color: #7E8C94;
+  }
 
 }
 
 .submitBtn.active {
-  background-color: #3B5A6D;
-  /* Наприклад, синій колір для активної кнопки */
-  color: white;
-  /* Змінити колір тексту, якщо потрібно */
-  cursor: pointer;
-  pointer-events: auto;
-  /* Кнопка становится активной и кликабельной */
-}
-
-@media (max-width: 500px) {
-  .modalBody {
-    width: 375px;
+  button {
+    background-color: #3B5A6D;
   }
 }
 
-@media (max-width: 375px) {
+// @media (max-width: 500px) {
+//   .modalBody {
+//     width: 305px;
+//   }
+// }
+
+@media (max-width: 500px) {
   .modalBody {
     width: 270px;
-    padding: 10px 18px 10px 18px;
+    padding: 0px 18px 0px 18px;
   }
 
   .title {
@@ -167,11 +163,15 @@
   }
 
   .submitBtn {
-    padding: 12px 40px;
+    width: 100%;
 
   }
 
   .coachItem {
-    margin-top: 14px;
+    margin-top: 10px;
   }
+}
+
+@media (max-width: 500px) {
+
 }

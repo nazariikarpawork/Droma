@@ -108,6 +108,8 @@ export const refreshToken = createAsyncThunk(
       throw new Error("No refresh token available");
     }
 
+    console.log(refreshToken, 'request')
+
     try {
       const response = await fetch(
         "https://backend-wn2t.onrender.com/api/refresh-token",
@@ -159,32 +161,32 @@ export const fetchTrainerPrograms = createAsyncThunk(
       );
 
       if (!response.ok) {
-        if (response.status === 401) {
-          // Якщо помилка 401 (неавторизований), спробуйте оновити токен
-          const refreshAction = await dispatch(refreshToken());
-          if (refreshToken.fulfilled.match(refreshAction)) {
-            // Якщо оновлення токена успішне, повторіть запит
-            const newToken = (getState() as RootState).user.userInfo?.token;
-            const newResponse = await fetch(
-              "https://backend-wn2t.onrender.com/api/getTrainerPrograms",
-              {
-                method: "GET",
-                headers: {
-                  Authorization: `Bearer ${newToken}`,
-                },
-              }
-            );
-            if (!newResponse.ok)
-              throw new Error("Network response was not ok after refresh");
-            return await newResponse.json();
-          } else {
-            // Якщо оновлення токена не вдалося
-            return rejectWithValue("Не вдалося оновити токен");
-          }
-        } else {
-          // Для інших помилок мережі
-          throw new Error("Network response was not ok");
-        }
+        // if (response.status === 401) {
+        //   // Якщо помилка 401 (неавторизований), спробуйте оновити токен
+        //   const refreshAction = await dispatch(refreshToken());
+        //   if (refreshToken.fulfilled.match(refreshAction)) {
+        //     // Якщо оновлення токена успішне, повторіть запит
+        //     const newToken = (getState() as RootState).user.userInfo?.token;
+        //     const newResponse = await fetch(
+        //       "https://backend-wn2t.onrender.com/api/getTrainerPrograms",
+        //       {
+        //         method: "GET",
+        //         headers: {
+        //           Authorization: `Bearer ${newToken}`,
+        //         },
+        //       }
+        //     );
+        //     if (!newResponse.ok)
+        //       throw new Error("Network response was not ok after refresh");
+        //     return await newResponse.json();
+        //   } else {
+        //     // Якщо оновлення токена не вдалося
+        //     return rejectWithValue("Не вдалося оновити токен");
+        //   }
+        // } else {
+        //   // Для інших помилок мережі
+        //   throw new Error("Network response was not ok");
+        // }
       }
 
       return await response.json();

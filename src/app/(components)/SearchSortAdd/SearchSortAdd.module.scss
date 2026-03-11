@@ -11,7 +11,6 @@
 
 .searchInput{
   font-size: 16px;
-  // border: 1px solid #cccccc;
   border: none;
   border-radius: 4px;
   outline: none;
@@ -30,29 +29,17 @@
   background-position: 10px center;
   max-width: 320px;
   min-width: 325px;
-  // width: 100%;
   flex-grow: 1;
 }
 
-
-// .sortSelect {
-//   max-height: 44px !important;
-// }
-
 .sortSelect {
-  // flex-grow: 1;
   width: 100%;
   max-width: 200px;
-
-
   margin-right: 12px;
-  /* half of 24px for spacing */
-
 }
 
 .onlySort{
   width: 100%;
-  // max-width: 20px;
   text-align: left;
 }
 .addButton {
@@ -88,16 +75,16 @@
 
   .parentContainer {
     display: flex;
-    flex-direction: column; // Stack children vertically.
-    justify-content: center; // Center children along the vertical axis.
-    align-items: flex-start; // Align children to the start of the cross axis, which is horizontal in this case.
-    height: 100%; // The parent needs a defined height to center children vertically.
+    flex-direction: column;
+    justify-content: center; 
+    align-items: flex-start; 
+    height: 100%; 
   }
 
   .searchSortAddComponent {
     flex-direction: column;
     gap: 5px;
-    align-items: flex-start; // Align the items to the start (left) within this flex container.
+    align-items: flex-start; 
   }
 
 
@@ -113,93 +100,57 @@
     display: flex;
     justify-content: space-between;
     align-items: stretch;
-    /* to ensure buttons stretch to fill the container's height */
   }
 
   .sortSelect {
     flex-grow: 1;
     width: 150px;
     margin-right: 12px;
-    /* half of 24px for spacing */
   }
 
   .addButton {
     flex-grow: 1;
     width: 150px;
     margin-left: 12px;
-    /* half of 24px for spacing */
   }
 }
 
 
+// @media (max-width: 481px) {
+//   .searchInput {
+//    font-size: 14px; 
+//   }
+
+//   .addButton {
+//     font-size: 14px;
+//   }
+// }
+
+
 @media (max-width: 374px) {
+
+
+  
   .searchInput {
     max-width: 290px;
     min-width: 290px;
-
+    
   }
 
   .sordAddBox {
     display: flex;
     justify-content: flex-start;
     align-items: stretch;
-    /* to ensure buttons stretch to fill the container's height */
   }
 
   .sortSelect {
     float: right;
-    // flex-grow: 1;
     width: 135px;
-    // margin-right: auto;
-    // text-align: left;
-    // float: right;
-    /* half of 24px for spacing */
   }
 
   .addButton {
-    // flex-grow: 1;
     width: 135px;
     margin-left: 10px;
-    /* half of 24px for spacing */
   }
 }
 
-// @media (max-width: 481px) {
-//   .searchSortAddComponent {
-//     flex-direction: row;
-//     flex-wrap: nowrap;
-//   }
-//   .sortSelect{
-//     margin: 0;
-//     width: 45%;
-
-//   }
-//   .addButton {
-//     margin-left: 0;
-//     width: 45%;
-
-//   }
-// }
-
-//   @media (max-width: 768px) {
-//     .searchSortAddComponent > * {
-//         flex: 1 0 100%; /* Всі елементи займають повний рядок */
-//         max-width: 100%;
-//     }
-
-//     .searchSortAddComponent > *:nth-child(n+2):nth-child(-n+3) {
-//         flex: 1 0 50%; /* Другий і третій елементи займають по половині рядка */
-//         max-width: 50%;
-//     }
-
-//     .searchSortAddComponent > *:nth-child(1) {
-//         order: -1; /* Перший елемент піде на початок */
-//     }
-// }
-
-// /* Стилі для планшетів і настільних ПК, якщо потрібно */
-// @media (min-width: 769px) {
-//     .searchSortAddComponent {
-//         justify-content: flex-start; /* або space-between, залежно від потреб */
-//     }
-// }

@@ -66,9 +66,6 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
     setEditIntensityModalActive(!isEditIntensityModalActive);
 
   const dispatch = useDispatch();
-  useEffect(() => {
-    setWeeks(initialWeeks);
-  }, [initialWeeks]);
 
   useEffect(() => {
     const adjustTextareaHeight = (textarea) => {
@@ -95,6 +92,7 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
     "Saturday",
     "Sunday",
   ];
+  
   const handleAddWeek = () => {
     const newWeekNumber =
       weeks.length > 0 ? weeks[weeks.length - 1].week_number + 1 : 1;
@@ -111,7 +109,7 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
     setWeeks([...weeks, newWeek]);
   };
 
-  const addSelectedTracksToDay = (weekNumber, dayName, selectedTracksInfo) => {
+  const addSelectedTracksToDay = (weekNumber: number, dayName: string | undefined, selectedTracksInfo: any) => {
     setWeeks((currentWeeks) => {
       const weekIndex = currentWeeks.findIndex(
         (w) => w.week_number === weekNumber
@@ -152,7 +150,7 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
     });
   };
 
-  const deleteTrackFromDay = (audioId, weekNumber, dayName) => {
+  const deleteTrackFromDay = (audioId: any, weekNumber: number, dayName: string | undefined) => {
     setWeeks((currentWeeks) => {
       const weekIndex = currentWeeks.findIndex(
         (w) => w.week_number === weekNumber
@@ -190,11 +188,11 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
   };
 
   const updateDayIntensity = (
-    weekNumber,
-    dayName,
-    intensityId,
-    intensityTitle,
-    sprintsRecommended
+    weekNumber: number,
+    dayName: string | undefined,
+    intensityId: any,
+    intensityTitle: any,
+    sprintsRecommended: any
   ) => {
     setWeeks((weeks) =>
       weeks.map((week) => {
@@ -240,12 +238,14 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
   useEffect(() => {
     if (initialWeeks.length === 0) {
       setOnEdit(true);
+      console.log("ddd");
+      handleAddWeek();
     } else {
       setWeeks(initialWeeks);
     }
 
     setIsDataLoaded(true);
-  }, [initialWeeks]);
+  }, [setWeeks]);
 
   const updateExerciseDescription = (
     weekIndex: number,
@@ -293,6 +293,19 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
       setChangedIntensities([]);
     }
   };
+
+  // useEffect(() => {
+  //   setWeeks(initialWeeks);
+  //   setIsDataLoaded(true);
+  //   console.log('loaded')
+  // }, [initialWeeks]);
+
+  // useEffect(() => {
+  //   if (weeks.length === 0) {
+  //     handleAddWeek();
+  //   }
+  //   console.log('loaded2')
+  // }, [isDataLoaded]);
 
   return (
     <>

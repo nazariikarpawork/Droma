@@ -32,6 +32,12 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
 
   const dispatch = useDispatch();
 
+  const clearFileData = () => {
+    setFileName("");
+    setAudioFile(null);
+    setAudioDuration(null);
+  };
+
   useEffect(() => {
     if (isOpen) {
       dispatch(fetchPaceId()).then((response) => {
@@ -92,6 +98,11 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
       console.error("Помилка при читанні аудіофайлу:", error);
     };
   };
+  useEffect(() => {
+    if (!isOpen) {
+      clearFileData();
+    }
+  }, [isOpen]);
 
   const handleSubmit = (values) => {
     if (audioDuration !== null) {
@@ -136,7 +147,7 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
         </button>
         <div className={styles.modalContent}>
           <div style={{ textAlign: "center" }}>
-            <Title text="Add Audio Track" />
+            <Title black={true} text="Add Audio Track" />
           </div>
           <Formik
             initialValues={{

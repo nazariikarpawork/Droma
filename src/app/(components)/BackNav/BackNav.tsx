@@ -3,8 +3,8 @@ import Link from "next/link";
 import styles from "./BackNav.module.scss";
 
 interface BackNavProps {
-  backText: string;
-  backPath: string;
+  backText?: string;
+  backPath?: string;
   middleText?: string;
   middlePath: string;
   secondMiddleText?: string;

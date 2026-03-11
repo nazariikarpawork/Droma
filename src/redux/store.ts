@@ -1,29 +1,29 @@
-import { configureStore } from '@reduxjs/toolkit';
-import userReducer, { refreshToken } from './user/user.slice';
-import programReducer from './program/program.slice';
-import clientReducer from './client/client.slice';
-import passwordReducer from './forgot/forgot.slice';
-import audioReducer from './audio/audio.slice';
-import coachReducer, { fetchCoachData } from './coach/coach.slice';
-import clientInfoReducer from './clientInfo/clientInfo.slice';
+import { configureStore } from "@reduxjs/toolkit";
+import userReducer, { refreshToken } from "./user/user.slice";
+import programReducer from "./program/program.slice";
+import clientReducer from "./client/client.slice";
+import passwordReducer from "./forgot/forgot.slice";
+import audioReducer from "./audio/audio.slice";
+import coachReducer, { fetchCoachData } from "./coach/coach.slice";
+import clientInfoReducer from "./clientInfo/clientInfo.slice";
 
-const isBrowser = typeof window !== 'undefined';
-const savedToken = isBrowser ? localStorage.getItem('token') : null;
+const isBrowser = typeof window !== "undefined";
+const savedToken = isBrowser ? localStorage.getItem("token") : null;
 
 const preloadedUserState = {
   userInfo: savedToken
     ? {
         token: savedToken,
-        id: '',
-        name: '',
-        email: '',
-        refreshToken: '',
-      } 
+        id: "",
+        name: "",
+        email: "",
+        refreshToken: "",
+      }
     : null,
   isRegistrationComplete: false,
   isLoading: false,
   isError: false,
-  errorMessage: '',
+  errorMessage: "",
 };
 
 export const store = configureStore({
@@ -39,24 +39,8 @@ export const store = configureStore({
   preloadedState: {
     user: preloadedUserState,
   },
-  middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat([
-      ({ dispatch }) => (next) => (action) => {
-        const result = next(action);
-        if (action.type.endsWith('rejected') && action.error?.message === 'Unauthorized') {
-          dispatch(refreshToken()).then(() => {
-            if (action.meta?.retry) {
-              dispatch(action.meta.retry);
-            }
-          });
-        }
-        return result;
-      },
-    ]),
 });
 
-// Dispatch actions to fetch initial data
-// store.dispatch(fetchUserInfo());
 store.dispatch(fetchCoachData());
 
 export type RootState = ReturnType<typeof store.getState>;

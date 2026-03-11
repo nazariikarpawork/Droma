@@ -1,3 +1,27 @@
+
+.no{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.noTopUsers{
+  height: 206px;
+  margin-top: 40px;
+  text-align: center;
+  min-width: 255px;
+  max-width: 290px;
+  background-color: white;
+  border-radius: 20px;
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-bottom: 16px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
 .userProfile {
   height: 206px;
   margin-top: 40px;
@@ -13,24 +37,26 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+
   .avatar {
     position: relative;
     top: -12%;
-    
+
   }
 
-  .avatarImg{
+  .avatarImg {
     width: 64px;
     height: 64px;
     border-radius: 100%;
-    object-fit: cover; 
-    object-position: center center; 
+    object-fit: cover;
+    object-position: center center;
     image-rendering: -webkit-optimize-contrast;
   }
 
   .userInfo {
     text-align: center;
     width: 100%;
+    margin-top: -20px;
 
     h3 {
       color: var(--dark, #1D1617);
@@ -42,6 +68,7 @@
     }
 
     p {
+      margin-top: 4px;
       color: var(--grey, #838383);
       text-align: center;
       font-size: 12px;
@@ -109,7 +136,8 @@
 
 @media (max-width: 1440px) {
   .userProfile {
-    width: calc(50% - 40px); /* Аналогічно відніміть відступи */
+    width: calc(50% - 40px);
+    /* Аналогічно відніміть відступи */
     // margin: 20px;
   }
 }
@@ -131,16 +159,21 @@
 @media (max-width: 481px) {
 
 
+  .line {
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+
   .userProfile {
     min-width: 164px;
-    height: 150px;
+    height: 130px;
 
     .avatar {
       position: relative;
       top: -12%;
-      
+
     }
-  
+
     .avatarImg {
       width: 32px;
       height: 32px;
@@ -150,23 +183,23 @@
       h3 {
         font-size: 12px;
       }
-  
+
       p {
         font-size: 12px;
       }
     }
 
     .stats {
-  
+
       .statItem {
-  
+
         span {
           &:first-child {
 
             font-size: 12px;
 
           }
-  
+
           &:last-child {
             color: var(--grey, #838383);
             text-align: center;
@@ -185,8 +218,8 @@
 
 @media (max-width: 345px) {
   .userProfile {
-        min-width: 150px;
-        padding-left: 5px;
-        padding-right: 5px;
+    min-width: 150px;
+    padding-left: 5px;
+    padding-right: 5px;
   }
 }

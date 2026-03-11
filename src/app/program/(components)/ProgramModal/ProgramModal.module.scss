@@ -126,7 +126,9 @@
     margin-top: 3px;
 }
 
-.fileName {}
+.fileName {
+    
+}
 
 
 @media (max-width: 500px) {
@@ -134,8 +136,8 @@
         // padding: 48px;
         padding-left: 24px;
         padding-right: 0px;
-        padding-top: 16px;
-        padding-bottom: 16px;
+        padding-top: 0px;
+        padding-bottom: 0px;
         display: flex;
         flex-direction: column;
    
@@ -158,8 +160,8 @@
         // padding: 48px;
         padding-left: 24px;
         padding-right: 0px;
-        padding-top: 12px;
-        // padding-bottom: 24px;
+        padding-top: 0px;
+        padding-bottom: 0px;
         display: flex;
         flex-direction: column;
    
