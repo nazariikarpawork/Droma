@@ -157,6 +157,7 @@ const CoachModal: React.FC<ProgramModalProps> = ({
               className={styles.input}
               type="email"
               value={email}
+              readOnly={true}
               onChange={handleEmailChange}
               placeholder="Change Email"
             />

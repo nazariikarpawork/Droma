@@ -3,7 +3,7 @@ import Modal from "react-modal";
 import Image from "next/image";
 import styles from "./EditIntensityModal.module.scss";
 import { customStyles } from "@/app/(styles)/customStyles";
-import { Checkbox, CustomSelect } from "@/app/(components)";
+import { Checkbox, CustomSelect, Title } from "@/app/(components)";
 import { useSelector } from "react-redux";
 
 interface ProgramModalProps {
@@ -26,16 +26,18 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
   intensityId,
   intensityTitle,
   onIntensityChange,
-  weekNumber, // add weekNumber as a parameter
+  weekNumber,
   dayName,
 }) => {
-  const [isSprintsRecommended, setIsSprintsRecommended] =
-    useState(sprintsRecommended);
   const [selectedIntensity, setSelectedIntensity] = useState<{
     value: string;
     label: string;
   } | null>(null);
+
+  const [isSprintsRecommended, setIsSprintsRecommended] =useState(sprintsRecommended);
   const intensities = useSelector((state: any) => state.program.intensities);
+  const [initialSprintsRecommended, setInitialSprintsRecommended] = useState();
+  const [initialIntensityId, setInitialIntensityId] = useState();
 
   const options = intensities.map((intensity: IntensityOption) => ({
     value: intensity._id,
@@ -44,6 +46,8 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
 
   useEffect(() => {
     setIsSprintsRecommended(sprintsRecommended);
+    setInitialIntensityId(intensityId)
+    setInitialSprintsRecommended(sprintsRecommended)
 
     if (intensityId && intensityTitle) {
       setSelectedIntensity({ value: intensityId, label: intensityTitle });
@@ -64,6 +68,14 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
     }
   };
 
+  useEffect(() => {
+    if (!isModalActive) {
+      setSelectedIntensity({ value: intensityId, label: intensityTitle }); // Скидання вибраної інтенсивності
+      setIsSprintsRecommended(sprintsRecommended); // Скидання до початкового стану рекомендації спринтів
+    }
+  }, [isModalActive]);
+  
+
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (selectedIntensity) {
@@ -73,21 +85,32 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
         intensityTitle: selectedIntensity.label,
       });
     }
-    
+
     if (selectedIntensity && onIntensityChange) {
-      console.log(weekNumber, "weekNumber");
-      console.log(dayName, "dayName");
+      // console.log(weekNumber, "weekNumber");
+      // console.log(dayName, "dayName");
       onIntensityChange(
         weekNumber,
         dayName,
         selectedIntensity.value,
         selectedIntensity.label,
-        isSprintsRecommended,
-     
+        isSprintsRecommended
       );
     }
     toggleModal();
   };
+
+  console.log(initialIntensityId, 'initialIntensityId')
+  console.log(initialSprintsRecommended, 'initialSprintsRecommended')
+  console.log(selectedIntensity?.value, 'selectedIntensity')
+  console.log(isSprintsRecommended, 'isSprintsRecommended')
+
+  console.log(initialIntensityId === selectedIntensity?.value, '===')
+  console.log(initialSprintsRecommended === isSprintsRecommended, '===')
+
+  const isDisabled = initialIntensityId ===  selectedIntensity?.value 
+  && 
+  initialSprintsRecommended === isSprintsRecommended;
 
   return (
     <Modal
@@ -103,7 +126,7 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
           <Image src="/images/close.svg" alt="Close" width={24} height={24} />
         </button>
         <div className={styles.modalContent}>
-          <h2 className={styles.intensityTitle}>Edit Intensity</h2>
+          <Title black={true} text="Edit Intensity" />
           <form onSubmit={handleSubmit} className={styles.formikBox}>
             <div className={styles.sprintsBox} onClick={handleCheckboxChange}>
               <Checkbox
@@ -125,7 +148,13 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
               placeholder="Select Intensity"
               sort={false}
             />
-            <button type="submit" className={styles.submitButton}>
+            <button
+              disabled={isDisabled}
+              type="submit"
+              className={`${styles.submitButton} ${
+                isDisabled ? styles.disabledAddButton : styles.activeAddButton
+              }`}
+            >
               Save
             </button>
           </form>

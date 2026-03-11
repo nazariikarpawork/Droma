@@ -8,7 +8,7 @@ export const customStyles = {
       transform: "translate(-50%, -50%)",
       borderRadius: "24px",
       backgroundColor: 'white',
-      // fontFamily: "Poppins, sans-serif", 
+     
     },
     overlay: {
       backgroundColor: 'rgba(34, 54, 66, 0.3)',

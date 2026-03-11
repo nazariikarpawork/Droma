@@ -6,11 +6,16 @@ import styles from "../ClientProgram.module.scss";
 import { BackNav, PageContentLoader, Title } from "@/app/(components)";
 import WeekHeader from "./(components)/WeekHeader/WeekHeader";
 import WeekInfo from "./(components)/WeekInfo/WeekInfo";
+import { usePathname } from "next/navigation";
 
-function ProgramWeek({ userId = "65674bd9163a8db574e81f9c", week = "1" }) {
+function ProgramWeek() {
   const dispatch = useDispatch();
   const [weekData, setWeekData] = useState(null);
-  console.log(weekData, "week");
+  const pathname = usePathname();
+  const pathParts = pathname.split('/');
+  const userId = pathParts[2];
+  const week = pathParts[pathParts.length - 1];
+
   useEffect(() => {
     const fetchData = async () => {
       const actionResult = await dispatch(fetchWeekOpen({ userId, week }));

@@ -15,16 +15,13 @@
     padding-bottom: 40px;
     display: flex;
     flex-direction: column;
-    // font-family: 'Poppins', sans-serif;
+  
     min-width: 240px;
+    h2{
+        text-align: center;
+    }
 }
 
-.intensityTitle {
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 29px;
-    text-align: center;
-}
 
 .sprintsBox {
     display: flex;
@@ -44,6 +41,7 @@
     letter-spacing: 0px;
     text-align: left;
 }
+
 
 .inputTitle {
     font-size: 16px;
@@ -70,14 +68,14 @@
 .formikBox {
     display: flex;
     flex-direction: column;
-    margin-top: 32px;
+    margin-top: 24px;
 }
 
 .submitButton {
     margin-top: 32px;
     padding: 16px 40px;
     border-radius: 12px;
-    background: #3B5A6D;
+    // background: #3B5A6D;
     color: #FFF;
     text-align: center;
 
@@ -88,9 +86,19 @@
     border: none;
 }
 
+.disabledAddButton{
+    background-color: #7E8C94;
+    cursor:auto;
+}
+
+.activeAddButton{
+    background-color: #3B5A6D;
+}
+
+
 .modalTitle {
     color: #1D1617;
-    // font-family: 'Poppins', sans-serif;
+  
     text-align: center;
 
     font-size: 24px;
@@ -104,7 +112,7 @@
         padding-left: 24px;
         padding-right: 0px;
         padding-top: 16px;
-        padding-bottom: 32px;
+        padding-bottom: 42px;
         display: flex;
         flex-direction: column;
    
@@ -121,8 +129,8 @@
     .modalContent {
         padding-left: 24px;
         padding-right: 0px;
-        padding-top: 12px;
-        padding-bottom: 24px;
+        padding-top: 16px;
+        padding-bottom: 42px;
         display: flex;
         flex-direction: column;
    
@@ -133,7 +141,7 @@
 @media (max-width: 340px) {
     .modalContent {
         padding-top: 16px;
-        padding-bottom: 32px;
+        padding-bottom: 42px;
         display: flex;
         flex-direction: column;
    

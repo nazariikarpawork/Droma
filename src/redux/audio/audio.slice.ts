@@ -326,10 +326,6 @@ const audioSlice = createSlice({
       })
       .addCase(deleteAudioTrack.fulfilled, (state, action) => {
         state.isLoading = false;
-        // Remove the deleted track from the state
-        state.tracks = state.tracks.filter(
-          (track) => track.id !== action.payload
-        );
       })
       .addCase(deleteAudioTrack.rejected, (state, action) => {
         state.isLoading = false;

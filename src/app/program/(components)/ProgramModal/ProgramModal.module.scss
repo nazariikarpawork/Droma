@@ -15,7 +15,7 @@
     padding-bottom: 40px;
     display: flex;
     flex-direction: column;
-    // font-family: 'Poppins', sans-serif;
+  
 }
 
 .textField {
@@ -62,6 +62,12 @@
 .formikBox {
     display: flex;
     flex-direction: column;
+
+    
+}
+
+.buttonBox{
+    margin-top: 20px;
 }
 
 .submitButton {
@@ -81,7 +87,7 @@
 
 .modalTitle {
     color: #1D1617;
-    // font-family: 'Poppins', sans-serif;
+  
     text-align: center;
 
     font-size: 24px;
@@ -129,7 +135,7 @@
         padding-left: 24px;
         padding-right: 0px;
         padding-top: 16px;
-        padding-bottom: 32px;
+        padding-bottom: 16px;
         display: flex;
         flex-direction: column;
    
@@ -140,6 +146,10 @@
         margin-top: 10px;
 
     }
+
+    .uploadField {
+        padding: 16px 36px;
+    }
   }
   
 
@@ -149,7 +159,7 @@
         padding-left: 24px;
         padding-right: 0px;
         padding-top: 12px;
-        padding-bottom: 24px;
+        // padding-bottom: 24px;
         display: flex;
         flex-direction: column;
    

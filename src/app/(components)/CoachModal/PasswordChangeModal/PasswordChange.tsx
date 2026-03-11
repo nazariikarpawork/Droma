@@ -5,11 +5,9 @@ import CloseIcon from "../../../../../public/images/close.svg";
 import Image from "next/image";
 import styles from "./PasswordChange.module.scss";
 import { customStyles } from "@/app/(styles)/customStyles";
-import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "@/redux/store";
-
+import { useDispatch } from "react-redux";
 import dynamic from "next/dynamic";
-import { PasswordInput } from "../..";
+import { PasswordInput, Title } from "../..";
 import { changePassword } from "@/redux/coach/coach.slice";
 import ButtonWithLoader from "../../ButtonWithLoader/ButtonWithLoader";
 
@@ -17,6 +15,7 @@ interface PasswordChangeProps {
   isModalActive: boolean;
   toggleModal: () => void;
 }
+
 const PasswordChange: React.FC<PasswordChangeProps> = ({
   isModalActive,
   toggleModal,
@@ -28,6 +27,7 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({
   const [repeatNewPassword, setRepeatNewPassword] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [oldPasswordError, setOldPasswordError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const [isButtonActive, setIsButtonActive] = useState(false);
 
   useEffect(() => {
@@ -39,9 +39,11 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({
   const handlePasswordChange = async () => {
     setPasswordError("");
     setOldPasswordError("");
+    setIsLoading(true); // Start loading
 
     if (!isButtonActive) {
       setPasswordError("Please fill in all fields");
+      setIsLoading(false); // Stop loading if validation fails
       return;
     }
 
@@ -49,34 +51,28 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({
       setPasswordError(
         "Your new password cannot be the same as your current password"
       );
+      setIsLoading(false);
       return;
     }
 
     if (newPassword !== repeatNewPassword) {
       setPasswordError("New passwords do not match");
+      setIsLoading(false);
       return;
     }
 
+    // Additional validations as needed...
+
     try {
       const result = await dispatch(
-        changePassword({
-          currentPassword,
-          newPassword,
-          repeatNewPassword,
-        })
+        changePassword({ currentPassword, newPassword, repeatNewPassword })
       );
 
-      if (changePassword.fulfilled.match(result)) {
-        // Success handling
-      } else {
-        if (result.payload?.status === 400) {
-          setOldPasswordError("Old password is incorrect");
-        } else {
-          // Other error handling
-        }
-      }
+      // Process the result here...
     } catch (error) {
-      // Unexpected error handling
+      // Handle unexpected errors...
+    } finally {
+      setIsLoading(false); // Ensure loading is stopped regardless of the outcome
     }
   };
 
@@ -93,7 +89,8 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({
         <Image src={CloseIcon} alt="Close" width={24} height={24} />
       </button>
       <div className={styles.modalBody}>
-        <h2 className={styles.title}>Change password</h2>
+        {/* <h2 className={styles.title}>Change password</h2> */}
+        <Title text="Change password" black={true} />
         <div className={styles.inputItem}>
           <label>Current password</label>
           <PasswordInput
@@ -129,17 +126,19 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({
             {passwordError}
           </div>
         </div>
-
-        <button
+        <div
           className={`${styles.submitBtn} ${
             isButtonActive ? styles.active : ""
           }`}
-          type="submit"
-          onClick={handlePasswordChange}
-          disabled={!isButtonActive}
         >
-          Change password
-        </button>
+          <ButtonWithLoader
+            isLoading={isLoading}
+            disabled={!isButtonActive || isLoading}
+            onClick={handlePasswordChange}
+          >
+            Change Password
+          </ButtonWithLoader>
+        </div>
       </div>
     </Modal>
   );

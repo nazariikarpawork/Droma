@@ -9,6 +9,7 @@ import CloseIcon from "../../../../../../public/images/close.svg";
 import { customStyles } from "@/app/(styles)/customStyles";
 import { deleteProgram } from "@/redux/program/program.slice";
 import { Delete } from "@/app/(svg)/AllSvg";
+import { Title } from "@/app/(components)";
 
 const ProgramDeleteModal: React.FC<{ programId: string }> = ({ programId }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -45,9 +46,10 @@ const ProgramDeleteModal: React.FC<{ programId: string }> = ({ programId }) => {
         </button>
         <div className={styles.modalBody}>
           <div className={styles.modalContent}>
-            <div style={{ textAlign: "center" }}>
-              <h2 className={styles.title}>Delete Program</h2>
-            </div>
+        
+              {/* <Title className={styles.title}>Delete Program</Title> */}
+              <Title text="Delete Program" black={true} />
+  
             <p className={styles.text}>
               Are you sure you want to delete this program?
             </p>

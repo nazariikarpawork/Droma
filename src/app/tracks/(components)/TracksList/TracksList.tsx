@@ -31,6 +31,10 @@ type AudioTrackListProps = {
 const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
   const [localTracks, setLocalTracks] = useState(tracks);
 
+  useEffect(() => {
+    setLocalTracks(tracks);
+  }, [tracks]);
+  
   const dispatch = useDispatch();
   const [showEditModal, setShowEditModal] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
@@ -117,7 +121,7 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
         audio.pause();
       });
     };
-  }, [tracks]);
+  }, [tracks, dispatch]);
 
   const truncateString = (str: string, num: number) => {
     if (str.length > num) {

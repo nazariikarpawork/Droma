@@ -3,7 +3,7 @@ import Modal from "react-modal";
 import Image from "next/image";
 import styles from "./SetIntensityModal.module.scss";
 import { customStyles } from "@/app/(styles)/customStyles";
-import { Checkbox, CustomSelect } from "@/app/(components)";
+import { Checkbox, CustomSelect, Title } from "@/app/(components)";
 import { useSelector } from "react-redux";
 
 interface ProgramModalProps {
@@ -31,6 +31,10 @@ const SetIntensityModal: React.FC<ProgramModalProps> = ({
   const [selectedIntensity, setSelectedIntensity] = useState<IntensityOption | null>(null);
   const intensities = useSelector((state: any) => state.program.intensities);
 
+  const [initialSprintsRecommended, setInitialSprintsRecommended] = useState(sprintsRecommended);
+  const [initialIntensityId, setInitialIntensityId] = useState(intensityId);
+
+
   const options = intensities.map((intensity: IntensityOption) => ({
     value: intensity._id,
     label: intensity.title,
@@ -38,10 +42,12 @@ const SetIntensityModal: React.FC<ProgramModalProps> = ({
 
   useEffect(() => {
     setIsSprintsRecommended(sprintsRecommended);
+    setInitialSprintsRecommended(sprintsRecommended);
     const currentIntensity = options.find(
       (option) => option.value === intensityId
     );
     setSelectedIntensity(currentIntensity || null);
+    setInitialIntensityId(intensityId);
   }, [sprintsRecommended, intensityId, intensities]);
 
   const handleCheckboxChange = () => setIsSprintsRecommended((prevState) => !prevState);
@@ -57,6 +63,13 @@ const SetIntensityModal: React.FC<ProgramModalProps> = ({
     clearStates();
     toggleModal();
   };
+
+  useEffect(() => {
+    if (!isModalActive) {
+      setSelectedIntensity(); // Скидання вибраної інтенсивності
+      setIsSprintsRecommended(sprintsRecommended); // Скидання до початкового стану рекомендації спринтів
+    }
+  }, [isModalActive]);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -89,6 +102,19 @@ const SetIntensityModal: React.FC<ProgramModalProps> = ({
     clearStatesAndToggleModal();
   };
 
+
+  // console.log(initialIntensityId, 'initialIntensityId')
+  // console.log(initialSprintsRecommended, 'initialSprintsRecommended')
+  // console.log(selectedIntensity, 'selectedIntensity')
+  // console.log(isSprintsRecommended, 'isSprintsRecommended')
+
+  // console.log(initialIntensityId === (selectedIntensity ? selectedIntensity : null) , '===')
+  // console.log(initialSprintsRecommended === isSprintsRecommended, '===')
+
+  const isDisabled = initialIntensityId === (selectedIntensity ? selectedIntensity : null) 
+  && 
+  initialSprintsRecommended === isSprintsRecommended;
+
   return (
     <Modal
       isOpen={isModalActive}
@@ -106,7 +132,7 @@ const SetIntensityModal: React.FC<ProgramModalProps> = ({
           <Image src="/images/close.svg" alt="Close" width={24} height={24} />
         </button>
         <div className={styles.modalContent}>
-          <h2 className={styles.intensityTitle}>Set Intensity</h2>
+          <Title black={true} text="Set Intensity" />
           <form onSubmit={handleSubmit} className={styles.formikBox}>
             <div className={styles.sprintsBox} onClick={handleCheckboxChange}>
               <Checkbox
@@ -129,9 +155,13 @@ const SetIntensityModal: React.FC<ProgramModalProps> = ({
               placeholder="Select Intensity"
               sort={false}
             />
-            <button type="submit" className={styles.submitButton}>
-              Save
-            </button>
+              <button
+              disabled={isDisabled}
+          type="submit"
+          className={`${styles.submitButton} ${isDisabled ? styles.disabledAddButton : styles.activeAddButton}`}
+        >
+          Save
+        </button>
           </form>
         </div>
       </div>

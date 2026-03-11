@@ -25,7 +25,7 @@ const validationSchema = Yup.object({
   description: Yup.string().required("Enter program description"),
   file: Yup.string().required("Upload Cover photo of a program"),
 });
-
+ 
 const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
   const dispatch = useDispatch();
   const [file, setFile] = useState<File | null>(null);
@@ -172,20 +172,16 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
                   className={styles.error}
                 />
 
-                {/* <button
-                  type="submit"
-                  className={styles.submitButton}
-                  disabled={isSubmitting}
-                >
-                  Continue
-                </button> */}
+                <div className={styles.buttonBox}>
                 <ButtonWithLoader
+                  zeroMargins={true}
                   isLoading={isSubmitting}
                   type="submit"
                   disabled={isSubmitting}
                 >
                   Continue
                 </ButtonWithLoader>
+                </div>
               </Form>
             )}
           </Formik>

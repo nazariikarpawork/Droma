@@ -25,7 +25,7 @@
     padding-bottom: 40px;
     display: flex;
     flex-direction: column;
-    // font-family: 'Poppins', sans-serif;
+  
 }
 
 .NoAudio {
@@ -80,7 +80,7 @@
     margin-top: 32px;
     padding: 16px 40px;
     border-radius: 12px;
-    background: #3B5A6D;
+    // background: #3B5A6D;
     color: #FFF;
     text-align: center;
 
@@ -91,9 +91,18 @@
     border: none;
 }
 
+.disabledAddButton{
+    background-color: #7E8C94;
+    cursor:auto;
+}
+
+.activeAddButton{
+    background-color: #3B5A6D;
+}
+
 .modalTitle {
     color: #1D1617;
-    // font-family: 'Poppins', sans-serif;
+  
     text-align: center;
 
     font-size: 24px;
@@ -245,9 +254,11 @@ $checkbox-border-color: #d1d3d4;
 @media (max-width: 500px) {
     .modalContent {
 
-        padding-left: 24px;
+        margin-top: 0px;
+
+        padding-left: 0px;
         padding-right: 0px;
-        padding-top: 16px;
+        padding-top: 0px;
         padding-bottom: 32px;
         display: flex;
         flex-direction: column;
@@ -258,15 +269,19 @@ $checkbox-border-color: #d1d3d4;
     .inputTitle {
         margin-top: 10px;
     }
+
+    .suptitle{
+        font-size: 14px;
+    }
 }
 
 
 @media (max-width: 374px) {
     .modalContent {
 
-        padding-left: 24px;
+        padding-left: 0px;
         padding-right: 0px;
-        padding-top: 12px;
+        padding-top: 0px;
         padding-bottom: 24px;
         display: flex;
         flex-direction: column;
@@ -281,7 +296,7 @@ $checkbox-border-color: #d1d3d4;
         padding-bottom: 32px;
         display: flex;
         flex-direction: column;
-        font-family: 'Poppins', sans-serif;
+        
         width: 250px;
     }
 
@@ -296,3 +311,5 @@ $checkbox-border-color: #d1d3d4;
         cursor: pointer;
     }
 }
+
+

@@ -1,6 +1,7 @@
 import React from "react";
 import styles from "./ClientProfile.module.scss";
 import Image from "next/image";
+import Logo from "../../../../../../public/images/logo/TFLogo.png"
 
 interface ClientProfileProps {
   goal?: string | null;
@@ -16,12 +17,15 @@ const ClientProfile: React.FC<ClientProfileProps> = ({
   imageUrl,
   name,
 }) => {
+
+  const avatarUrl = imageUrl !== "" ? imageUrl : Logo;
+
   return (
     <div className={styles.profileContainer}>
       <div className={styles.profileItem}>
         <div className={styles.profileImageWrapper}>
           <Image
-            src={imageUrl}
+            src={avatarUrl}
             alt={name}
             className={styles.profileImage}
             width={80}

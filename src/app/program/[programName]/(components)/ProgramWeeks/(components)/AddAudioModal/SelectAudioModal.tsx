@@ -66,7 +66,7 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
     const selectedTracksInfo = freeAudio
       .filter((track) => selectedTracks[track.id])
       .map((track) => ({ id: track.id, trackName: track.trackName }));
-  
+
     if (
       programId !== null &&
       weekNumber !== null &&
@@ -77,14 +77,14 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
           week: weekNumber,
           programId: programId.toString(),
           week_day: dayName,
-          audio_ids: selectedTracksInfo.map(track => track.id), 
+          audio_ids: selectedTracksInfo.map((track) => track.id),
         })
       )
         .unwrap()
         .then(() => {
-          onTracksSelected(weekNumber, dayName, selectedTracksInfo); 
+          onTracksSelected(weekNumber, dayName, selectedTracksInfo);
           console.log("Audio added successfully");
-          
+
           // dispatch(fetchTrainerProgramById(programId));
           toggleModal();
           setSelectedTracks({});
@@ -98,8 +98,6 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
       setLoading(false);
     }
   };
-
-  
 
   return (
     <>
@@ -127,7 +125,7 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
           <form onSubmit={handleSubmit}>
             <div className={styles.modalContent}>
               <div style={{ textAlign: "center" }}>
-                <Title text="Select Audio Tracks" />
+                <Title black={true} text="Select Audio Tracks" />
                 <p className={styles.suptitle}>
                   Select an audio track for this training day from your
                   AudioTracks
@@ -135,37 +133,43 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
                 {loading ? (
                   <RotatingLoader height="56" width="56" />
                 ) : (
-                  
-                    <div className={styles.scrollableTracksContainer}>
-                      {freeAudio.length === 0 ? (
-                        <p className={styles.NoAudio}>
-                          No free audio recordings were found for this day.
-                        </p>
-                      ) : (
-                        freeAudio.map((track) => (
-                          <label key={track.id} className={styles.trackLabel}>
-                            <Checkbox
-                              id={`track-${track.id}`}
-                              checked={selectedTracks[track.id] || false}
-                              onChange={() => handleCheckboxChange(track.id)}
-                              className={styles.customCheckboxStyle}
-                            />
-                            <span className={styles.trackName}>
-                              {track.trackName}
-                            </span>
-                            <span className={styles.duration}>
-                              {track.duration}
-                            </span>
-                          </label>
-                        ))
-                      )}
-                    </div>
-                  
+                  <div className={styles.scrollableTracksContainer}>
+                    {freeAudio.length === 0 ? (
+                      <p className={styles.NoAudio}>
+                        No free audio recordings were found for this day.
+                      </p>
+                    ) : (
+                      freeAudio.map((track) => (
+                        <label key={track.id} className={styles.trackLabel}>
+                          <Checkbox
+                            id={`track-${track.id}`}
+                            checked={selectedTracks[track.id] || false}
+                            onChange={() => handleCheckboxChange(track.id)}
+                            className={styles.customCheckboxStyle}
+                          />
+                          <span className={styles.trackName}>
+                            {track.trackName}
+                          </span>
+                          <span className={styles.duration}>
+                            {track.duration}
+                          </span>
+                        </label>
+                      ))
+                    )}
+                  </div>
                 )}
               </div>
-              <button type="submit" className={styles.addButton}>
-                Add
-              </button>
+              <button 
+  type="submit" 
+  className={`${styles.submitButton} ${
+    Object.values(selectedTracks).some((value) => value) ? styles.activeAddButton : styles.disabledAddButton
+  }`}
+  disabled={!Object.values(selectedTracks).some((value) => value)}
+>
+  Add
+</button>
+
+
             </div>
           </form>
         </div>
