@@ -1,7 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { RootState } from "../store";
-
-// types/program.types.ts або в іншому відповідному місці
 export interface Client {
   id: number;
   name: string;
@@ -24,7 +22,6 @@ export interface UpdateExerciseDescriptionData {
   exercise_description: string;
 }
 
-
 export interface CreateProgramData {
   title: string;
   goal: string;
@@ -37,7 +34,6 @@ export interface AddAudioForDayData {
   week_day: string;
   audio_ids: string[];
 }
-
 
 interface ProgramState {
   programs: Program[];
@@ -87,7 +83,6 @@ export const createProgram = createAsyncThunk(
 
       const newProgram = await response.json();
 
-      // Dispatch the fetchTrainerPrograms action to refresh the program list
       dispatch(fetchTrainerPrograms());
 
       return newProgram;
@@ -108,7 +103,7 @@ export const refreshToken = createAsyncThunk(
       throw new Error("No refresh token available");
     }
 
-    console.log(refreshToken, 'request')
+    console.log(refreshToken, "request");
 
     try {
       const response = await fetch(
@@ -144,7 +139,6 @@ export const fetchTrainerPrograms = createAsyncThunk(
   async (_, { getState, dispatch, rejectWithValue }) => {
     const token = (getState() as RootState).user.userInfo?.token;
 
-    // Перевірка на наявність токена
     if (!token) {
       return rejectWithValue("Токен не знайдено");
     }
@@ -270,7 +264,6 @@ export const fetchFreeAudioOnWeek = createAsyncThunk(
     }
 
     try {
-      // Ensure the URL matches your intended endpoint. Adjust as necessary.
       const url = `https://backend-wn2t.onrender.com/api/getFreeAudioOnWeek/${weekId}&${weekNumber}&${weekDay}`;
       const response = await fetch(url, {
         method: "GET",
@@ -329,20 +322,28 @@ export const addAudioForDay = createAsyncThunk(
 );
 
 export const deleteAudioForDay = createAsyncThunk(
-  'program/deleteAudioForDay',
-  async (audioData: { week: number; programId: string; week_day: string; audio_ids: string[]; }, { getState, rejectWithValue }) => {
+  "program/deleteAudioForDay",
+  async (
+    audioData: {
+      week: number;
+      programId: string;
+      week_day: string;
+      audio_ids: string[];
+    },
+    { getState, rejectWithValue }
+  ) => {
     try {
       const token = (getState() as RootState).user.userInfo?.token;
       if (!token) {
-        throw new Error('Token not found');
+        throw new Error("Token not found");
       }
 
       const response = await fetch(
-        'https://backend-wn2t.onrender.com/api/deleteAudioForDay',
+        "https://backend-wn2t.onrender.com/api/deleteAudioForDay",
         {
-          method: 'POST', // Check if this should be 'DELETE' and adjust accordingly
+          method: "POST", // Check if this should be 'DELETE' and adjust accordingly
           headers: {
-            'Content-Type': 'application/json',
+            "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify(audioData),
@@ -351,33 +352,36 @@ export const deleteAudioForDay = createAsyncThunk(
 
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.message || 'Failed to delete audio for day');
+        throw new Error(errorData.message || "Failed to delete audio for day");
       }
 
       return await response.json();
     } catch (error) {
       return rejectWithValue(
-        error instanceof Error ? error.message : 'Unknown error'
+        error instanceof Error ? error.message : "Unknown error"
       );
     }
   }
 );
 
 export const updateProgram = createAsyncThunk(
-  'program/updateExerciseDescription',
-  async (updateData: UpdateExerciseDescriptionData, { getState, rejectWithValue }) => {
+  "program/updateExerciseDescription",
+  async (
+    updateData: UpdateExerciseDescriptionData,
+    { getState, rejectWithValue }
+  ) => {
     try {
       const token = (getState() as RootState).user.userInfo?.token;
       if (!token) {
-        throw new Error('Token not found');
+        throw new Error("Token not found");
       }
 
       const response = await fetch(
-        'https://backend-wn2t.onrender.com/api/openProgram', 
+        "https://backend-wn2t.onrender.com/api/openProgram",
         {
-          method: 'POST', 
+          method: "POST",
           headers: {
-            'Content-Type': 'application/json',
+            "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify(updateData),
@@ -386,17 +390,59 @@ export const updateProgram = createAsyncThunk(
 
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.message || 'Failed to update exercise description');
+        throw new Error(
+          errorData.message || "Failed to update exercise description"
+        );
       }
 
       return await response.json();
     } catch (error) {
       return rejectWithValue(
-        error instanceof Error ? error.message : 'Unknown error'
+        error instanceof Error ? error.message : "Unknown error"
       );
     }
   }
 );
+
+export const deleteWeeks = createAsyncThunk(
+  "program/deleteWeeks",
+  async (
+    { programId, weeks }: { programId: string; weeks: number[] }, 
+    { getState, rejectWithValue }
+  ) => {
+    const token = (getState() as RootState).user.userInfo?.token;
+
+    if (!token) {
+      return rejectWithValue("Token not found");
+    }
+
+    try {
+      const response = await fetch(
+        `https://backend-wn2t.onrender.com/api/deleteWeeks/${programId}`,
+        {
+          method: "POST",
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({ weeks })
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
+      }
+
+      return weeks;
+    } catch (error) {
+      return rejectWithValue(
+        error instanceof Error ? error.message : "Unknown error"
+      );
+    }
+  }
+);
+
+
 
 export const fetchAllProgramIntensity = createAsyncThunk(
   "program/fetchAllIntensity",
@@ -430,8 +476,6 @@ export const fetchAllProgramIntensity = createAsyncThunk(
     }
   }
 );
-
-
 
 export const fetchPopularPrograms = createAsyncThunk(
   "program/fetchPopularPrograms",
@@ -481,50 +525,50 @@ const programSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-    .addCase(fetchAllProgramIntensity.pending, (state) => {
-      state.isLoading = true;
-      state.error = null;
-    })
-    .addCase(fetchAllProgramIntensity.fulfilled, (state, action) => {
-      state.isLoading = false;
-      state.intensities = action.payload;
-    })
-    .addCase(fetchAllProgramIntensity.rejected, (state, action) => {
-      state.isLoading = false;
-      state.error = action.payload as string;
-    })
-    .addCase(updateProgram.fulfilled, (state, action) => {
-      // Handle the state update upon successful update
-      // For example, you might want to update the current program's exercise description
-    })
-    .addCase(fetchFreeAudioOnWeek.fulfilled, (state, action) => {
-      state.freeAudio = action.payload; // Збереження отриманих аудіо
-    })
-    .addCase(addAudioForDay.pending, (state) => {
-      state.isLoading = true;
-    })
-    .addCase(addAudioForDay.fulfilled, (state, action) => {
-      state.isLoading = false;
-      // Можете додати логіку для оновлення стану, якщо потрібно
-    })
-    .addCase(addAudioForDay.rejected, (state, action) => {
-      state.isLoading = false;
-      state.isError = true;
-      state.errorMessage = action.payload as string;
-    })
-    .addCase(deleteAudioForDay.pending, (state) => {
-      state.isLoading = true;
-    })
-    .addCase(deleteAudioForDay.fulfilled, (state, action) => {
-      state.isLoading = false;
-      // Handle the state update upon successful deletion
-      // For example, you might want to remove the audio ID from the current program's audio list
-    })
-    .addCase(deleteAudioForDay.rejected, (state, action) => {
-      state.isLoading = false;
-      state.isError = true;
-      state.errorMessage = action.payload as string;
-    })
+      .addCase(fetchAllProgramIntensity.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(fetchAllProgramIntensity.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.intensities = action.payload;
+      })
+      .addCase(fetchAllProgramIntensity.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.payload as string;
+      })
+      .addCase(updateProgram.fulfilled, (state, action) => {
+        // Handle the state update upon successful update
+        // For example, you might want to update the current program's exercise description
+      })
+      .addCase(fetchFreeAudioOnWeek.fulfilled, (state, action) => {
+        state.freeAudio = action.payload; // Збереження отриманих аудіо
+      })
+      .addCase(addAudioForDay.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(addAudioForDay.fulfilled, (state, action) => {
+        state.isLoading = false;
+        // Можете додати логіку для оновлення стану, якщо потрібно
+      })
+      .addCase(addAudioForDay.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.errorMessage = action.payload as string;
+      })
+      .addCase(deleteAudioForDay.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(deleteAudioForDay.fulfilled, (state, action) => {
+        state.isLoading = false;
+        // Handle the state update upon successful deletion
+        // For example, you might want to remove the audio ID from the current program's audio list
+      })
+      .addCase(deleteAudioForDay.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.errorMessage = action.payload as string;
+      })
       .addCase(createProgram.pending, (state) => {
         state.isLoading = false;
       })
@@ -607,6 +651,20 @@ const programSlice = createSlice({
         state.isPopularProgramsLoading = false;
         state.isError = true;
         state.popularProgramsError = action.payload as string;
+      })
+      .addCase(deleteWeeks.pending, (state) => {
+        state.isLoading = true; // Set loading state
+      })
+      .addCase(deleteWeeks.fulfilled, (state, action) => {
+        state.isLoading = false;
+        // Here you might want to update the state to reflect the deletion
+        // For example, remove the week from a list of weeks, if applicable
+        // state.weeks = state.weeks.filter(week => week.number !== action.payload);
+      })
+      .addCase(deleteWeeks.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.errorMessage = action.payload; // Capture the error message
       });
   },
 });

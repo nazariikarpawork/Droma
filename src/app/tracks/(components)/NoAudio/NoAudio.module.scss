@@ -6,16 +6,19 @@
     height: 100%; 
   
     .noPrograms {
-      margin: 10px 0;
+      margin: 0 0;
     }
   
     button {
-      margin: 10px 0; 
+      margin: 0 auto; 
     }
   }
   .addButton {
+
     margin-left: auto;
-    padding: 12px 32px;
+    padding: 8px 0px;
+    width: 100%;
+    max-width: 205px;
     border: none;
     border-radius: 12px;
     background-color: #3B5A6D;
@@ -26,11 +29,17 @@
     justify-content: center;
     align-items: center;
     width: 205px;
-    p{
-      text-wrap: nowrap;
+
+    p {
+        text-wrap: nowrap;
+        font-weight: 500;
+        font-size: 16;
+        line-height: 24px;
     }
-  }
+}
   .noAudioText{
+    margin-top: 32px;
+    margin-bottom: 32px;
     color: var(--grey, #838383);
       font-size: 24px;
     font-style: normal;
@@ -38,8 +47,11 @@
   }
 
   @media (max-width: 500px) {
+
+    
     .noAudioText{
-        margin-top: 20px;
+        // margin-top: 20px;
+        margin-bottom: 24px;
         font-size: 16px;
       }
       .imageBox{

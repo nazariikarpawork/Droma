@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Modal from "react-modal";
 import styles from "./ProgramModal.module.scss";
 import CloseIcon from "../../../../../public/images/close.svg";
@@ -28,8 +28,26 @@ const validationSchema = Yup.object({
  
 const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
   const dispatch = useDispatch();
-  const [file, setFile] = useState<File | null>(null);
   const router = useRouter();
+  const [file, setFile] = useState<File | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const validationSchema = Yup.object({
+    programTitle: Yup.string().required("Enter Program title"),
+    programGoal: Yup.string().required("Enter program goal"),
+    description: Yup.string().required("Enter program description"),
+    file: Yup.string().required("Upload Cover photo of a program"),
+  });
+
+  useEffect(() => {
+    if (!isOpen) {
+      setFile(null); 
+      if (fileInputRef.current) {
+        fileInputRef.current.value = ""; 
+      }
+    }
+  }, [isOpen]);
+
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
       const selectedFile = event.target.files[0];
@@ -158,14 +176,16 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
                   htmlFor="programDescription"
                   className={styles.inputTitle}
                 >
-                  Program description
+                 Program description
                 </label>
                 <Field
-                  id="programDescription"
-                  name="description"
-                  placeholder="Enter a description"
-                  className={styles.textField}
-                />
+  as="textarea" 
+  id="programDescription"
+  name="description"
+  placeholder="Enter a description"
+  className={styles.textArea}
+  rows="3"
+/>
                 <ErrorMessage
                   name="description"
                   component="div"

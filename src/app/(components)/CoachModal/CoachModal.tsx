@@ -6,6 +6,7 @@ import Image from "next/image";
 import styles from "./CoachModal.module.scss";
 import { customStyles } from "@/app/(styles)/customStyles";
 import { useDispatch, useSelector } from "react-redux";
+import Logo from '../../../../public/images/logo/TFLogo.png'
 import { RootState } from "@/redux/store";
 import { Copy, Copied, ArrowRight } from "../../(svg)/AllSvg";
 import dynamic from "next/dynamic";
@@ -23,25 +24,51 @@ const CoachModal: React.FC<ProgramModalProps> = ({
   toggleModal,
 }) => {
   const dispatch = useDispatch();
-
   const coachData = useSelector((state: RootState) => state.coach.data);
-  const [name, setName] = useState(coachData?.profile?.fullname || "");
-  const [copyValue, setCopyValue] = useState(coachData?.code) || "";
-  const [avatar, setAvatar] = useState(coachData?.avatar || "");
-  const [avatarUrl, setAvatarUrl] = useState(coachData?.avatar || "");
-  const [email, setEmail] = useState(coachData?.email || "");
+
+  // State to hold the initial values
+  const [initialValues, setInitialValues] = useState({
+    name: coachData?.profile?.fullname || "",
+    email: coachData?.email || "",
+    avatar: coachData?.avatar || Logo,
+    avatarUrl: coachData?.avatar || Logo,
+    copyValue: coachData?.code || "",
+  });
+
+  // States to manage input fields
+  const [name, setName] = useState(initialValues.name);
+  const [email, setEmail] = useState(initialValues.email);
+  const [avatar, setAvatar] = useState(initialValues.avatar);
+  const [avatarUrl, setAvatarUrl] = useState(initialValues.avatarUrl);
+  const [copyValue, setCopyValue] = useState(initialValues.copyValue);
   const [isLoading, setIsLoading] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
+  const [hasChanged, setHasChanged] = useState(false);
+  const [isPasswordChangeActive, setIsPasswordChangeActive] = useState(false);
 
   useEffect(() => {
-    if (coachData) {
-      setName(coachData?.profile?.fullname || "");
-      setCopyValue(coachData?.code || "");
-      setEmail(coachData?.email || "");
-      setAvatar(coachData?.avatar || null);
-      setAvatarUrl(coachData?.avatar || "");
-    }
+    // Update initial values whenever the coachData changes
+    setInitialValues({
+      name: coachData?.profile?.fullname || "",
+      email: coachData?.email || "",
+      avatar: coachData?.avatar || Logo,
+      avatarUrl: coachData?.avatar || Logo,
+      copyValue: coachData?.code || "",
+    });
   }, [coachData]);
 
+  useEffect(() => {
+    // Reset to initial values when modal closes
+    if (!isModalActive) {
+      setName(initialValues.name);
+      setEmail(initialValues.email);
+      setAvatar(initialValues.avatar);
+      setAvatarUrl(initialValues.avatarUrl);
+      setCopyValue(initialValues.copyValue);
+    }
+  }, [isModalActive, initialValues]);
+
+  // Handlers for input changes
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setName(e.target.value);
   };
@@ -77,8 +104,6 @@ const CoachModal: React.FC<ProgramModalProps> = ({
     setIsLoading(false);
   };
 
-  const [isCopied, setIsCopied] = useState(false);
-
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(copyValue);
@@ -89,22 +114,19 @@ const CoachModal: React.FC<ProgramModalProps> = ({
     }
   };
 
-  const [hasChanged, setHasChanged] = useState(false);
-
   useEffect(() => {
     setHasChanged(
-      name !== coachData?.profile?.fullname ||
-        email !== coachData?.email ||
-        avatar !== coachData?.avatar
+      name !== initialValues.name ||
+      email !== initialValues.email ||
+      avatar !== initialValues.avatar
     );
-  }, [name, email, avatar, coachData]);
-
-  const [isPasswordChangeActive, setIsPasswordChangeActive] = useState(false);
+  }, [name, email, avatar, initialValues]);
 
   const togglePasswordChange = () => {
     setIsPasswordChangeActive(!isPasswordChangeActive);
     toggleModal();
   };
+
 
   return (
     <>

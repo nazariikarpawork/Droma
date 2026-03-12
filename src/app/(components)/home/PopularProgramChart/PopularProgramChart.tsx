@@ -3,6 +3,7 @@ import { Doughnut } from "react-chartjs-2";
 import "chart.js/auto";
 import styles from "./PopularProgramChart.module.scss";
 import { Title } from "../..";
+import NoChart from "./NoChart/NoChart";
 
 interface PopularProgram {
   title: string;
@@ -85,13 +86,22 @@ const PopularProgramChart: React.FC<PopularProgramChartProps> = ({
     },
   };
 
+  console.log(data, 'ddddd')
+  const hasData = data.datasets[0].data.length > 0;
+
   return (
     <div className={styles.box}>
       <Title text="Most popular programs" />
       <div className={styles.charBox}>
-        <div className={styles.chart}>
-          <Doughnut data={data} options={options} width={200} height={225} />
-        </div>
+
+          <div className={styles.chart}>
+          {hasData ? (
+            <Doughnut data={data} options={options} width={200} height={225} />
+          ) : (
+            <NoChart text={"No popular programs were found"}/> // This will render an empty div when there's no data
+          )}
+          </div>
+       
       </div>
     </div>
   );

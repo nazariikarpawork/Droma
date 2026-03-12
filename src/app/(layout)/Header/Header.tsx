@@ -59,7 +59,7 @@ const Header: React.FC = () => {
               </div>
             ) : (
               <Image
-                src={coachData?.avatar}
+                src={coachData?.avatar || Logo}
                 alt=""
                 className={styles.header__accountImage}
                 width={40}

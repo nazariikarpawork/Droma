@@ -27,13 +27,15 @@ const SetIntensityModal: React.FC<ProgramModalProps> = ({
   weekNumber,
   dayName,
 }) => {
-  const [isSprintsRecommended, setIsSprintsRecommended] = useState(sprintsRecommended);
-  const [selectedIntensity, setSelectedIntensity] = useState<IntensityOption | null>(null);
+  const [isSprintsRecommended, setIsSprintsRecommended] =
+    useState(sprintsRecommended);
+  const [selectedIntensity, setSelectedIntensity] =
+    useState<IntensityOption | null>(null);
   const intensities = useSelector((state: any) => state.program.intensities);
 
-  const [initialSprintsRecommended, setInitialSprintsRecommended] = useState(sprintsRecommended);
+  const [initialSprintsRecommended, setInitialSprintsRecommended] =
+    useState(sprintsRecommended);
   const [initialIntensityId, setInitialIntensityId] = useState(intensityId);
-
 
   const options = intensities.map((intensity: IntensityOption) => ({
     value: intensity._id,
@@ -44,15 +46,18 @@ const SetIntensityModal: React.FC<ProgramModalProps> = ({
     setIsSprintsRecommended(sprintsRecommended);
     setInitialSprintsRecommended(sprintsRecommended);
     const currentIntensity = options.find(
-      (option) => option.value === intensityId
+      (option: { value: string }) => option.value === intensityId
     );
     setSelectedIntensity(currentIntensity || null);
     setInitialIntensityId(intensityId);
   }, [sprintsRecommended, intensityId, intensities]);
 
-  const handleCheckboxChange = () => setIsSprintsRecommended((prevState) => !prevState);
+  const handleCheckboxChange = () =>
+    setIsSprintsRecommended((prevState) => !prevState);
 
-  const handleSelectChange = (selectedOption) => {
+  const handleSelectChange = (
+    selectedOption: React.SetStateAction<IntensityOption | null>
+  ) => {
     setSelectedIntensity(selectedOption);
   };
 
@@ -66,24 +71,17 @@ const SetIntensityModal: React.FC<ProgramModalProps> = ({
 
   useEffect(() => {
     if (!isModalActive) {
-      setSelectedIntensity(); // Скидання вибраної інтенсивності
-      setIsSprintsRecommended(sprintsRecommended); // Скидання до початкового стану рекомендації спринтів
+      setSelectedIntensity();
+      setIsSprintsRecommended(sprintsRecommended);
     }
   }, [isModalActive]);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (selectedIntensity) {
-      console.log({
-        isSprintsRecommended,
-        intensityId: selectedIntensity.value,
-        intensityTitle: selectedIntensity.label,
-      });
     }
 
     if (selectedIntensity && onIntensityChange) {
-      console.log(weekNumber, "weekNumber");
-      console.log(dayName, "dayName");
       onIntensityChange(
         weekNumber,
         dayName,
@@ -94,26 +92,15 @@ const SetIntensityModal: React.FC<ProgramModalProps> = ({
     }
 
     if (selectedIntensity == null && onIntensityChange) {
-      console.log(weekNumber, "weekNumber");
-      console.log(dayName, "dayName");
       onIntensityChange(weekNumber, dayName, null, null, isSprintsRecommended);
     }
 
     clearStatesAndToggleModal();
   };
 
-
-  // console.log(initialIntensityId, 'initialIntensityId')
-  // console.log(initialSprintsRecommended, 'initialSprintsRecommended')
-  // console.log(selectedIntensity, 'selectedIntensity')
-  // console.log(isSprintsRecommended, 'isSprintsRecommended')
-
-  // console.log(initialIntensityId === (selectedIntensity ? selectedIntensity : null) , '===')
-  // console.log(initialSprintsRecommended === isSprintsRecommended, '===')
-
-  const isDisabled = initialIntensityId === (selectedIntensity ? selectedIntensity : null) 
-  && 
-  initialSprintsRecommended === isSprintsRecommended;
+  const isDisabled =
+    initialIntensityId === (selectedIntensity ? selectedIntensity : null) &&
+    initialSprintsRecommended === isSprintsRecommended;
 
   return (
     <Modal
@@ -155,13 +142,15 @@ const SetIntensityModal: React.FC<ProgramModalProps> = ({
               placeholder="Select Intensity"
               sort={false}
             />
-              <button
+            <button
               disabled={isDisabled}
-          type="submit"
-          className={`${styles.submitButton} ${isDisabled ? styles.disabledAddButton : styles.activeAddButton}`}
-        >
-          Save
-        </button>
+              type="submit"
+              className={`${styles.submitButton} ${
+                isDisabled ? styles.disabledAddButton : styles.activeAddButton
+              }`}
+            >
+              Save
+            </button>
           </form>
         </div>
       </div>

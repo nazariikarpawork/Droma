@@ -16,6 +16,8 @@ import {
   fetchPaceId,
 } from "@/redux/audio/audio.slice";
 import { useDispatch } from "react-redux";
+import ButtonWithLoader from "@/app/(components)/ButtonWithLoader/ButtonWithLoader";
+import * as Yup from "yup";
 
 interface TrackModalProps {
   isOpen: boolean;
@@ -23,23 +25,24 @@ interface TrackModalProps {
 }
 
 const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
+  const dispatch = useDispatch();
   const [fileName, setFileName] = useState("");
   const [audioFile, setAudioFile] = useState(null);
   const [audioDuration, setAudioDuration] = useState(null);
   const [paceOptions, setPaceOptions] = useState([]);
   const [intensityOptions, setIntensityOptions] = useState([]);
   const [distanceOptions, setDistanceOptions] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const dispatch = useDispatch();
-
-  const clearFileData = () => {
-    setFileName("");
-    setAudioFile(null);
-    setAudioDuration(null);
-  };
+  const validationSchema = Yup.object().shape({
+    pace_id: Yup.string().required("Pace is required"),
+    intensity_id: Yup.string().required("Intensity is required"),
+    distance_id: Yup.string().required("Distance is required"),
+  });
 
   useEffect(() => {
     if (isOpen) {
+      // Fetching dropdown options when modal opens
       dispatch(fetchPaceId()).then((response) => {
         setPaceOptions(
           response.payload.map((option) => ({
@@ -64,6 +67,8 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
           }))
         );
       });
+    } else {
+      clearFileData();
     }
   }, [isOpen, dispatch]);
 
@@ -72,7 +77,7 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
       const file = event.target.files[0];
       setFileName(file.name);
       setAudioFile(file);
-      handleAudioUpload(file); 
+      handleAudioUpload(file);
     }
   };
 
@@ -82,56 +87,61 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
 
     reader.onload = async () => {
       const arrayBuffer = reader.result;
-      const audioContext = new (window.AudioContext ||
-        window.webkitAudioContext)();
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
       try {
         const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
         const duration = audioBuffer.duration;
-        setAudioDuration(duration); 
-        // console.log("Тривалість аудіофайлу:", duration);
+        setAudioDuration(duration);
       } catch (error) {
-        console.error("Помилка при обробці аудіофайлу:", error);
+        console.error("Error processing audio file:", error);
       }
     };
 
     reader.onerror = (error) => {
-      console.error("Помилка при читанні аудіофайлу:", error);
+      console.error("Error reading audio file:", error);
     };
   };
-  useEffect(() => {
-    if (!isOpen) {
-      clearFileData();
-    }
-  }, [isOpen]);
 
-  const handleSubmit = (values) => {
-    if (audioDuration !== null) {
-      const roundedDuration = Math.round(audioDuration);
-
-      const audioData = {
-        ...values,
-        audioFile,
-        duration: roundedDuration,
-      };
-
-      // Диспетчеризація створення аудіо-доріжки
-      dispatch(createAudioTrack(audioData))
-        .then(toggleModal())
-        .then(() => {
-          // Успішне додавання аудіо-доріжки
-          // Тут можна викликати функцію оновлення
-          dispatch(fetchAllAudioTracks());
-        })
-        .catch((error) => {
-          dispatch(fetchAllAudioTracks());
-          // Обробка помилок
-          console.error("Помилка під час додавання аудіо-доріжки: ", error);
-        });
-    } else {
-      dispatch(fetchAllAudioTracks());
-      console.error("Тривалість аудіо не встановлена");
-    }
+  const clearFileData = () => {
+    setFileName("");
+    setAudioFile(null);
+    setAudioDuration(null);
+    setIsLoading(false);
   };
+
+  const handleSubmit = (values, setSubmitting) => {
+    if (!isFormComplete(values)) {
+      setSubmitting(false);
+      return;
+    }
+
+    setIsLoading(true);
+    const roundedDuration = Math.round(audioDuration || 0);
+    const audioData = {
+      ...values,
+      audioFile,
+      duration: roundedDuration,
+    };
+
+    dispatch(createAudioTrack(audioData))
+      .then(() => {
+        toggleModal();
+        dispatch(fetchAllAudioTracks());
+      })
+      .catch((error) => {
+        console.error("Error adding audio track: ", error);
+      })
+      .finally(() => {
+        setIsLoading(false);
+        setSubmitting(false);
+        clearFileData();
+      });
+  };
+
+  const isFormComplete = (values) => {
+    return values.pace_id && values.intensity_id && values.distance_id && audioFile;
+  };
+
 
   return (
     <Modal
@@ -155,11 +165,12 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
               intensity_id: "",
               distance_id: "",
             }}
+            validationSchema={validationSchema}
             onSubmit={(values, { setSubmitting }) => {
               handleSubmit(values, setSubmitting);
             }}
           >
-            {({ setFieldValue, values, isSubmitting }) => (
+            {({ setFieldValue, values, isSubmitting, isValid }) => (
               <Form className={styles.formikBox}>
                 <label htmlFor="audioUpload" className={styles.uploadField}>
                   <input
@@ -237,13 +248,27 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
                   placeholder="Select Distance"
                   sort={false}
                 />
-                <button
-                  type="submit"
-                  className={styles.submitButton}
-                  disabled={isSubmitting}
+                <div
+                  className={`
+                    ${styles.submitButton} 
+                    ${
+                      !isSubmitting && !isLoading && isFormComplete(values)
+                        ? styles.active
+                        : styles.disabled
+                    }
+                  `}
                 >
-                  Save
-                </button>
+                  <ButtonWithLoader
+                    zeroMargins={true}
+                    isLoading={isSubmitting || isLoading}
+                    type="submit"
+                    disabled={
+                      !isFormComplete(values) || isSubmitting || isLoading
+                    }
+                  >
+                    Save
+                  </ButtonWithLoader>
+                </div>
               </Form>
             )}
           </Formik>

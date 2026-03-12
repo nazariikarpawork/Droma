@@ -34,7 +34,8 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
     label: string;
   } | null>(null);
 
-  const [isSprintsRecommended, setIsSprintsRecommended] =useState(sprintsRecommended);
+  const [isSprintsRecommended, setIsSprintsRecommended] =
+    useState(sprintsRecommended);
   const intensities = useSelector((state: any) => state.program.intensities);
   const [initialSprintsRecommended, setInitialSprintsRecommended] = useState();
   const [initialIntensityId, setInitialIntensityId] = useState();
@@ -46,8 +47,8 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
 
   useEffect(() => {
     setIsSprintsRecommended(sprintsRecommended);
-    setInitialIntensityId(intensityId)
-    setInitialSprintsRecommended(sprintsRecommended)
+    setInitialIntensityId(intensityId);
+    setInitialSprintsRecommended(sprintsRecommended);
 
     if (intensityId && intensityTitle) {
       setSelectedIntensity({ value: intensityId, label: intensityTitle });
@@ -70,11 +71,10 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
 
   useEffect(() => {
     if (!isModalActive) {
-      setSelectedIntensity({ value: intensityId, label: intensityTitle }); // Скидання вибраної інтенсивності
-      setIsSprintsRecommended(sprintsRecommended); // Скидання до початкового стану рекомендації спринтів
+      setSelectedIntensity({ value: intensityId, label: intensityTitle }); 
+      setIsSprintsRecommended(sprintsRecommended); 
     }
   }, [isModalActive]);
-  
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -87,8 +87,6 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
     }
 
     if (selectedIntensity && onIntensityChange) {
-      // console.log(weekNumber, "weekNumber");
-      // console.log(dayName, "dayName");
       onIntensityChange(
         weekNumber,
         dayName,
@@ -100,17 +98,9 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
     toggleModal();
   };
 
-  console.log(initialIntensityId, 'initialIntensityId')
-  console.log(initialSprintsRecommended, 'initialSprintsRecommended')
-  console.log(selectedIntensity?.value, 'selectedIntensity')
-  console.log(isSprintsRecommended, 'isSprintsRecommended')
-
-  console.log(initialIntensityId === selectedIntensity?.value, '===')
-  console.log(initialSprintsRecommended === isSprintsRecommended, '===')
-
-  const isDisabled = initialIntensityId ===  selectedIntensity?.value 
-  && 
-  initialSprintsRecommended === isSprintsRecommended;
+  const isDisabled =
+    initialIntensityId === selectedIntensity?.value &&
+    initialSprintsRecommended === isSprintsRecommended;
 
   return (
     <Modal

@@ -1,14 +1,15 @@
 "use client";
 import { useEffect, useState, FC } from "react";
 import styles from "./ProgramWeeks.module.scss";
-import { AddIcon, EditIcon } from "@/app/(svg)/AllSvg";
+import { AddIcon, Delete, EditIcon } from "@/app/(svg)/AllSvg";
 import SetIntensityModal from "./(components)/SetIntensityModal/SetIntensityModal";
 import SelectAudioModal from "./(components)/AddAudioModal/SelectAudioModal";
 import EditIntensityModal from "./(components)/EditIntensityModal/EditIntensityModal";
 import AudioList from "./(components)/AudioList/AudioList";
-import { updateProgram } from "@/redux/program/program.slice";
+import { deleteWeeks, updateProgram } from "@/redux/program/program.slice";
 import { useDispatch } from "react-redux";
 import SprintsAndIntensity from "./(components)/SprintsAndIntensity/SptintsAndIntensity";
+import ReturnDeletedWeek from "./(components)/ReturnDeletedWeek/ReturnDeletedWeek";
 
 interface Day {
   sprintsRecommended: boolean;
@@ -37,10 +38,11 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
   onEdit,
   setOnEdit,
 }) => {
-  const [isDataLoaded, setIsDataLoaded] = useState(false); // New state to track data loading
+  const [isDataLoaded, setIsDataLoaded] = useState(false);
   const [hasAddedInitialWeek, setHasAddedInitialWeek] = useState(false);
-
+  const dispatch = useDispatch();
   const [weeks, setWeeks] = useState<Week[]>([]);
+  const [weeksToDelete, setWeeksToDelete] = useState<number[]>([]);
   const [isAudioModalActive, setAudioModalActive] = useState(false);
   const [isSetIntensityModalActive, setSetIntensityModalActive] =
     useState(false);
@@ -65,7 +67,26 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
   const toggleEditIntensityModal = () =>
     setEditIntensityModalActive(!isEditIntensityModalActive);
 
-  const dispatch = useDispatch();
+  const [weeksVisibility, setWeeksVisibility] = useState<
+    Record<number, boolean>
+  >({});
+
+  const handleDeleteWeek = (weekNumber: number) => {
+    setWeeksVisibility((prev) => ({
+      ...prev,
+      [weekNumber]: true,
+    }));
+    console.log(weeksVisibility[weekNumber]);
+    setWeeksToDelete((prev) => [...new Set([...prev, weekNumber])]);
+  };
+
+  const returnWeek = (weekNumber: number) => {
+    setWeeksVisibility((prev) => ({
+      ...prev,
+      [weekNumber]: false,
+    }));
+    setWeeksToDelete((prev) => prev.filter((num) => num !== weekNumber));
+  };
 
   useEffect(() => {
     const adjustTextareaHeight = (textarea) => {
@@ -92,7 +113,7 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
     "Saturday",
     "Sunday",
   ];
-  
+
   const handleAddWeek = () => {
     const newWeekNumber =
       weeks.length > 0 ? weeks[weeks.length - 1].week_number + 1 : 1;
@@ -107,9 +128,15 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
       days: newDays,
     };
     setWeeks([...weeks, newWeek]);
+
+    setWeeksToDelete((prev) => prev.filter((num) => num !== newWeekNumber));
   };
 
-  const addSelectedTracksToDay = (weekNumber: number, dayName: string | undefined, selectedTracksInfo: any) => {
+  const addSelectedTracksToDay = (
+    weekNumber: number,
+    dayName: string | undefined,
+    selectedTracksInfo: any
+  ) => {
     setWeeks((currentWeeks) => {
       const weekIndex = currentWeeks.findIndex(
         (w) => w.week_number === weekNumber
@@ -150,7 +177,11 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
     });
   };
 
-  const deleteTrackFromDay = (audioId: any, weekNumber: number, dayName: string | undefined) => {
+  const deleteTrackFromDay = (
+    audioId: any,
+    weekNumber: number,
+    dayName: string | undefined
+  ) => {
     setWeeks((currentWeeks) => {
       const weekIndex = currentWeeks.findIndex(
         (w) => w.week_number === weekNumber
@@ -238,7 +269,6 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
   useEffect(() => {
     if (initialWeeks.length === 0) {
       setOnEdit(true);
-      console.log("ddd");
       handleAddWeek();
     } else {
       setWeeks(initialWeeks);
@@ -292,20 +322,12 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
       setChangedDescriptions([]);
       setChangedIntensities([]);
     }
+
+    if (weeksToDelete.length > 0) {
+      dispatch(deleteWeeks({ programId: programId, weeks: weeksToDelete }));
+    }
+    setWeeksToDelete([]);
   };
-
-  // useEffect(() => {
-  //   setWeeks(initialWeeks);
-  //   setIsDataLoaded(true);
-  //   console.log('loaded')
-  // }, [initialWeeks]);
-
-  // useEffect(() => {
-  //   if (weeks.length === 0) {
-  //     handleAddWeek();
-  //   }
-  //   console.log('loaded2')
-  // }, [isDataLoaded]);
 
   return (
     <>
@@ -320,119 +342,142 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
             </tr>
           </thead>
           <tbody>
-            {weeks.map((week, weekIndex) => (
-              <tr key={weekIndex} className={styles.weekContainer}>
-                <td className={styles.weekA}>
-                  <div className={styles.weekNumber}>
-                    <span className={styles.adaptiveWeekName}>Week</span>{" "}
-                    {week.week_number}
-                  </div>
-                </td>
-                {week.days.map((day, dayIndex) => (
-                  <>
-                    <td className={styles.adaptiveDayName}>{day.week_day}</td>
-                    <td
-                      key={`week-${weekIndex}-day-${dayIndex}`}
-                      className={`${styles.dayColumn} ${styles.noVertical}`}
-                    >
-                      <div className={styles.dayContent}>
-                        <textarea
-                          className={`${styles.dayInput} ${
-                            onEdit ? styles.active : ""
-                          }`}
-                          value={day.exercise_description}
-                          readOnly={!onEdit}
-                          onChange={(e) => {
-                            const textarea = e.target;
-                            textarea.style.height = "auto";
-                            textarea.style.height = `${textarea.scrollHeight}px`;
-                            updateExerciseDescription(
-                              weekIndex,
-                              dayIndex,
-                              e.target.value
-                            );
-                          }}
-                          style={{ overflowY: "hidden" }}
-                        />
-                        <SprintsAndIntensity
-                          sprintsRecommended={day.sprintsRecommended}
-                          intensityTitle={day.intensity_title}
-                        />
-                        <div className={styles.audioList}>
-                          <AudioList
-                            audioTracks={day.audioTracks}
-                            programId={programId}
-                            weekNumber={week.week_number}
-                            dayName={daysOfWeek[dayIndex]}
-                            onDeleteTrack={(audioId) =>
-                              deleteTrackFromDay(
-                                audioId,
-                                week.week_number,
-                                daysOfWeek[dayIndex]
-                              )
-                            }
-                          />
-                        </div>
-                        <div className={styles.buttonBox}>
-                          <button
-                            className={styles.audioBtn}
-                            onClick={() => {
-                              setSelectedDayInfo({
-                                programId,
-                                weekNumber: week.week_number,
-                                dayName: daysOfWeek[dayIndex],
-                              });
-                              toggleAudioModal();
+            {weeks.map((week, weekIndex) =>
+              !weeksVisibility[week.week_number] ? (
+                <tr key={weekIndex} className={styles.weekContainer}>
+                  <td>
+                    <div className={styles.weekNumber}>
+                      <p>
+                        <span className={styles.adaptiveWeekName}>Week</span>
+                        {week.week_number}
+                      </p>
+                      {onEdit && (
+                        <button
+                          className={styles.deleteWeekBtn}
+                          onClick={() => handleDeleteWeek(week.week_number)}
+                        >
+                          <Delete />
+                        </button>
+                      )}
+                    </div>
+                  </td>
+                  {week.days.map((day, dayIndex) => (
+                    <>
+                      <td className={styles.adaptiveDayName}>{day.week_day}</td>
+                      <td
+                        key={`week-${weekIndex}-day-${dayIndex}`}
+                        className={`${styles.dayColumn} ${styles.noVertical}`}
+                      >
+                        <div className={styles.dayContent}>
+                          <textarea
+                            className={`${styles.dayInput} ${
+                              onEdit ? styles.active : ""
+                            }`}
+                            value={day.exercise_description}
+                            readOnly={!onEdit}
+                            onChange={(e) => {
+                              const textarea = e.target;
+                              textarea.style.height = "auto";
+                              textarea.style.height = `${textarea.scrollHeight}px`;
+                              updateExerciseDescription(
+                                weekIndex,
+                                dayIndex,
+                                e.target.value
+                              );
                             }}
-                          >
-                            <AddIcon /> Add Audio
-                          </button>
-                          {onEdit &&
-                            (day.intensity_title ? (
-                              <button
-                                className={styles.editBtn}
-                                onClick={() => {
-                                  setSelectedDayInfo({
-                                    programId,
-                                    weekNumber: week.week_number,
-                                    dayName: day.week_day,
-                                  });
-                                  setSelectedDayIntensity({
-                                    sprintsRecommended: day.sprintsRecommended,
-                                    intensityId: day.intensity_id,
-                                    intensityTitle: day.intensity_title,
-                                  });
-                                  toggleEditIntensityModal();
-                                }}
-                              >
-                                <EditIcon /> Edit Intensity
-                              </button>
-                            ) : (
-                              <button
-                                className={styles.editBtn}
-                                onClick={() => {
-                                  setSelectedDayInfo({
-                                    programId,
-                                    weekNumber: week.week_number,
-                                    dayName: day.week_day,
-                                  });
-                                  setSelectedDayIntensity({
-                                    sprintsRecommended: day.sprintsRecommended,
-                                    intensityId: day.intensity_id,
-                                  });
-                                  toggleSetIntensityModal();
-                                }}
-                              >
-                                <AddIcon /> Set Intensity
-                              </button>
-                            ))}
+                            style={{ overflowY: "hidden" }}
+                          />
+                          <SprintsAndIntensity
+                            sprintsRecommended={day.sprintsRecommended}
+                            intensityTitle={day.intensity_title}
+                          />
+                          <div className={styles.audioList}>
+                            <AudioList
+                              audioTracks={day.audioTracks}
+                              programId={programId}
+                              weekNumber={week.week_number}
+                              dayName={daysOfWeek[dayIndex]}
+                              onDeleteTrack={(audioId) =>
+                                deleteTrackFromDay(
+                                  audioId,
+                                  week.week_number,
+                                  daysOfWeek[dayIndex]
+                                )
+                              }
+                            />
+                          </div>
+                          <div className={styles.buttonBox}>
+                            <button
+                              className={styles.audioBtn}
+                              onClick={() => {
+                                setSelectedDayInfo({
+                                  programId,
+                                  weekNumber: week.week_number,
+                                  dayName: daysOfWeek[dayIndex],
+                                });
+                                toggleAudioModal();
+                              }}
+                            >
+                              <AddIcon /> Add Audio
+                            </button>
+                            {onEdit &&
+                              (day.intensity_title ? (
+                                <button
+                                  className={styles.editBtn}
+                                  onClick={() => {
+                                    setSelectedDayInfo({
+                                      programId,
+                                      weekNumber: week.week_number,
+                                      dayName: day.week_day,
+                                    });
+                                    setSelectedDayIntensity({
+                                      sprintsRecommended:
+                                        day.sprintsRecommended,
+                                      intensityId: day.intensity_id,
+                                      intensityTitle: day.intensity_title,
+                                    });
+                                    toggleEditIntensityModal();
+                                  }}
+                                >
+                                  <EditIcon /> Edit Intensity
+                                </button>
+                              ) : (
+                                <button
+                                  className={styles.editBtn}
+                                  onClick={() => {
+                                    setSelectedDayInfo({
+                                      programId,
+                                      weekNumber: week.week_number,
+                                      dayName: day.week_day,
+                                    });
+                                    setSelectedDayIntensity({
+                                      sprintsRecommended:
+                                        day.sprintsRecommended,
+                                      intensityId: day.intensity_id,
+                                    });
+                                    toggleSetIntensityModal();
+                                  }}
+                                >
+                                  <AddIcon /> Set Intensity
+                                </button>
+                              ))}
+                          </div>
                         </div>
-                      </div>
-                    </td>
-                  </>
-                ))}
-              </tr>
-            ))}
+                      </td>
+                    </>
+                  ))}
+                </tr>
+              ) : (
+                onEdit && (
+                  <ReturnDeletedWeek
+                    key={`hidden-${weekIndex}`}
+                    weekNumber={week.week_number}
+                    onReturn={returnWeek}
+                    colSpan={daysOfWeek.length + 1}
+                  />
+                )
+              )
+            )}
           </tbody>
         </table>
         {onEdit && (

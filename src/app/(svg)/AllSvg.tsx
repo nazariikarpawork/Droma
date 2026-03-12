@@ -904,3 +904,23 @@ export const NoProgressIcon = () => {
 
 
 
+
+
+export const Close = () => {
+  return (
+    <>
+     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="vuesax/linear/add">
+<g id="add">
+<g id="Group 33824">
+<path id="Vector" d="M5 5L18.9991 18.9991" stroke="#838383" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_2" d="M5.00094 18.9991L19 5" stroke="#838383" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</g>
+</svg>
+    </>
+  );
+};
+
+

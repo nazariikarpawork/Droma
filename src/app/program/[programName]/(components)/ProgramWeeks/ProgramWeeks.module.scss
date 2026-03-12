@@ -2,6 +2,35 @@
   margin: 40px 0;
 }
 
+.deleted {
+  display: none;  
+}
+
+// .returnDeletedWeek {
+//   margin-bottom: 20px;
+//   width: 100%;
+
+//   td {
+//     text-align: center;
+//     vertical-align: middle;
+//     &::before{
+//       display: none;
+//     }
+//   }
+
+//   button {
+//     background-color: white;
+//     border: none;
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     margin: 0; 
+//     width: 100%; 
+//   }
+// }
+
+
+
 .noVertical {
   vertical-align: baseline;
   height: 100%;
@@ -87,6 +116,19 @@
   }
 }
 
+.weekNumber{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  .deleteWeekBtn{
+    margin-top: 20px;
+    // background-color: #3B5A6D;
+    background-color: white;
+    border: none;
+  }
+}
+
 .table th,
 .table td {
   padding: 8px 16px;
@@ -108,6 +150,7 @@
   height: 100%;
 
 }
+
 
 .addWeek {
   margin-top: 16px;
@@ -159,6 +202,26 @@
 
 
 @media (max-width: 1000px) {
+
+  .weekNumber{
+    p{
+      display: flex;
+    }
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    .deleteWeekBtn{
+      margin-top: 10px;
+      background-color: #3B5A6D;
+      border: none;
+      svg path {
+        stroke: #FF6347;
+      }
+    }
+  }
+  
+  
   .dayInput {
     font-size: 14px;
   }
