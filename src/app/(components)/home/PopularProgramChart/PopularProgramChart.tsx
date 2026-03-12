@@ -18,13 +18,15 @@ interface PopularProgramChartProps {
 const PopularProgramChart: React.FC<PopularProgramChartProps> = ({
   popularPrograms,
 }) => {
-  // console.log(popularPrograms, "popularPrograms");
   const isProgramsArray = Array.isArray(popularPrograms);
-  
+
   const adjustPercentages = (programs: any[]) => {
-    const roundedPercentages = programs.map((program: { percentage: number; }) => Math.round(program.percentage));
-    let difference = 100 - roundedPercentages.reduce((sum, num) => sum + num, 0);
-    
+    const roundedPercentages = programs.map((program: { percentage: number }) =>
+      Math.round(program.percentage)
+    );
+    let difference =
+      100 - roundedPercentages.reduce((sum, num) => sum + num, 0);
+
     return roundedPercentages.map((rounded, index) => {
       if (difference > 0 && rounded > 0) {
         roundedPercentages[index] += 1;
@@ -36,18 +38,17 @@ const PopularProgramChart: React.FC<PopularProgramChartProps> = ({
       return roundedPercentages[index];
     });
   };
-  
+
   const chartLabels = isProgramsArray
     ? popularPrograms.map((program, index) => {
         const adjustedPercentages = adjustPercentages(popularPrograms);
         return `${adjustedPercentages[index]}% ${program.title}`;
       })
     : [];
-  
+
   const chartData = isProgramsArray
     ? popularPrograms.map((program) => program.percentage)
     : [];
-
 
   const data = {
     labels: chartLabels,
@@ -86,22 +87,19 @@ const PopularProgramChart: React.FC<PopularProgramChartProps> = ({
     },
   };
 
-  console.log(data, 'ddddd')
   const hasData = data.datasets[0].data.length > 0;
 
   return (
     <div className={styles.box}>
       <Title text="Most popular programs" />
       <div className={styles.charBox}>
-
-          <div className={styles.chart}>
+        <div className={styles.chart}>
           {hasData ? (
             <Doughnut data={data} options={options} width={200} height={225} />
           ) : (
-            <NoChart text={"No popular programs were found"}/> // This will render an empty div when there's no data
+            <NoChart text={"No popular programs were found"} />
           )}
-          </div>
-       
+        </div>
       </div>
     </div>
   );

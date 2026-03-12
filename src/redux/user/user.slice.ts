@@ -238,7 +238,7 @@ export const userSlice = createSlice({
       })
       .addCase(loginUser.fulfilled, (state, action) => {
         state.isLoading = false;
-        console.log(action.payload, "login data");
+        // console.log(action.payload, "login data");
         state.userInfo = {
           ...action.payload,
           token: action.payload.accessToken,

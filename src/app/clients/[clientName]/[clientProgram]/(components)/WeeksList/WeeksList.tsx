@@ -5,16 +5,15 @@ import { usePathname } from 'next/navigation';
 
 function WeeksList({ weeksData }) {
   const url = usePathname();
-  // const currentDate = new Date();
-  const currentDate = new Date('2024-03-01'); 
-  // const currentDate = new Date(); 
-  console.log(currentDate, 'c')
+  const currentDate = new Date(); 
+
+
+  
 
   return (
     <div className={styles.weekContainer}>
       {weeksData &&
         weeksData.weeksSummaryArray.map((week, index) => {
-          // convert dates from the week to Date objects
           const startDate = new Date(week.startDate.replace(/\//g, '.'));
           const endDate = new Date(week.endDate.replace(/\//g, '.'));
 
@@ -26,7 +25,9 @@ function WeeksList({ weeksData }) {
           } else if (currentDate >= startDate && currentDate <= endDate) {
             status = <p className={styles.inProcess}>In process</p>;
           } else {
-            status = <p className={styles.completed}>{week.status}</p>; 
+            status = week.status.toLowerCase() === 'completed'
+            ? <p className={styles.completed}>Completed</p>
+            : <p className={styles.missed}>Missed</p>;
           }
 
           return (

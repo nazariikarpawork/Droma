@@ -6,7 +6,7 @@ interface BackNavProps {
   backText?: string;
   backPath?: string;
   middleText?: string;
-  middlePath: string;
+  middlePath?: string;
   secondMiddleText?: string;
   currentText: string;
   onMiddleClick?: () => void; 

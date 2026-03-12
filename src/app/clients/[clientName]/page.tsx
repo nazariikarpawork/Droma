@@ -14,7 +14,6 @@ import NoProgram from "./(components)/NoProgram/NoProgram";
 export default function ClientDetails() {
   const dispatch = useDispatch();
   const clientData = useSelector((state) => state.clientInfo.clientData);
-  console.log(clientData, "clientData");
   const pathname = usePathname();
 
   const userId = useMemo(() => {
@@ -26,25 +25,11 @@ export default function ClientDetails() {
     return "";
   }, [pathname]);
 
-  // const programDetails = useMemo(() => {
-  //   if (clientData && clientData.user && clientData.user.programId) {
-  //     return {
-  //       programId: clientData.user.programId._id || null,
-  //       programTitle: clientData.user.programId.title,
-  //       programGoal: clientData.user.programId.goal,
-  //       programCode: clientData.user.programId.code,
-  //     };
-  //   }
-  //   return null;
-  // }, [clientData]);
-
   useEffect(() => {
     if (!clientData && userId) {
-      console.log("Fetching client info for userId:", userId);
       dispatch(fetchClientInfo(userId));
     }
   }, [clientData, userId, dispatch]);
-  console.log(clientData, "clientData");
 
   if (!clientData) {
     return <PageContentLoader />;
@@ -61,8 +46,6 @@ export default function ClientDetails() {
     }
     return "";
   };
-
-  // console.log({clientData.TrainingInNumbers.completedWorkouts}, "sdd");
   return (
     <>
       <BackNav
@@ -74,12 +57,9 @@ export default function ClientDetails() {
         <div className={styles.profileProgramBox}>
           <ClientProfile
             goal={clientData.Profile.goal}
-            // programDetails ? programDetails.programGoal : "No goal Selected"
-            // clientData.Profile.
             goalPace= {clientData.Profile.goalPace.pace && clientData.Profile.goalPace.units
               ? `${clientData.Profile.goalPace.pace} ${clientData.Profile.goalPace.units}`
               : '-'}
-            // pace={`${clientData.goalPace.value} ${clientData.goalPace.type}`}
             imageUrl={clientData.Profile.avatar}
             name={clientData.Profile.fullname}
           />
@@ -101,7 +81,6 @@ export default function ClientDetails() {
               clientData.TrainingInNumbers.completedWorkoutsCount
             }
             averagePace={clientData.TrainingInNumbers.averagePace.pace}
-            // averagePace={`${clientData.TrainingInNumbers.averagePace.pace} ${clientData.TrainingInNumbers.averagePace.units}`}
           />
           <ProgressChartSection
             data={clientData.Progress}

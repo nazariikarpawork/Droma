@@ -1,5 +1,4 @@
 .loginContainer {
-  
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -36,6 +35,21 @@
         }
     }
 }
+
+.error {
+    text-align: center;
+    min-height: 20px; 
+    color: red;    
+    font-size: 14px;   
+    visibility: hidden;
+    opacity: 0;       
+    transition: opacity 0.3s, visibility 0.3s; 
+  }
+  .visible {
+    visibility: visible; 
+    opacity: 1;       
+  }
+  
 
 .imgInput {
     cursor: pointer;
@@ -129,7 +143,7 @@
 
 @media (max-width: 767px) {
     .login {
-        margin: 0;
+        margin: 0 auto;
     }
 
     .logo {

@@ -58,6 +58,14 @@
     margin-top: -45px;
 }
 
+.profileGoal {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  
+
 .profileAge {
     color: var(--grey, #838383);
     text-align: center;

@@ -2,6 +2,7 @@
     display: flex;
     justify-content: space-between;
     width: 100%;
+    min-height: 800px;
     margin: 0 auto;
     main{
       padding: 40px 40px 16px 40px;
@@ -24,6 +25,8 @@
     }
     @media (max-width: 767px) {
       // width: 481px;
+      min-height: 100vh;
+      height: auto;
       width: 100%;
       main{
         padding: 40px 16px 40px 16px;
@@ -31,6 +34,7 @@
     }
     @media (max-width: 481px) {
       // width: 375px;
+      min-height: 100vh;
       width: 100%;
       main{
         padding: 40px 16px 40px 16px;
@@ -38,6 +42,7 @@
     }
     @media (max-width: 374px) {
       // width: 320px;
+      min-height: 100vh;
       width: 100%;
       main{
         padding: 40px 5px 40px 5px;

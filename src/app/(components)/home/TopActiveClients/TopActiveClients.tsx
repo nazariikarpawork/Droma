@@ -35,7 +35,6 @@ interface TopActiveClientsProps {
 
 const TopActiveClients: React.FC<TopActiveClientsProps> = React.memo(
   ({ clients }) => {
-    console.log(clients, "Top Users");
     return (
       <div className={styles.topActiveClients}>
         <div className={styles.titleSection}>
@@ -83,7 +82,7 @@ const TopActiveClients: React.FC<TopActiveClientsProps> = React.memo(
               );
             })
           ) : (
-            <NoTopActive text={"No top clients were found"}/>
+            <NoTopActive text={"No top clients were found"} />
           )}
         </div>
       </div>

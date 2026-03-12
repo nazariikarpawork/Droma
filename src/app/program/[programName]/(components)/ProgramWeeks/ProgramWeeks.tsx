@@ -313,22 +313,35 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
   };
 
   const saveProgramChanges = () => {
-    const changesToSave = [...changedDescriptions, ...changedIntensities];
+    const updatedDescriptions = changedDescriptions.filter(
+      (desc) => !weeksToDelete.includes(desc.week_number)
+    );
+    
+    const updatedIntensities = changedIntensities.filter(
+      (intensity) => !weeksToDelete.includes(intensity.week_number)
+    );
 
-    if (changesToSave.length > 0) {
-      console.log(changesToSave, "changesToSave");
-      dispatch(updateProgram(changesToSave));
-
-      setChangedDescriptions([]);
-      setChangedIntensities([]);
-    }
+    setChangedDescriptions(updatedDescriptions);
+    setChangedIntensities(updatedIntensities);
 
     if (weeksToDelete.length > 0) {
       dispatch(deleteWeeks({ programId: programId, weeks: weeksToDelete }));
     }
+  
+    const changesToSave = [...updatedDescriptions, ...updatedIntensities];
+    
+    if (changesToSave.length > 0) {
+      console.log(changesToSave, "changesToSave");
+      dispatch(updateProgram(changesToSave));
+  
+      setChangedDescriptions([]);
+      setChangedIntensities([]);
+    }
+  
     setWeeksToDelete([]);
   };
-
+  
+  
   return (
     <>
       <div className={styles.program}>

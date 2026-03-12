@@ -1,4 +1,3 @@
-// Checkbox.module.scss
 $checkbox-color: #3B5A6D;
 $checkbox-border-color: #d1d3d4;
 
@@ -24,7 +23,6 @@ $checkbox-border-color: #d1d3d4;
     &:checked + .customCheckbox {
       background-color: $checkbox-color;
       border-color: $checkbox-color;
-      // Make sure the path to the check image is correct
       background-image: url('../../../../public/images/Vector.svg');
     }
   }

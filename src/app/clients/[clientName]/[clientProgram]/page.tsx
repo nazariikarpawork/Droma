@@ -10,9 +10,7 @@ function ClientProgram() {
   const dispatch = useDispatch();
   const weeksData = useSelector((state) => state.clientInfo.programWeeks);
   const isLoading = useSelector((state) => state.clientInfo.isLoading);
-  const [userId, setUserId] = useState("");
-
-  console.log(weeksData, 'weekData')
+  // const [userId, setUserId] = useState("");
 
   useEffect(() => {
     const pathParts = window.location.pathname.split("/");
@@ -20,14 +18,12 @@ function ClientProgram() {
 
     if (!isLoading) {
       if (weeksData === null) {
-        console.log("No weeksData, making request...");
         dispatch(getAllProgramWeeks(extractedUserId));
       } else if (weeksData.clientInfo?.id !== extractedUserId) {
-        console.log("ID mismatch, making request...");
         dispatch(getAllProgramWeeks(extractedUserId));
       }
     }
-    setUserId(extractedUserId);
+    // setUserId(extractedUserId);
   }, [isLoading]); 
 
   return (

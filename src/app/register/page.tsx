@@ -1,21 +1,16 @@
 "use client";
 import { NextPage } from "next";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import styles from "./register.module.scss";
 import {
   AuthLogoBanner,
   AuthSwitchPrompt,
-  Loader,
   PasswordInput,
 } from "../(components)/index";
-import Image from "next/image";
-import Logo from "../../../public/images/logo/TFLogo.png";
 import { useDispatch } from "react-redux";
 import { registerUser } from "@/redux/user/user.slice";
 import { unwrapResult } from "@reduxjs/toolkit";
-import { ThreeDots } from "react-loader-spinner";
 import ButtonWithLoader from "../(components)/ButtonWithLoader/ButtonWithLoader";
 import AuthHeader from "../(components)/AuthHeader/AuthHeader";
 
@@ -121,11 +116,9 @@ const Register: NextPage = () => {
       } catch (error) {
         console.error(error);
       } finally {
-        // Після відправлення запиту встановіть isLoading в false
         setIsLoading(false);
       }
     } else {
-      // Якщо є помилки валідації, також встановіть isLoading в false
       setIsLoading(false);
     }
   };
@@ -134,12 +127,12 @@ const Register: NextPage = () => {
     <div className={styles.loginContainer}>
       <AuthLogoBanner />
       <div className={styles.login}>
-        <AuthHeader
+      <AuthHeader
           titleText="Create Account"
           suptitleText="Here you can create training programs, record audio for trainings and track the progress of your clients"
         />
         <form onSubmit={handleSubmit} className={styles.loginForm}>
-          {/* Full Name Field */}
+        
           <div className={styles.inputBox}>
             <label className={styles.inputTitle} htmlFor="fullName">
               Full Name
@@ -183,7 +176,6 @@ const Register: NextPage = () => {
             )}
           </div>
 
-          {/* Password Fields */}
           <div className={styles.inputBox}>
             <label className={styles.inputTitle} htmlFor="password">
               Create Password

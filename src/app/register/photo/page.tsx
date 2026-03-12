@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import styles from "./photo.module.scss";
 import { AuthLogoBanner, Loader } from "../../(components)/";
 import { Camera } from "../../(svg)/AllSvg";
@@ -13,6 +13,7 @@ import AuthHeader from "@/app/(components)/AuthHeader/AuthHeader";
 
 const Photo = () => {
   const [avatar, setAvatar] = useState(null);
+  const [error, setError] = useState("");
   const [email, setEmail] = useState(localStorage.getItem("userEmail") || "");
   const [password, setPassword] = useState(
     localStorage.getItem("userPassword") || ""
@@ -26,42 +27,42 @@ const Photo = () => {
     const file = event.target.files?.[0];
     if (file) {
       setAvatar(file);
+      setError(""); // Скидаємо помилку при виборі файлу
     }
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (avatar) {
-      setIsLoading(true);
-      const formData = new FormData();
-      formData.append("avatar", avatar);
-      formData.append("email", email);
+    if (!avatar) {
+      setError("Please download your avatar"); // Встановлюємо повідомлення про помилку
+      return;
+    }
+    setIsLoading(true);
+    const formData = new FormData();
+    formData.append("avatar", avatar);
+    formData.append("email", email);
 
-      try {
-        await dispatch(uploadAvatar(formData));
-        const loginResult = await dispatch(loginUser({ email, password }));
-        const result = unwrapResult(loginResult);
+    try {
+      await dispatch(uploadAvatar(formData));
+      const loginResult = await dispatch(loginUser({ email, password }));
+      const result = unwrapResult(loginResult);
 
-        if (result) {
-          router.push("/");
-        } else {
-          console.error("Login failed");
-        }
-      } catch (error) {
-        console.error("Error loading photo:", error);
-      } finally {
-        setIsLoading(false);
+      if (result) {
+        localStorage.removeItem("userEmail");
+        localStorage.removeItem("userPassword");
+        setEmail("");
+        setPassword("");
+
+        router.push("/");
+      } else {
+        console.error("Login failed");
       }
+    } catch (error) {
+      console.error("Error loading photo:", error);
+    } finally {
+      setIsLoading(false);
     }
   };
-
-  useEffect(() => {
-    return () => {
-      if (avatar) {
-        // URL.revokeObjectURL(avatar);
-      }
-    };
-  }, [avatar]);
 
   const triggerFileInput = () => fileInputRef.current.click();
 
@@ -96,6 +97,9 @@ const Photo = () => {
             accept="image/*"
             style={{ display: "none" }}
           />
+          <p className={`${styles.error} ${error ? styles.visible : ""}`}>
+            {error || " "}
+          </p>
           <ButtonWithLoader
             isLoading={isLoading}
             type="submit"
