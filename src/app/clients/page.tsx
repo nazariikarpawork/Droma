@@ -47,12 +47,10 @@ function useSortedFilteredClients(
           (b.user.createdAt ? new Date(b.user.createdAt).getTime() : 0)
         );
       case "alphabetical":
-        // Accessing fullname inside user.profile
         return (a.user.profile.fullname || "").localeCompare(
           b.user.profile.fullname || ""
         );
       default:
-        // If sort option is not recognized, do not sort and keep the original order
         return 0;
     }
   });
@@ -62,9 +60,7 @@ function useSortedFilteredClients(
 
 const MyClients: NextPage = () => {
   const dispatch = useDispatch();
-  // const { clients: fetchedClients } = useSelector(
-  //   (state: RootState) => state.client.clients
-  // );
+
   const { clients: fetchedClients, isLoading } = useSelector((state: RootState) => state.client.clients);
   const clientCount = useSelector(
     (state: RootState) => state.client.clients?.userCount
@@ -92,12 +88,6 @@ const MyClients: NextPage = () => {
   const handleSearch = (query: string) => setSearchQuery(query.toLowerCase());
   const handleSortChange = (event: React.ChangeEvent<HTMLSelectElement>) =>
     setSortOption(event.target.value);
-
-
-    // if (isLoading) {
-    //   if (true) {
-    //   return <PageContentLoader />; // Індикатор завантаження
-    // }
   if (clientCount === 0) {
     return <NoClients text="You have no clients yet" />;
   }
@@ -105,7 +95,6 @@ const MyClients: NextPage = () => {
 
   return (
     <>
-      {/* <Title text="My Clients" number={sortedAndFilteredClients.length} /> */}
       <Title text="My Clients" number={clientCount} />
       <SearchSortAdd
         showAddButton={false}

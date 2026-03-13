@@ -23,7 +23,6 @@ const AudioList = ({
 
   const handleDeleteAudio = (event, audioId) => {
     event.stopPropagation();
-    console.log("Deleting audio: ", audioId);
     onDeleteTrack(audioId);
     const audioData = {
       week: weekNumber,

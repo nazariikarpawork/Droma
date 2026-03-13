@@ -144,7 +144,6 @@
   
     svg {
       margin-top: 0px;
-      // padding-bottom: px;
       fill: white;
       width: 16px;
       height: 16px;
@@ -193,7 +192,6 @@
 
 }
 
-/* Hide the info icon for screens wider than 920px */
 @media (min-width: 921px) {
   .audioTrackList table tbody tr td .infoIcon {
     display: none;
@@ -202,7 +200,7 @@
 .dots {
   display: flex;
   align-items: center;
-  justify-content: flex-end; /* Adjust this as needed */
+  justify-content: flex-end; 
   
 }
 
@@ -210,259 +208,10 @@
   display: flex;
   align-items: center;
   padding: 0;
-  // gap: 8px; /* This sets the space between the icons */
 }
-
-/* ... existing @media queries ... */
 
 @media (max-width: 920px) {
   .audioTrackList table tbody tr td .infoIcon {
-    display: block; /* Show the Info icon only at 920px or less */
+    display: block; 
   }
 }
-
-// ===========================================
-// .audioTrackList {
-//   width: 100%;
-//   margin-top: 32px;
-//   background-color: white;
-//   padding: 40px;
-//   border-radius: 24px;
-
-//   .audioTrackListHeader {
-//     margin-left: 80px;
-
-//     display: flex;
-//     align-items: center;
-//     padding-bottom: 16px;
-//     color:  #838383;
-//     font-size: 14px;
-//     font-style: normal;
-//     font-weight: 400;
-//     line-height: 22px; 
-
-//     .headerTitle { flex: 0 0 25%;  }
-//     .headerDuration { flex: 0 0 12%; }
-//     .headerPace { flex: 0 0 18%; }
-//     .headerIntensity { flex: 0 0 20%; }
-//     .headerDistance { flex: 0 0 25%; }
-//     .headerOptions { display: none; }
-//   }
-
-//   .firstTrackItem {
-//     border-top: 1px solid #e1e4e8;
-//   }
-//   .audioTrackItem {
-//     display: flex;
-//     align-items: center;
-//     padding: 20px 0;
-//     border-bottom: 1px solid #e1e4e8;
-
-    
-
-
-//     .details {
-//       display: flex;
-//       flex-grow: 1;
-//       align-items: center;
-//       justify-content: space-between;
-
-//       .title { flex: 0 0 25%; }
-//       .duration { flex: 0 0 11%; }
-//       .pace { flex: 0 0 17%; }
-//       .intensity { flex: 0 0 20%; }
-//       .distance { flex: 0 0 22%; }
-//       .popUpBox{flex: 0 0 3%; }
-//       .threeDotsButton {
-//         background: none;
-//         border: none;
-//         cursor: pointer;
-//         padding: 0;
-//         text-wrap: nowrap;
-//       }
-
-//       .popUpBox {
-//         // height: 100vh;
-//         // width: 100vw;
-//         position: absolute;
-//         right: 0;
-//         top: 50%;
-//         transform: translateY(-50%);
-//       }
-//     }
-//   }
-// }
-
-
-
-// .dots{
-// position: relative;
-// height: 30px;
-// }
-// .threeDotsButton {
-//   background-color: white;
-//   border: none;
-//   font-weight: 500;
-//   color: gray;
-// }
-
-// @media (max-width: 1240px) {
-//   .headerPace, .headerIntensity, .headerDistance{
-//     display: none;
-//   }
-//   .pace, .intensity .distance{
-//     display: none;
-//   }
-// }
-
-// @media (max-width: 768px) {
-//   .audioTrackList {
-//     .audioTrackItem {
-//       .playButton {
-//         padding: 10px;
-//         flex: 0 0 48px;
-//       }
-
-//       .details {
-//         .title { flex: 0 0 30%; }
-//         .duration { flex: 0 0 25%; }
-//         .pace { flex: 0 0 25%; }
-//         .intensity { display: none; }
-//         .distance { display: none; }
-//         .threeDotsButton { flex: 0 0 20%; }
-//       }
-//     }
-//   }
-// }
-
-// =====================================================
-
-// You can add more media queries for different breakpoints as needed
-
-/* Add styles for your PlayAudio and StopAudio components as needed */
-
-/* Style for your TrackPopUp, EditTrackModal, DeleteTrackModal components */
-/* ... */
-
-
-
-// .audioTrackList {
-//   margin-top: 32px;
-//   padding: 40px;
-//   background-color: white;
-//   border-radius: 24px;
-// }
-
-// .audioTrackItem {
-//   display: flex;
-//   align-items: center;
-//   flex-direction: row;
-//   justify-content: space-around;
-//   border-bottom: 1px solid #e1e4e8;
-//   padding: 10px 0;
-// }
-
-// .playButton {
-//   display: flex;
-//   justify-content: center;
-//   align-items: center;
-//   width: 64px;
-//   height: 64px;
-//   border-radius: 50%;
-//   background: #3B5A6D;
-//   border: none;
-//   cursor: pointer;
-//   outline: none;
-//   box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1);
-// }
-
-// .playButton svg {
-//   width: 24px;
-//   height: 24px;
-//   fill: white;
-// }
-
-
-// .details {
-//   margin-left: 12px;
-//   flex-grow: 1;
-//   width: 93%;
-//   display: flex;
-//   flex-direction: row;
-//   justify-content: space-between;
-// }
-
-// .title {
-//   width: 16%;
-//   font-size: 16px;
-//   font-weight: bold;
-//   white-space: nowrap;
-//   overflow: hidden;
-//   text-overflow: ellipsis;
-// }
-
-// .duration {
-//   width: 10%;
-//   text-overflow: ellipsis;
-// }
-
-// .pace {
-//   width: 15%;
-//   text-overflow: ellipsis;
-// }
-
-// .intensity {
-//   width: 17%;
-//   text-overflow: ellipsis;
-// }
-
-// .distance {
-//   width: 3%;
-//   text-overflow: ellipsis;
-// }
-
-// .date {
-//   font-size: 12px;
-//   color: #6c757d;
-// }
-
-// .noTracks {
-//   text-align: center;
-//   padding: 20px;
-// }
-
-
-// .popUpBox {
-//   position: relative;
-//   width: 100%;
-//   top: 0;
-//   left: 0;
-//   display: flex;
-//   justify-content: flex-end;
-// }
-
-// .threeDotsButton {
-//   background-color: white;
-//   border: none;
-//   font-weight: 500;
-//   color: gray;
-// }
-
-
-
-// @media (max-width: 1440px) {
-
-// }
-// @media (max-width: 1023px) {
-
-
-// }
-// @media (max-width: 767px) {
-
-// }
-// @media (max-width: 481px) {
-
-// }
-// @media (max-width: 374px) {
-
-// }

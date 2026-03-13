@@ -23,7 +23,6 @@ interface WeekInfoProps {
 }
 
 const WeekInfo: React.FC<WeekInfoProps> = ({ weekData }) => {
-  console.log(weekData, "weekInfo");
   return (
     <table className={styles.weekInfo}>
       <tbody>

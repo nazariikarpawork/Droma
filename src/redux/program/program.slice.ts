@@ -98,13 +98,9 @@ export const refreshToken = createAsyncThunk(
   "user/refreshToken",
   async (_, thunkAPI) => {
     const refreshToken = localStorage.getItem("refreshToken");
-    // console.log(refreshToken, "refreshToken");
     if (!refreshToken) {
       throw new Error("No refresh token available");
     }
-
-    console.log(refreshToken, "request");
-
     try {
       const response = await fetch(
         "https://backend-wn2t.onrender.com/api/refresh-token",
@@ -112,7 +108,7 @@ export const refreshToken = createAsyncThunk(
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${refreshToken}`, // Включення refreshToken як Bearer token
+            Authorization: `Bearer ${refreshToken}`, 
           },
         }
       );
@@ -121,8 +117,6 @@ export const refreshToken = createAsyncThunk(
       if (!response.ok) {
         throw new Error(data.message || "Unable to refresh token");
       }
-
-      // console.log(response, "responceRefresh");
 
       localStorage.setItem("token", data.accessToken);
       localStorage.setItem("refreshToken", data.refreshToken);
@@ -155,32 +149,6 @@ export const fetchTrainerPrograms = createAsyncThunk(
       );
 
       if (!response.ok) {
-        // if (response.status === 401) {
-        //   // Якщо помилка 401 (неавторизований), спробуйте оновити токен
-        //   const refreshAction = await dispatch(refreshToken());
-        //   if (refreshToken.fulfilled.match(refreshAction)) {
-        //     // Якщо оновлення токена успішне, повторіть запит
-        //     const newToken = (getState() as RootState).user.userInfo?.token;
-        //     const newResponse = await fetch(
-        //       "https://backend-wn2t.onrender.com/api/getTrainerPrograms",
-        //       {
-        //         method: "GET",
-        //         headers: {
-        //           Authorization: `Bearer ${newToken}`,
-        //         },
-        //       }
-        //     );
-        //     if (!newResponse.ok)
-        //       throw new Error("Network response was not ok after refresh");
-        //     return await newResponse.json();
-        //   } else {
-        //     // Якщо оновлення токена не вдалося
-        //     return rejectWithValue("Не вдалося оновити токен");
-        //   }
-        // } else {
-        //   // Для інших помилок мережі
-        //   throw new Error("Network response was not ok");
-        // }
       }
 
       return await response.json();
@@ -257,7 +225,6 @@ export const fetchTrainerProgramById = createAsyncThunk(
 export const fetchFreeAudioOnWeek = createAsyncThunk(
   "program/fetchFreeAudioOnWeek",
   async ({ weekId, weekNumber, weekDay }, { getState, rejectWithValue }) => {
-    // Getting the token from the state
     const token = (getState() as RootState).user.userInfo?.token;
     if (!token) {
       return rejectWithValue("Token not found");
@@ -276,7 +243,6 @@ export const fetchFreeAudioOnWeek = createAsyncThunk(
         throw new Error("Network response was not ok");
       }
 
-      // Assuming the API returns the free audio data directly
       return await response.json();
     } catch (error) {
       return rejectWithValue(
@@ -341,7 +307,7 @@ export const deleteAudioForDay = createAsyncThunk(
       const response = await fetch(
         "https://backend-wn2t.onrender.com/api/deleteAudioForDay",
         {
-          method: "POST", // Check if this should be 'DELETE' and adjust accordingly
+          method: "POST", 
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
@@ -502,7 +468,6 @@ export const fetchPopularPrograms = createAsyncThunk(
       }
 
       const data = await response.json();
-      // console.log(data, "ddd"); // Виведення даних у консоль
       return data;
     } catch (error) {
       return rejectWithValue(
@@ -520,7 +485,7 @@ const programSlice = createSlice({
       state.currentProgram = null;
     },
     clearFreeAudio: (state) => {
-      state.freeAudio = []; // Очищення списку вільних аудіо
+      state.freeAudio = []; 
     },
   },
   extraReducers: (builder) => {
@@ -538,18 +503,15 @@ const programSlice = createSlice({
         state.error = action.payload as string;
       })
       .addCase(updateProgram.fulfilled, (state, action) => {
-        // Handle the state update upon successful update
-        // For example, you might want to update the current program's exercise description
       })
       .addCase(fetchFreeAudioOnWeek.fulfilled, (state, action) => {
-        state.freeAudio = action.payload; // Збереження отриманих аудіо
+        state.freeAudio = action.payload; 
       })
       .addCase(addAudioForDay.pending, (state) => {
         state.isLoading = true;
       })
       .addCase(addAudioForDay.fulfilled, (state, action) => {
         state.isLoading = false;
-        // Можете додати логіку для оновлення стану, якщо потрібно
       })
       .addCase(addAudioForDay.rejected, (state, action) => {
         state.isLoading = false;
@@ -561,8 +523,6 @@ const programSlice = createSlice({
       })
       .addCase(deleteAudioForDay.fulfilled, (state, action) => {
         state.isLoading = false;
-        // Handle the state update upon successful deletion
-        // For example, you might want to remove the audio ID from the current program's audio list
       })
       .addCase(deleteAudioForDay.rejected, (state, action) => {
         state.isLoading = false;
@@ -574,8 +534,7 @@ const programSlice = createSlice({
       })
       .addCase(createProgram.fulfilled, (state, action) => {
         state.isLoading = false;
-        // Trigger refetch of the program list
-        fetchTrainerPrograms(); // Dispatch this action to refresh the program list
+        fetchTrainerPrograms(); 
       })
       .addCase(createProgram.rejected, (state, action) => {
         state.isLoading = false;
@@ -601,9 +560,6 @@ const programSlice = createSlice({
       })
       .addCase(deleteProgram.fulfilled, (state, action) => {
         state.isLoading = false;
-        // state.programs = state.programs.filter(
-        //   program => program.id !== action.payload
-        // );
       })
       .addCase(deleteProgram.rejected, (state, action) => {
         state.isLoading = false;
@@ -653,18 +609,15 @@ const programSlice = createSlice({
         state.popularProgramsError = action.payload as string;
       })
       .addCase(deleteWeeks.pending, (state) => {
-        state.isLoading = true; // Set loading state
+        state.isLoading = true;
       })
       .addCase(deleteWeeks.fulfilled, (state, action) => {
         state.isLoading = false;
-        // Here you might want to update the state to reflect the deletion
-        // For example, remove the week from a list of weeks, if applicable
-        // state.weeks = state.weeks.filter(week => week.number !== action.payload);
       })
       .addCase(deleteWeeks.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.payload; // Capture the error message
+        state.errorMessage = action.payload; 
       });
   },
 });

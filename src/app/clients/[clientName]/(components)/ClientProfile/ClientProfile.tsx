@@ -8,7 +8,6 @@ interface ClientProfileProps {
   goalPace?: string;
   imageUrl?: string;
   name?: string;
-  // goalPace?: string;
 }
 
 const ClientProfile: React.FC<ClientProfileProps> = ({

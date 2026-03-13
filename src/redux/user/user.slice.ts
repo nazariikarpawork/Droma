@@ -130,28 +130,10 @@ export const loginUser = createAsyncThunk<
     "https://backend-wn2t.onrender.com/api/auth/login",
     credentials
   );
-  // console.log(response, 'DATA')
   localStorage.setItem("token", response.accessToken);
   localStorage.setItem("refreshToken", response.refreshToken);
-  // console.log(response, 'ddd')
   return response;
 });
-
-// export const loginUser = createAsyncThunk<
-//   UserInfo,
-//   { email: string; password: string }
-// >("user/loginUser", async (credentials, thunkAPI) => {
-//   const response = await fetchAuth(
-//     "https://backend-wn2t.onrender.com/api/auth/login",
-//     credentials
-//   );
-
-//   // Store tokens in cookies instead of localStorage
-//   Cookie.set('token', response.accessToken, { expires: 7 }); // Expires in 7 days
-//   Cookie.set('refreshToken', response.refreshToken, { expires: 7 });
-//     console.log(response, 'login data')
-//   return response;
-// });
 
 export const registerUser = createAsyncThunk<
   UserInfo,
@@ -176,7 +158,6 @@ export const uploadAvatar = createAsyncThunk(
 
     const result = await response.json();
     if (!response.ok) 
-    // console.log(formData, "dataUpload");
     throw new Error(result.message || "Помилка при завантаженні зображення");
     return result;
   }
@@ -186,7 +167,6 @@ export const refreshToken = createAsyncThunk(
   "user/refreshToken",
   async (_, thunkAPI) => {
     const refreshToken = localStorage.getItem("refreshToken");
-    console.log(refreshToken, "refreshToken");
     if (!refreshToken) {
       throw new Error("No refresh token available");
     }
@@ -207,8 +187,6 @@ export const refreshToken = createAsyncThunk(
       if (!response.ok) {
         throw new Error(data.message || "Unable to refresh token");
       }
-
-      console.log(response, "responceRefresh");
 
       localStorage.setItem("token", data.accessToken);
       localStorage.setItem("refreshToken", data.refreshToken);
@@ -238,7 +216,6 @@ export const userSlice = createSlice({
       })
       .addCase(loginUser.fulfilled, (state, action) => {
         state.isLoading = false;
-        // console.log(action.payload, "login data");
         state.userInfo = {
           ...action.payload,
           token: action.payload.accessToken,
@@ -256,8 +233,6 @@ export const userSlice = createSlice({
       })
       .addCase(registerUser.fulfilled, (state, action) => {
         state.isLoading = false;
-        // state.userInfo = action.payload;
-        // localStorage.setItem('token', action.payload.token);
       })
       .addCase(registerUser.rejected, (state, action) => {
         state.isLoading = false;
@@ -301,9 +276,7 @@ export const userSlice = createSlice({
         state.userInfo = {
            ...state.userInfo,
            id: action.payload._id
-            // name: action.payload._
           };
-        console.log('Дані користувача:', action.payload);
       })
       .addCase(fetchUserInfo.rejected, (state, action) => {
         state.isLoading = false;
@@ -317,7 +290,6 @@ export const userSlice = createSlice({
       })
       .addCase(changePassword.fulfilled, (state) => {
         state.isLoading = false;
-        // Можливо, ви хочете зробити щось після успішної зміни паролю
       })
       .addCase(changePassword.rejected, (state, action) => {
         state.isLoading = false;

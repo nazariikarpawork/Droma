@@ -126,19 +126,9 @@
   margin-bottom: 16px;
 }
 
-
-// @media (min-width: 1366px) {
-//   .userProfile {
-//     width: calc(25% - 40px); /* Відніміть відступи, якщо є */
-//     margin: 20px; /* Припустимо, що між елементами є відступи */
-//   }
-// }
-
 @media (max-width: 1440px) {
   .userProfile {
     width: calc(50% - 40px);
-    /* Аналогічно відніміть відступи */
-    // margin: 20px;
   }
 }
 

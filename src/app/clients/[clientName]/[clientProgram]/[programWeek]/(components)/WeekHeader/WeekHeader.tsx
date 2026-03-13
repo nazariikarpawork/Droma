@@ -7,7 +7,6 @@ interface WeekHeaderProps {
 }
 
 const WeekHeader: React.FC<WeekHeaderProps> = ({ data }) => {
-  console.log(data, "ddd");
   return (
     <div className={styles.weekHeader}>
       <div className={styles.programNav}>

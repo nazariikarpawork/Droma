@@ -81,7 +81,6 @@ export const createAudioTrack = createAsyncThunk(
       formData.append("intensity_id", audioData.intensity_id);
       formData.append("distance_id", audioData.distance_id);
       formData.append("duration", audioData.duration);
-      // console.log(formData, "formData");
       const response = await fetch(
         "https://backend-wn2t.onrender.com/api/createAudioTrack",
         {
@@ -92,9 +91,7 @@ export const createAudioTrack = createAsyncThunk(
           body: formData,
         }
       );
-      // console.log(formData, "formData");
       if (!response.ok) {
-        // console.log(formData, "formData");
         throw new Error("Network response was not ok");
       }
 
@@ -168,7 +165,6 @@ export const fetchPaceId = createAsyncThunk(
       }
 
       const data = await response.json();
-      // console.log(data, "Pace Data"); // Логування отриманих даних
       return data;
     } catch (error) {
       return rejectWithValue(
@@ -202,7 +198,6 @@ export const fetchIntensityId = createAsyncThunk(
       }
 
       const data = await response.json();
-      // console.log(data, "Intensity Data"); // Логування отриманих даних
       return data;
     } catch (error) {
       return rejectWithValue(
@@ -235,9 +230,8 @@ export const fetchDistanceId = createAsyncThunk(
         throw new Error("Network response was not ok");
       }
 
-      const data = await response.json(); // Очікування даних від response.json()
-      // console.log(data, "Distance Data"); // Логування отриманих даних
-      return data; // Повернення даних
+      const data = await response.json(); 
+      return data; 
     } catch (error) {
       return rejectWithValue(
         error instanceof Error ? error.message : "Unknown error"
@@ -270,7 +264,6 @@ export const updateAudioTrack = createAsyncThunk(
       );
 
       if (!response.ok) {
-        // console.log(updateData, "daa");
         throw new Error("Network response was not ok");
       }
 
@@ -291,7 +284,6 @@ const audioSlice = createSlice({
         state.isLoading = true;
         state.isError = false;
         state.errorMessage = "";
-        // console.log('Данні до пушу', state.tracks)
       })
       .addCase(createAudioTrack.fulfilled, (state, action) => {
         state.isLoading = false;
@@ -332,9 +324,6 @@ const audioSlice = createSlice({
         state.isError = true;
         state.errorMessage = action.payload as string;
       })
-
-      // PaceId, IntensityId, DistanceId
-
       .addCase(fetchPaceId.pending, (state) => {
         state.isLoading = true;
       })
@@ -371,9 +360,6 @@ const audioSlice = createSlice({
         state.isError = true;
         state.errorMessage = action.error.message;
       })
-
-      // PaceId, IntensityId, DistanceId
-
       .addCase(updateAudioTrack.pending, (state) => {
         state.isLoading = true;
         state.isError = false;
@@ -381,21 +367,13 @@ const audioSlice = createSlice({
       })
       .addCase(updateAudioTrack.fulfilled, (state, action) => {
         state.isLoading = false;
-        // Оновлення списку аудіодоріжок, якщо це необхідно
-        // Наприклад, знайдіть і оновіть відповідну доріжку в масиві state.tracks
-        // const index = state.tracks.findIndex(
-        //   (track) => track.id === action.payload.id
-        // );
-        // if (index !== -1) {
-        //   state.tracks[index] = action.payload;
-        // }
       })
       .addCase(updateAudioTrack.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
         state.errorMessage = action.error.message
           ? action.error.message
-          : "Сталася помилка при оновленні аудіодоріжки";
+          : "Error";
       });
   },
 });

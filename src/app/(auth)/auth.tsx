@@ -29,14 +29,9 @@ const Auth: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
 
   const handleLogout = () => {
-
     localStorage.removeItem("token");
     localStorage.removeItem("refreshToken");
-
-    // Cookie.remove('token');
-    // Cookie.remove('refreshToken');
-
-    // Очищення Redux стану
+    
     dispatch(clearUser());
     dispatch(clearClients());
     dispatch(clearCoachData());

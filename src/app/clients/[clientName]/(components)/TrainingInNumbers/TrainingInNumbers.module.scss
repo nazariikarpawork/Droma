@@ -22,19 +22,15 @@
 }
 
 .statsItem {
-    // min-width: 200px;
     height: 166px;
     display: flex;
     justify-content: center;
     background-color: white;
     padding: 24px 16px;
-    // max-width: 222px;
     border-radius: 24px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    // margin: 0 15px;
-
 }
 
 .statsNumber {
@@ -45,7 +41,6 @@
     font-style: normal;
     font-weight: 400;
     line-height: 120%;
-    // margin-bottom: 12px;
 }
 
 .statsLabel {
@@ -92,13 +87,12 @@
         padding: 16px;
         width: 100%;
         margin-right: 0;
-        // margin-bottom: 16px;
         height: auto;
     }
 
     .statsItem:nth-child(2),
     .statsItem:nth-child(3) {
-        width: calc(50% - 12px); /* subtract the 24px margin that was originally between the two items */
+        width: calc(50% - 12px);
     }
     .statsItem:first-child {
         margin-right: 0;

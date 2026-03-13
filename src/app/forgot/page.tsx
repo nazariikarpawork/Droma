@@ -6,11 +6,8 @@ import { sendCode } from "../../redux/forgot/forgot.slice";
 import { unwrapResult } from "@reduxjs/toolkit";
 import { RootState, AppDispatch } from "../../redux/store";
 import styles from "./forgotPassword.module.scss";
-import Image from "next/image";
-import Logo from "../../../public/images/logo/TFLogo.png";
 import { NextPage } from "next";
-import { AuthLogoBanner, AuthSwitchPrompt, Loader } from "../(components)";
-import Link from "next/link";
+import { AuthLogoBanner, AuthSwitchPrompt } from "../(components)";
 import ButtonWithLoader from "../(components)/ButtonWithLoader/ButtonWithLoader";
 import AuthHeader from "../(components)/AuthHeader/AuthHeader";
 
@@ -21,7 +18,7 @@ const ForgotPassword: NextPage = () => {
 
   const [email, setEmail] = useState<string>("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(false); // Оголошення стану isLoading
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     if (userInfo) {
@@ -32,7 +29,7 @@ const ForgotPassword: NextPage = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage(null);
-    setIsLoading(true); // Встановлення isLoading в true перед відправкою запиту
+    setIsLoading(true); 
 
     try {
       const actionResult = await dispatch(sendCode({ email }));

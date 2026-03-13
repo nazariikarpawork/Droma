@@ -26,7 +26,6 @@ const CoachModal: React.FC<ProgramModalProps> = ({
   const dispatch = useDispatch();
   const coachData = useSelector((state: RootState) => state.coach.data);
 
-  // State to hold the initial values
   const [initialValues, setInitialValues] = useState({
     name: coachData?.profile?.fullname || "",
     email: coachData?.email || "",
@@ -35,7 +34,6 @@ const CoachModal: React.FC<ProgramModalProps> = ({
     copyValue: coachData?.code || "",
   });
 
-  // States to manage input fields
   const [name, setName] = useState(initialValues.name);
   const [email, setEmail] = useState(initialValues.email);
   const [avatar, setAvatar] = useState(initialValues.avatar);
@@ -47,7 +45,6 @@ const CoachModal: React.FC<ProgramModalProps> = ({
   const [isPasswordChangeActive, setIsPasswordChangeActive] = useState(false);
 
   useEffect(() => {
-    // Update initial values whenever the coachData changes
     setInitialValues({
       name: coachData?.profile?.fullname || "",
       email: coachData?.email || "",
@@ -58,7 +55,6 @@ const CoachModal: React.FC<ProgramModalProps> = ({
   }, [coachData]);
 
   useEffect(() => {
-    // Reset to initial values when modal closes
     if (!isModalActive) {
       setName(initialValues.name);
       setEmail(initialValues.email);
@@ -68,7 +64,6 @@ const CoachModal: React.FC<ProgramModalProps> = ({
     }
   }, [isModalActive, initialValues]);
 
-  // Handlers for input changes
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setName(e.target.value);
   };

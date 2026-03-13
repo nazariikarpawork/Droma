@@ -88,5 +88,3 @@ const Home: NextPage = () => {
 };
 
 export default dynamic(() => Promise.resolve(Home), { ssr: false });
-
-// export default React.memo(Home);

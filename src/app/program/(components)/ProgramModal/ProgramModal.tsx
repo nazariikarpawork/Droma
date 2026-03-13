@@ -94,12 +94,9 @@ const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
 
               try {
                 const result = await dispatch(createProgram(formData)).unwrap();
-                console.log(result, "result");
                 router.push(`/program/${result.program._id}?test=true`);
-                console.log("good");
               } catch (error) {
                 console.error("Failed to create program", error);
-                console.log("fail");
               }
 
               setSubmitting(false);

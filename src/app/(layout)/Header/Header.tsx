@@ -81,7 +81,7 @@ const Header: React.FC = () => {
       <div className={styles.menuContent}>
         <div className={sideMenuClasses}>
           <NavigationMenu onNavigate={toggleMenu} />
-          <div className={styles.ddd}>
+          <div className={styles.logoutBox}>
             <Logout onNavigate={toggleMenu} />
           </div>
         </div>

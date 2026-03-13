@@ -1,7 +1,6 @@
 import React from 'react';
 import { RotatingLines } from 'react-loader-spinner';
 
-// Визначення інтерфейсу для пропсів
 interface RotatingLoaderProps {
   height: string;
   width: string;
@@ -17,8 +16,8 @@ const RotatingLoader: React.FC<RotatingLoaderProps> = ({ height, width }) => (
   >
     <RotatingLines
       visible={true}
-      height={height} // Використання пропса height
-      width={width} // Використання пропса width
+      height={height} 
+      width={width} 
       strokeWidth="5"
       strokeColor="grey"
       animationDuration="0.75"

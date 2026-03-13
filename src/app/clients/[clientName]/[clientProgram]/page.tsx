@@ -10,7 +10,6 @@ function ClientProgram() {
   const dispatch = useDispatch();
   const weeksData = useSelector((state) => state.clientInfo.programWeeks);
   const isLoading = useSelector((state) => state.clientInfo.isLoading);
-  // const [userId, setUserId] = useState("");
 
   useEffect(() => {
     const pathParts = window.location.pathname.split("/");
@@ -23,7 +22,6 @@ function ClientProgram() {
         dispatch(getAllProgramWeeks(extractedUserId));
       }
     }
-    // setUserId(extractedUserId);
   }, [isLoading]); 
 
   return (

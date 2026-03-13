@@ -4,10 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchTrainerPrograms } from "@/redux/program/program.slice";
 import styles from "./ProgramsList.module.scss";
 import ProgramCard from "../ProgramCard/ProgramCard";
-import ProgramModal from "../ProgramModal/ProgramModal";
 import { List } from "@/app/(svg)/AllSvg";
-import AddIcon from "../../../../../public/images/Plus.svg";
-import Image from "next/image";
 import { PageContentLoader } from "@/app/(components)";
 import NoPrograms from "../NoPrograms/NoPrograms";
 interface ProgramsListProps {
@@ -62,30 +59,6 @@ const ProgramsList: React.FC<ProgramsListProps> = ({
       a.title.localeCompare(b.title, "en", { sensitivity: "base" })
     );
   }
-
-  // if (!isLoading && isProgramsArray && programs.length === 0) {
-  //   return (
-  //     <div className={styles.container}>
-  //       <div className={styles.imageBox}>
-  //         <List />
-  //       </div>
-
-  //       <p className={styles.noProgramText}>You have no Programs yet</p>
-  //       <button onClick={toggleModal} className={styles.addButton}>
-  //         <Image
-  //           src={AddIcon}
-  //           alt="Add"
-  //           width="24"
-  //           height="24"
-  //           style={{ marginRight: "8px", marginBottom: "1px" }}
-  //         />
-  //         <p>Add Program</p>
-  //       </button>
-
-  //       <ProgramModal isOpen={modalIsOpen} toggleModal={toggleModal} />
-  //     </div>
-  //   );
-  // }
 
   if (!isLoading && isProgramsArray && programs.length === 0) {
     return <NoPrograms toggleModal={toggleModal} modalIsOpen={modalIsOpen}  />;

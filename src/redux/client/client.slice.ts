@@ -90,7 +90,7 @@ const clientSlice = createSlice({
       state.isLoading = false;
       state.isError = false;
       state.errorMessage = "";
-      state.trainerUser = null; // Очищаємо інформацію про користувача
+      state.trainerUser = null; 
     },
   },
   extraReducers: (builder) => {
@@ -115,8 +115,6 @@ const clientSlice = createSlice({
       state.isError = true;
       state.errorMessage = action.payload ?? "An unknown error occurred";
     };
-
-    // Додавання обробки для нового Thunk
     builder
     .addCase(fetchAllClients.pending, handlePending)
     .addCase(fetchAllClients.fulfilled, handleFulfilled('clients'))

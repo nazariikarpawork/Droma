@@ -4,9 +4,7 @@ import styles from "./(styles)/container.module.scss";
 import "./(styles)/globals.scss";
 import { ReduxProvider } from "@/redux/Provider";
 import dynamic from "next/dynamic";
-import { Head } from "next/document";
 import { Poppins } from "next/font/google";
-// import Auth from './(auth)/auth';
 
 export const metadata: Metadata = {
   title: "Droma Fitness App",

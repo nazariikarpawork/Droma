@@ -75,9 +75,6 @@ export const verifyCode = createAsyncThunk(
 export const resetPassword = createAsyncThunk(
   "password/resetPassword",
   async ({ email, newPassword }: ResetPasswordArgs, { rejectWithValue }) => {
-    // console.log(email, newPassword, "dick");
-    console.log("Email:", email);
-    console.log("New Password:", newPassword);
     try {
       const response = await fetch(
         "https://backend-wn2t.onrender.com/api/password/resetPassword",
@@ -92,7 +89,6 @@ export const resetPassword = createAsyncThunk(
       );
 
       if (!response.ok) {
-        // console.log(email, newPassword, "dick");
         throw new Error("Failed to reset password");
       }
 

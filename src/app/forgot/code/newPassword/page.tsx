@@ -18,9 +18,8 @@ const NewPassword: NextPage = () => {
   const userInfo = useSelector((state: RootState) => state.user.userInfo);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [isLoading, setIsLoading] = useState(false); // Оголошення стану isLoading
+  const [isLoading, setIsLoading] = useState(false); 
   const emailFromStorage = localStorage.getItem(EMAIL_KEY);
-  console.log(emailFromStorage, "emailFromStorage");
   useEffect(() => {
     if (userInfo) {
       router.push("/");
@@ -30,7 +29,6 @@ const NewPassword: NextPage = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const emailFromStorage = localStorage.getItem(EMAIL_KEY);
-    console.log(emailFromStorage, "emailFromStorage");
 
     if (!emailFromStorage) {
       console.error("Email not found in storage");
@@ -46,10 +44,6 @@ const NewPassword: NextPage = () => {
       const response = await dispatch(
         resetPassword({ email: emailFromStorage, newPassword: password })
       );
-      console.log(emailFromStorage, password);
-      console.log("Password change successful", response);
-      console.log("Password change successful", response);
-
       router.push("/login");
     } catch (error) {
       console.error("Failed to change password", error);

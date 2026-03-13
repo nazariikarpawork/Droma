@@ -80,7 +80,6 @@
     margin-top: 32px;
     padding: 16px 40px;
     border-radius: 12px;
-    // background: #3B5A6D;
     color: #FFF;
     text-align: center;
 
@@ -141,10 +140,6 @@
     margin-top: 3px;
 }
 
-.fileName {}
-
-
-// Checkbox and Form styles
 $checkbox-color: #3B5A6D;
 $checkbox-border-color: #d1d3d4;
 
@@ -159,14 +154,13 @@ $checkbox-border-color: #d1d3d4;
 }
 
 .scrollableTracksContainer {
-    max-height: 261px; /* Adjust based on the actual height of your track labels */
+    max-height: 261px;
     overflow-y: scroll;
     scrollbar-width: thin;
-    scrollbar-color: red; /* scrollbar thumb and track colors */
+    scrollbar-color: red; 
     
 }
 
-/* Style for scrollbar for Webkit browsers like Chrome, Safari */
 .scrollableTracksContainer::-webkit-scrollbar {
     width: 8px;
 
@@ -248,9 +242,6 @@ $checkbox-border-color: #d1d3d4;
     border-radius: 12px;
 }
 
-
-
-// Adaptive Style
 @media (max-width: 500px) {
     .modalContent {
 

@@ -86,8 +86,6 @@ const Register: NextPage = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    // Перед відправленням запиту встановіть isLoading в true
-
     setIsLoading(true);
 
     const newErrors = Object.keys(formData).reduce((acc, fieldName) => {

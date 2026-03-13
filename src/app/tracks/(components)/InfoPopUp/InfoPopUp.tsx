@@ -10,7 +10,7 @@ interface InfoPopUpProps {
 }
 
 const InfoPopUp: React.FC<InfoPopUpProps> = ({ pace, intensity, distance, onClose, lastElements = false  }) => {
-  console.log(lastElements, 'lastElement')
+
   return (
     <div className={styles.modal} onClick={onClose}>
       <div className={`${styles.modalContent} ${lastElements ? styles.lastElement : ''}`}>

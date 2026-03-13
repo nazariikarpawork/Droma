@@ -50,7 +50,6 @@ export const getAllProgramWeeks = createAsyncThunk(
         headers["Authorization"] = `Bearer ${token}`;
       }
 
-      // Append the userId to the URL
       const response = await fetch(
         `https://backend-wn2t.onrender.com/api/getAllProgramWeeks/${userId}`,
         {
@@ -143,13 +142,12 @@ const clientInfoSlice = createSlice({
       .addCase(clearClientData, (state) => {
         state.clientData = null;
       })
-      // Handling getAllProgramWeeks
       .addCase(getAllProgramWeeks.pending, (state) => {
-        state.isLoading = true; // Consider using a separate loading state for this if needed
+        state.isLoading = true; 
       })
       .addCase(getAllProgramWeeks.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.programWeeks = action.payload; // Make sure to add `programWeeks` to your initial state
+        state.programWeeks = action.payload; 
       })
       .addCase(getAllProgramWeeks.rejected, (state, action) => {
         state.isLoading = false;
@@ -157,13 +155,12 @@ const clientInfoSlice = createSlice({
         state.errorMessage = action.error.message || "Failed to fetch program weeks.";
       })
       .addCase(fetchWeekOpen.pending, (state) => {
-        // Handle pending state if needed
+
       })
       .addCase(fetchWeekOpen.fulfilled, (state, action) => {
-        // Handle successful fetch, e.g., update state with the fetched data
+
       })
       .addCase(fetchWeekOpen.rejected, (state, action) => {
-        // Handle failed fetch
         state.isError = true;
         state.errorMessage = action.error.message || "Failed to fetch week open data.";
       });

@@ -79,11 +79,7 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (selectedIntensity) {
-      console.log({
-        isSprintsRecommended,
-        intensityId: selectedIntensity.value,
-        intensityTitle: selectedIntensity.label,
-      });
+
     }
 
     if (selectedIntensity && onIntensityChange) {

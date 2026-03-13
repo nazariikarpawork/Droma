@@ -39,11 +39,11 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({
   const handlePasswordChange = async () => {
     setPasswordError("");
     setOldPasswordError("");
-    setIsLoading(true); // Start loading
+    setIsLoading(true); 
 
     if (!isButtonActive) {
       setPasswordError("Please fill in all fields");
-      setIsLoading(false); // Stop loading if validation fails
+      setIsLoading(false);
       return;
     }
 
@@ -61,18 +61,14 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({
       return;
     }
 
-    // Additional validations as needed...
-
     try {
       const result = await dispatch(
         changePassword({ currentPassword, newPassword, repeatNewPassword })
       );
 
-      // Process the result here...
     } catch (error) {
-      // Handle unexpected errors...
     } finally {
-      setIsLoading(false); // Ensure loading is stopped regardless of the outcome
+      setIsLoading(false);
     }
   };
 

@@ -83,9 +83,6 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
         .unwrap()
         .then(() => {
           onTracksSelected(weekNumber, dayName, selectedTracksInfo);
-          console.log("Audio added successfully");
-
-          // dispatch(fetchTrainerProgramById(programId));
           toggleModal();
           setSelectedTracks({});
         })
@@ -94,7 +91,6 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
         })
         .finally(() => setLoading(false));
     } else {
-      console.log("No tracks selected or missing information");
       setLoading(false);
     }
   };

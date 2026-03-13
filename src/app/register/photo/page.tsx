@@ -27,14 +27,14 @@ const Photo = () => {
     const file = event.target.files?.[0];
     if (file) {
       setAvatar(file);
-      setError(""); // Скидаємо помилку при виборі файлу
+      setError(""); 
     }
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (!avatar) {
-      setError("Please download your avatar"); // Встановлюємо повідомлення про помилку
+      setError("Please download your avatar");
       return;
     }
     setIsLoading(true);

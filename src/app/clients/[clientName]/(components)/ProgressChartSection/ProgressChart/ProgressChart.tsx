@@ -129,7 +129,6 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
 
   const mockData = {
     today: {
-      // Припустимо, графік "сьогодні" використовує лінійний графік
       labels: ["1", "2", "4", "6", "8", "10", "15", "20", "25", "30", "35"],
       datasets: [
         {
@@ -248,7 +247,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
         borderRadius: 20,
         borderSkipped: "bottom",
         barThickness: 10,
-        maxBarThickness: 1, // Changed from '1px' to 1
+        maxBarThickness: 1, 
         barPercentage: 0.1,
       },
     },
@@ -268,7 +267,6 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
           font: {
             size: 14,
             weight: "400",
-            //   weight: 500,
           },
           color: "#838383",
         },
@@ -296,7 +294,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
     },
     plugins: {
       legend: {
-        display: false, // You might want to display the legend for line charts
+        display: false, 
       },
       tooltip: {
         enabled: true,
@@ -309,7 +307,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
         borderColor: "#4BC0C0",
         borderWidth: 2,
         fill: false,
-        tension: 0.1, // This adds some curvature to your lines, for a smoother appearance
+        tension: 0.1, 
       },
       point: {
         radius: 0,

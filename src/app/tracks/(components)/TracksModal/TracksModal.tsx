@@ -42,7 +42,6 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
 
   useEffect(() => {
     if (isOpen) {
-      // Fetching dropdown options when modal opens
       dispatch(fetchPaceId()).then((response) => {
         setPaceOptions(
           response.payload.map((option) => ({

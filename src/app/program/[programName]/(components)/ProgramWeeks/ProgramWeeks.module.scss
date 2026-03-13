@@ -55,12 +55,6 @@
   outline: none;
   height: 100%;
   width: 100%;
-
-  &.active {
-    // cursor: pointer;
-    // border: 1px solid lightgray
-  }
-
   margin-bottom: 12px;
 }
 
@@ -97,7 +91,6 @@
   align-items: center;
   .deleteWeekBtn{
     margin-top: 20px;
-    // background-color: #3B5A6D;
     background-color: white;
     border: none;
   }

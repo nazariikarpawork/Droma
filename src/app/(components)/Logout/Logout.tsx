@@ -23,22 +23,15 @@ const Logout: React.FC<{ onNavigate?: () => void }> = ({ onNavigate }) => {
   };
 
   const handleLogout = () => {
-    // Очищення localStorage
     localStorage.removeItem("token");
     localStorage.removeItem("refreshToken");
 
-    // Cookie.remove('token');
-    // Cookie.remove('refreshToken');
-
-    // Очищення Redux стану
     dispatch(clearUser());
     dispatch(clearClients());
     dispatch(clearCoachData());
 
-    // Закриття модального вікна
     toggleModal();
 
-    // Перенаправлення на сторінку входу або іншу сторінку
     router.push("/login");
   };
 

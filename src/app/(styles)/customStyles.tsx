@@ -12,6 +12,6 @@ export const customStyles = {
     },
     overlay: {
       backgroundColor: 'rgba(34, 54, 66, 0.3)',
-      zIndex: 1000, // Задає високий z-index
+      zIndex: 1000,
     },
   };

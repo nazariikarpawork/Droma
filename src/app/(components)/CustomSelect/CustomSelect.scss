@@ -1,5 +1,5 @@
 .react-select {
-   
+
     &__control {
         &--is-focused {
             border-color: #C8C8C8 !important;
@@ -7,8 +7,6 @@
         }
 
         min-height: 50px !important;
-        // color: #838383 !important;
-        // border: 1px solid #C8C8C8 !important;
         padding: 4px !important;
         border-radius: 12px !important;
         background-color: white;
@@ -40,10 +38,12 @@
         text-align: left !important;
         padding: 0 !important;
     }
+
     &__menu-notice--no-options {
         padding: 10px 20px !important;
-        text-align: left !important; /* Вирівнювання тексту по лівому краю */
-      }
+        text-align: left !important;
+        /* Вирівнювання тексту по лівому краю */
+    }
 
     &__option {
         font-size: 10px;
@@ -71,6 +71,4 @@
 }
 
 
-@media (max-width: 481px) {
-
-}
+@media (max-width: 481px) {}

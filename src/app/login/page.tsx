@@ -13,10 +13,7 @@ import {
   Loader,
   PasswordInput,
 } from "../(components)";
-import Image from "next/image";
-import Logo from "../../../public/images/logo/TFLogo.png";
 import dynamic from "next/dynamic";
-import { ThreeDots } from "react-loader-spinner";
 import ButtonWithLoader from "../(components)/ButtonWithLoader/ButtonWithLoader";
 import AuthHeader from "../(components)/AuthHeader/AuthHeader";
 
@@ -28,7 +25,8 @@ const LoginPage: NextPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isLoading, setIsLoading] = useState(false); // Додаємо стан isLoading
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState(""); 
 
   useEffect(() => {
     if (userInfo) {
@@ -39,21 +37,22 @@ const LoginPage: NextPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitted(true);
-
-    // Перевіряємо, чи обидва поля заповнені перед відправленням запиту
+  
     if (!email || !password) {
-      console.error("Будь ласка, заповніть усі поля");
+      setErrorMessage("Fill in the email and password fields to log in."); 
       return;
     }
-
+  
+    setErrorMessage("");
     setIsLoading(true);
-
+  
     try {
       await dispatch(loginUser({ email, password }));
+      setIsLoading(false); 
       router.push("/");
-      setIsLoading(false);
     } catch (error) {
       setIsLoading(false);
+      setErrorMessage("Login failed. Please check your email and password or try again later.");
       console.error("Помилка при логіні:", error);
     }
   };
@@ -62,12 +61,9 @@ const LoginPage: NextPage = () => {
     <div className={styles.loginContainer}>
       <AuthLogoBanner />
       <div className={styles.login}>
-        {/* <Image className={styles.logo} src={Logo} alt="Logo" />
-        <p className={styles.title}>Log in</p>
-        <p className={styles.suptitle}>Welcome back to Droma Fitness!</p> */}
         <AuthHeader
-          titleText="Log in" // Передаємо текст для заголовка
-          suptitleText="Welcome back to Droma Fitness!" // Передаємо текст для підзаголовка
+          titleText="Log in"
+          suptitleText="Welcome back to Droma Fitness!" 
         />
         <form className={styles.loginForm} onSubmit={handleSubmit}>
           <div className={styles.inputBox}>
@@ -78,7 +74,7 @@ const LoginPage: NextPage = () => {
               id="email"
               placeholder="Enter your email address"
               className={
-                isSubmitted && userInfo.errorMessage
+                isSubmitted && !email
                   ? `${styles.emailInput} ${styles.inputError}`
                   : styles.emailInput
               }
@@ -96,16 +92,17 @@ const LoginPage: NextPage = () => {
               placeholder="Enter password"
               value={password}
               onChange={setPassword}
-              error={
-                userInfo.errorMessage && isSubmitted
-                  ? userInfo.errorMessage
-                  : ""
-              }
+              error={isSubmitted && !password ? " " : ""}
             />
-            {isSubmitted && userInfo.errorMessage && (
-              <p className={styles.errorText}>{userInfo.errorMessage}</p>
-            )}
           </div>
+          {/* {isSubmitted && errorMessage && (
+            <p className={styles.errorText}>{errorMessage}</p>
+          )} */}
+           {errorMessage && (
+        <p className={styles.errorText}>
+          {errorMessage}
+        </p>
+      )}
           <p className={styles.forgotPassword}>
             <Link className={styles.forgotPasswordText} href="/forgot">
               Forgot password?
@@ -130,3 +127,4 @@ const LoginPage: NextPage = () => {
 };
 
 export default dynamic(() => Promise.resolve(LoginPage), { ssr: false });
+

@@ -132,7 +132,7 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
   };
 
   if (tracks == null) {
-    return <div>Loading...</div>; // Відображення індикатора завантаження
+    return <div>Loading...</div>; 
   }
 
   return (
@@ -198,7 +198,7 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
                             intensity={track.intensity_id.title}
                             distance={track.distance_id.title}
                             onClose={() => setShowInfoPopUp(false)}
-                            lastElements={tracks.length - index <= 3} // Calculate if it's one of the last three tracks
+                            lastElements={tracks.length - index <= 3}
                           />
                         )}
                         <button
@@ -220,7 +220,7 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
                             setShowPopup(false);
                           }}
                           onClose={() => setShowPopup(false)}
-                          lastElement={index === tracks.length - 1} // Add this line to pass the prop conditionally
+                          lastElement={index === tracks.length - 1}
                         />
                       )}
                     </div>

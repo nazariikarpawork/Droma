@@ -7,46 +7,6 @@ import Logo from "../../../../../public/images/logo/TFLogo.png";
 import NoNewClients from "./NoNewClients/NoNewClients";
 
 const NewClients: React.FC = ({ newClientsThisWeek }) => {
-  // console.log(newClientsThisWeek, 'newClientsThisWeek')
-  // const clients = [
-  //   {
-  //     name: "Mary John",
-  //     age: 21,
-  //     goal: "Lose weight",
-  //     program: "Couch to 5K",
-  //   },
-  //   {
-  //     name: "Aleena Golden",
-  //     age: 33,
-  //     goal: "Run ½ Marathon",
-  //     program: "Your First ½ Marathon",
-  //   },
-  //   {
-  //     name: "Aleena Golden",
-  //     age: 33,
-  //     goal: "Run ½ Marathon",
-  //     program: "Your First ½ Marathon",
-  //   },
-  //   {
-  //     name: "Aleena Golden",
-  //     age: 33,
-  //     goal: "Run ½ Marathon",
-  //     program: "Your First ½ Marathon",
-  //   },
-  //   {
-  //     name: "Aleena Golden",
-  //     age: 33,
-  //     goal: "Run ½ Marathon",
-  //     program: "Your First ½ Marathon",
-  //   },
-  //   {
-  //     name: "Aleena Golden",
-  //     age: 33,
-  //     goal: "Run ½ Marathon",
-  //     program: "Your First ½ Marathon",
-  //   },
-  // ];
-
   const Shortened = (title, maxLength = 15) => {
     if (title?.length > maxLength) {
       return title.substring(0, maxLength) + "...";

@@ -2,13 +2,15 @@ import React from 'react';
 import styles from './WeeksList.module.scss';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import EmptyList from './(components)/EmptyList/EmptyList';
 
 function WeeksList({ weeksData }) {
   const url = usePathname();
   const currentDate = new Date(); 
 
-
-  
+  if (!weeksData || !weeksData.weeksSummaryArray || weeksData.weeksSummaryArray.length === 0) {
+    return <EmptyList/>;
+  }
 
   return (
     <div className={styles.weekContainer}>
