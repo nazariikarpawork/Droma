@@ -7,7 +7,7 @@ import Logo from "../../../../../public/images/logo/TFLogo.png";
 import NoNewClients from "./NoNewClients/NoNewClients";
 
 const NewClients: React.FC = ({ newClientsThisWeek }) => {
-  const Shortened = (title, maxLength = 15) => {
+  const Shortened = (title: string, maxLength = 15) => {
     if (title?.length > maxLength) {
       return title.substring(0, maxLength) + "...";
     }

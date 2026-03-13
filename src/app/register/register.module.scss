@@ -37,6 +37,12 @@
     display: flex;
     flex-direction: column;
     width: 100%;
+    .inputBox{
+        input{
+            margin-bottom: 0;
+        }
+        
+    }
 }
 
 .inputField {

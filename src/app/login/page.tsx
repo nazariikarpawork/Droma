@@ -10,12 +10,12 @@ import { NextPage } from "next";
 import {
   AuthLogoBanner,
   AuthSwitchPrompt,
-  Loader,
   PasswordInput,
 } from "../(components)";
 import dynamic from "next/dynamic";
 import ButtonWithLoader from "../(components)/ButtonWithLoader/ButtonWithLoader";
 import AuthHeader from "../(components)/AuthHeader/AuthHeader";
+import EmailInput from "../(components)/EmailInput/EmailInput";
 
 const LoginPage: NextPage = () => {
   const router = useRouter();
@@ -26,7 +26,7 @@ const LoginPage: NextPage = () => {
   const [password, setPassword] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState(""); 
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     if (userInfo) {
@@ -37,22 +37,24 @@ const LoginPage: NextPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitted(true);
-  
+
     if (!email || !password) {
-      setErrorMessage("Fill in the email and password fields to log in."); 
+      setErrorMessage("Fill in the email and password fields to log in.");
       return;
     }
-  
+
     setErrorMessage("");
     setIsLoading(true);
-  
+
     try {
       await dispatch(loginUser({ email, password }));
-      setIsLoading(false); 
+      setIsLoading(false);
       router.push("/");
     } catch (error) {
       setIsLoading(false);
-      setErrorMessage("Login failed. Please check your email and password or try again later.");
+      setErrorMessage(
+        "Login failed. Please check your email and password or try again later."
+      );
       console.error("Помилка при логіні:", error);
     }
   };
@@ -63,26 +65,10 @@ const LoginPage: NextPage = () => {
       <div className={styles.login}>
         <AuthHeader
           titleText="Log in"
-          suptitleText="Welcome back to Droma Fitness!" 
+          suptitleText="Welcome back to Droma Fitness!"
         />
         <form className={styles.loginForm} onSubmit={handleSubmit}>
-          <div className={styles.inputBox}>
-            <label className={styles.inputTitle} htmlFor="email">
-              Email
-            </label>
-            <input
-              id="email"
-              placeholder="Enter your email address"
-              className={
-                isSubmitted && !email
-                  ? `${styles.emailInput} ${styles.inputError}`
-                  : styles.emailInput
-              }
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </div>
+          <EmailInput initialValue={email} onEmailChange={setEmail} />
           <div className={styles.inputBox}>
             <label className={styles.inputTitle} htmlFor="password">
               Password
@@ -95,14 +81,7 @@ const LoginPage: NextPage = () => {
               error={isSubmitted && !password ? " " : ""}
             />
           </div>
-          {/* {isSubmitted && errorMessage && (
-            <p className={styles.errorText}>{errorMessage}</p>
-          )} */}
-           {errorMessage && (
-        <p className={styles.errorText}>
-          {errorMessage}
-        </p>
-      )}
+          {errorMessage && <p className={styles.errorText}>{errorMessage}</p>}
           <p className={styles.forgotPassword}>
             <Link className={styles.forgotPasswordText} href="/forgot">
               Forgot password?
@@ -127,4 +106,3 @@ const LoginPage: NextPage = () => {
 };
 
 export default dynamic(() => Promise.resolve(LoginPage), { ssr: false });
-

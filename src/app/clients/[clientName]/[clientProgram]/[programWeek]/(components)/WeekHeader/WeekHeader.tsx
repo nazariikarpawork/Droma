@@ -16,11 +16,11 @@ const WeekHeader: React.FC<WeekHeaderProps> = ({ data }) => {
           middleText={data?.clientInfo?.name ?? ""}
           middlePath={`/clients/${data?.clientInfo?.id ?? ""}`}
           secondMiddleText={"Weeks of the program"}
-          currentText={`Week ${data.currentWeek.week_number}`}
+          currentText={`Week ${data?.currentWeek?.week_number ?? ""} `}
         />
       </div>
       <div className={styles.programTitle}>
-        <Title text={`Week ${data.currentWeek.week_number}`} />
+        <Title text={`Week ${data.currentWeek?.week_number ?? ""}`} />
       </div>
       <p className={styles.weekDate}>10.10.23 - 17.10.23</p>
     </div>

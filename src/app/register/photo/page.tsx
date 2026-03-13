@@ -1,15 +1,16 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import styles from "./photo.module.scss";
 import { AuthLogoBanner, Loader } from "../../(components)/";
 import { Camera } from "../../(svg)/AllSvg";
 import { uploadAvatar } from "@/redux/user/user.slice";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { loginUser } from "@/redux/user/user.slice";
 import { useRouter } from "next/navigation";
 import { unwrapResult } from "@reduxjs/toolkit";
 import ButtonWithLoader from "@/app/(components)/ButtonWithLoader/ButtonWithLoader";
 import AuthHeader from "@/app/(components)/AuthHeader/AuthHeader";
+import { RootState } from "@/redux/store";
 
 const Photo = () => {
   const [avatar, setAvatar] = useState(null);
@@ -22,6 +23,14 @@ const Photo = () => {
   const fileInputRef = useRef(null);
   const dispatch = useDispatch();
   const router = useRouter();
+
+  const userInfo = useSelector((state: RootState) => state.user);
+
+  useEffect(() => {
+    if (userInfo) {
+      router.push("/");
+    }
+  }, [userInfo, router]);
 
   const handleImageChange = (event) => {
     const file = event.target.files?.[0];

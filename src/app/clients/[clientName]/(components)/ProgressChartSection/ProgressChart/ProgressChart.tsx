@@ -247,7 +247,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
         borderRadius: 20,
         borderSkipped: "bottom",
         barThickness: 10,
-        maxBarThickness: 1, 
+        maxBarThickness: 1,
         barPercentage: 0.1,
       },
     },
@@ -294,7 +294,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
     },
     plugins: {
       legend: {
-        display: false, 
+        display: false,
       },
       tooltip: {
         enabled: true,
@@ -307,7 +307,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
         borderColor: "#4BC0C0",
         borderWidth: 2,
         fill: false,
-        tension: 0.1, 
+        tension: 0.1,
       },
       point: {
         radius: 0,
@@ -354,9 +354,8 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
           <button
             key={key}
             data-period={full}
-            className={`${styles.button} ${
-              activeChart === key ? styles.active : ""
-            }`}
+            className={`${styles.button} ${activeChart === key ? styles.active : ""
+              }`}
             onClick={() => setActiveChart(key)}
           >
             <span className={styles.fullText}>{full}</span>
@@ -364,16 +363,19 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
           </button>
         ))}
       </div>
-      <div className={styles.chartContainer}>
-      {currentData && hasNonZeroData(currentData.datasets[0].data) && (
-          <p className={styles.chartTitle}>
-            {activeChart == "Today"
-              ? "Time (min) per distance(mi)"
-              : "Distance (mi)"}
-          </p>
-        )}
+    
+    {currentData && hasNonZeroData(currentData.datasets[0].data) ? (
+        <div className={styles.chartContainer}>
+        <p className={styles.chartTitle}>
+          {activeChart === "Today" ? "Time (min) per distance (mi)" : "Distance (mi)"}
+        </p>
         {getChartComponent()}
-      </div>
+        </div>
+    ) : (
+      <NoProgress />
+    )}
+
+
     </div>
   );
 };

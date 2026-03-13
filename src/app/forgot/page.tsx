@@ -10,6 +10,7 @@ import { NextPage } from "next";
 import { AuthLogoBanner, AuthSwitchPrompt } from "../(components)";
 import ButtonWithLoader from "../(components)/ButtonWithLoader/ButtonWithLoader";
 import AuthHeader from "../(components)/AuthHeader/AuthHeader";
+import EmailInput from "../(components)/EmailInput/EmailInput";
 
 const ForgotPassword: NextPage = () => {
   const router = useRouter();
@@ -26,10 +27,14 @@ const ForgotPassword: NextPage = () => {
     }
   }, [userInfo, router]);
 
+  const handleEmailChange = (newEmail) => {
+    setEmail(newEmail);
+    setErrorMessage(null);
+  };
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setErrorMessage(null);
-    setIsLoading(true); 
+    setIsLoading(true);
 
     try {
       const actionResult = await dispatch(sendCode({ email }));
@@ -57,26 +62,10 @@ const ForgotPassword: NextPage = () => {
           suptitleText="Enter email address associated with your profile"
         />
         <form className={styles.loginForm} onSubmit={handleSubmit}>
-          <div className={styles.inputBox}>
-            <label className={styles.inputTitle} htmlFor="email">
-              Email:
-            </label>
-            <input
-              id="email"
-              placeholder="Enter your email address"
-              className={
-                errorMessage
-                  ? `${styles.emailInput} ${styles.inputError}`
-                  : styles.emailInput
-              }
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            {errorMessage && (
-              <p className={styles.errorMessage}>{errorMessage}</p>
-            )}
-          </div>
+          <EmailInput // Use your custom EmailInput component
+            initialValue={email}
+            onEmailChange={handleEmailChange}
+          />
           <ButtonWithLoader
             isLoading={isLoading}
             type="submit"

@@ -6,6 +6,7 @@ import { PageContentLoader } from "@/app/(components)";
 import WeekHeader from "./(components)/WeekHeader/WeekHeader";
 import WeekInfo from "./(components)/WeekInfo/WeekInfo";
 import { usePathname } from "next/navigation";
+import NoWeekInfo from "./(components)/NoWeekInfo/NoWeekInfo";
 
 function ProgramWeek() {
   const dispatch = useDispatch();
@@ -25,12 +26,20 @@ function ProgramWeek() {
     fetchData().catch(console.error);
   }, [dispatch, userId, week]);
 
+  console.log(weekData, "weekData");
+
   return (
     <>
       {weekData ? (
         <>
           <WeekHeader data={weekData} />
-          <WeekInfo weekData={weekData} />
+          {weekData.date.start ? (
+            <>
+              <WeekInfo weekData={weekData} />
+            </>
+          ) : (
+            <NoWeekInfo/>
+          )}
         </>
       ) : (
         <PageContentLoader />

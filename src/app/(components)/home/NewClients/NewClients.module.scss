@@ -143,6 +143,12 @@
   }
 }
 
+@media (max-width: 768px) {
+  .tableBox{
+    max-width: 768px;
+  }
+}
+
 @media (max-width: 400px) {
   .clientGeneral {
     width: 100%;

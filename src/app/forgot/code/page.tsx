@@ -1,8 +1,7 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
-import { loginUser } from "../../../redux/user/user.slice";
 import { RootState } from "../../../redux/store";
 import styles from "./code.module.scss";
 import { NextPage } from "next";
@@ -19,6 +18,14 @@ const Code: NextPage = () => {
     (state: RootState) => state.password.isCodeVerified
   );
   const [isLoading, setIsLoading] = useState(false);
+
+  const userInfo = useSelector((state: RootState) => state.user);
+
+  useEffect(() => {
+    if (userInfo) {
+      router.push("/");
+    }
+  }, [userInfo, router]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
