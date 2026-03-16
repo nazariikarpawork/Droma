@@ -5,7 +5,6 @@ import { CloseIcon } from "@/app/(svg)/AllSvg";
 import ShortenedText from "@/app/(components)/ShortenedText/ShortenedText";
 import { useDispatch } from "react-redux";
 import { deleteAudioForDay } from "@/redux/program/program.slice";
-import { usePathname } from "next/navigation";
 
 const AudioList = ({
   audioTracks,
@@ -38,7 +37,7 @@ const AudioList = ({
 
   return (
     <div className={styles.audioTracksList}>
-      {tracks.map((audioTrack) => (
+      {tracks?.map((audioTrack) => (
         <div key={audioTrack.id} className={styles.audioItem}>
           <ShortenedText title={audioTrack.trackName} maxLength={10} />
           <span

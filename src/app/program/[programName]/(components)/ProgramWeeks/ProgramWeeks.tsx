@@ -6,10 +6,11 @@ import SetIntensityModal from "./(components)/SetIntensityModal/SetIntensityModa
 import SelectAudioModal from "./(components)/AddAudioModal/SelectAudioModal";
 import EditIntensityModal from "./(components)/EditIntensityModal/EditIntensityModal";
 import AudioList from "./(components)/AudioList/AudioList";
-import { deleteWeeks, fetchTrainerProgramById, updateProgram } from "@/redux/program/program.slice";
-import { useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
 import SprintsAndIntensity from "./(components)/SprintsAndIntensity/SptintsAndIntensity";
 import ReturnDeletedWeek from "./(components)/ReturnDeletedWeek/ReturnDeletedWeek";
+import { daysOfWeek, modifyDays, modifyUpdateWeeks } from "@/helpers";
+import { PageContentLoader } from "@/app/(components)";
 
 interface Day {
   sprintsRecommended: boolean;
@@ -29,22 +30,35 @@ interface ProgramWeeksProps {
   programId: string;
   weeks: Week[];
   onEdit: boolean;
+  setWeeks: any;
+  weeksVisibility: any;
+  handleAddWeek: () => void;
+  updateExerciseDescription: () => void;
+  handleDeleteWeek: (weekNumber: number) => void;
+  updateDayIntensity: any;
+  returnWeek: (weekNumber: number) => void;
   setOnEdit: (value: boolean) => void;
 }
 
 const ProgramWeeks: FC<ProgramWeeksProps> = ({
   programId,
-  weeks: initialWeeks,
+  setWeeks,
+  updateDayIntensity,
+  updateExerciseDescription,
+  returnWeek,
+  weeksVisibility,
+  handleAddWeek,
+  handleDeleteWeek,
+  weeks,
   onEdit,
-  setOnEdit,
 }) => {
+  const isLoadingProgram = useSelector((state) => state.program.isLoading);
   const [isDataLoaded, setIsDataLoaded] = useState(false);
   const [changesMade, setChangesMade] = useState(false);
   const [hasAddedInitialWeek, setHasAddedInitialWeek] = useState(false);
-  const dispatch = useDispatch();
+
   const [loadedWeeks, setLoadedWeeks] = useState<Week[]>([]);
-  const [weeks, setWeeks] = useState<Week[]>([]);
-  const [weeksToDelete, setWeeksToDelete] = useState<number[]>([]);
+
   const [isAudioModalActive, setAudioModalActive] = useState(false);
   const [isSetIntensityModalActive, setSetIntensityModalActive] =
     useState(false);
@@ -60,34 +74,12 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
     intensityId: "",
     title: "",
   });
-  const [changedDescriptions, setChangedDescriptions] = useState([]);
-  const [changedIntensities, setChangedIntensities] = useState([]);
 
   const toggleAudioModal = () => setAudioModalActive(!isAudioModalActive);
   const toggleSetIntensityModal = () =>
     setSetIntensityModalActive(!isSetIntensityModalActive);
   const toggleEditIntensityModal = () =>
     setEditIntensityModalActive(!isEditIntensityModalActive);
-
-  const [weeksVisibility, setWeeksVisibility] = useState<
-    Record<number, boolean>
-  >({});
-
-  const handleDeleteWeek = (weekNumber: number) => {
-    setWeeksVisibility((prev) => ({
-      ...prev,
-      [weekNumber]: true,
-    }));
-    setWeeksToDelete((prev) => [...new Set([...prev, weekNumber])]);
-  };
-
-  const returnWeek = (weekNumber: number) => {
-    setWeeksVisibility((prev) => ({
-      ...prev,
-      [weekNumber]: false,
-    }));
-    setWeeksToDelete((prev) => prev.filter((num) => num !== weekNumber));
-  };
 
   useEffect(() => {
     const adjustTextareaHeight = (textarea) => {
@@ -98,40 +90,6 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
     const textareas = document.querySelectorAll("textarea");
     textareas.forEach(adjustTextareaHeight);
   }, [weeks]);
-
-  useEffect(() => {
-    if (!onEdit) {
-      saveProgramChanges();
-    }
-  }, [onEdit]);
-
-  const daysOfWeek = [
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-    "Sunday",
-  ];
-
-  const handleAddWeek = () => {
-    const newWeekNumber =
-      weeks.length > 0 ? weeks[weeks.length - 1].week_number + 1 : 1;
-    const newDays = daysOfWeek.map((dayName) => ({
-      week_day: dayName,
-      exercise_description: "",
-      audioTracks: [],
-      sprintsRecommended: false,
-    }));
-    const newWeek: Week = {
-      week_number: newWeekNumber,
-      days: newDays,
-    };
-    setWeeks([...weeks, newWeek]);
-
-    setWeeksToDelete((prev) => prev.filter((num) => num !== newWeekNumber));
-  };
 
   const addSelectedTracksToDay = (
     weekNumber: number,
@@ -219,159 +177,9 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
     });
   };
 
-  const updateDayIntensity = (
-    weekNumber: number,
-    dayName: string | undefined,
-    intensityId: any,
-    intensityTitle: any,
-    sprintsRecommended: any
-  ) => {
-    setWeeks((weeks) =>
-      weeks.map((week) => {
-        if (week.week_number === weekNumber) {
-          return {
-            ...week,
-            days: week.days.map((day) => {
-              if (day.week_day === dayName) {
-                const updatedDay = {
-                  ...day,
-                  intensity_id: intensityId,
-                  intensity_title: intensityTitle,
-                  sprintsRecommended: sprintsRecommended,
-                };
-                const change = {
-                  program_id: programId,
-                  week_day: dayName,
-                  week_number: weekNumber,
-                  intensity_id: intensityId,
-                  intensity_title: intensityTitle,
-                  sprintsRecommended: sprintsRecommended,
-                };
-                setChangedIntensities((prevChanges) => {
-                  const changesWithoutCurrent = prevChanges.filter(
-                    (changeItem) =>
-                      changeItem.week_day !== dayName ||
-                      changeItem.week_number !== weekNumber
-                  );
-                  return [...changesWithoutCurrent, change];
-                });
-
-                return updatedDay;
-              }
-              return day;
-            }),
-          };
-        }
-        return week;
-      })
-    );
-  };
-
-  useEffect(() => {
-    if (initialWeeks.length === 0) {
-      setOnEdit(true);
-      handleAddWeek();
-    } else {
-      setWeeks(initialWeeks);
-      setLoadedWeeks(initialWeeks)
-    }
-
-    setIsDataLoaded(true);
-  }, [setWeeks]);
-
-  const updateExerciseDescription = (
-    weekIndex: number,
-    dayIndex: number,
-    newDescription: string
-  ) => {
-    const updatedWeeks = weeks.map((week, wIndex) =>
-      wIndex === weekIndex
-        ? {
-            ...week,
-            days: week.days.map((day, dIndex) =>
-              dIndex === dayIndex
-                ? { ...day, exercise_description: newDescription }
-                : day
-            ),
-          }
-        : week
-    );
-    setWeeks(updatedWeeks);
-
-    const change = {
-      program_id: programId,
-      week_number: weekIndex + 1,
-      week_day: daysOfWeek[dayIndex],
-      exercise_description: newDescription,
-    };
-    setChangedDescriptions([
-      ...changedDescriptions.filter(
-        (description) =>
-          description.week_day !== change.week_day ||
-          description.week_number !== change.week_number
-      ),
-      change,
-    ]);
-  };
-
-  const renumberLocalWeeks = (weeksToRenumber: any[]) => {  
-    setChangesMade(true);
-    setWeeksVisibility([])
-    const renumberedWeeks = weeksToRenumber.map((week, index) => ({
-      ...week,
-      week_number: index + 1
-    }));
-    setWeeks(renumberedWeeks);
-
-  };
-  
-  const saveProgramChanges = () => {
-    const updatedDescriptions = changedDescriptions.filter(
-      desc => !weeksToDelete.includes(desc.week_number)
-    );
-    const updatedIntensities = changedIntensities.filter(
-      intensity => !weeksToDelete.includes(intensity.week_number)
-    );
-
-    setChangedDescriptions(updatedDescriptions);
-    setChangedIntensities(updatedIntensities);
-    if (weeksToDelete.length > 0) {
-      const filteredWeeksToDelete = weeksToDelete.filter((weekNumber) =>
-        initialWeeks.some((week) => week.week_number === weekNumber)
-      );
-      if(filteredWeeksToDelete.length !== 0){
-        dispatch(deleteWeeks({ programId, weeks: filteredWeeksToDelete }));
-      }
-      
-    
-      const updatedWeeks = weeks.filter((week) =>
-        !weeksToDelete.includes(week.week_number) ||
-        filteredWeeksToDelete.includes(week.week_number)
-      );
-
-      renumberLocalWeeks(updatedWeeks);
-    }
-    
-    const changesToSave = [...updatedDescriptions, ...updatedIntensities];
-    if (changesToSave.length > 0) {
-      dispatch(updateProgram(changesToSave));
-    }
-
-    setChangedDescriptions([]);
-    setChangedIntensities([]);
-    setWeeksToDelete([]);
-  };
-  
-
-
-  useEffect(() => {
-    if (onEdit && changesMade) {
-      dispatch(fetchTrainerProgramById(programId));
-      setChangesMade(false);
-    }
-  }, [onEdit, dispatch, programId, changesMade]);
-
-  
+  if (isLoadingProgram) {
+    return <PageContentLoader />;
+  }
   return (
     <>
       <div className={styles.program}>
@@ -387,7 +195,7 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
           <tbody>
             {weeks.map((week, weekIndex) =>
               !weeksVisibility[week.week_number] ? (
-                <tr key={weekIndex + 1} className={styles.weekContainer}>
+                <tr className={styles.weekContainer}>
                   <td>
                     <div className={styles.weekNumber}>
                       <p>
@@ -396,6 +204,7 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
                       </p>
                       {onEdit && (
                         <button
+                          disabled={isLoadingProgram}
                           className={styles.deleteWeekBtn}
                           onClick={() => handleDeleteWeek(week.week_number)}
                         >
@@ -513,7 +322,7 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
               ) : (
                 onEdit && (
                   <ReturnDeletedWeek
-                    key={`hidden-${weekIndex}`}
+                    key={week.week_number}
                     weekNumber={week.week_number}
                     onReturn={returnWeek}
                     colSpan={daysOfWeek.length + 1}
@@ -524,9 +333,13 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
           </tbody>
         </table>
         {onEdit && (
-          <div className={styles.addWeek} onClick={handleAddWeek}>
+          <button
+            disabled={isLoadingProgram}
+            className={styles.addWeek}
+            onClick={handleAddWeek}
+          >
             <AddIcon /> Add week
-          </div>
+          </button>
         )}
       </div>
 

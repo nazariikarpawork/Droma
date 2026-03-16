@@ -5,13 +5,22 @@ import ProgramDeleteModal from "../ProgramDeleteModal/ProgramDeleteModal";
 import { Edit } from "@/app/(svg)/AllSvg";
 
 const ProgramToolkit: React.FC<{
+  saveChanges: any;
+  disabledSaveChanges: any;
   title: string;
   programId: string;
   onEdit: boolean;
   setOnEdit: any;
-}> = ({ title, programId, onEdit, setOnEdit }) => {
+}> = ({
+  title,
+  programId,
+  onEdit,
+  setOnEdit,
+  saveChanges,
+  disabledSaveChanges,
+}) => {
   const Shortened = (title: string, maxLength = 25) => {
-    if (title.length > maxLength) {
+    if (title?.length > maxLength) {
       return title.substring(0, maxLength) + "...";
     }
     return title;
@@ -22,6 +31,7 @@ const ProgramToolkit: React.FC<{
   };
 
   const handleDone = () => {
+    saveChanges();
     setOnEdit(false);
   };
 
@@ -33,7 +43,11 @@ const ProgramToolkit: React.FC<{
         <div className={styles.buttonsBox}>
           {onEdit ? (
             <>
-              <button onClick={handleDone} className={styles.doneBtn}>
+              <button
+                disabled={!disabledSaveChanges}
+                onClick={handleDone}
+                className={styles.doneBtn}
+              >
                 Done
               </button>
               <ProgramDeleteModal programId={programId} />

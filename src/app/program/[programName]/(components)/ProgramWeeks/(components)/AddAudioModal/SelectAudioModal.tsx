@@ -155,17 +155,17 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
                   </div>
                 )}
               </div>
-              <button 
-  type="submit" 
-  className={`${styles.submitButton} ${
-    Object.values(selectedTracks).some((value) => value) ? styles.activeAddButton : styles.disabledAddButton
-  }`}
-  disabled={!Object.values(selectedTracks).some((value) => value)}
->
-  Add
-</button>
-
-
+              <button
+                type="submit"
+                className={`${styles.submitButton} ${
+                  Object.values(selectedTracks).some((value) => value)
+                    ? styles.activeAddButton
+                    : styles.disabledAddButton
+                }`}
+                disabled={!Object.values(selectedTracks).some((value) => value)}
+              >
+                Add
+              </button>
             </div>
           </form>
         </div>
