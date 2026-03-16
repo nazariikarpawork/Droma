@@ -38,6 +38,7 @@ interface ProgramWeeksProps {
   updateDayIntensity: any;
   returnWeek: (weekNumber: number) => void;
   setOnEdit: (value: boolean) => void;
+  
 }
 
 const ProgramWeeks: FC<ProgramWeeksProps> = ({
