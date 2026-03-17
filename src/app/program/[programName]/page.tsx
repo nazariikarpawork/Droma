@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { usePathname } from "next/navigation";
 import {
@@ -193,19 +193,15 @@ export default function ProgramDetails() {
           days,
         })
       ) ?? [];
-    console.log(
-      JSON.stringify(modifyCurrentProgramWeeks),
-      "modifyCurrentProgramWeeks"
-    );
+
     if (modifyCurrentProgramWeeks.length) {
       setWeeks([...modifyCurrentProgramWeeks]);
     }
   }, [currentProgram]);
 
-  if (isLoadingProgram || !currentProgram) {
+  if (!currentProgram) {
     return <PageContentLoader />;
   }
-  console.log(weeks, "ewewwwedwedewdewdwededewdewjdoewodowejdowedojwedowed");
   return (
     <div>
       <ProgramHeader title={currentProgram?.programs?.title} />
@@ -217,10 +213,6 @@ export default function ProgramDetails() {
         onEdit={onEdit}
         setOnEdit={setOnEdit}
       />
-      {/* /Test */}
-      {/* {weeks.map((it) => (
-        <>{it.week_number}</>
-      ))} */}
       <ProgramWeeks
         updateExerciseDescription={updateExerciseDescription}
         updateDayIntensity={updateDayIntensity}

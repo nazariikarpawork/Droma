@@ -574,17 +574,12 @@ const programSlice = createSlice({
       // .addCase(deleteAudioForDay.pending, (state, action) => {
       //   state.isLoading = true;
       // })
-      .addCase(addProgramWeek.pending, (state) => {
-        state.isLoading = true;
-      })
+      .addCase(addProgramWeek.pending, (state) => {})
       .addCase(addProgramWeek.rejected, (state, action) => {
-        state.isLoading = false;
         state.isError = true;
         state.errorMessage = action.payload as string;
       })
-      .addCase(addProgramWeek.fulfilled, (state) => {
-        state.isLoading = false;
-      })
+      .addCase(addProgramWeek.fulfilled, (state) => {})
       .addCase(deleteAudioForDay.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
@@ -627,18 +622,14 @@ const programSlice = createSlice({
         state.isError = true;
         state.errorMessage = action.payload as string;
       })
-      .addCase(fetchTrainerProgramById.pending, (state) => {
-        state.isLoading = true;
-      })
+      .addCase(fetchTrainerProgramById.pending, (state) => {})
       .addCase(fetchTrainerProgramById.fulfilled, (state, { payload }) => {
         console.log(payload.programs, "programs");
         console.log(payload.weeksArray, "weeksArray");
 
-        state.isLoading = false;
         state.currentProgram = payload;
       })
       .addCase(fetchTrainerProgramById.rejected, (state, action) => {
-        state.isLoading = false;
         state.isError = true;
         state.errorMessage = action.payload as string;
       })
