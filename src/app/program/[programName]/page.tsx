@@ -85,6 +85,9 @@ export default function ProgramDetails() {
 
     const data = await dispatch(updateProgram({ updatedProgram, programId }));
     setWeeksVisibility({});
+    setWeeksToDelete([]);
+    setChangedDescriptions([]);
+    setChangedIntensities([]);
 
     const modArr = data.payload?.currentWeeks;
     setWeeks([...modArr]);
