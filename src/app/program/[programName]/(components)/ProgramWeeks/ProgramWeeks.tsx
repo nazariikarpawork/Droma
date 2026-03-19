@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, FC } from "react";
+import React, { useEffect, useState, FC } from "react";
 import styles from "./ProgramWeeks.module.scss";
 import { AddIcon, Delete, EditIcon } from "@/app/(svg)/AllSvg";
 import SetIntensityModal from "./(components)/SetIntensityModal/SetIntensityModal";
@@ -38,7 +38,6 @@ interface ProgramWeeksProps {
   updateDayIntensity: any;
   returnWeek: (weekNumber: number) => void;
   setOnEdit: (value: boolean) => void;
-  
 }
 
 const ProgramWeeks: FC<ProgramWeeksProps> = ({
@@ -54,11 +53,6 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
   onEdit,
 }) => {
   const isLoadingProgram = useSelector((state) => state.program.isLoading);
-  const [isDataLoaded, setIsDataLoaded] = useState(false);
-  const [changesMade, setChangesMade] = useState(false);
-  const [hasAddedInitialWeek, setHasAddedInitialWeek] = useState(false);
-
-  const [loadedWeeks, setLoadedWeeks] = useState<Week[]>([]);
 
   const [isAudioModalActive, setAudioModalActive] = useState(false);
   const [isSetIntensityModalActive, setSetIntensityModalActive] =
@@ -196,7 +190,7 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
           <tbody>
             {weeks.map((week, weekIndex) =>
               !weeksVisibility[week.week_number] ? (
-                <tr className={styles.weekContainer}>
+                <tr key={weekIndex} className={styles.weekContainer}>
                   <td>
                     <div className={styles.weekNumber}>
                       <p>
@@ -215,7 +209,7 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
                     </div>
                   </td>
                   {week.days.map((day, dayIndex) => (
-                    <>
+                    <React.Fragment key={dayIndex}>
                       <td className={styles.adaptiveDayName}>{day.week_day}</td>
                       <td
                         key={`week-${weekIndex}-day-${dayIndex}`}
@@ -317,7 +311,7 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
                           </div>
                         </div>
                       </td>
-                    </>
+                    </React.Fragment>
                   ))}
                 </tr>
               ) : (

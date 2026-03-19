@@ -53,7 +53,7 @@ export function modifyDays({
     week_day: dayName,
     week_number: newWeekNumber,
     sprintsRecommended: false,
-    audio_ids: [],
+    audioTracks: [],
     program_id: programId,
     exercise_description: "",
   }));

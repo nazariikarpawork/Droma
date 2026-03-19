@@ -5,7 +5,12 @@ import CloseIcon from "../../../../../../../../public/images/close.svg";
 import Image from "next/image";
 import styles from "./SelectAudioModal.module.scss";
 import { customStyles } from "@/app/(styles)/customStyles";
-import { Title, Checkbox, RotatingLoader } from "@/app/(components)";
+import {
+  Title,
+  Checkbox,
+  RotatingLoader,
+  PageContentLoader,
+} from "@/app/(components)";
 import {
   fetchFreeAudioOnWeek,
   clearFreeAudio,
@@ -32,20 +37,23 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
   onTracksSelected,
 }) => {
   const dispatch = useDispatch();
-  const freeAudio = useSelector((state) => state.program.freeAudio);
+  const isLoadingProgram = useSelector((state) => state.program.isLoading);
+  const isFreeAudioLoading = useSelector(
+    (state) => state.program.isFreeAudioLoading
+  );
+  const freeAudio = useSelector((state) => state.program.freeAudio) ?? [];
   const [selectedTracks, setSelectedTracks] = useState({});
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (isModalActive && programId && weekNumber !== null) {
-      setLoading(true);
       dispatch(
         fetchFreeAudioOnWeek({
           weekId: programId,
           weekNumber,
           weekDay: dayName,
         })
-      ).finally(() => setLoading(false));
+      );
     }
     return () => {
       dispatch(clearFreeAudio());
@@ -83,17 +91,19 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
         .unwrap()
         .then(() => {
           onTracksSelected(weekNumber, dayName, selectedTracksInfo);
-          toggleModal();
           setSelectedTracks({});
         })
         .catch((error) => {
           console.error("Failed to add audio", error);
         })
-        .finally(() => setLoading(false));
+        .finally(toggleModal());
     } else {
       setLoading(false);
     }
   };
+  if (isLoadingProgram) {
+    return <PageContentLoader />;
+  }
 
   return (
     <>
@@ -126,7 +136,7 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
                   Select an audio track for this training day from your
                   AudioTracks
                 </p>
-                {loading ? (
+                {isFreeAudioLoading ? (
                   <RotatingLoader height="56" width="56" />
                 ) : (
                   <div className={styles.scrollableTracksContainer}>

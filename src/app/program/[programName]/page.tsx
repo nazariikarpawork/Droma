@@ -26,11 +26,13 @@ export default function ProgramDetails() {
   const [weeksVisibility, setWeeksVisibility] = useState<
     Record<number, boolean>
   >({});
-  const isLoadingProgram = useSelector((state) => state.program.isLoading);
   const currentProgram = useSelector((state) => state.program.currentProgram);
   const [changedDescriptions, setChangedDescriptions] = useState([]);
   const [changedIntensities, setChangedIntensities] = useState([]);
-  const hasChanges = changedDescriptions.length > 0 || weeksToDelete.length > 0;
+  const isDashBordEdited =
+    !!changedDescriptions.length ||
+    !!weeksToDelete.length ||
+    !!changedIntensities.length;
 
   const newWeekNumber =
     weeks.length > 0 ? weeks[weeks.length - 1].week_number + 1 : 1;
@@ -39,17 +41,14 @@ export default function ProgramDetails() {
 
   const handleAddWeek = async () => {
     const newProgramWeek = {
+      week_number: newWeekNumber,
+      programId,
       days: newWeek,
     };
 
     try {
-      const resultAction = await dispatch(addProgramWeek(newProgramWeek));
-
-      if (addProgramWeek.fulfilled.match(resultAction)) {
-        dispatch(fetchTrainerProgramById(programId));
-      } else {
-        console.error("Failed to add program week:", resultAction.payload);
-      }
+      setWeeks([...weeks, newProgramWeek]);
+      await dispatch(addProgramWeek(newProgramWeek));
     } catch (error) {
       console.error("Unexpected error while adding week:", error);
     }
@@ -97,7 +96,6 @@ export default function ProgramDetails() {
     dayIndex: number,
     newDescription: string
   ) => {
-    console.log(weekIndex, dayIndex, newDescription, "datatatattatattatta");
     const updatedWeeks = weeks.map((week, wIndex) =>
       wIndex === weekIndex
         ? {
@@ -209,7 +207,7 @@ export default function ProgramDetails() {
     <div>
       <ProgramHeader title={currentProgram?.programs?.title} />
       <ProgramToolkit
-        disabledSaveChanges={hasChanges}
+        disabledSaveChanges={isDashBordEdited}
         saveChanges={saveChanges}
         title={currentProgram?.programs?.title}
         programId={programId}

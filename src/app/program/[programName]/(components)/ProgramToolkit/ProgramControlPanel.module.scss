@@ -1,68 +1,71 @@
 .toolBox {
-    width: 100%;
-    flex-direction: row;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+  width: 100%;
+  flex-direction: row;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .buttonsBox {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 }
 
 .doneBtn,
 .editBtn {
-    display: flex;
-    padding: 12px 32px;
-    align-items: center;
-    gap: 8px;
-    border-radius: 12px;
-    border: none;
-    background-color: #3B5A6D;
-    color: #FFF;
-    font-size: 16px;
-    font-weight: 500;
-    line-height: normal;
+  display: flex;
+  padding: 12px 32px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  border: none;
+  background-color: #3b5a6d;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: normal;
 }
-
+.doneBtn:disabled {
+  background-color: #a0b4c1;
+  color: #e0e0e0;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
 .doneBtn {
-    margin-right: 9px;
+  margin-right: 9px;
 }
 
 @media (max-width: 1000px) {
-    .doneBtn,
-    .editBtn {
-            height: 38px;
-        }
+  .doneBtn,
+  .editBtn {
+    height: 38px;
+  }
 }
 
 @media (max-width: 1000px) {
-    .toolBox {
-        width: 100%;
-        flex-direction: column;
-        display: flex;
-        align-items: flex-start;
-        flex-wrap: wrap;
-    }
+  .toolBox {
+    width: 100%;
+    flex-direction: column;
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
 
-    .buttonsBox {
-        display: flex;
-        width: 100%;
-        margin-top: 12px;
-        justify-content: flex-start;
-    }
+  .buttonsBox {
+    display: flex;
+    width: 100%;
+    margin-top: 12px;
+    justify-content: flex-start;
+  }
 
-    .editBtn {
-        margin-left: auto;
-    }
+  .editBtn {
+    margin-left: auto;
+  }
 }
 
 @media (max-width: 375px) {
-    .doneBtn {
-        font-size: 14px;
-    }
-
+  .doneBtn {
+    font-size: 14px;
+  }
 }
-

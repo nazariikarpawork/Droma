@@ -40,6 +40,7 @@ interface ProgramState {
   popularPrograms: Program[];
   currentProgram: Program | null;
   freeAudio: any;
+  isFreeAudioLoading: boolean;
   intensities: any;
   isLoading: boolean;
   isPopularProgramsLoading: boolean;
@@ -57,6 +58,7 @@ const initialState: ProgramState = {
   isError: false,
   errorMessage: "",
   popularProgramsError: "",
+  isFreeAudioLoading: false,
   freeAudio: [],
   intensities: [],
 };
@@ -374,11 +376,9 @@ export const updateProgram = createAsyncThunk(
 export const addProgramWeek = createAsyncThunk(
   "program/addWeeks",
   async (newWeek: any, { getState, rejectWithValue }) => {
-    console.log(newWeek, "newWeek");
     try {
       const token = (getState() as RootState).user.userInfo?.token;
 
-      console.log(token, "token");
       if (!token) {
         throw new Error("Token not found");
       }
@@ -552,7 +552,17 @@ const programSlice = createSlice({
         state.currentProgram = [];
       })
       .addCase(fetchFreeAudioOnWeek.fulfilled, (state, action) => {
+        state.isFreeAudioLoading = false;
         state.freeAudio = action.payload;
+      })
+      .addCase(fetchFreeAudioOnWeek.pending, (state, action) => {
+        state.isFreeAudioLoading = true;
+        state.freeAudio = action.payload;
+      })
+      .addCase(fetchFreeAudioOnWeek.rejected, (state, action) => {
+        state.isFreeAudioLoading = false;
+        state.isError = true;
+        state.errorMessage = action.payload as string;
       })
       .addCase(addAudioForDay.pending, (state) => {
         state.isLoading = true;
@@ -624,9 +634,6 @@ const programSlice = createSlice({
       })
       .addCase(fetchTrainerProgramById.pending, (state) => {})
       .addCase(fetchTrainerProgramById.fulfilled, (state, { payload }) => {
-        console.log(payload.programs, "programs");
-        console.log(payload.weeksArray, "weeksArray");
-
         state.currentProgram = payload;
       })
       .addCase(fetchTrainerProgramById.rejected, (state, action) => {
