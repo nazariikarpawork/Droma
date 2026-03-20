@@ -64,7 +64,7 @@ export default function ProgramDetails() {
   const returnWeek = (weekNumber: number) => {
     setWeeksVisibility((prev) => ({
       ...prev,
-      weekNumber,
+      [weekNumber]: false,
     }));
     setWeeksToDelete((prev) => prev.filter((num) => num !== weekNumber));
   };
