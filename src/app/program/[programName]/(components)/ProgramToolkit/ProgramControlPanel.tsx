@@ -31,6 +31,9 @@ const ProgramToolkit: React.FC<{
   };
 
   const handleDone = () => {
+    if (!disabledSaveChanges) {
+      return setOnEdit(false);
+    }
     saveChanges();
     setOnEdit(false);
   };
@@ -43,12 +46,8 @@ const ProgramToolkit: React.FC<{
         <div className={styles.buttonsBox}>
           {onEdit ? (
             <>
-              <button
-                disabled={!disabledSaveChanges}
-                onClick={handleDone}
-                className={styles.doneBtn}
-              >
-                Done
+              <button onClick={handleDone} className={styles.doneBtn}>
+                {!disabledSaveChanges ? "Back" : "Done"}
               </button>
               <ProgramDeleteModal programId={programId} />
             </>
