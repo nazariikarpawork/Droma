@@ -190,7 +190,7 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
           <tbody>
             {weeks.map((week, weekIndex) =>
               !weeksVisibility[week.week_number] ? (
-                <tr key={weekIndex} className={styles.weekContainer}>
+                <tr key={week.week_number} className={styles.weekContainer}>
                   <td>
                     <div className={styles.weekNumber}>
                       <p>
