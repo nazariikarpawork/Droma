@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   fetchTrainerProgramById,
   clearCurrentProgram,
@@ -18,6 +18,7 @@ import { daysOfWeek, modifyDays, modifyUpdateWeeks } from "@/helpers";
 export default function ProgramDetails() {
   const pathname = usePathname();
   const segments = pathname.split("/");
+  const router = useRouter();
   const dispatch = useDispatch();
   const programId = segments[segments.length - 1];
   const [weeks, setWeeks] = useState<any>([]);
@@ -26,7 +27,9 @@ export default function ProgramDetails() {
   const [weeksVisibility, setWeeksVisibility] = useState<
     Record<number, boolean>
   >({});
+  const isLoadingProgram = useSelector((state) => state.program.isLoading);
   const currentProgram = useSelector((state) => state.program.currentProgram);
+  const haveUserProgram = useSelector((state) => state.program.haveUserProgram);
   const [changedDescriptions, setChangedDescriptions] = useState([]);
   const [changedIntensities, setChangedIntensities] = useState([]);
   const isDashBordEdited =
@@ -184,6 +187,12 @@ export default function ProgramDetails() {
       dispatch(clearCurrentProgram());
     };
   }, [programId, dispatch]);
+
+  useEffect(() => {
+    if (!haveUserProgram && isLoadingProgram) {
+      router.push("/program");
+    }
+  }, [haveUserProgram, isLoadingProgram]);
 
   useEffect(() => {
     const modifyCurrentProgramWeeks =

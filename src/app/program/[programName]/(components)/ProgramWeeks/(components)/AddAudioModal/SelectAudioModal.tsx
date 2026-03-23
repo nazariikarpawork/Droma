@@ -80,6 +80,7 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
       weekNumber !== null &&
       selectedTracksInfo.length > 0
     ) {
+      onTracksSelected(weekNumber, dayName, selectedTracksInfo);
       dispatch(
         addAudioForDay({
           week: weekNumber,
@@ -90,7 +91,6 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
       )
         .unwrap()
         .then(() => {
-          onTracksSelected(weekNumber, dayName, selectedTracksInfo);
           setSelectedTracks({});
         })
         .catch((error) => {

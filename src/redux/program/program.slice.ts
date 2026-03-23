@@ -46,11 +46,13 @@ interface ProgramState {
   isPopularProgramsLoading: boolean;
   isError: boolean;
   errorMessage: string;
+  haveUserProgram: boolean;
   popularProgramsError: string;
 }
 
 const initialState: ProgramState = {
   programs: [],
+  haveUserProgram: false,
   popularPrograms: [],
   currentProgram: null,
   isLoading: false,
@@ -565,25 +567,16 @@ const programSlice = createSlice({
         state.errorMessage = action.payload as string;
       })
       .addCase(addAudioForDay.pending, (state) => {
-        state.isLoading = true;
+        // state.isLoading = true;
       })
       .addCase(addAudioForDay.fulfilled, (state, action) => {
-        state.isLoading = false;
+        // state.isLoading = false;
       })
       .addCase(addAudioForDay.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
         state.errorMessage = action.payload as string;
       })
-      .addCase(deleteAudioForDay.pending, (state) => {
-        state.isLoading = true;
-      })
-      .addCase(deleteAudioForDay.fulfilled, (state) => {
-        state.isLoading = false;
-      })
-      // .addCase(deleteAudioForDay.pending, (state, action) => {
-      //   state.isLoading = true;
-      // })
       .addCase(addProgramWeek.pending, (state) => {})
       .addCase(addProgramWeek.rejected, (state, action) => {
         state.isError = true;
@@ -632,12 +625,17 @@ const programSlice = createSlice({
         state.isError = true;
         state.errorMessage = action.payload as string;
       })
-      .addCase(fetchTrainerProgramById.pending, (state) => {})
+      .addCase(fetchTrainerProgramById.pending, (state) => {
+        state.haveUserProgram = true;
+        state.isLoading = true;
+      })
       .addCase(fetchTrainerProgramById.fulfilled, (state, { payload }) => {
+        state.haveUserProgram = true;
         state.currentProgram = payload;
       })
       .addCase(fetchTrainerProgramById.rejected, (state, action) => {
         state.isError = true;
+        state.currentProgram = [];
         state.errorMessage = action.payload as string;
       })
       .addCase(refreshToken.pending, (state) => {

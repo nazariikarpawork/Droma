@@ -29,10 +29,9 @@ const AudioList = ({
       week_day: dayName,
       audio_ids: [audioId],
     };
+    setTracks(tracks.filter((track: { id: any }) => track.id !== audioId));
 
     dispatch(deleteAudioForDay(audioData));
-
-    setTracks(tracks.filter((track: { id: any }) => track.id !== audioId));
   };
 
   return (
