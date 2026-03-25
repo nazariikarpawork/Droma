@@ -7,6 +7,7 @@ interface WeekHeaderProps {
 }
 
 const WeekHeader: React.FC<WeekHeaderProps> = ({ data }) => {
+  const { start, end } = data.date ?? {};
   return (
     <div className={styles.weekHeader}>
       <div className={styles.programNav}>
@@ -22,7 +23,9 @@ const WeekHeader: React.FC<WeekHeaderProps> = ({ data }) => {
       <div className={styles.programTitle}>
         <Title text={`Week ${data.currentWeek?.week_number ?? ""}`} />
       </div>
-      <p className={styles.weekDate}>10.10.23 - 17.10.23</p>
+      <p className={styles.weekDate}>
+        {start} - {end}
+      </p>
     </div>
   );
 };

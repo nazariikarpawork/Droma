@@ -3,14 +3,11 @@
   table-layout: fixed;
   border-collapse: collapse;
   border-radius: 12px;
-  background-color: #FFFFFF;
+  background-color: #ffffff;
 
   .day {
-    border: 1px solid #DDDDDD;
-   
-   
+    border: 1px solid #dddddd;
   }
-
 
   td {
     width: calc(100% / 7);
@@ -18,7 +15,7 @@
     vertical-align: top;
 
     .dayName {
-      border-right: 1px solid #F4F4F4;
+      border-right: 1px solid #f4f4f4;
     }
 
     &:first-child {
@@ -37,16 +34,16 @@
 
   .dayNameAdaptive {
     display: none;
-    background-color: #3B5A6D;
-    color: #FFFFFF;
+    background-color: #3b5a6d;
+    color: #ffffff;
     font-weight: 500;
     text-align: center;
     padding: 16px 0;
   }
 
   .dayName {
-    background-color: #3B5A6D;
-    color: #FFFFFF;
+    background-color: #3b5a6d;
+    color: #ffffff;
     font-weight: 500;
     text-align: center;
     padding: 16px 0;
@@ -57,7 +54,6 @@
     height: 100%;
     padding-left: 12px;
     padding-right: 12px;
- 
   }
 
   .dayDescription {
@@ -65,9 +61,7 @@
     word-wrap: break-word;
     overflow-wrap: break-word;
     padding-bottom: 24px;
-    color: #1D1617;
-
-    border-bottom: 1px solid #F2F2F2;
+    color: #1d1617;
   }
 
   .status {
@@ -77,43 +71,125 @@
   }
 
   .statusCompleted {
-    color: green;
+    color: #8bc53f;
+  }
+  .statusToday {
+    color: #3b5a6d;
   }
 
   .statusMissed {
-    color: red;
+    color: #e30000;
   }
-
 
   .trainingData {
     .dataHeader {
-      color: #3B5A6D;
+      color: #3b5a6d;
       font-weight: 500;
     }
   }
 }
+.sprintsIntensityBox {
+  margin-bottom: 16px;
+  vertical-align: top;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #f2f2f2;
+}
 
+.sprintsIntensityBox ul {
+  text-align: left;
+  list-style-type: none;
+  padding-left: 20px;
+  margin: 0;
+}
+
+.sprintsIntensityBox ul li {
+  position: relative;
+  padding-left: 0;
+  margin-left: 0;
+  margin-bottom: 15px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.sprintsIntensityBox ul li p {
+  font-size: 12px;
+  font-weight: 500;
+  position: relative;
+  padding-left: 0px;
+}
+
+.sprintsIntensityBox ul li::before {
+  content: "•";
+  position: absolute;
+  left: -15px;
+  top: 0;
+  line-height: 1;
+  font-weight: bold;
+  color: black;
+  font-size: inherit;
+}
+
+@media (max-width: 1430px) {
+  .sprintsIntensityBox ul {
+    padding-left: 5px;
+  }
+
+  .sprintsIntensityBox ul li::before {
+    left: -10px;
+  }
+}
+
+@media (max-width: 1150px) {
+  .sprintsIntensityBox ul li p {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .sprintsIntensityBox ul {
+    padding-left: 0px;
+  }
+
+  .sprintsIntensityBox ul li::before {
+    left: -6px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .sprintsIntensityBox ul li p {
+    font-size: 12px;
+  }
+
+  .sprintsIntensityBox ul {
+    padding-left: 20px;
+  }
+
+  .sprintsIntensityBox ul li::before {
+    left: -15px;
+  }
+}
 @media (max-width: 1250px) {
   .dayDescription {
     font-size: 14px;
   }
   .trainingData {
     font-size: 14px;
-    .dataHeader{
+    .dataHeader {
       font-size: 14px;
     }
   }
-  .status{
+  .status {
     font-size: 14px;
   }
 }
 
 @media (max-width: 1120px) {
-  .dayName{
+  .dayName {
     font-size: 14px;
   }
 }
-
 
 @media (max-width: 1000px) {
   .dayDescription {
@@ -121,15 +197,13 @@
   }
   .trainingData {
     font-size: 16px;
-    .dataHeader{
+    .dataHeader {
       font-size: 16px;
     }
   }
-  .status{
+  .status {
     font-size: 16px;
   }
-
-
 
   .weekInfo {
     td {
