@@ -12,7 +12,7 @@ interface WeekDay {
   trainingData: Array<{
     distance: string;
     completed: boolean;
-    pace: string;
+    avgPace: string;
     intensity: string;
   }>;
 }
@@ -65,7 +65,7 @@ const WeekInfo: React.FC<WeekInfoProps> = ({ weekData }) => {
         </tr>
         <tr>
           {weekData.currentWeek.days.map((day, index) => {
-            const { completed, distance, pace } = day.trainingData[0] ?? {};
+            const { completed, distance, avgPace } = day.trainingData[0] ?? {};
 
             let currentStatus = getDayStatus(day);
 
@@ -109,7 +109,7 @@ const WeekInfo: React.FC<WeekInfoProps> = ({ weekData }) => {
                     <div className={styles.trainingData}>
                       <p className={styles.dataHeader}>Training Data</p>
                       <div>Distance: {distance}</div>
-                      <div>Average pace: {pace}</div>
+                      <div>Average pace: {avgPace}</div>
                       <div>Intensity: 60% - 70% of Max Heart Rate</div>
                     </div>
                   )}
