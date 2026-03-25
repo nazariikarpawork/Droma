@@ -76,24 +76,26 @@ const WeekInfo: React.FC<WeekInfoProps> = ({ weekData }) => {
                   <p className={styles.dayDescription}>
                     {day.exercise_description}
                   </p>
-                  <div className={styles.sprintsIntensityBox}>
-                    {day.sprintsRecommended && (
-                      <ul>
-                        {day.sprintsRecommended && (
+                  {currentStatus && (
+                    <div className={styles.sprintsIntensityBox}>
+                      {day.sprintsRecommended && (
+                        <ul>
+                          {day.sprintsRecommended && (
+                            <li>
+                              <p>Sprints recommended</p>
+                            </li>
+                          )}
+                        </ul>
+                      )}
+                      {day.intensity_title && (
+                        <ul>
                           <li>
-                            <p>Sprints recommended</p>
+                            <p>Intensity: {day.intensity_title}</p>
                           </li>
-                        )}
-                      </ul>
-                    )}
-                    {day.intensity_title && (
-                      <ul>
-                        <li>
-                          <p>Intensity: {day.intensity_title}</p>
-                        </li>
-                      </ul>
-                    )}
-                  </div>
+                        </ul>
+                      )}
+                    </div>
+                  )}
 
                   <div
                     className={`${styles.status} ${
