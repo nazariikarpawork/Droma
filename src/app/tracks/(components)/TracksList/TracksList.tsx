@@ -17,9 +17,14 @@ type Track = {
   _id: string;
   audioFile: string;
   createdAt: string;
-  distanceTitle: string;
-  intensityTitle: string;
-  paceTitle: string;
+  trackName: string;
+  duration: number;
+  pace_id: { title: string; _id: string };
+  intensity_id: { title: string; _id: string };
+  distance_id: { title: string; _id: string };
+  incline?: string;
+  cadence?: string;
+  part_number?: number;
   updatedAt: string;
   userId: string;
 };
@@ -74,6 +79,9 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
               title: updatedData.distanceTitle,
               _id: updatedData.distance_id,
             },
+            incline: updatedData.incline,
+            cadence: updatedData.cadence,
+            part_number: updatedData.part_number,
           };
         }
         return track;
@@ -197,6 +205,9 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
                             pace={track.pace_id.title}
                             intensity={track.intensity_id.title}
                             distance={track.distance_id.title}
+                            incline={track.incline}
+                            cadence={track.cadence}
+                            partNumber={track.part_number}
                             onClose={() => setShowInfoPopUp(false)}
                             lastElements={tracks.length - index <= 3}
                           />
@@ -245,14 +256,14 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
         initialDistance={
           tracks.find((track) => track._id === modalTrackId)?.distance_id.title
         }
-        initialPaceId={
-          tracks.find((track) => track._id === modalTrackId)?.paceId
+        initialIncline={
+          tracks.find((track) => track._id === modalTrackId)?.incline
         }
-        initialIntensityId={
-          tracks.find((track) => track._id === modalTrackId)?.intensityId
+        initialCadence={
+          tracks.find((track) => track._id === modalTrackId)?.cadence
         }
-        initialDistanceId={
-          tracks.find((track) => track._id === modalTrackId)?.distanceId
+        initialPartNumber={
+          tracks.find((track) => track._id === modalTrackId)?.part_number
         }
         onUpdate={updateTrack}
       />

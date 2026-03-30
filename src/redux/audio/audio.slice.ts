@@ -1,11 +1,4 @@
-import {
-  createSlice,
-  createAsyncThunk,
-  PayloadAction,
-  AnyAction,
-  AsyncThunkAction,
-  Dispatch,
-} from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { RootState } from "../store";
 
 interface AudioTrack {
@@ -19,9 +12,9 @@ interface AudioState {
   isLoading: boolean;
   isError: boolean;
   errorMessage: string;
-  paceId: null;
-  intensityId: null;
-  distanceId: null;
+  paceId: any;
+  intensityId: any;
+  distanceId: any;
 }
 
 const initialState: AudioState = {
@@ -81,6 +74,9 @@ export const createAudioTrack = createAsyncThunk(
       formData.append("intensity_id", audioData.intensity_id);
       formData.append("distance_id", audioData.distance_id);
       formData.append("duration", audioData.duration);
+      if (audioData.incline) formData.append("incline", audioData.incline);
+      if (audioData.cadence) formData.append("cadence", audioData.cadence);
+      if (audioData.part_number) formData.append("part_number", audioData.part_number);
       const response = await fetch(
         "https://backend-wn2t.onrender.com/api/createAudioTrack",
         {
@@ -97,8 +93,10 @@ export const createAudioTrack = createAsyncThunk(
 
       const newTrack = await response.json();
 
-      dispatch(fetchAllAudioTracks());
-
+      // The list is refreshed by the component after this thunk resolves
+      // (TracksModal/TracksList both dispatch fetchAllAudioTracks). Calling it here
+      // referenced a broken module-level stub that threw and made every successful
+      // create surface as a rejected action.
       return newTrack;
     } catch (error) {
       return rejectWithValue(
@@ -243,7 +241,8 @@ export const fetchDistanceId = createAsyncThunk(
 export const updateAudioTrack = createAsyncThunk(
   "audio/updateAudioTrack",
   async (updateData, { getState, rejectWithValue }) => {
-    const { id, pace_id, intensity_id, distance_id } = updateData;
+    const { id, pace_id, intensity_id, distance_id, incline, cadence, part_number } =
+      updateData;
     const token = getState().user.userInfo?.token;
 
     if (!token) {
@@ -259,7 +258,14 @@ export const updateAudioTrack = createAsyncThunk(
             "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
           },
-          body: JSON.stringify({ pace_id, intensity_id, distance_id }),
+          body: JSON.stringify({
+            pace_id,
+            intensity_id,
+            distance_id,
+            incline,
+            cadence,
+            part_number,
+          }),
         }
       );
 
@@ -379,21 +385,3 @@ const audioSlice = createSlice({
 });
 
 export default audioSlice.reducer;
-function dispatch(
-  arg0: AsyncThunkAction<
-    any,
-    void,
-    {
-      state?: unknown;
-      dispatch?: Dispatch<AnyAction> | undefined;
-      extra?: unknown;
-      rejectValue?: unknown;
-      serializedErrorType?: unknown;
-      pendingMeta?: unknown;
-      fulfilledMeta?: unknown;
-      rejectedMeta?: unknown;
-    }
-  >
-) {
-  throw new Error("Function not implemented.");
-}
