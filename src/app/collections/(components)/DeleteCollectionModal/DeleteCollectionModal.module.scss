@@ -1,0 +1,38 @@
+.modalContent {
+  padding: 24px 48px 32px 48px;
+  display: flex;
+  flex-direction: column;
+  width: 440px;
+  text-align: center;
+}
+
+.text {
+  color: #838383;
+  font-size: 15px;
+  line-height: 22px;
+  margin: 16px 0 0;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+  justify-content: center;
+}
+
+.cancelButton,
+.confirmButton {
+  border-radius: 12px;
+  padding: 12px 28px;
+  font-size: 15px;
+  cursor: pointer;
+  border: 1px solid #c8c8c8;
+  background: none;
+  color: #1d1617;
+}
+
+.confirmButton {
+  background-color: #e53935;
+  border-color: #e53935;
+  color: white;
+}

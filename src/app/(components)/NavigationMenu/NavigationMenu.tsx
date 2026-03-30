@@ -14,6 +14,7 @@ const navigationItems = [
   { href: "/clients", label: "My Clients", icon: <ClientIcon /> },
   { href: "/program", label: "My Programs", icon: <ProgramIcon /> },
   { href: "/tracks", label: "Audio Tracks", icon: <AudioIcon /> },
+  { href: "/collections", label: "Collections", icon: <AudioIcon /> },
 ];
 
 const NavigationMenu: React.FC<{ onNavigate?: () => void }> = ({

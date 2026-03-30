@@ -140,8 +140,14 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
       });
   };
 
+  // The app never plays an untagged track: it picks tracks either by run phase
+  // (Distance) or by a fired GPS trigger (Incline / Cadence / Pace). Saving a track
+  // with none of those set produces audio the runner can never hear, so require one.
+  const hasTrigger = (values) =>
+    Boolean(values.distance_id || values.incline || values.cadence || values.pace_id);
+
   const isFormComplete = (values) => {
-    return audioFile; // Only audio file is strictly required now to support agnostic tracks
+    return Boolean(audioFile) && hasTrigger(values);
   };
 
 
@@ -282,6 +288,15 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
                     />
                   </div>
                 </div>
+
+                {audioFile && !hasTrigger(values) && (
+                  <div className={styles.fullWidth} style={{ marginTop: "16px" }}>
+                    <span style={{ color: "#d9822b", fontSize: "13px", lineHeight: "18px" }}>
+                      Pick at least one of Distance, Incline, Cadence or Pace — without a
+                      trigger this track will never play during a run.
+                    </span>
+                  </div>
+                )}
 
                 <div className={styles.fullWidth} style={{ marginTop: "32px" }}>
                   <ButtonWithLoader

@@ -4,6 +4,7 @@ import programReducer from "./program/program.slice";
 import clientReducer from "./client/client.slice";
 import passwordReducer from "./forgot/forgot.slice";
 import audioReducer from "./audio/audio.slice";
+import audioCollectionReducer from "./audioCollection/audioCollection.slice";
 import coachReducer, { fetchCoachData } from "./coach/coach.slice";
 import clientInfoReducer from "./clientInfo/clientInfo.slice";
 
@@ -33,6 +34,7 @@ export const store = configureStore({
     client: clientReducer,
     password: passwordReducer,
     audioTracks: audioReducer,
+    audioCollections: audioCollectionReducer,
     coach: coachReducer,
     clientInfo: clientInfoReducer,
   },

@@ -1,0 +1,79 @@
+.list {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background-color: white;
+  border-radius: 24px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cardTitle {
+  color: #1d1617;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.draftBadge {
+  background-color: #f1f1f1;
+  color: #838383;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.cardDescription {
+  color: #838383;
+  font-size: 14px;
+  line-height: 20px;
+  margin: 12px 0 0;
+}
+
+.metaRow {
+  display: flex;
+  gap: 20px;
+  margin-top: 16px;
+  color: #1d1617;
+  font-size: 14px;
+}
+
+.warning {
+  color: #d9822b;
+  font-size: 13px;
+  line-height: 18px;
+  margin: 12px 0 0;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.editButton,
+.deleteButton {
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid #c8c8c8;
+  background: none;
+  color: #1d1617;
+}
+
+.deleteButton {
+  border-color: #f3c2c2;
+  color: #e53935;
+}
