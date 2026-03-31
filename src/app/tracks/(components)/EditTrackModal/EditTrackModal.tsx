@@ -1,11 +1,9 @@
+"use client";
 import React, { useEffect, useState } from "react";
-import Modal from "react-modal";
 import styles from "./EditTrackModal.module.scss";
-import CloseIcon from "../../../../../public/images/close.svg";
-import Image from "next/image";
 import { Form, Formik } from "formik";
-import { Title, CustomSelect } from "@/app/(components)";
-import { customStyles } from "@/app/(styles)/customStyles";
+import { CustomSelect } from "@/app/(components)";
+import ModalShell from "@/app/(components)/ModalShell/ModalShell";
 import { inclineOptions, cadenceOptions } from "../../(constants)/trackOptions";
 import {
   fetchDistanceId,
@@ -14,6 +12,7 @@ import {
   updateAudioTrack,
 } from "@/redux/audio/audio.slice";
 import { useDispatch } from "react-redux";
+import { AppDispatch } from "@/redux/store";
 
 interface EditTrackModalProps {
   isOpen: boolean;
@@ -28,6 +27,10 @@ interface EditTrackModalProps {
   onUpdate: (trackId: string, updatedData: any) => void;
 }
 
+const FORM_ID = "editAudioTrackForm";
+
+type Option = { value: string; label: string } | null;
+
 const EditTrackModal: React.FC<EditTrackModalProps> = ({
   isOpen,
   toggleModal,
@@ -40,54 +43,50 @@ const EditTrackModal: React.FC<EditTrackModalProps> = ({
   initialPartNumber,
   onUpdate,
 }) => {
-  const [paceOptions, setPaceOptions] = useState([]);
-  const [intensityOptions, setIntensityOptions] = useState([]);
-  const [distanceOptions, setDistanceOptions] = useState([]);
-  const [selectedPace, setSelectedPace] = useState(null);
-  const [selectedIntensity, setSelectedIntensity] = useState(null);
-  const [selectedDistance, setSelectedDistance] = useState(null);
-  const [selectedIncline, setSelectedIncline] = useState(null);
-  const [selectedCadence, setSelectedCadence] = useState(null);
+  const [paceOptions, setPaceOptions] = useState<any[]>([]);
+  const [intensityOptions, setIntensityOptions] = useState<any[]>([]);
+  const [distanceOptions, setDistanceOptions] = useState<any[]>([]);
+  const [selectedPace, setSelectedPace] = useState<Option>(null);
+  const [selectedIntensity, setSelectedIntensity] = useState<Option>(null);
+  const [selectedDistance, setSelectedDistance] = useState<Option>(null);
+  const [selectedIncline, setSelectedIncline] = useState<Option>(null);
+  const [selectedCadence, setSelectedCadence] = useState<Option>(null);
 
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
     if (isOpen) {
-      dispatch(fetchPaceId()).then((response) => {
-        const newPaceOptions = response.payload.map((option) => ({
+      dispatch(fetchPaceId()).then((response: any) => {
+        const newPaceOptions = response.payload.map((option: any) => ({
           value: option._id,
           label: option.title,
         }));
         setPaceOptions(newPaceOptions);
         setSelectedPace(
-          newPaceOptions.find((option) => option.label === initialPace) || null
+          newPaceOptions.find((option: any) => option.label === initialPace) || null
         );
       });
-      dispatch(fetchIntensityId()).then((response) => {
-        const newIntensityOptions = response.payload.map((option) => ({
+      dispatch(fetchIntensityId()).then((response: any) => {
+        const newIntensityOptions = response.payload.map((option: any) => ({
           value: option._id,
           label: option.title,
         }));
         setIntensityOptions(newIntensityOptions);
         setSelectedIntensity(
-          newIntensityOptions.find(
-            (option) => option.label === initialIntensity
-          ) || null
+          newIntensityOptions.find((option: any) => option.label === initialIntensity) || null
         );
       });
-      dispatch(fetchDistanceId()).then((response) => {
-        const newDistanceOptions = response.payload.map((option) => ({
+      dispatch(fetchDistanceId()).then((response: any) => {
+        const newDistanceOptions = response.payload.map((option: any) => ({
           value: option._id,
           label: option.title,
         }));
         setDistanceOptions(newDistanceOptions);
         setSelectedDistance(
-          newDistanceOptions.find(
-            (option) => option.label === initialDistance
-          ) || null
+          newDistanceOptions.find((option: any) => option.label === initialDistance) || null
         );
       });
-      
+
       // Backend stores the option *value* (e.g. "incline"), so match by value, not label.
       setSelectedIncline(
         inclineOptions.find((option) => option.value === initialIncline) || null
@@ -96,9 +95,17 @@ const EditTrackModal: React.FC<EditTrackModalProps> = ({
         cadenceOptions.find((option) => option.value === initialCadence) || null
       );
     }
-  }, [isOpen, dispatch, initialPace, initialIntensity, initialDistance, initialIncline, initialCadence]);
+  }, [
+    isOpen,
+    dispatch,
+    initialPace,
+    initialIntensity,
+    initialDistance,
+    initialIncline,
+    initialCadence,
+  ]);
 
-  const handleSubmit = (values) => {
+  const handleSubmit = (values: any) => {
     const updatedTrackData = {
       pace_id: selectedPace ? selectedPace.value : "",
       paceTitle: selectedPace ? selectedPace.label : "",
@@ -125,156 +132,172 @@ const EditTrackModal: React.FC<EditTrackModalProps> = ({
       });
   };
 
+  // Mirrors the upload modal: without one of these the app can never pick the track.
+  const hasTrigger = (values: any) =>
+    Boolean(values.distance_id || values.incline || values.cadence || values.pace_id);
+
   return (
-    <Modal
-      isOpen={isOpen}
-      onRequestClose={toggleModal}
-      contentLabel="Track Modal"
-      style={customStyles}
-      ariaHideApp={false}
+    <Formik
+      enableReinitialize
+      initialValues={{
+        pace_id: selectedPace?.value || "",
+        intensity_id: selectedIntensity?.value || "",
+        distance_id: selectedDistance?.value || "",
+        incline: selectedIncline?.value || "",
+        cadence: selectedCadence?.value || "",
+        part_number: initialPartNumber || "",
+      }}
+      onSubmit={(values, { setSubmitting }) => {
+        handleSubmit(values);
+        setSubmitting(false);
+      }}
     >
-      <div className={styles.modalBox}>
-        <button onClick={toggleModal} className={styles.closeIcon}>
-          <Image src={CloseIcon} alt="Close" width={24} height={24} />
-        </button>
-        <div className={styles.modalContent}>
-          <div style={{ textAlign: "center" }}>
-            <Title black={true} text="Edit Audio Track" />
-          </div>
-          <Formik
-            enableReinitialize
-            initialValues={{
-              pace_id: selectedPace?.value || "",
-              intensity_id: selectedIntensity?.value || "",
-              distance_id: selectedDistance?.value || "",
-              incline: selectedIncline?.value || "",
-              cadence: selectedCadence?.value || "",
-              part_number: initialPartNumber || "",
-            }}
-            onSubmit={(values, { setSubmitting }) => {
-              handleSubmit(values);
-              setSubmitting(false);
-            }}
-          >
-            {({ setFieldValue, values, isSubmitting }) => (
-              <Form className={styles.formikBox}>
-                <div className={styles.gridContainer}>
-                  <h3 className={styles.sectionTitle}>Workout Parameters</h3>
-                  
-                  <div className={styles.inputGroup}>
-                    <label htmlFor="programPace" className={styles.inputTitle}>Pace</label>
-                    <CustomSelect
-                      options={paceOptions}
-                      onChange={(option) => {
-                        setFieldValue("pace_id", option ? option.value : "");
-                        setSelectedPace(option);
-                      }}
-                      value={selectedPace}
-                      noOptionText="No pace found"
-                      placeholder="Select Pace"
-                    />
-                  </div>
+      {({ setFieldValue, values, isSubmitting }) => (
+        <ModalShell
+          isOpen={isOpen}
+          onClose={toggleModal}
+          title="Edit audio track"
+          subtitle="Tag the track so the app knows when to play it during a run."
+          size="lg"
+          footer={
+            <div className={styles.footer}>
+              {!hasTrigger(values) && (
+                <p className={styles.footerWarning}>
+                  This track has no Distance, Incline, Cadence or Pace, so it will never play
+                  during a run. Add at least one.
+                </p>
+              )}
+              <div className={styles.footerActions}>
+                <button
+                  type="button"
+                  className={styles.secondaryButton}
+                  disabled={isSubmitting}
+                  onClick={toggleModal}
+                >
+                  Cancel
+                </button>
+                {/* Lives outside <Form>, so it submits via the form's id. */}
+                <button
+                  type="submit"
+                  form={FORM_ID}
+                  className={styles.primaryButton}
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting && <span className={styles.spinner} aria-hidden="true" />}
+                  Save
+                </button>
+              </div>
+            </div>
+          }
+        >
+          <Form id={FORM_ID} className={styles.form}>
+            <div className={styles.section}>
+              <h3 className={styles.sectionTitle}>When should this play?</h3>
+              <p className={styles.sectionHint}>
+                Distance sets the run phase. Incline, Cadence and Pace fire on a live GPS
+                trigger. At least one is required.
+              </p>
 
-                  <div className={styles.inputGroup}>
-                    <label htmlFor="programIntensity" className={styles.inputTitle}>Intensity</label>
-                    <CustomSelect
-                      options={intensityOptions}
-                      onChange={(option) => {
-                        setFieldValue("intensity_id", option ? option.value : "");
-                        setSelectedIntensity(option);
-                      }}
-                      value={selectedIntensity}
-                      noOptionText="No intensity found"
-                      placeholder="Select Intensity"
-                    />
-                  </div>
-
-                  <div className={styles.inputGroup}>
-                    <label htmlFor="programDistance" className={styles.inputTitle}>Distance</label>
-                    <CustomSelect
-                      options={distanceOptions}
-                      onChange={(option) => {
-                        setFieldValue("distance_id", option ? option.value : "");
-                        setSelectedDistance(option);
-                      }}
-                      value={selectedDistance}
-                      noOptionText="No distance found"
-                      placeholder="Select Distance"
-                    />
-                  </div>
-
-                  <div className={styles.inputGroup}>
-                    <label htmlFor="programIncline" className={styles.inputTitle}>Incline / Decline</label>
-                    <CustomSelect
-                      options={inclineOptions}
-                      onChange={(option) => {
-                        setFieldValue("incline", option ? option.value : "");
-                        setSelectedIncline(option);
-                      }}
-                      value={selectedIncline}
-                      noOptionText="No incline found"
-                      placeholder="Select Incline"
-                    />
-                  </div>
-
-                  <h3 className={styles.sectionTitle}>Specific Cues & Sequencing</h3>
-
-                  <div className={styles.inputGroup}>
-                    <label htmlFor="programCadence" className={styles.inputTitle}>Cadence Check</label>
-                    <CustomSelect
-                      options={cadenceOptions}
-                      onChange={(option) => {
-                        setFieldValue("cadence", option ? option.value : "");
-                        setSelectedCadence(option);
-                      }}
-                      value={selectedCadence}
-                      noOptionText="No cadence found"
-                      placeholder="Select Cadence"
-                    />
-                  </div>
-
-                  {/* Intervals intentionally hidden per product request (Caitlin) — ignored for now */}
-
-                  <div className={styles.inputGroup}>
-                    <label htmlFor="partNumber" className={styles.inputTitle}>Part Number</label>
-                    <input
-                      type="number"
-                      id="partNumber"
-                      name="part_number"
-                      placeholder="e.g. 1"
-                      className={styles.inputField}
-                      value={values.part_number}
-                      onChange={(e) => setFieldValue("part_number", e.target.value)}
-                    />
-                  </div>
+              <div className={styles.grid}>
+                <div className={styles.field}>
+                  <label className={styles.label}>Distance (phase)</label>
+                  <CustomSelect
+                    options={distanceOptions}
+                    onChange={(option: any) => {
+                      setFieldValue("distance_id", option ? option.value : "");
+                      setSelectedDistance(option);
+                    }}
+                    value={selectedDistance}
+                    noOptionText="No distance found"
+                    placeholder="Select Distance"
+                  />
                 </div>
 
-                <div className={styles.fullWidth}>
-                  <div className={styles.buttonsBox}>
-                    <button
-                      type="button"
-                      className={styles.cancelButton}
-                      disabled={isSubmitting}
-                      onClick={toggleModal}
-                    >
-                      Cancel
-                    </button>
-
-                    <button
-                      type="submit"
-                      className={styles.submitButton}
-                      disabled={isSubmitting}
-                    >
-                      Save
-                    </button>
-                  </div>
+                <div className={styles.field}>
+                  <label className={styles.label}>Incline / Decline</label>
+                  <CustomSelect
+                    options={inclineOptions}
+                    onChange={(option: any) => {
+                      setFieldValue("incline", option ? option.value : "");
+                      setSelectedIncline(option);
+                    }}
+                    value={selectedIncline}
+                    noOptionText="No incline found"
+                    placeholder="Select Incline"
+                  />
                 </div>
-              </Form>
-            )}
-          </Formik>
-        </div>
-      </div>
-    </Modal>
+
+                <div className={styles.field}>
+                  <label className={styles.label}>Cadence check</label>
+                  <CustomSelect
+                    options={cadenceOptions}
+                    onChange={(option: any) => {
+                      setFieldValue("cadence", option ? option.value : "");
+                      setSelectedCadence(option);
+                    }}
+                    value={selectedCadence}
+                    noOptionText="No cadence found"
+                    placeholder="Select Cadence"
+                  />
+                </div>
+
+                <div className={styles.field}>
+                  <label className={styles.label}>Pace</label>
+                  <CustomSelect
+                    options={paceOptions}
+                    onChange={(option: any) => {
+                      setFieldValue("pace_id", option ? option.value : "");
+                      setSelectedPace(option);
+                    }}
+                    value={selectedPace}
+                    noOptionText="No pace found"
+                    placeholder="Select Pace"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className={styles.section}>
+              <h3 className={styles.sectionTitle}>Optional</h3>
+
+              <div className={styles.grid}>
+                <div className={styles.field}>
+                  <label className={styles.label}>Intensity</label>
+                  <CustomSelect
+                    options={intensityOptions}
+                    onChange={(option: any) => {
+                      setFieldValue("intensity_id", option ? option.value : "");
+                      setSelectedIntensity(option);
+                    }}
+                    value={selectedIntensity}
+                    noOptionText="No intensity found"
+                    placeholder="Select Intensity"
+                  />
+                </div>
+
+                <div className={styles.field}>
+                  <label className={styles.label} htmlFor="partNumber">
+                    Part number
+                  </label>
+                  <input
+                    type="number"
+                    id="partNumber"
+                    name="part_number"
+                    placeholder="e.g. 1"
+                    className={styles.input}
+                    value={values.part_number}
+                    onChange={(event) => setFieldValue("part_number", event.target.value)}
+                  />
+                  <span className={styles.fieldHint}>
+                    Orders multi-part sequences on the same trigger.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </Form>
+        </ModalShell>
+      )}
+    </Formik>
   );
 };
 

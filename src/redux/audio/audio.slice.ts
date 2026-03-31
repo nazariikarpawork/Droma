@@ -61,7 +61,9 @@ export const fetchAllAudioTracks = createAsyncThunk(
 
 export const createAudioTrack = createAsyncThunk(
   "audioTracks/createAudioTrack",
-  async (audioData, { getState, rejectWithValue }) => {
+  // Annotated so the thunk's argument type is inferred as the payload rather than void,
+  // which a typed dispatch rejects at the call site.
+  async (audioData: any, { getState, rejectWithValue }) => {
     const token = (getState() as RootState).user.userInfo?.token;
 
     if (!token) {
@@ -240,7 +242,7 @@ export const fetchDistanceId = createAsyncThunk(
 
 export const updateAudioTrack = createAsyncThunk(
   "audio/updateAudioTrack",
-  async (updateData, { getState, rejectWithValue }) => {
+  async (updateData: any, { getState, rejectWithValue }) => {
     const { id, pace_id, intensity_id, distance_id, incline, cadence, part_number } =
       updateData;
     const token = getState().user.userInfo?.token;

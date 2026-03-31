@@ -228,7 +228,12 @@ export const fetchTrainerProgramById = createAsyncThunk(
 
 export const fetchFreeAudioOnWeek = createAsyncThunk(
   "program/fetchFreeAudioOnWeek",
-  async ({ weekId, weekNumber, weekDay }, { getState, rejectWithValue }) => {
+  // Annotated so the thunk's argument type is inferred as the payload rather than void,
+  // which a typed dispatch rejects at the call site.
+  async (
+    { weekId, weekNumber, weekDay }: { weekId: number; weekNumber: number; weekDay: string },
+    { getState, rejectWithValue }
+  ) => {
     const token = (getState() as RootState).user.userInfo?.token;
     if (!token) {
       return rejectWithValue("Token not found");

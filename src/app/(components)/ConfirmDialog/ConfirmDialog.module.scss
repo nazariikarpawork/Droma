@@ -1,0 +1,46 @@
+@use "../../(styles)/modalTokens" as t;
+
+.body {
+  color: t.$dark;
+  font-size: 15px;
+  line-height: 22px;
+
+  p {
+    margin: 0;
+
+    + p {
+      margin-top: 10px;
+    }
+  }
+
+  strong {
+    font-weight: 600;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.cancelButton {
+  @include t.secondary-button;
+  flex: 1;
+}
+
+.confirmButton {
+  @include t.primary-button;
+  flex: 1;
+}
+
+.dangerButton {
+  @include t.button-base;
+  flex: 1;
+  border: 1px solid t.$danger;
+  background-color: t.$danger;
+  color: #fff;
+
+  &:hover {
+    background-color: #a51212;
+  }
+}

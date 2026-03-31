@@ -5,12 +5,9 @@ import { useRouter } from "next/navigation";
 import styles from "./Logout.module.scss";
 import Image from "next/image";
 import LogoutImg from "../../../../public/images/logout.svg";
-import Modal from "react-modal";
-import CloseIcon from "../../../../public/images/close.svg";
-import { customStyles } from "@/app/(styles)/customStyles";
+import ConfirmDialog from "../ConfirmDialog/ConfirmDialog";
 import { clearUser } from "../../../redux/user/user.slice";
 import { clearClients } from "@/redux/client/client.slice";
-import Cookie from "js-cookie";
 import { clearCoachData } from "@/redux/coach/coach.slice";
 
 const Logout: React.FC<{ onNavigate?: () => void }> = ({ onNavigate }) => {
@@ -35,63 +32,29 @@ const Logout: React.FC<{ onNavigate?: () => void }> = ({ onNavigate }) => {
     router.push("/login");
   };
 
-  const handleClick =
-    (
-      onNavigate: (() => void) | undefined,
-      toggleModal: { (): void; (): void }
-    ) =>
-    () => {
-      if (onNavigate) {
-        onNavigate();
-      }
-      if (toggleModal) {
-        toggleModal();
-      }
-    };
+  const handleOpen = () => {
+    onNavigate?.();
+    toggleModal();
+  };
 
   return (
     <>
       <div className={styles.logout}>
-        <button
-          className={styles.logoutButton}
-          onClick={handleClick(onNavigate, toggleModal)}
-        >
-          <Image
-            src={LogoutImg}
-            alt="Logout"
-            className={styles.logoutButtonImg}
-          />
+        <button className={styles.logoutButton} onClick={handleOpen}>
+          <Image src={LogoutImg} alt="" className={styles.logoutButtonImg} />
           Logout
         </button>
       </div>
-      <Modal
+
+      <ConfirmDialog
         isOpen={isOpen}
-        onRequestClose={toggleModal}
-        contentLabel="Logout Modal"
-        style={customStyles}
-        bodyOpenClassName={styles.bodyOpen}
-        ariaHideApp={false}
+        title="Log out"
+        confirmLabel="Log out"
+        onCancel={toggleModal}
+        onConfirm={handleLogout}
       >
-        <button onClick={toggleModal} className={styles.closeIcon}>
-          <Image src={CloseIcon} alt="Close" width={24} height={24} />
-        </button>
-        <div className={styles.modalBody}>
-          <div className={styles.modalContent}>
-            <div style={{ textAlign: "center" }}>
-              <h2 className={styles.title}>Log out</h2>
-            </div>
-            <p className={styles.text}>Are you sure you want to log out?</p>
-            <div className={styles.buttons}>
-              <button onClick={toggleModal} className={styles.canselBtn}>
-                Cancel
-              </button>
-              <button onClick={handleLogout} className={styles.logoutBtn}>
-                Log out
-              </button>
-            </div>
-          </div>
-        </div>
-      </Modal>
+        <p>Are you sure you want to log out?</p>
+      </ConfirmDialog>
     </>
   );
 };

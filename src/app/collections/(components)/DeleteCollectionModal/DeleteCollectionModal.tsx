@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
-import styles from "./DeleteCollectionModal.module.scss";
-import ModalShell from "@/app/(components)/ModalShell/ModalShell";
+import ConfirmDialog from "@/app/(components)/ConfirmDialog/ConfirmDialog";
 
 interface DeleteCollectionModalProps {
   isOpen: boolean;
@@ -16,28 +15,19 @@ const DeleteCollectionModal: React.FC<DeleteCollectionModalProps> = ({
   onCancel,
   onConfirm,
 }) => (
-  <ModalShell
+  <ConfirmDialog
     isOpen={isOpen}
-    onClose={onCancel}
     title="Delete collection?"
-    size="sm"
-    footer={
-      <div className={styles.actions}>
-        <button type="button" className={styles.secondaryButton} onClick={onCancel}>
-          Cancel
-        </button>
-        <button type="button" className={styles.dangerButton} onClick={onConfirm}>
-          Delete
-        </button>
-      </div>
-    }
+    confirmLabel="Delete"
+    tone="danger"
+    onCancel={onCancel}
+    onConfirm={onConfirm}
   >
-    <p className={styles.text}>
-      <strong className={styles.name}>{title}</strong> will be removed and runners will no longer
-      see it in the app.
+    <p>
+      <strong>{title}</strong> will be removed and runners will no longer see it in the app.
     </p>
-    <p className={styles.hint}>The audio tracks themselves stay in your library.</p>
-  </ModalShell>
+    <p>The audio tracks themselves stay in your library.</p>
+  </ConfirmDialog>
 );
 
 export default DeleteCollectionModal;

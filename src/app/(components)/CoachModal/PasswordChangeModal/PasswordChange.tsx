@@ -1,26 +1,20 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import Modal from "react-modal";
-import CloseIcon from "../../../../../public/images/close.svg";
-import Image from "next/image";
 import styles from "./PasswordChange.module.scss";
-import { customStyles } from "@/app/(styles)/customStyles";
 import { useDispatch } from "react-redux";
 import dynamic from "next/dynamic";
-import { PasswordInput, Title } from "../..";
+import { PasswordInput } from "../..";
 import { changePassword } from "@/redux/coach/coach.slice";
-import ButtonWithLoader from "../../ButtonWithLoader/ButtonWithLoader";
+import ModalShell from "../../ModalShell/ModalShell";
+import { AppDispatch } from "@/redux/store";
 
 interface PasswordChangeProps {
   isModalActive: boolean;
   toggleModal: () => void;
 }
 
-const PasswordChange: React.FC<PasswordChangeProps> = ({
-  isModalActive,
-  toggleModal,
-}) => {
-  const dispatch = useDispatch();
+const PasswordChange: React.FC<PasswordChangeProps> = ({ isModalActive, toggleModal }) => {
+  const dispatch = useDispatch<AppDispatch>();
 
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -36,10 +30,21 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({
     );
   }, [currentPassword, newPassword, repeatNewPassword]);
 
+  // Clear the fields whenever the dialog is dismissed so a reopen never shows
+  // a half-filled form (or a stale error) from the previous attempt.
+  useEffect(() => {
+    if (isModalActive) return;
+    setCurrentPassword("");
+    setNewPassword("");
+    setRepeatNewPassword("");
+    setPasswordError("");
+    setOldPasswordError("");
+  }, [isModalActive]);
+
   const handlePasswordChange = async () => {
     setPasswordError("");
     setOldPasswordError("");
-    setIsLoading(true); 
+    setIsLoading(true);
 
     if (!isButtonActive) {
       setPasswordError("Please fill in all fields");
@@ -48,9 +53,7 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({
     }
 
     if (currentPassword === newPassword) {
-      setPasswordError(
-        "Your new password cannot be the same as your current password"
-      );
+      setPasswordError("Your new password cannot be the same as your current password");
       setIsLoading(false);
       return;
     }
@@ -62,82 +65,76 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({
     }
 
     try {
-      const result = await dispatch(
-        changePassword({ currentPassword, newPassword, repeatNewPassword })
-      );
-
+      await dispatch(changePassword({ currentPassword, newPassword, repeatNewPassword }));
     } catch (error) {
+      console.error("Failed to change password", error);
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <Modal
+    <ModalShell
       isOpen={isModalActive}
-      onRequestClose={toggleModal}
-      contentLabel="Modal"
-      style={customStyles}
-      bodyOpenClassName={styles.bodyOpen}
-      ariaHideApp={false}
-    >
-      <button onClick={toggleModal} className={styles.closeIcon}>
-        <Image src={CloseIcon} alt="Close" width={24} height={24} />
-      </button>
-      <div className={styles.modalBody}>
-        {/* <h2 className={styles.title}>Change password</h2> */}
-        <Title text="Change password" black={true} />
-        <div className={styles.inputItem}>
-          <label>Current password</label>
-          <PasswordInput
-            id="current-password"
-            value={currentPassword}
-            onChange={setCurrentPassword}
-            placeholder="Enter your current password"
-          />
-          {oldPasswordError && (
-            <div className={styles.error}>{oldPasswordError}</div>
-          )}
-        </div>
-        <div className={styles.inputItem}>
-          <label>Create new password</label>
-          <PasswordInput
-            id="new-password"
-            value={newPassword}
-            onChange={setNewPassword}
-            placeholder="Enter new password"
-          />
-        </div>
-        <div className={styles.inputItem}>
-          <label>Repeat new password</label>
-          <PasswordInput
-            id="repeat-new-password"
-            value={repeatNewPassword}
-            onChange={setRepeatNewPassword}
-            placeholder="Repeat your new password"
-          />
-          <div
-            className={`${styles.error} ${passwordError ? styles.visible : ""}`}
-          >
-            {passwordError}
-          </div>
-        </div>
-        <div
-          className={`${styles.submitBtn} ${
-            isButtonActive ? styles.active : ""
-          }`}
-        >
-          <ButtonWithLoader
-            isLoading={isLoading}
+      onClose={toggleModal}
+      title="Change password"
+      size="sm"
+      footer={
+        <div className={styles.footerActions}>
+          <button type="button" className={styles.secondaryButton} onClick={toggleModal}>
+            Cancel
+          </button>
+          <button
+            type="button"
+            className={styles.primaryButton}
             disabled={!isButtonActive || isLoading}
             onClick={handlePasswordChange}
-            zeroMargins={true}
           >
-            Change Password
-          </ButtonWithLoader>
+            {isLoading && <span className={styles.spinner} aria-hidden="true" />}
+            Change password
+          </button>
         </div>
+      }
+    >
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor="current-password">
+          Current password
+        </label>
+        <PasswordInput
+          id="current-password"
+          value={currentPassword}
+          onChange={setCurrentPassword}
+          placeholder="Enter your current password"
+        />
+        {oldPasswordError && <span className={styles.error}>{oldPasswordError}</span>}
       </div>
-    </Modal>
+
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor="new-password">
+          Create new password
+        </label>
+        <PasswordInput
+          id="new-password"
+          value={newPassword}
+          onChange={setNewPassword}
+          placeholder="Enter new password"
+        />
+      </div>
+
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor="repeat-new-password">
+          Repeat new password
+        </label>
+        <PasswordInput
+          id="repeat-new-password"
+          value={repeatNewPassword}
+          onChange={setRepeatNewPassword}
+          placeholder="Repeat your new password"
+        />
+      </div>
+
+      {passwordError && <p className={styles.errorBanner}>{passwordError}</p>}
+    </ModalShell>
   );
 };
 

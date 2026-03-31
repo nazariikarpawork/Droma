@@ -1,13 +1,11 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import Modal from "react-modal";
 import styles from "./TracksModal.module.scss";
-import CloseIcon from "../../../../../public/images/close.svg";
 import AddFolderIcon from "../../../../../public/images/folder-add.svg";
 import Image from "next/image";
 import { Form, Formik } from "formik";
-import { Title, CustomSelect } from "@/app/(components)";
-import { customStyles } from "@/app/(styles)/customStyles";
+import { CustomSelect } from "@/app/(components)";
+import ModalShell from "@/app/(components)/ModalShell/ModalShell";
 import { inclineOptions, cadenceOptions } from "../../(constants)/trackOptions";
 import {
   createAudioTrack,
@@ -17,7 +15,7 @@ import {
   fetchPaceId,
 } from "@/redux/audio/audio.slice";
 import { useDispatch } from "react-redux";
-import ButtonWithLoader from "@/app/(components)/ButtonWithLoader/ButtonWithLoader";
+import { AppDispatch } from "@/redux/store";
 import * as Yup from "yup";
 
 interface TrackModalProps {
@@ -25,48 +23,48 @@ interface TrackModalProps {
   toggleModal: () => void;
 }
 
+const FORM_ID = "addAudioTrackForm";
+
+const validationSchema = Yup.object().shape({
+  pace_id: Yup.string().optional(),
+  intensity_id: Yup.string().optional(),
+  distance_id: Yup.string().optional(),
+  incline: Yup.string().optional(),
+  cadence: Yup.string().optional(),
+  part_number: Yup.number().optional().min(1, "Must be at least 1"),
+});
+
+const formatDuration = (seconds: number | null): string => {
+  if (!seconds) return "";
+  const total = Math.round(seconds);
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+};
+
 const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const [fileName, setFileName] = useState("");
-  const [audioFile, setAudioFile] = useState(null);
-  const [audioDuration, setAudioDuration] = useState(null);
-  const validationSchema = Yup.object().shape({
-    pace_id: Yup.string().optional(),
-    intensity_id: Yup.string().optional(),
-    distance_id: Yup.string().optional(),
-    incline: Yup.string().optional(),
-    cadence: Yup.string().optional(),
-    part_number: Yup.number().optional().min(1, "Must be at least 1"),
-  });
-  const [paceOptions, setPaceOptions] = useState([]);
-  const [intensityOptions, setIntensityOptions] = useState([]);
-  const [distanceOptions, setDistanceOptions] = useState([]);
+  const [audioFile, setAudioFile] = useState<File | null>(null);
+  const [audioDuration, setAudioDuration] = useState<number | null>(null);
+  const [paceOptions, setPaceOptions] = useState<any[]>([]);
+  const [intensityOptions, setIntensityOptions] = useState<any[]>([]);
+  const [distanceOptions, setDistanceOptions] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
-      dispatch(fetchPaceId()).then((response) => {
+      dispatch(fetchPaceId()).then((response: any) => {
         setPaceOptions(
-          response.payload.map((option) => ({
-            value: option._id,
-            label: option.title,
-          }))
+          response.payload.map((option: any) => ({ value: option._id, label: option.title }))
         );
       });
-      dispatch(fetchIntensityId()).then((response) => {
+      dispatch(fetchIntensityId()).then((response: any) => {
         setIntensityOptions(
-          response.payload.map((option) => ({
-            value: option._id,
-            label: option.title,
-          }))
+          response.payload.map((option: any) => ({ value: option._id, label: option.title }))
         );
       });
-      dispatch(fetchDistanceId()).then((response) => {
+      dispatch(fetchDistanceId()).then((response: any) => {
         setDistanceOptions(
-          response.payload.map((option) => ({
-            value: option._id,
-            label: option.title,
-          }))
+          response.payload.map((option: any) => ({ value: option._id, label: option.title }))
         );
       });
     } else {
@@ -88,12 +86,11 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
     reader.readAsArrayBuffer(file);
 
     reader.onload = async () => {
-      const arrayBuffer = reader.result;
-      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const arrayBuffer = reader.result as ArrayBuffer;
+      const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
       try {
         const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
-        const duration = audioBuffer.duration;
-        setAudioDuration(duration);
+        setAudioDuration(audioBuffer.duration);
       } catch (error) {
         console.error("Error processing audio file:", error);
       }
@@ -111,18 +108,17 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
     setIsLoading(false);
   };
 
-  const handleSubmit = (values, setSubmitting) => {
+  const handleSubmit = (values: any, setSubmitting: (value: boolean) => void) => {
     if (!isFormComplete(values)) {
       setSubmitting(false);
       return;
     }
 
     setIsLoading(true);
-    const roundedDuration = Math.round(audioDuration || 0);
     const audioData = {
       ...values,
       audioFile,
-      duration: roundedDuration,
+      duration: Math.round(audioDuration || 0),
     };
 
     dispatch(createAudioTrack(audioData))
@@ -130,7 +126,7 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
         toggleModal();
         dispatch(fetchAllAudioTracks());
       })
-      .catch((error) => {
+      .catch((error: unknown) => {
         console.error("Error adding audio track: ", error);
       })
       .finally(() => {
@@ -143,179 +139,210 @@ const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
   // The app never plays an untagged track: it picks tracks either by run phase
   // (Distance) or by a fired GPS trigger (Incline / Cadence / Pace). Saving a track
   // with none of those set produces audio the runner can never hear, so require one.
-  const hasTrigger = (values) =>
+  const hasTrigger = (values: any) =>
     Boolean(values.distance_id || values.incline || values.cadence || values.pace_id);
 
-  const isFormComplete = (values) => {
-    return Boolean(audioFile) && hasTrigger(values);
-  };
-
+  const isFormComplete = (values: any) => Boolean(audioFile) && hasTrigger(values);
 
   return (
-    <Modal
-      isOpen={isOpen}
-      onRequestClose={toggleModal}
-      contentLabel="Track Modal"
-      style={customStyles}
-      ariaHideApp={false}
+    <Formik
+      initialValues={{
+        pace_id: "",
+        intensity_id: "",
+        distance_id: "",
+        incline: "",
+        cadence: "",
+        part_number: "",
+      }}
+      validationSchema={validationSchema}
+      onSubmit={(values, { setSubmitting }) => handleSubmit(values, setSubmitting)}
     >
-      <div className={styles.modalBox}>
-        <button onClick={toggleModal} className={styles.closeIcon}>
-          <Image src={CloseIcon} alt="Close" width={24} height={24} />
-        </button>
-        <div className={styles.modalContent}>
-          <div style={{ textAlign: "center" }}>
-            <Title black={true} text="Add Audio Track" />
-          </div>
-          <Formik
-            initialValues={{
-              pace_id: "",
-              intensity_id: "",
-              distance_id: "",
-              incline: "",
-              cadence: "",
-              part_number: "",
-            }}
-            validationSchema={validationSchema}
-            onSubmit={(values, { setSubmitting }) => {
-              handleSubmit(values, setSubmitting);
-            }}
-          >
-            {({ setFieldValue, values, isSubmitting, isValid }) => (
-              <Form className={styles.formikBox}>
-                <div className={styles.fullWidth}>
-                  <label htmlFor="audioUpload" className={styles.uploadField}>
-                    <input
-                      type="file"
-                      id="audioUpload"
-                      name="audioUpload"
-                      style={{ display: "none" }}
-                      accept="audio/*"
-                      onChange={handleFileSelect}
-                    />
-                    <div className={styles.uploadButton}>
-                      <span className={styles.plusIcon}>
-                        <Image src={AddFolderIcon} alt="Add Folder" />
-                      </span>
-                      {fileName ? (
-                        <span className={styles.fileName}>
-                          {`${fileName.slice(0, 25)}${fileName.length > 25 ? '...' : ''} uploaded`}
-                        </span>
-                      ) : (
-                        <span className={styles.fileName}>Upload audio track (MP3, WAV)</span>
-                      )}
-                    </div>
-                  </label>
+      {({ setFieldValue, values, isSubmitting }) => {
+        const missingTrigger = Boolean(audioFile) && !hasTrigger(values);
+
+        return (
+          <ModalShell
+            isOpen={isOpen}
+            onClose={toggleModal}
+            title="Add audio track"
+            subtitle="Tag the track so the app knows when to play it during a run."
+            size="lg"
+            footer={
+              <div className={styles.footer}>
+                {missingTrigger && (
+                  <p className={styles.footerWarning}>
+                    Pick at least one of Distance, Incline, Cadence or Pace — without a trigger
+                    this track will never play during a run.
+                  </p>
+                )}
+                <div className={styles.footerActions}>
+                  <button type="button" className={styles.secondaryButton} onClick={toggleModal}>
+                    Cancel
+                  </button>
+                  {/* Lives outside <Form>, so it submits via the form's id. */}
+                  <button
+                    type="submit"
+                    form={FORM_ID}
+                    className={styles.primaryButton}
+                    disabled={!isFormComplete(values) || isSubmitting || isLoading}
+                  >
+                    {(isSubmitting || isLoading) && (
+                      <span className={styles.spinner} aria-hidden="true" />
+                    )}
+                    Save
+                  </button>
                 </div>
+              </div>
+            }
+          >
+            <Form id={FORM_ID} className={styles.form}>
+              <div className={styles.field}>
+                <span className={styles.label}>Audio file</span>
+                <label htmlFor="audioUpload" className={styles.uploadField}>
+                  <input
+                    type="file"
+                    id="audioUpload"
+                    name="audioUpload"
+                    style={{ display: "none" }}
+                    accept="audio/*"
+                    onChange={handleFileSelect}
+                  />
+                  <span className={styles.uploadIcon}>
+                    <Image src={AddFolderIcon} alt="" width={24} height={24} />
+                  </span>
+                  <span className={styles.uploadText}>
+                    <span className={styles.uploadTitle}>
+                      {fileName || "Upload audio track"}
+                    </span>
+                    <span className={styles.uploadHint}>
+                      {fileName
+                        ? `Click to replace${
+                            audioDuration ? ` · ${formatDuration(audioDuration)}` : ""
+                          }`
+                        : "MP3 or WAV"}
+                    </span>
+                  </span>
+                </label>
+              </div>
 
-                <div className={styles.gridContainer}>
-                  <h3 className={styles.sectionTitle}>Workout Parameters</h3>
-                  
-                  <div className={styles.inputGroup}>
-                    <label htmlFor="programPace" className={styles.inputTitle}>Pace</label>
-                    <CustomSelect
-                      options={paceOptions}
-                      onChange={(option) => setFieldValue("pace_id", option ? option.value : "")}
-                      value={paceOptions.find((option) => option.value === values.pace_id) || null}
-                      noOptionText="No pace found"
-                      placeholder="Select Pace"
-                      sort={false}
-                    />
-                  </div>
+              <div className={styles.section}>
+                <h3 className={styles.sectionTitle}>When should this play?</h3>
+                <p className={styles.sectionHint}>
+                  Distance sets the run phase. Incline, Cadence and Pace fire on a live GPS
+                  trigger. At least one is required.
+                </p>
 
-                  <div className={styles.inputGroup}>
-                    <label htmlFor="programIntensity" className={styles.inputTitle}>Intensity</label>
-                    <CustomSelect
-                      options={intensityOptions}
-                      onChange={(option) => setFieldValue("intensity_id", option ? option.value : "")}
-                      value={intensityOptions.find((option) => option.value === values.intensity_id) || null}
-                      noOptionText="No intensity found"
-                      placeholder="Select Intensity"
-                      sort={false}
-                    />
-                  </div>
-
-                  <div className={styles.inputGroup}>
-                    <label htmlFor="programDistance" className={styles.inputTitle}>Distance</label>
+                <div className={styles.grid}>
+                  <div className={styles.field}>
+                    <label className={styles.label}>Distance (phase)</label>
                     <CustomSelect
                       options={distanceOptions}
-                      onChange={(option) => setFieldValue("distance_id", option ? option.value : "")}
-                      value={distanceOptions.find((option) => option.value === values.distance_id) || null}
+                      onChange={(option: any) =>
+                        setFieldValue("distance_id", option ? option.value : "")
+                      }
+                      value={
+                        distanceOptions.find((option) => option.value === values.distance_id) ||
+                        null
+                      }
                       noOptionText="No distance found"
                       placeholder="Select Distance"
                       sort={false}
                     />
                   </div>
 
-                  <div className={styles.inputGroup}>
-                    <label htmlFor="programIncline" className={styles.inputTitle}>Incline / Decline</label>
+                  <div className={styles.field}>
+                    <label className={styles.label}>Incline / Decline</label>
                     <CustomSelect
                       options={inclineOptions}
-                      onChange={(option) => setFieldValue("incline", option ? option.value : "")}
-                      value={inclineOptions.find((option) => option.value === values.incline) || null}
+                      onChange={(option: any) =>
+                        setFieldValue("incline", option ? option.value : "")
+                      }
+                      value={
+                        inclineOptions.find((option) => option.value === values.incline) || null
+                      }
                       noOptionText="No incline found"
                       placeholder="Select Incline"
                       sort={false}
                     />
                   </div>
 
-                  <h3 className={styles.sectionTitle}>Specific Cues & Sequencing</h3>
-
-                  <div className={styles.inputGroup}>
-                    <label htmlFor="programCadence" className={styles.inputTitle}>Cadence Check</label>
+                  <div className={styles.field}>
+                    <label className={styles.label}>Cadence check</label>
                     <CustomSelect
                       options={cadenceOptions}
-                      onChange={(option) => setFieldValue("cadence", option ? option.value : "")}
-                      value={cadenceOptions.find((option) => option.value === values.cadence) || null}
+                      onChange={(option: any) =>
+                        setFieldValue("cadence", option ? option.value : "")
+                      }
+                      value={
+                        cadenceOptions.find((option) => option.value === values.cadence) || null
+                      }
                       noOptionText="No cadence found"
                       placeholder="Select Cadence"
                       sort={false}
                     />
                   </div>
 
-                  {/* Intervals intentionally hidden per product request (Caitlin) — ignored for now */}
+                  <div className={styles.field}>
+                    <label className={styles.label}>Pace</label>
+                    <CustomSelect
+                      options={paceOptions}
+                      onChange={(option: any) =>
+                        setFieldValue("pace_id", option ? option.value : "")
+                      }
+                      value={paceOptions.find((option) => option.value === values.pace_id) || null}
+                      noOptionText="No pace found"
+                      placeholder="Select Pace"
+                      sort={false}
+                    />
+                  </div>
+                </div>
+              </div>
 
-                  <div className={styles.inputGroup}>
-                    <label htmlFor="partNumber" className={styles.inputTitle}>Part Number</label>
+              <div className={styles.section}>
+                <h3 className={styles.sectionTitle}>Optional</h3>
+
+                <div className={styles.grid}>
+                  <div className={styles.field}>
+                    <label className={styles.label}>Intensity</label>
+                    <CustomSelect
+                      options={intensityOptions}
+                      onChange={(option: any) =>
+                        setFieldValue("intensity_id", option ? option.value : "")
+                      }
+                      value={
+                        intensityOptions.find((option) => option.value === values.intensity_id) ||
+                        null
+                      }
+                      noOptionText="No intensity found"
+                      placeholder="Select Intensity"
+                      sort={false}
+                    />
+                  </div>
+
+                  <div className={styles.field}>
+                    <label className={styles.label} htmlFor="partNumber">
+                      Part number
+                    </label>
                     <input
                       type="number"
                       id="partNumber"
                       name="part_number"
                       placeholder="e.g. 1"
-                      className={styles.inputField}
+                      className={styles.input}
                       value={values.part_number}
-                      onChange={(e) => setFieldValue("part_number", e.target.value)}
+                      onChange={(event) => setFieldValue("part_number", event.target.value)}
                     />
-                  </div>
-                </div>
-
-                {audioFile && !hasTrigger(values) && (
-                  <div className={styles.fullWidth} style={{ marginTop: "16px" }}>
-                    <span style={{ color: "#d9822b", fontSize: "13px", lineHeight: "18px" }}>
-                      Pick at least one of Distance, Incline, Cadence or Pace — without a
-                      trigger this track will never play during a run.
+                    <span className={styles.fieldHint}>
+                      Orders multi-part sequences on the same trigger.
                     </span>
                   </div>
-                )}
-
-                <div className={styles.fullWidth} style={{ marginTop: "32px" }}>
-                  <ButtonWithLoader
-                    zeroMargins={true}
-                    isLoading={isSubmitting || isLoading}
-                    type="submit"
-                    disabled={
-                      !isFormComplete(values) || isSubmitting || isLoading
-                    }
-                  >
-                    Save
-                  </ButtonWithLoader>
                 </div>
-              </Form>
-            )}
-          </Formik>
-        </div>
-      </div>
-    </Modal>
+              </div>
+            </Form>
+          </ModalShell>
+        );
+      }}
+    </Formik>
   );
 };
 

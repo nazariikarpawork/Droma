@@ -1,160 +1,46 @@
-.closeIcon {
-    float: right;
-    background: none;
-    border: none;
-}
-
-.ReactModal__Body--open {
-    overflow: hidden;
-}
-
-.modalContent {
-    padding-left: 24px;
-    padding-right: 0px;
-    padding-top: 24px;
-    padding-bottom: 40px;
-    display: flex;
-    flex-direction: column;
-
-    min-width: 240px;
-
-    h2 {
-        text-align: center;
-    }
-}
-
+@use "../../../../../../(styles)/modalTokens" as t;
 
 .sprintsBox {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid t.$border;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+
+  &:hover {
+    border-color: t.$field-border;
+  }
 }
 
-.checkbox {
-    margin-right: 8px;
+.sprintsText {
+  color: t.$dark;
+  font-size: 15px;
+  font-weight: 500;
 }
 
-.sptintsText {
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 20px;
-    letter-spacing: 0px;
-    text-align: left;
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
 }
 
-.inputTitle {
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 24px;
-    letter-spacing: 0em;
-    text-align: left;
-    margin-bottom: 8px;
+.label {
+  @include t.label;
 }
 
-.inputTitle {
-    color: #1D1617;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    margin-top: 24px;
-
-    &:first-child {
-        margin-top: 32px;
-    }
+.footerActions {
+  @include t.footer-actions;
 }
 
-.formikBox {
-    display: flex;
-    flex-direction: column;
-    margin-top: 24px;
+.primaryButton {
+  @include t.primary-button;
+  flex: 1;
 }
 
-.submitButton {
-    margin-top: 32px;
-    padding: 16px 40px;
-    border-radius: 12px;
-    color: #FFF;
-    text-align: center;
-
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: normal;
-    border: none;
-}
-
-.disabledAddButton{
-    background-color: #7E8C94;
-    cursor:auto;
-}
-
-.activeAddButton{
-    background-color: #3B5A6D;
-}
-
-
-.modalTitle {
-    color: #1D1617;
-
-    text-align: center;
-
-    font-size: 24px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: 120%;
-}
-
-@media (max-width: 500px) {
-    .modalContent {
-        padding-left: 24px;
-        padding-right: 0px;
-        padding-top: 16px;
-        padding-bottom: 42px;
-        display: flex;
-        flex-direction: column;
-
-        width: 290px;
-    }
-
-    .inputTitle {
-        margin-top: 10px;
-    }
-}
-
-
-@media (max-width: 374px) {
-    .modalContent {
-        padding-left: 24px;
-        padding-right: 0px;
-        padding-top: 16px;
-        padding-bottom: 42px;
-        display: flex;
-        flex-direction: column;
-
-        width: 270px;
-    }
-}
-
-@media (max-width: 340px) {
-    .modalContent {
-        padding-top: 16px;
-        padding-bottom: 42px;
-        display: flex;
-        flex-direction: column;
-
-        width: 250px;
-    }
-
-    .uploadField {
-        margin-top: 32px;
-        padding: 16px 40px;
-        border: 1px solid #ccc;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        cursor: pointer;
-    }
+.secondaryButton {
+  @include t.secondary-button;
+  flex: 1;
 }

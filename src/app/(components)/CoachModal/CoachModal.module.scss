@@ -1,168 +1,133 @@
-.modalBody {
+@use "../../(styles)/modalTokens" as t;
 
-  padding: 20px 28px 20px 28px;
+.avatarBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
 }
 
-.closeIcon {
-  background-color: transparent;
-  border: none;
-  float: right;
-}
-
-.title {
-  color: #1D1617;
-  text-align: center;
-  font-style: normal;
-  font-weight: 600;
-  line-height: 120%;
-}
-
-.avatarImgBox {
-  margin-top: 32px;
-  text-align: center;
-
-  .avatarImg {
-    border-radius: 100%;
-    object-fit: fill;
-    object-position: center center;
-  }
+.avatarImg {
+  width: 80px;
+  height: 80px;
+  border-radius: 100%;
+  object-fit: cover;
+  object-position: center center;
 }
 
 .avatarChange {
-  margin-top: 12px;
-  text-align: center;
-
+  border: none;
+  background: none;
+  padding: 0;
+  color: t.$accent;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
   cursor: pointer;
 
-  p {
-    color: #3B5A6D;
-    font-weight: 500;
-    font-size: 16px;
+  &:hover {
+    text-decoration: underline;
   }
 }
 
-
-.emailInput,
-.nameInput  {
-  padding: 16px;
-  font-family: inherit;
-  border: 1px solid #C8C8C8;
-  background-color: white;
-  color: #1D1617;
-  border-radius: 12px;
-  width: 100%;
-  margin-top: 8px;
-  cursor: auto;
-  font-size: 16px;
-}
-
-.coachItem {
-  margin-top: 24px;
-}
-
-.changePassword {
-  margin-top: 32px;
-  margin-bottom: 32px;
-
-  padding: 16px;
-  border: 1px solid #C8C8C8;
-  border-radius: 12px;
-
+.field {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
 
-  cursor: pointer;
+.label {
+  @include t.label;
+}
+
+.input {
+  @include t.field;
+}
+
+.fieldHint {
+  color: t.$grey;
+  font-size: 12px;
+  line-height: 16px;
+  margin-top: 6px;
 }
 
 .copyContainer {
   position: relative;
   display: flex;
-  margin-top: 8px;
- 
-}
+  align-items: center;
 
-.copyInput {
-  padding: 10px;
-  margin-right: -1px;
-  border-radius: 4px 0 0 4px;
-  flex-grow: 1;
-  padding: 16px;
-  border: 1px solid #C8C8C8;
-  background-color: white;
-  border-radius: 12px;
-  color: #1D1617;
-  font-size: 16px;
+  .input {
+    padding-right: 48px;
+  }
 }
 
 .copyButton {
-  padding: 10px;
-  border: none;
-  background: none;
-
-  cursor: pointer;
-  border-left: none;
-  border-radius: 0 4px 4px 0;
   position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 0;
-}
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
 
-.copyButton svg {
-  height: 20px;
-}
-
-.submitBtn {
-  button {
-    background-color: #7E8C94;
+  &:hover {
+    background-color: #eef0f1;
   }
 
-}
-
-.submitBtn.active {
-  button {
-    background-color: #3B5A6D;
-  }
-}
-
-@media (max-width: 500px) {
-  .modalBody {
-    width: 270px;
-    padding: 0px 18px 0px 18px;
-  }
-
-  .title {
-    font-size: 20px;
-  }
-
-  .avatarImgBox {
-    margin-top: 10px;
-  }
-
-  .avatarChange {
-    margin-top: 6px;
-    text-align: center;
-
-    cursor: pointer;
-
-    p {
-      color: #080909;
-      font-weight: 500;
-      font-size: 14px;
-    }
-  }
-
-  .submitBtn {
-    width: 100%;
-
-  }
-
-  .coachItem {
-    margin-top: 10px;
+  &:focus-visible {
+    outline: 2px solid t.$accent;
+    outline-offset: 2px;
   }
 }
 
-@media (max-width: 500px) {
+.changePassword {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid t.$border;
+  border-radius: 14px;
+  background-color: #fff;
+  color: t.$dark;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
 
+  &:hover {
+    border-color: t.$field-border;
+    background-color: #fafbfb;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$accent;
+    outline-offset: 2px;
+  }
+}
+
+.footerActions {
+  @include t.footer-actions;
+}
+
+.primaryButton {
+  @include t.primary-button;
+  flex: 1;
+}
+
+.secondaryButton {
+  @include t.secondary-button;
+  flex: 1;
+}
+
+.spinner {
+  @include t.spinner;
 }

@@ -1,25 +1,35 @@
+"use client";
 import React, { useEffect, useState } from "react";
-import Modal from "react-modal";
-import Image from "next/image";
 import styles from "./EditIntensityModal.module.scss";
-import { customStyles } from "@/app/(styles)/customStyles";
-import { Checkbox, CustomSelect, Title } from "@/app/(components)";
+import { Checkbox, CustomSelect } from "@/app/(components)";
+import ModalShell from "@/app/(components)/ModalShell/ModalShell";
 import { useSelector } from "react-redux";
-
-interface ProgramModalProps {
-  isModalActive: boolean;
-  toggleModal: () => void;
-  sprintsRecommended: boolean;
-  intensityId: string;
-  intensityTitle: string;
-}
 
 interface IntensityOption {
   _id: string;
   title: string;
 }
 
-const EditIntensityModal: React.FC<ProgramModalProps> = ({
+type SelectOption = { value: string; label: string } | null;
+
+interface EditIntensityModalProps {
+  isModalActive: boolean;
+  toggleModal: () => void;
+  sprintsRecommended: boolean;
+  intensityId: string;
+  intensityTitle: string;
+  weekNumber: number;
+  dayName: string;
+  onIntensityChange: (
+    weekNumber: number,
+    dayName: string,
+    intensityId: string | null,
+    intensityTitle: string | null,
+    sprintsRecommended: boolean
+  ) => void;
+}
+
+const EditIntensityModal: React.FC<EditIntensityModalProps> = ({
   isModalActive,
   toggleModal,
   sprintsRecommended,
@@ -29,16 +39,13 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
   weekNumber,
   dayName,
 }) => {
-  const [selectedIntensity, setSelectedIntensity] = useState<{
-    value: string;
-    label: string;
-  } | null>(null);
-
-  const [isSprintsRecommended, setIsSprintsRecommended] =
-    useState(sprintsRecommended);
+  const [selectedIntensity, setSelectedIntensity] = useState<SelectOption>(null);
+  const [isSprintsRecommended, setIsSprintsRecommended] = useState(sprintsRecommended);
   const intensities = useSelector((state: any) => state.program.intensities);
-  const [initialSprintsRecommended, setInitialSprintsRecommended] = useState();
-  const [initialIntensityId, setInitialIntensityId] = useState();
+
+  const [initialSprintsRecommended, setInitialSprintsRecommended] =
+    useState(sprintsRecommended);
+  const [initialIntensityId, setInitialIntensityId] = useState<string | null>(intensityId);
 
   const options = intensities.map((intensity: IntensityOption) => ({
     value: intensity._id,
@@ -55,98 +62,81 @@ const EditIntensityModal: React.FC<ProgramModalProps> = ({
     }
   }, [sprintsRecommended, intensityId, intensityTitle, intensities]);
 
-  const handleCheckboxChange = () =>
-    setIsSprintsRecommended((prevState) => !prevState);
-
-  const handleSelectChange = (selectedOption: { value: any; label: any }) => {
-    if (selectedOption) {
-      setSelectedIntensity({
-        value: selectedOption.value,
-        label: selectedOption.label,
-      });
-    } else {
-      setSelectedIntensity(null);
-    }
-  };
-
+  // Reopening should show the saved values, not the abandoned edit.
   useEffect(() => {
     if (!isModalActive) {
-      setSelectedIntensity({ value: intensityId, label: intensityTitle }); 
-      setIsSprintsRecommended(sprintsRecommended); 
+      setSelectedIntensity(
+        intensityId && intensityTitle ? { value: intensityId, label: intensityTitle } : null
+      );
+      setIsSprintsRecommended(sprintsRecommended);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isModalActive]);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (selectedIntensity) {
-
-    }
-
-    if (selectedIntensity && onIntensityChange) {
-      onIntensityChange(
-        weekNumber,
-        dayName,
-        selectedIntensity.value,
-        selectedIntensity.label,
-        isSprintsRecommended
-      );
-    }
+  const handleSubmit = () => {
+    onIntensityChange(
+      weekNumber,
+      dayName,
+      selectedIntensity?.value ?? null,
+      selectedIntensity?.label ?? null,
+      isSprintsRecommended
+    );
     toggleModal();
   };
 
   const isDisabled =
-    initialIntensityId === selectedIntensity?.value &&
+    initialIntensityId === (selectedIntensity?.value ?? null) &&
     initialSprintsRecommended === isSprintsRecommended;
 
   return (
-    <Modal
+    <ModalShell
       isOpen={isModalActive}
-      onRequestClose={toggleModal}
-      contentLabel="Set Intensity Modal"
-      style={customStyles}
-      bodyOpenClassName={styles.bodyOpen}
-      ariaHideApp={false}
-    >
-      <div className={styles.modalContainer}>
-        <button onClick={toggleModal} className={styles.closeIcon}>
-          <Image src="/images/close.svg" alt="Close" width={24} height={24} />
-        </button>
-        <div className={styles.modalContent}>
-          <Title black={true} text="Edit Intensity" />
-          <form onSubmit={handleSubmit} className={styles.formikBox}>
-            <div className={styles.sprintsBox} onClick={handleCheckboxChange}>
-              <Checkbox
-                id="sprints-recommended"
-                checked={isSprintsRecommended}
-                onChange={handleCheckboxChange}
-                className={styles.checkbox}
-              />
-              <p className={styles.sptintsText}>Sprints recommended</p>
-            </div>
-            <label htmlFor="intensity" className={styles.inputTitle}>
-              Intensity
-            </label>
-            <CustomSelect
-              options={options}
-              onChange={handleSelectChange}
-              value={selectedIntensity}
-              noOptionText="No intensity was found"
-              placeholder="Select Intensity"
-              sort={false}
-            />
-            <button
-              disabled={isDisabled}
-              type="submit"
-              className={`${styles.submitButton} ${
-                isDisabled ? styles.disabledAddButton : styles.activeAddButton
-              }`}
-            >
-              Save
-            </button>
-          </form>
+      onClose={toggleModal}
+      title="Edit intensity"
+      subtitle={`${dayName} · week ${weekNumber}`}
+      size="sm"
+      footer={
+        <div className={styles.footerActions}>
+          <button type="button" className={styles.secondaryButton} onClick={toggleModal}>
+            Cancel
+          </button>
+          <button
+            type="button"
+            className={styles.primaryButton}
+            disabled={isDisabled}
+            onClick={handleSubmit}
+          >
+            Save
+          </button>
         </div>
+      }
+    >
+      {/* A label forwards the click to the input. The previous wrapper had its own
+          onClick alongside the checkbox's onChange, so clicking the box toggled
+          twice and appeared to do nothing. */}
+      <label className={styles.sprintsBox} htmlFor="sprints-recommended-edit">
+        <Checkbox
+          id="sprints-recommended-edit"
+          checked={isSprintsRecommended}
+          onChange={() => setIsSprintsRecommended((prev) => !prev)}
+        />
+        <span className={styles.sprintsText}>Sprints recommended</span>
+      </label>
+
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor="intensity">
+          Intensity
+        </label>
+        <CustomSelect
+          options={options}
+          onChange={(option: any) => setSelectedIntensity(option ?? null)}
+          value={selectedIntensity}
+          noOptionText="No intensity was found"
+          placeholder="Select Intensity"
+          sort={false}
+        />
       </div>
-    </Modal>
+    </ModalShell>
   );
 };
 

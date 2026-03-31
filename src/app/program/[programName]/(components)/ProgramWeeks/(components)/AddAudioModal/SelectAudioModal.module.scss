@@ -1,306 +1,104 @@
-.closeIcon {
-    float: right;
-    background: none;
-    border: none;
+@use "../../../../../../(styles)/modalTokens" as t;
+
+.trackList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid t.$border;
+  border-radius: 14px;
+  overflow: hidden;
+
+  li + li .trackRow {
+    border-top: 1px solid t.$border;
+  }
 }
 
-.ReactModal__Body--open {
-    overflow: hidden;
+.trackRow {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+
+  &:hover {
+    background-color: #fafbfb;
+  }
 }
 
-.suptitle {
-    margin-top: 8px;
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 24px;
-    text-align: center;
-    max-width: 381px;
+.trackRowSelected {
+  background-color: rgba(59, 90, 109, 0.06);
+
+  &:hover {
+    background-color: rgba(59, 90, 109, 0.09);
+  }
 }
 
-.modalContent {
-    margin-top: 8px;
-    padding-left: 48px;
-    padding-right: 24px;
-    padding-top: 24px;
-    padding-bottom: 40px;
-    display: flex;
-    flex-direction: column;
-  
+.trackName {
+  color: t.$dark;
+  font-size: 15px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.NoAudio {
-    color: #838383;
-    font-size: 14px;
+.duration {
+  color: t.$grey;
+  font-size: 13px;
 }
 
-.textField {
-    padding: 16px;
-    color: #838383;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 22px;
-    border-radius: 12px;
-    border: 1px solid #C8C8C8;
+.stateBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  border: 1px dashed #d5d9dc;
+  border-radius: 14px;
+  color: t.$grey;
+  font-size: 14px;
+  text-align: center;
 }
 
-.error {
-    height: 20px;
-    color: red;
-    margin-top: 4px;
-    font-size: 14px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
+.footerActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
-.errorField {
-    border: 1px solid red;
+.footerCount {
+  color: t.$grey;
+  font-size: 14px;
 }
 
-.inputTitle {
-    color: #1D1617;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    margin-top: 24px;
-
-    &:first-child {
-        margin-top: 32px;
-    }
+.footerButtons {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
 }
 
-.formikBox {
-    display: flex;
-    flex-direction: column;
+.primaryButton {
+  @include t.primary-button;
 }
 
-.submitButton {
-    margin-top: 32px;
-    padding: 16px 40px;
-    border-radius: 12px;
-    color: #FFF;
-    text-align: center;
-
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: normal;
-    border: none;
+.secondaryButton {
+  @include t.secondary-button;
 }
 
-.disabledAddButton{
-    background-color: #7E8C94;
-    cursor:auto;
+.spinner {
+  @include t.spinner;
 }
 
-.activeAddButton{
-    background-color: #3B5A6D;
-}
-
-.modalTitle {
-    color: #1D1617;
-  
-    text-align: center;
-
-    font-size: 24px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: 120%;
-}
-
-.uploadField {
-    margin-top: 32px;
-
-    padding: 16px 40px;
-    border: 1px solid #ccc;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-}
-
-.uploadButton {
-    color: #1D1617;
-    text-align: center;
-
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.plusIcon {
-    margin-right: 8px;
-    margin-top: 3px;
-}
-
-$checkbox-color: #3B5A6D;
-$checkbox-border-color: #d1d3d4;
-
-.scrollableTracksContainer {
-    margin-top: 32px;
-
-    .trackLabel {
-        &:last-child {
-            border-bottom: 1px solid #DFE6EB;
-        }
-    }
-}
-
-.scrollableTracksContainer {
-    max-height: 261px;
-    overflow-y: scroll;
-    scrollbar-width: thin;
-    scrollbar-color: red; 
-    
-}
-
-.scrollableTracksContainer::-webkit-scrollbar {
-    width: 8px;
-
-}
-
-.duration{
-    margin-right: 10px;
-}
-
-.scrollableTracksContainer::-webkit-scrollbar-track {
-    background: red;
-    margin-right: -10px;
-}
-
-.scrollableTracksContainer::-webkit-scrollbar-thumb {
-    background-color: red;
-    border-radius: 20px;
-    border: 3px solid red;
-}
-
-
-.trackLabel {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 14px;
-    padding-bottom: 14px;
-    margin: 8px 0;
-    border-top: 1px solid #DFE6EB;
-    
-    cursor: pointer;
-
-    .checkNameBox {
-        display: flex;
-        align-items: center;
-
-        .trackName {
-            margin-left: 16px;
-        }
-    }
-
-    .realCheckbox {
-        display: none;
-
-        &+.customCheckbox {
-            -webkit-appearance: none;
-            -moz-appearance: none;
-            appearance: none;
-            height: 20px;
-            width: 20px;
-            border: 2px solid $checkbox-border-color;
-            border-radius: 4px;
-            position: relative;
-            cursor: pointer;
-            background-color: #FFF;
-            background-position: center;
-            background-repeat: no-repeat;
-        }
-
-        &:checked+.customCheckbox {
-            background-color: $checkbox-color;
-            border-color: $checkbox-color;
-            background-image: url('../../../../../../../../public/images/Vector.svg');
-        }
-    }
-}
-
-.addButton {
-    margin-top: 32px;
+@media (max-width: 560px) {
+  .footerButtons {
     width: 100%;
-    padding-top: 16px;
-    padding-bottom: 16px;
+  }
 
-    font-weight: 600;
-    font-size: 16px;
-    color: white;
-    background-color: #3B5A6D;
-    border: none;
-    border-radius: 12px;
+  .primaryButton,
+  .secondaryButton {
+    flex: 1;
+  }
 }
-
-@media (max-width: 500px) {
-    .modalContent {
-
-        margin-top: 0px;
-
-        padding-left: 0px;
-        padding-right: 0px;
-        padding-top: 0px;
-        padding-bottom: 32px;
-        display: flex;
-        flex-direction: column;
-   
-        width: 290px;
-    }
-
-    .inputTitle {
-        margin-top: 10px;
-    }
-
-    .suptitle{
-        font-size: 14px;
-    }
-}
-
-
-@media (max-width: 374px) {
-    .modalContent {
-
-        padding-left: 0px;
-        padding-right: 0px;
-        padding-top: 0px;
-        padding-bottom: 24px;
-        display: flex;
-        flex-direction: column;
-   
-        width: 270px;
-    }
-}
-
-@media (max-width: 340px) {
-    .modalContent {
-        padding-top: 16px;
-        padding-bottom: 32px;
-        display: flex;
-        flex-direction: column;
-        
-        width: 250px;
-    }
-
-    .uploadField {
-        margin-top: 32px;
-        padding: 16px 40px;
-        border: 1px solid #ccc;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        cursor: pointer;
-    }
-}
-
-

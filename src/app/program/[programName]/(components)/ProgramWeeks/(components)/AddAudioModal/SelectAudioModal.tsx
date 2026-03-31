@@ -1,23 +1,15 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import Modal from "react-modal";
-import CloseIcon from "../../../../../../../../public/images/close.svg";
-import Image from "next/image";
 import styles from "./SelectAudioModal.module.scss";
-import { customStyles } from "@/app/(styles)/customStyles";
-import {
-  Title,
-  Checkbox,
-  RotatingLoader,
-  PageContentLoader,
-} from "@/app/(components)";
+import { Checkbox, RotatingLoader } from "@/app/(components)";
+import ModalShell from "@/app/(components)/ModalShell/ModalShell";
 import {
   fetchFreeAudioOnWeek,
   clearFreeAudio,
   addAudioForDay,
-  fetchTrainerProgramById,
 } from "@/redux/program/program.slice";
 import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch } from "@/redux/store";
 
 interface SelectAudioModalProps {
   isModalActive: boolean;
@@ -36,23 +28,16 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
   dayName,
   onTracksSelected,
 }) => {
-  const dispatch = useDispatch();
-  const isLoadingProgram = useSelector((state) => state.program.isLoading);
-  const isFreeAudioLoading = useSelector(
-    (state) => state.program.isFreeAudioLoading
-  );
-  const freeAudio = useSelector((state) => state.program.freeAudio) ?? [];
-  const [selectedTracks, setSelectedTracks] = useState({});
+  const dispatch = useDispatch<AppDispatch>();
+  const isFreeAudioLoading = useSelector((state: any) => state.program.isFreeAudioLoading);
+  const freeAudio = useSelector((state: any) => state.program.freeAudio) ?? [];
+  const [selectedTracks, setSelectedTracks] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (isModalActive && programId && weekNumber !== null) {
       dispatch(
-        fetchFreeAudioOnWeek({
-          weekId: programId,
-          weekNumber,
-          weekDay: dayName,
-        })
+        fetchFreeAudioOnWeek({ weekId: programId, weekNumber, weekDay: dayName })
       );
     }
     return () => {
@@ -60,127 +45,113 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
     };
   }, [isModalActive, programId, weekNumber, dayName, dispatch]);
 
-  const handleCheckboxChange = (trackId) => {
-    setSelectedTracks((prevSelectedTracks) => ({
-      ...prevSelectedTracks,
-      [trackId]: !prevSelectedTracks[trackId],
-    }));
+  const handleCheckboxChange = (trackId: string) => {
+    setSelectedTracks((prev) => ({ ...prev, [trackId]: !prev[trackId] }));
   };
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    setLoading(true);
+  const close = () => {
+    toggleModal();
+    setSelectedTracks({});
+  };
 
+  const selectedCount = Object.values(selectedTracks).filter(Boolean).length;
+
+  const handleSubmit = () => {
     const selectedTracksInfo = freeAudio
-      .filter((track) => selectedTracks[track.id])
-      .map((track) => ({ id: track.id, trackName: track.trackName }));
+      .filter((track: any) => selectedTracks[track.id])
+      .map((track: any) => ({ id: track.id, trackName: track.trackName }));
 
-    if (
-      programId !== null &&
-      weekNumber !== null &&
-      selectedTracksInfo.length > 0
-    ) {
-      onTracksSelected(weekNumber, dayName, selectedTracksInfo);
-      dispatch(
-        addAudioForDay({
-          week: weekNumber,
-          programId: programId.toString(),
-          week_day: dayName,
-          audio_ids: selectedTracksInfo.map((track) => track.id),
-        })
-      )
-        .unwrap()
-        .then(() => {
-          setSelectedTracks({});
-        })
-        .catch((error) => {
-          console.error("Failed to add audio", error);
-        })
-        .finally(toggleModal());
-    } else {
-      setLoading(false);
+    if (programId === null || weekNumber === null || selectedTracksInfo.length === 0) {
+      return;
     }
+
+    setLoading(true);
+    onTracksSelected(weekNumber, dayName, selectedTracksInfo);
+
+    dispatch(
+      addAudioForDay({
+        week: weekNumber,
+        programId: programId.toString(),
+        week_day: dayName,
+        audio_ids: selectedTracksInfo.map((track: any) => track.id),
+      })
+    )
+      .unwrap()
+      .catch((error: unknown) => {
+        console.error("Failed to add audio", error);
+      })
+      // Previously `.finally(toggleModal())` — that invoked the callback immediately
+      // rather than passing it, so the dialog closed before the request settled and
+      // `loading` was never cleared.
+      .finally(() => {
+        setLoading(false);
+        setSelectedTracks({});
+        toggleModal();
+      });
   };
-  if (isLoadingProgram) {
-    return <PageContentLoader />;
-  }
 
   return (
-    <>
-      <Modal
-        isOpen={isModalActive}
-        onRequestClose={() => {
-          toggleModal();
-          setSelectedTracks({});
-        }}
-        contentLabel="Select Audio Modal"
-        style={customStyles}
-        bodyOpenClassName={styles.bodyOpen}
-        ariaHideApp={false}
-      >
-        <div>
-          <button
-            onClick={() => {
-              toggleModal();
-              setSelectedTracks({});
-            }}
-            className={styles.closeIcon}
-          >
-            <Image src={CloseIcon} alt="Close" width={24} height={24} />
-          </button>
-          <form onSubmit={handleSubmit}>
-            <div className={styles.modalContent}>
-              <div style={{ textAlign: "center" }}>
-                <Title black={true} text="Select Audio Tracks" />
-                <p className={styles.suptitle}>
-                  Select an audio track for this training day from your
-                  AudioTracks
-                </p>
-                {isFreeAudioLoading ? (
-                  <RotatingLoader height="56" width="56" />
-                ) : (
-                  <div className={styles.scrollableTracksContainer}>
-                    {freeAudio.length === 0 ? (
-                      <p className={styles.NoAudio}>
-                        No free audio recordings were found for this day.
-                      </p>
-                    ) : (
-                      freeAudio.map((track) => (
-                        <label key={track.id} className={styles.trackLabel}>
-                          <Checkbox
-                            id={`track-${track.id}`}
-                            checked={selectedTracks[track.id] || false}
-                            onChange={() => handleCheckboxChange(track.id)}
-                            className={styles.customCheckboxStyle}
-                          />
-                          <span className={styles.trackName}>
-                            {track.trackName}
-                          </span>
-                          <span className={styles.duration}>
-                            {track.duration}
-                          </span>
-                        </label>
-                      ))
-                    )}
-                  </div>
-                )}
-              </div>
-              <button
-                type="submit"
-                className={`${styles.submitButton} ${
-                  Object.values(selectedTracks).some((value) => value)
-                    ? styles.activeAddButton
-                    : styles.disabledAddButton
-                }`}
-                disabled={!Object.values(selectedTracks).some((value) => value)}
-              >
-                Add
-              </button>
-            </div>
-          </form>
+    <ModalShell
+      isOpen={isModalActive}
+      onClose={close}
+      title="Select audio tracks"
+      subtitle={`Pick coaching audio for ${dayName} from your library.`}
+      size="md"
+      footer={
+        <div className={styles.footerActions}>
+          <span className={styles.footerCount}>
+            {selectedCount} {selectedCount === 1 ? "track" : "tracks"} selected
+          </span>
+          <div className={styles.footerButtons}>
+            <button type="button" className={styles.secondaryButton} onClick={close}>
+              Cancel
+            </button>
+            <button
+              type="button"
+              className={styles.primaryButton}
+              onClick={handleSubmit}
+              disabled={selectedCount === 0 || loading}
+            >
+              {loading && <span className={styles.spinner} aria-hidden="true" />}
+              Add
+            </button>
+          </div>
         </div>
-      </Modal>
-    </>
+      }
+    >
+      {isFreeAudioLoading ? (
+        <div className={styles.stateBox}>
+          <RotatingLoader height="56" width="56" />
+        </div>
+      ) : freeAudio.length === 0 ? (
+        <div className={styles.stateBox}>
+          No unused audio tracks left for this day.
+        </div>
+      ) : (
+        <ul className={styles.trackList}>
+          {freeAudio.map((track: any) => {
+            const checked = selectedTracks[track.id] || false;
+
+            return (
+              <li key={track.id}>
+                <label
+                  className={`${styles.trackRow} ${checked ? styles.trackRowSelected : ""}`}
+                  htmlFor={`track-${track.id}`}
+                >
+                  <Checkbox
+                    id={`track-${track.id}`}
+                    checked={checked}
+                    onChange={() => handleCheckboxChange(track.id)}
+                  />
+                  <span className={styles.trackName}>{track.trackName}</span>
+                  <span className={styles.duration}>{track.duration}</span>
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </ModalShell>
   );
 };
 

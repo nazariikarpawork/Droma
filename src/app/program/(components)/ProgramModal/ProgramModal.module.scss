@@ -1,204 +1,103 @@
-.closeIcon {
-    float: right;
-    background: none;
-    border: none;
+@use "../../../(styles)/modalTokens" as t;
+
+.form {
+  display: flex;
+  flex-direction: column;
 }
 
-.ReactModal__Body--open {
-    overflow: hidden;
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
 }
 
-.modalContent {
-    padding-left: 48px;
-    padding-right: 24px;
-    padding-top: 24px;
-    padding-bottom: 40px;
-    display: flex;
-    flex-direction: column;
-  
+.label {
+  @include t.label;
 }
 
-.textField {
-    margin-top: 8px;
-    padding: 16px;
-    color:  #838383;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 22px;
-    border-radius: 12px;
-    border: 1px solid #C8C8C8;
+.input {
+  @include t.field;
 }
 
-.textArea{
-    margin-top: 8px;
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #C8C8C8;
-    border-radius: 12px;
-    outline: none; 
-    font-size: 16px; 
-    resize: none; 
-    overflow: auto; 
-    min-height: 50px; 
-}
-
-.error {
-    height: 20px; 
-    color: red;
-    margin-top: 4px;
-    font-size: 14px;
-    overflow: hidden;
-    display: flex;
-    align-items: center; 
-}
-
-
-.errorField {
-    border: 1px solid red; 
-}
-
-
-.inputTitle {
-    color: #1D1617;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    margin-top: 24px;
-
-    &:first-child {
-        margin-top: 32px;
-    }
-}
-
-.formikBox {
-    display: flex;
-    flex-direction: column;
-
-    
-}
-
-.buttonBox{
-    margin-top: 20px;
-}
-
-.submitButton {
-    margin-top: 32px;
-    padding: 16px 40px;
-    border-radius: 12px;
-    background:  #3B5A6D;
-    color: #FFF;
-    text-align: center;
-
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: normal;
-    border: none;
-}
-
-.modalTitle {
-    color: #1D1617;
-  
-    text-align: center;
-
-    font-size: 24px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: 120%;
+.textarea {
+  @include t.field;
+  resize: vertical;
+  min-height: 84px;
 }
 
 .uploadField {
-
-    margin-top: 32px;
-    padding: 16px 40px;
-    border: 1px solid #ccc;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
+  @include t.upload-field;
 }
 
-.uploadButton {
-    color: #1D1617;
-    text-align: center;
-
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.uploadIcon {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background-color: rgba(59, 90, 109, 0.08);
 }
 
-.plusIcon {
-    margin-right: 8px;
-    margin-top: 3px;
+.preview {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
 }
 
-.fileName {
-    
+.uploadText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
 }
 
+.uploadTitle {
+  color: t.$dark;
+  font-size: 15px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
-@media (max-width: 500px) {
-    .modalContent {
-        padding-left: 24px;
-        padding-right: 0px;
-        padding-top: 0px;
-        padding-bottom: 0px;
-        display: flex;
-        flex-direction: column;
-   
-        width: 290px;
-    }
-    .inputTitle {
+.uploadHint {
+  color: t.$grey;
+  font-size: 13px;
+}
 
-        margin-top: 10px;
+.error {
+  color: t.$danger;
+  font-size: 13px;
+  margin-top: 6px;
+}
 
-    }
+.footerActions {
+  @include t.footer-actions;
+}
 
-    .uploadField {
-        padding: 16px 36px;
-    }
+.primaryButton {
+  @include t.primary-button;
+}
+
+.secondaryButton {
+  @include t.secondary-button;
+}
+
+.spinner {
+  @include t.spinner;
+}
+
+@media (max-width: 560px) {
+  .primaryButton,
+  .secondaryButton {
+    flex: 1;
   }
-  
-
-  @media (max-width: 374px) {
-    .modalContent {
-        padding-left: 24px;
-        padding-right: 0px;
-        padding-top: 0px;
-        padding-bottom: 0px;
-        display: flex;
-        flex-direction: column;
-   
-        width: 270px;
-    }
-  }
-
-  @media (max-width: 340px) {
-    .modalContent {
-        padding-top: 16px;
-        padding-bottom: 32px;
-        display: flex;
-        flex-direction: column;
-   
-        width: 250px;
-    }
-    .uploadField {
-
-        margin-top: 32px;
-        padding: 16px 40px;
-        border: 1px solid #ccc;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        cursor: pointer;
-    }
-  }
-  
+}

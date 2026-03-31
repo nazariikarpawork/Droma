@@ -1,18 +1,15 @@
 "use client";
-import React, { useState } from "react";
-import Image from "next/image";
-import styles from "./DeleteTrackModal.module.scss";
-import Modal from "react-modal";
-import CloseIcon from "../../../../../public/images/close.svg";
-import { customStyles } from "@/app/(styles)/customStyles";
+import React from "react";
 import { useDispatch } from "react-redux";
 import { fetchAllAudioTracks } from "@/redux/audio/audio.slice";
+import ConfirmDialog from "@/app/(components)/ConfirmDialog/ConfirmDialog";
+import { AppDispatch } from "@/redux/store";
 
 interface DeleteTrackModalProps {
   isOpen: boolean;
   toggleModal: () => void;
   trackId: string;
-  onDelete: () => void;
+  onDelete: (trackId: string) => void;
 }
 
 const DeleteTrackModal: React.FC<DeleteTrackModalProps> = ({
@@ -21,8 +18,7 @@ const DeleteTrackModal: React.FC<DeleteTrackModalProps> = ({
   trackId,
   onDelete,
 }) => {
-
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
 
   const handleDelete = () => {
     if (trackId) {
@@ -31,38 +27,19 @@ const DeleteTrackModal: React.FC<DeleteTrackModalProps> = ({
       dispatch(fetchAllAudioTracks());
     }
   };
+
   return (
-    <>
-      <Modal
-        isOpen={isOpen}
-        onRequestClose={toggleModal}
-        contentLabel="Track Modal"
-        style={customStyles}
-        ariaHideApp={false}
-      >
-        <button onClick={toggleModal} className={styles.closeIcon}>
-          <Image src={CloseIcon} alt="Close" width={24} height={24} />
-        </button>
-        <div className={styles.modalBody}>
-          <div className={styles.modalContent}>
-            <div style={{ textAlign: "center", marginLeft: "20px" }}>
-              <h2 className={styles.title}>Delete Audio Track</h2>
-            </div>
-            <p className={styles.text}>
-              Are you sure you want to delete this autio track?
-            </p>
-            <div className={styles.buttons}>
-              <button onClick={toggleModal} className={styles.canselBtn}>
-                Cancel
-              </button>
-              <button onClick={handleDelete} className={styles.logoutBtn}>
-                Delete
-              </button>
-            </div>
-          </div>
-        </div>
-      </Modal>
-    </>
+    <ConfirmDialog
+      isOpen={isOpen}
+      title="Delete audio track?"
+      confirmLabel="Delete"
+      tone="danger"
+      onCancel={toggleModal}
+      onConfirm={handleDelete}
+    >
+      <p>This track will be removed from your library.</p>
+      <p>Any collection or plan day using it will lose that cue.</p>
+    </ConfirmDialog>
   );
 };
 
