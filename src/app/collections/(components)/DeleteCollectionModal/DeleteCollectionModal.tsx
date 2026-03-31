@@ -1,9 +1,7 @@
 "use client";
 import React from "react";
-import Modal from "react-modal";
 import styles from "./DeleteCollectionModal.module.scss";
-import { customStyles } from "@/app/(styles)/customStyles";
-import { Title } from "@/app/(components)";
+import ModalShell from "@/app/(components)/ModalShell/ModalShell";
 
 interface DeleteCollectionModalProps {
   isOpen: boolean;
@@ -18,28 +16,28 @@ const DeleteCollectionModal: React.FC<DeleteCollectionModalProps> = ({
   onCancel,
   onConfirm,
 }) => (
-  <Modal
+  <ModalShell
     isOpen={isOpen}
-    onRequestClose={onCancel}
-    contentLabel="Delete Collection"
-    style={customStyles}
-    ariaHideApp={false}
-  >
-    <div className={styles.modalContent}>
-      <Title black text="Delete collection?" />
-      <p className={styles.text}>
-        &ldquo;{title}&rdquo; will be removed. The audio tracks themselves stay in your library.
-      </p>
+    onClose={onCancel}
+    title="Delete collection?"
+    size="sm"
+    footer={
       <div className={styles.actions}>
-        <button type="button" className={styles.cancelButton} onClick={onCancel}>
+        <button type="button" className={styles.secondaryButton} onClick={onCancel}>
           Cancel
         </button>
-        <button type="button" className={styles.confirmButton} onClick={onConfirm}>
+        <button type="button" className={styles.dangerButton} onClick={onConfirm}>
           Delete
         </button>
       </div>
-    </div>
-  </Modal>
+    }
+  >
+    <p className={styles.text}>
+      <strong className={styles.name}>{title}</strong> will be removed and runners will no longer
+      see it in the app.
+    </p>
+    <p className={styles.hint}>The audio tracks themselves stay in your library.</p>
+  </ModalShell>
 );
 
 export default DeleteCollectionModal;

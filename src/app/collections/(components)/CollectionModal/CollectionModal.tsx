@@ -1,13 +1,9 @@
 "use client";
 import React, { useEffect, useMemo, useState } from "react";
-import Modal from "react-modal";
-import Image from "next/image";
 import { useDispatch, useSelector } from "react-redux";
 import styles from "./CollectionModal.module.scss";
-import CloseIcon from "../../../../../public/images/close.svg";
-import { customStyles } from "@/app/(styles)/customStyles";
-import { Checkbox, Title } from "@/app/(components)";
-import ButtonWithLoader from "@/app/(components)/ButtonWithLoader/ButtonWithLoader";
+import { Checkbox } from "@/app/(components)";
+import ModalShell from "@/app/(components)/ModalShell/ModalShell";
 import {
   createAudioCollection,
   fetchAudioCollectionById,
@@ -23,6 +19,8 @@ interface CollectionModalProps {
   collection: { id: string; title: string; description: string; published: boolean } | null;
 }
 
+type Chip = { label: string; tone: "phase" | "trigger" | "warning" };
+
 /**
  * A track only ever plays if it carries at least one trigger tag — the app has no
  * "play anything untagged" path. Mirrors isPlayableAudioTrack on the backend.
@@ -30,15 +28,23 @@ interface CollectionModalProps {
 const isPlayable = (track: any): boolean =>
   Boolean(track?.distance_id || track?.incline || track?.cadence || track?.pace_id);
 
-const describeTrack = (track: any): string => {
-  const parts = [
-    track?.distance_id?.title,
-    track?.incline,
-    track?.cadence,
-    track?.pace_id?.title,
-  ].filter(Boolean);
+const triggerChips = (track: any): Chip[] => {
+  const chips: Chip[] = [];
 
-  return parts.length ? parts.join(" · ") : "No trigger — will not play";
+  if (track?.distance_id?.title) chips.push({ label: track.distance_id.title, tone: "phase" });
+  if (track?.incline) chips.push({ label: track.incline, tone: "trigger" });
+  if (track?.cadence) chips.push({ label: track.cadence.replace(/_/g, " "), tone: "trigger" });
+  if (track?.pace_id?.title) chips.push({ label: track.pace_id.title, tone: "trigger" });
+
+  return chips.length ? chips : [{ label: "No trigger", tone: "warning" }];
+};
+
+const formatDuration = (seconds: unknown): string => {
+  const total = Number(seconds);
+  if (!total || Number.isNaN(total)) return "";
+  const minutes = Math.floor(total / 60);
+  const rest = Math.round(total % 60);
+  return `${minutes}:${String(rest).padStart(2, "0")}`;
 };
 
 const CollectionModal: React.FC<CollectionModalProps> = ({ isOpen, toggleModal, collection }) => {
@@ -87,24 +93,37 @@ const CollectionModal: React.FC<CollectionModalProps> = ({ isOpen, toggleModal, 
     setSelectedIds(preselected);
   }, [isOpen, collection, activeCollection]);
 
-  const tracks = useMemo(() => {
-    const list = Array.isArray(audios) ? audios : [];
-    if (!search) return list;
-    return list.filter((track: any) =>
+  const allTracks = Array.isArray(audios) ? audios : [];
+
+  const visibleTracks = useMemo(() => {
+    if (!search) return allTracks;
+    return allTracks.filter((track: any) =>
       (track.trackName ?? "").toLowerCase().includes(search.toLowerCase())
     );
-  }, [audios, search]);
+  }, [allTracks, search]);
 
   const selectedCount = Object.values(selectedIds).filter(Boolean).length;
-  const selectedPlayableCount = (Array.isArray(audios) ? audios : []).filter(
+  const selectedPlayableCount = allTracks.filter(
     (track: any) => selectedIds[track._id] && isPlayable(track)
   ).length;
+
+  const allVisibleSelected =
+    visibleTracks.length > 0 && visibleTracks.every((track: any) => selectedIds[track._id]);
+
+  const toggleAllVisible = () => {
+    setSelectedIds((prev) => {
+      const next = { ...prev };
+      visibleTracks.forEach((track: any) => {
+        next[track._id] = !allVisibleSelected;
+      });
+      return next;
+    });
+  };
 
   const titleError = submitted && !title.trim() ? "Title is required" : "";
   const trackError = submitted && selectedCount === 0 ? "Pick at least one track" : "";
 
-  const handleSubmit = async (event: React.FormEvent) => {
-    event.preventDefault();
+  const handleSubmit = async () => {
     setSubmitted(true);
 
     if (!title.trim() || selectedCount === 0) return;
@@ -121,10 +140,10 @@ const CollectionModal: React.FC<CollectionModalProps> = ({ isOpen, toggleModal, 
             description,
             audio_ids,
             published,
-          }),
+          })
         )
       : await dispatch(
-          createAudioCollection({ title: title.trim(), description, audio_ids, published }),
+          createAudioCollection({ title: title.trim(), description, audio_ids, published })
         );
 
     if (!result?.error) {
@@ -133,113 +152,172 @@ const CollectionModal: React.FC<CollectionModalProps> = ({ isOpen, toggleModal, 
     }
   };
 
+  const footer = (
+    <div className={styles.footer}>
+      {isError && errorMessage && <p className={styles.footerError}>{errorMessage}</p>}
+
+      {selectedCount > 0 && selectedPlayableCount === 0 && (
+        <p className={styles.footerWarning}>
+          None of the selected tracks has a trigger, so this collection would play nothing and
+          stays hidden from runners.
+        </p>
+      )}
+
+      <div className={styles.footerActions}>
+        <span className={styles.footerCount}>
+          {selectedCount} {selectedCount === 1 ? "track" : "tracks"} selected
+        </span>
+        <div className={styles.footerButtons}>
+          <button type="button" className={styles.secondaryButton} onClick={toggleModal}>
+            Cancel
+          </button>
+          <button
+            type="button"
+            className={styles.primaryButton}
+            onClick={handleSubmit}
+            disabled={isLoading}
+          >
+            {isLoading ? <span className={styles.spinner} aria-hidden="true" /> : null}
+            {isEdit ? "Save changes" : "Create collection"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
-    <Modal
+    <ModalShell
       isOpen={isOpen}
-      onRequestClose={toggleModal}
-      contentLabel="Collection Modal"
-      style={customStyles}
-      ariaHideApp={false}
+      onClose={toggleModal}
+      title={isEdit ? "Edit collection" : "New audio collection"}
+      subtitle="A named set of coaching tracks runners can pick and run on its own — no day-by-day plan needed."
+      size="lg"
+      footer={footer}
     >
-      <div className={styles.modalBox}>
-        <button onClick={toggleModal} className={styles.closeIcon} type="button">
-          <Image src={CloseIcon} alt="Close" width={24} height={24} />
-        </button>
-        <div className={styles.modalContent}>
-          <div style={{ textAlign: "center" }}>
-            <Title black text={isEdit ? "Edit Collection" : "New Audio Collection"} />
-          </div>
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor="collectionTitle">
+          Title
+        </label>
+        <input
+          id="collectionTitle"
+          className={`${styles.input} ${titleError ? styles.inputInvalid : ""}`}
+          value={title}
+          onChange={(event) => setTitle(event.target.value)}
+          placeholder="e.g. Hill Sprint Session"
+        />
+        {titleError && <span className={styles.error}>{titleError}</span>}
+      </div>
 
-          <form className={styles.form} onSubmit={handleSubmit}>
-            <label className={styles.inputTitle} htmlFor="collectionTitle">
-              Title
-            </label>
-            <input
-              id="collectionTitle"
-              className={styles.textField}
-              value={title}
-              onChange={(event) => setTitle(event.target.value)}
-              placeholder="e.g. Hill Sprint Session"
-            />
-            {titleError && <span className={styles.error}>{titleError}</span>}
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor="collectionDescription">
+          Description <span className={styles.optional}>optional</span>
+        </label>
+        <textarea
+          id="collectionDescription"
+          className={styles.textarea}
+          value={description}
+          onChange={(event) => setDescription(event.target.value)}
+          placeholder="What this session is for — runners see this in the app"
+          rows={2}
+        />
+      </div>
 
-            <label className={styles.inputTitle} htmlFor="collectionDescription">
-              Description
-            </label>
-            <textarea
-              id="collectionDescription"
-              className={styles.textArea}
-              value={description}
-              onChange={(event) => setDescription(event.target.value)}
-              placeholder="What this session is for — runners see this in the app"
-              rows={3}
-            />
-
-            <div className={styles.tracksHeader}>
-              <span className={styles.inputTitle}>
-                Tracks {selectedCount > 0 && `(${selectedCount} selected)`}
-              </span>
+      <div className={styles.tracksSection}>
+        <div className={styles.tracksHeader}>
+          <label className={styles.label} htmlFor="trackSearch">
+            Tracks
+          </label>
+          <div className={styles.tracksControls}>
+            <div className={styles.searchWrapper}>
+              <svg
+                className={styles.searchIcon}
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle cx="7.2" cy="7.2" r="4.8" stroke="currentColor" strokeWidth="1.5" />
+                <path d="M11 11L14 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
               <input
-                className={styles.searchField}
+                id="trackSearch"
+                className={styles.search}
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search tracks"
               />
             </div>
+            {visibleTracks.length > 0 && (
+              <button type="button" className={styles.linkButton} onClick={toggleAllVisible}>
+                {allVisibleSelected ? "Clear" : "Select all"}
+              </button>
+            )}
+          </div>
+        </div>
 
-            {isDetailsLoading ? (
-              <p className={styles.hint}>Loading collection…</p>
-            ) : (
-              <div className={styles.trackList}>
-                {tracks.length === 0 && (
-                  <p className={styles.hint}>
-                    No audio tracks found. Upload tracks on the Audio Tracks page first.
-                  </p>
-                )}
-                {tracks.map((track: any) => (
-                  <label className={styles.trackRow} key={track._id} htmlFor={`track-${track._id}`}>
+        {isDetailsLoading ? (
+          <div className={styles.stateBox}>Loading collection…</div>
+        ) : allTracks.length === 0 ? (
+          <div className={styles.stateBox}>
+            No audio tracks yet. Upload some on the Audio Tracks page first.
+          </div>
+        ) : visibleTracks.length === 0 ? (
+          <div className={styles.stateBox}>No tracks match &ldquo;{search}&rdquo;.</div>
+        ) : (
+          <ul className={`${styles.trackList} ${trackError ? styles.trackListInvalid : ""}`}>
+            {visibleTracks.map((track: any) => {
+              const checked = Boolean(selectedIds[track._id]);
+              const duration = formatDuration(track.duration);
+
+              return (
+                <li key={track._id}>
+                  <label
+                    className={`${styles.trackRow} ${checked ? styles.trackRowSelected : ""}`}
+                    htmlFor={`track-${track._id}`}
+                  >
                     <Checkbox
                       id={`track-${track._id}`}
-                      checked={Boolean(selectedIds[track._id])}
+                      checked={checked}
                       onChange={() =>
                         setSelectedIds((prev) => ({ ...prev, [track._id]: !prev[track._id] }))
                       }
                     />
-                    <span className={styles.trackName}>{track.trackName}</span>
-                    <span className={isPlayable(track) ? styles.trackMeta : styles.trackWarning}>
-                      {describeTrack(track)}
+                    <span className={styles.trackInfo}>
+                      <span className={styles.trackName}>{track.trackName}</span>
+                      {duration && <span className={styles.trackDuration}>{duration}</span>}
+                    </span>
+                    <span className={styles.chips}>
+                      {triggerChips(track).map((chip) => (
+                        <span key={chip.label} className={`${styles.chip} ${styles[chip.tone]}`}>
+                          {chip.label}
+                        </span>
+                      ))}
                     </span>
                   </label>
-                ))}
-              </div>
-            )}
-            {trackError && <span className={styles.error}>{trackError}</span>}
+                </li>
+              );
+            })}
+          </ul>
+        )}
 
-            {selectedCount > 0 && selectedPlayableCount === 0 && (
-              <span className={styles.warning}>
-                None of the selected tracks has a trigger tag, so this collection would play
-                nothing. Runners will not see it until at least one track is tagged.
-              </span>
-            )}
-
-            <label className={styles.publishRow} htmlFor="collectionPublished">
-              <Checkbox
-                id="collectionPublished"
-                checked={published}
-                onChange={() => setPublished((prev) => !prev)}
-              />
-              <span>Visible to runners</span>
-            </label>
-
-            {isError && errorMessage && <span className={styles.error}>{errorMessage}</span>}
-
-            <ButtonWithLoader isLoading={isLoading} type="submit">
-              {isEdit ? "Save changes" : "Create collection"}
-            </ButtonWithLoader>
-          </form>
-        </div>
+        {trackError && <span className={styles.error}>{trackError}</span>}
       </div>
-    </Modal>
+
+      <label className={styles.publishRow} htmlFor="collectionPublished">
+        <Checkbox
+          id="collectionPublished"
+          checked={published}
+          onChange={() => setPublished((prev) => !prev)}
+        />
+        <span className={styles.publishText}>
+          <span className={styles.publishTitle}>Visible to runners</span>
+          <span className={styles.publishHint}>
+            Turn off while you are still assembling the session.
+          </span>
+        </span>
+      </label>
+    </ModalShell>
   );
 };
 

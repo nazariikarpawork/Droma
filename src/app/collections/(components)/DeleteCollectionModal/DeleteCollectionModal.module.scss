@@ -1,38 +1,64 @@
-.modalContent {
-  padding: 24px 48px 32px 48px;
-  display: flex;
-  flex-direction: column;
-  width: 440px;
-  text-align: center;
-}
+$accent: #3b5a6d;
+$dark: #1d1617;
+$grey: #838383;
+$danger: #c01616;
 
 .text {
-  color: #838383;
+  color: $dark;
   font-size: 15px;
   line-height: 22px;
-  margin: 16px 0 0;
+  margin: 0;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.hint {
+  color: $grey;
+  font-size: 14px;
+  line-height: 20px;
+  margin: 10px 0 0;
 }
 
 .actions {
   display: flex;
-  gap: 12px;
-  margin-top: 28px;
-  justify-content: center;
+  gap: 10px;
 }
 
-.cancelButton,
-.confirmButton {
+.secondaryButton,
+.dangerButton {
+  flex: 1;
+  padding: 12px 24px;
   border-radius: 12px;
-  padding: 12px 28px;
   font-size: 15px;
+  font-weight: 500;
+  font-family: inherit;
   cursor: pointer;
-  border: 1px solid #c8c8c8;
-  background: none;
-  color: #1d1617;
+  transition: background-color 150ms ease;
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+  }
 }
 
-.confirmButton {
-  background-color: #e53935;
-  border-color: #e53935;
-  color: white;
+.secondaryButton {
+  border: 1px solid #c8c8c8;
+  background-color: #fff;
+  color: $dark;
+
+  &:hover {
+    background-color: #f7f8f8;
+  }
+}
+
+.dangerButton {
+  border: 1px solid $danger;
+  background-color: $danger;
+  color: #fff;
+
+  &:hover {
+    background-color: #a51212;
+  }
 }
