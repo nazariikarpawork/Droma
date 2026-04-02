@@ -56,6 +56,8 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
   const [showPopup, setShowPopup] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [modalTrackId, setModalTrackId] = useState<string | null>(null);
+  // The actions menu is portalled to the body, so it needs the trigger's viewport rect.
+  const [menuAnchor, setMenuAnchor] = useState<DOMRect | null>(null);
   const [playingTrackId, setPlayingTrackId] = useState<string | null>(null);
   const [audioElements, setAudioElements] = useState<Map<string, HTMLAudioElement>>(new Map());
 
@@ -98,8 +100,9 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
     }
   };
 
-  const handleThreeDotsClick = (trackId: string) => {
+  const handleThreeDotsClick = (trackId: string, event: React.MouseEvent<HTMLButtonElement>) => {
     setModalTrackId(trackId);
+    setMenuAnchor(event.currentTarget.getBoundingClientRect());
     setShowPopup(true);
   };
 
@@ -142,8 +145,8 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
             <table className={styles.table}>
               <thead>
                 <tr>
-                  <th></th>
-                  <th className={styles.headerTitle}>Track title</th>
+                  <th className={styles.stickyPlay}></th>
+                  <th className={`${styles.stickyTitle} ${styles.headerTitle}`}>Track title</th>
                   <th>Duration</th>
                   <th>Distance</th>
                   <th>Incline</th>
@@ -151,7 +154,7 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
                   <th>Pace</th>
                   <th>Intensity</th>
                   <th className={styles.numeric}>Part</th>
-                  <th></th>
+                  <th className={styles.stickyActions}></th>
                 </tr>
               </thead>
               <tbody>
@@ -160,7 +163,7 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
 
                   return (
                     <tr key={track._id} className={index === 0 ? styles.firstTrackItem : ""}>
-                      <td>
+                      <td className={styles.stickyPlay}>
                         <button
                           className={styles.playButton}
                           onClick={() => togglePlay(track._id)}
@@ -169,7 +172,7 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
                           {playingTrackId === track._id ? <StopAudio /> : <PlayAudio />}
                         </button>
                       </td>
-                      <td>
+                      <td className={styles.stickyTitle}>
                         <span className={styles.nameCell}>
                           <span className={styles.trackName} title={track.trackName}>
                             {track.trackName}
@@ -193,30 +196,18 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
                       <td>{track.pace_id?.title || EMPTY}</td>
                       <td>{track.intensity_id?.title || EMPTY}</td>
                       <td className={styles.numeric}>{track.part_number ?? EMPTY}</td>
-                      <td onClick={(e) => e.stopPropagation()}>
+                      <td
+                        className={styles.stickyActions}
+                        onClick={(e) => e.stopPropagation()}
+                      >
                         <div className={styles.dots}>
                           <button
                             className={styles.threeDotsButton}
-                            onClick={() => handleThreeDotsClick(track._id)}
+                            onClick={(event) => handleThreeDotsClick(track._id, event)}
                             aria-label="Track actions"
                           >
                             <DotsButton />
                           </button>
-                          {showPopup && modalTrackId === track._id && (
-                            <TrackPopUp
-                              onEdit={() => {
-                                setShowEditModal(true);
-                                setModalTrackId(track._id);
-                                setShowPopup(false);
-                              }}
-                              onDelete={() => {
-                                setShowDeleteModal(true);
-                                setShowPopup(false);
-                              }}
-                              onClose={() => setShowPopup(false)}
-                              lastElement={index === tracks.length - 1}
-                            />
-                          )}
                         </div>
                       </td>
                     </tr>
@@ -226,6 +217,21 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
             </table>
           </div>
         </div>
+      )}
+
+      {showPopup && menuAnchor && modalTrackId && (
+        <TrackPopUp
+          anchor={menuAnchor}
+          onEdit={() => {
+            setShowEditModal(true);
+            setShowPopup(false);
+          }}
+          onDelete={() => {
+            setShowDeleteModal(true);
+            setShowPopup(false);
+          }}
+          onClose={() => setShowPopup(false)}
+        />
       )}
 
       <EditTrackModal
