@@ -139,7 +139,7 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
       ) : (
         <div className={styles.audioTrackList} onClick={() => setShowPopup(false)}>
           <div className={styles.tableScroll}>
-            <table>
+            <table className={styles.table}>
               <thead>
                 <tr>
                   <th></th>
