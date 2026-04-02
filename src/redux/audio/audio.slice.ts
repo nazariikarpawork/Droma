@@ -110,7 +110,7 @@ export const createAudioTrack = createAsyncThunk(
 
 export const deleteAudioTrack = createAsyncThunk(
   "audioTracks/deleteAudioTrack",
-  async (trackId, { getState, rejectWithValue }) => {
+  async (trackId: string, { getState, rejectWithValue }) => {
     const token = (getState() as RootState).user.userInfo?.token;
 
     if (!token) {

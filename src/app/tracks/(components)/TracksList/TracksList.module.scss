@@ -1,58 +1,122 @@
+@use "../../../(styles)/modalTokens" as t;
+
 .audioTrackList {
   width: 100%;
   margin-top: 32px;
   background-color: white;
   padding: 40px;
   border-radius: 24px;
+}
 
-  table {
-    width: 100%;
-    border-collapse: collapse;
+// The table now carries every trigger field, so it can outgrow narrow screens.
+// Scrolling the table itself keeps the page body from scrolling sideways.
+.tableScroll {
+  width: 100%;
+  overflow-x: auto;
 
-    th, td {
-      text-align: left;
-      padding: 8px;
+  &::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #d8dcdf;
+    border-radius: 999px;
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    text-align: left;
+    padding: 10px 8px;
+    white-space: nowrap;
+  }
+
+  thead th {
+    color: #838383;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  tbody {
+    .firstTrackItem {
+      border-top: 1px solid t.$border;
     }
 
-    thead {
-      tr {
-        .headerTitle, .headerDuration, .headerPace, .headerIntensity, .headerDistance {
-          display: table-cell;
-        }
-      }
-      th{
-        color:  #838383;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 400;
-      }
+    tr {
+      border-bottom: 1px solid t.$border;
     }
 
-    tbody {
-      .firstTrackItem {
-        border-top: 1px solid #e1e4e8;
-      }
-
-      tr {
-        td:nth-child(2){
-          font-size: 16px;
-          font-style: normal;
-          font-weight: 500;
-        }
-        td:nth-child(3),
-        td:nth-child(4),
-        td:nth-child(5),
-        td:nth-child(2){
-          color:#1D1617;
-          font-size: 16px;
-          font-style: normal;
-          font-weight: 400;
-          line-height: 22px; 
-        }
-        
-        border-bottom: 1px solid #e1e4e8;
-      }
+    td {
+      color: t.$dark;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 22px;
     }
+  }
+}
+
+.headerTitle {
+  min-width: 220px;
+}
+
+.numeric {
+  text-align: right;
+}
+
+.nameCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 260px;
+}
+
+.trackName {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.warningBadge {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: rgba(168, 98, 15, 0.12);
+  color: t.$warn;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  cursor: help;
+}
+
+.playButton {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: t.$accent;
+  border: none;
+  border-radius: 100%;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+
+  &:hover {
+    background-color: t.$accent-hover;
+  }
+
+  svg {
+    fill: white;
+    width: 20px;
+    height: 20px;
   }
 }
 
@@ -60,158 +124,35 @@
   background: none;
   border: none;
   cursor: pointer;
-  padding: 0;
-  text-wrap: nowrap;
-  margin-bottom: 10px;
-}
-
-.playButton {
-  flex: 0 0 64px;
-  height: 64px;
-  background: #3B5A6D;
-  border: none;
-  border-radius: 100%;
-  padding: 16px 20px 16px 20px;
-  cursor: pointer;
-
-  svg {
-    margin-top: 3px;
-    fill: white;
-    width: 24px;
-    height: 24px;
-  }
-}
-
-.dots{
-  position: relative;
-  height: 30px;
-  }
-
-  .popUpBox {
-    position: relative;
-    width: 100%;
-    top: 0;
-    left: 0;
-    display: flex;
-    justify-content: flex-end;
-  }
-
-@media (min-width: 920px) and (max-width: 1100px) {
-  .audioTrackList table thead tr .headerPace, 
-  .audioTrackList table thead tr .headerIntensity, 
-  .audioTrackList table thead tr .headerDistance,
-  .audioTrackList table tbody tr td:nth-child(2),
-  .audioTrackList table tbody tr td:nth-child(3),
-  .audioTrackList table tbody tr td:nth-child(4),
-  .audioTrackList table tbody tr td:nth-child(5),
-  .audioTrackList table tbody tr td:nth-child(6){
-    font-size: 14px;
-  }
-}
-
-@media (max-width: 920px) {
-  .audioTrackList table thead tr .headerPace, 
-  .audioTrackList table thead tr .headerIntensity, 
-  .audioTrackList table thead tr .headerDistance,
-  .audioTrackList table tbody tr td:nth-child(4),
-  .audioTrackList table tbody tr td:nth-child(5),
-  .audioTrackList table tbody tr td:nth-child(6){
-    display: none;
-    
-  }
-
-
-}
-
-@media (max-width: 500px) {
-  .audioTrackList {
-    table tbody tr td:nth-child(2),
-    table tbody tr td:nth-child(3){
-      font-size: 14px;
-    }
-    padding: 20px;
-    font-size: 14px;
-  }
-
-  .playButton {
-    flex: 0 0 40px;
-    height: 40px;
-    background: #3B5A6D;
-    border: none;
-    border-radius: 100%;
-    padding: 12px 12px 12px 12px;
-    cursor: pointer;
-  
-    svg {
-      margin-top: 0px;
-      fill: white;
-      width: 16px;
-      height: 16px;
-    }
-  }
-}
-
-@media (max-width: 380px) {
-  .audioTrackList {
-    table tbody tr td:nth-child(2),
-    table tbody tr td:nth-child(3){
-      font-size: 14px;
-    }
-    padding: 10px;
-    font-size: 12x;
-  }
-}
-
-@media (max-width: 350px) {
-  .audioTrackList {
-    table tbody tr td:nth-child(2),
-    table tbody tr td:nth-child(3),
-    table thead tr .headerDuration, 
-    table thead tr .headerTitle, 
-    table thead tr .headerDistance{
-      font-size: 12px;
-    }
-    padding: 10px 5px 10px 5px;
-    font-size: 12px;
-  }
-}
-
-
-.audioTrackList table tbody tr td .infoAndDots {
+  padding: 4px;
   display: flex;
-  flex-direction: row;
   align-items: center;
-  justify-content: space-between;
-}
+  border-radius: 8px;
 
-.audioTrackList table tbody tr td .infoIcon {
-  display: block; /* Show the icon */
-  margin-right: 10px; /* Adjust spacing as needed */
-  background-color: transparent;
-  border: none;
-
-}
-
-@media (min-width: 921px) {
-  .audioTrackList table tbody tr td .infoIcon {
-    display: none;
+  &:hover {
+    background-color: #f4f4f4;
   }
 }
+
 .dots {
+  position: relative;
   display: flex;
-  align-items: center;
-  justify-content: flex-end; 
-  
+  justify-content: flex-end;
 }
 
-.iconContainer {
-  display: flex;
-  align-items: center;
-  padding: 0;
-}
+@media (max-width: 1100px) {
+  .audioTrackList {
+    padding: 24px;
+  }
 
-@media (max-width: 920px) {
-  .audioTrackList table tbody tr td .infoIcon {
-    display: block; 
+  table {
+    th,
+    td {
+      padding: 10px 6px;
+    }
+
+    tbody td {
+      font-size: 14px;
+    }
   }
 }

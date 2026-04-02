@@ -39,13 +39,9 @@ const triggerChips = (track: any): Chip[] => {
   return chips.length ? chips : [{ label: "No trigger", tone: "warning" }];
 };
 
-const formatDuration = (seconds: unknown): string => {
-  const total = Number(seconds);
-  if (!total || Number.isNaN(total)) return "";
-  const minutes = Math.floor(total / 60);
-  const rest = Math.round(total % 60);
-  return `${minutes}:${String(rest).padStart(2, "0")}`;
-};
+// Durations arrive pre-formatted as "M:SS" from the backend.
+const formatDuration = (duration: unknown): string =>
+  typeof duration === "string" ? duration : "";
 
 const CollectionModal: React.FC<CollectionModalProps> = ({ isOpen, toggleModal, collection }) => {
   const dispatch = useDispatch<AppDispatch>();

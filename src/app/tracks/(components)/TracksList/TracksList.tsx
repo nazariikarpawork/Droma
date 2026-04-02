@@ -1,27 +1,29 @@
 "use client";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import styles from "./TracksList.module.scss";
-import { DotsButton, PlayAudio, StopAudio, Info } from "@/app/(svg)/AllSvg";
+import { DotsButton, PlayAudio, StopAudio } from "@/app/(svg)/AllSvg";
 import { useDispatch } from "react-redux/es/exports";
-import {
-  deleteAudioTrack,
-  fetchAllAudioTracks,
-} from "@/redux/audio/audio.slice";
+import { deleteAudioTrack, fetchAllAudioTracks } from "@/redux/audio/audio.slice";
 import TrackPopUp from "../TrackPopUp/TrackPopUp";
 import EditTrackModal from "../EditTrackModal/EditTrackModal";
 import DeleteTrackModal from "../DeleteTrackModal/DeleteTrackModal";
 import NoAudio from "../NoAudio/NoAudio";
-import InfoPopUp from "../InfoPopUp/InfoPopUp";
+import { inclineOptions, cadenceOptions } from "../../(constants)/trackOptions";
+import { AppDispatch } from "@/redux/store";
+
+type Relation = { title: string; _id: string } | null | undefined;
 
 type Track = {
   _id: string;
   audioFile: string;
   createdAt: string;
   trackName: string;
-  duration: number;
-  pace_id: { title: string; _id: string };
-  intensity_id: { title: string; _id: string };
-  distance_id: { title: string; _id: string };
+  duration: string;
+  // Optional since the backend stopped requiring them — a track may be keyed by
+  // incline/cadence alone.
+  pace_id?: Relation;
+  intensity_id?: Relation;
+  distance_id?: Relation;
   incline?: string;
   cadence?: string;
   part_number?: number;
@@ -33,60 +35,52 @@ type AudioTrackListProps = {
   tracks: Track[];
 };
 
+const EMPTY = "—";
+
+const labelFor = (options: { value: string; label: string }[], value?: string) =>
+  options.find((option) => option.value === value)?.label || value || EMPTY;
+
+/** Without one of these the app can never select the track during a run. */
+const hasTrigger = (track: Track) =>
+  Boolean(track.distance_id || track.incline || track.cadence || track.pace_id);
+
 const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
   const [localTracks, setLocalTracks] = useState(tracks);
 
   useEffect(() => {
     setLocalTracks(tracks);
   }, [tracks]);
-  
-  const dispatch = useDispatch();
+
+  const dispatch = useDispatch<AppDispatch>();
   const [showEditModal, setShowEditModal] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [modalTrackId, setModalTrackId] = useState<string | null>(null);
   const [playingTrackId, setPlayingTrackId] = useState<string | null>(null);
-  const [audioElements, setAudioElements] = useState<
-    Map<string, HTMLAudioElement>
-  >(new Map());
+  const [audioElements, setAudioElements] = useState<Map<string, HTMLAudioElement>>(new Map());
 
-  const [showInfoPopUp, setShowInfoPopUp] = useState(false);
-  const [infoTrackId, setInfoTrackId] = useState<string | null>(null);
+  const updateTrack = (trackId: string, updatedData: any) => {
+    setLocalTracks((currentTracks) =>
+      currentTracks.map((track) => {
+        if (track._id !== trackId) return track;
 
-  const handleInfoClick = (trackId: string) => {
-    setInfoTrackId(trackId);
-    setShowInfoPopUp(true);
-  };
-
-  const updateTrack = (trackId, updatedData) => {
-    setLocalTracks((currentTracks) => {
-      return currentTracks.map((track) => {
-        if (track._id === trackId) {
-          return {
-            ...track,
-            pace_id: {
-              ...track.pace_id,
-              title: updatedData.paceTitle,
-              _id: updatedData.pace_id,
-            },
-            intensity_id: {
-              ...track.intensity_id,
-              title: updatedData.intensityTitle,
-              _id: updatedData.intensity_id,
-            },
-            distance_id: {
-              ...track.distance_id,
-              title: updatedData.distanceTitle,
-              _id: updatedData.distance_id,
-            },
-            incline: updatedData.incline,
-            cadence: updatedData.cadence,
-            part_number: updatedData.part_number,
-          };
-        }
-        return track;
-      });
-    });
+        return {
+          ...track,
+          pace_id: updatedData.pace_id
+            ? { _id: updatedData.pace_id, title: updatedData.paceTitle }
+            : null,
+          intensity_id: updatedData.intensity_id
+            ? { _id: updatedData.intensity_id, title: updatedData.intensityTitle }
+            : null,
+          distance_id: updatedData.distance_id
+            ? { _id: updatedData.distance_id, title: updatedData.distanceTitle }
+            : null,
+          incline: updatedData.incline,
+          cadence: updatedData.cadence,
+          part_number: updatedData.part_number,
+        };
+      })
+    );
   };
 
   const togglePlay = (trackId: string) => {
@@ -110,11 +104,12 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
   };
 
   const handleDelete = (trackId: string) => {
-    dispatch(deleteAudioTrack(trackId))
-      .then(setShowDeleteModal(false))
-      .then(() => {
-        dispatch(fetchAllAudioTracks());
-      });
+    // Was `.then(setShowDeleteModal(false))`, which ran immediately and passed
+    // undefined to then().
+    dispatch(deleteAudioTrack(trackId)).then(() => {
+      setShowDeleteModal(false);
+      dispatch(fetchAllAudioTracks());
+    });
   };
 
   useEffect(() => {
@@ -131,140 +126,118 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
     };
   }, [tracks, dispatch]);
 
-  const truncateString = (str: string, num: number) => {
-    if (str.length > num) {
-      return str.slice(0, num) + "...";
-    } else {
-      return str;
-    }
-  };
-
   if (tracks == null) {
-    return <div>Loading...</div>; 
+    return <div>Loading...</div>;
   }
+
+  const activeTrack = tracks.find((track) => track._id === modalTrackId);
 
   return (
     <>
       {tracks.length === 0 ? (
         <NoAudio text="No audio with this name were found" showAddBtn={false} />
       ) : (
-        <div
-          className={styles.audioTrackList}
-          onClick={() => {
-            setShowPopup(false), setShowInfoPopUp(false);
-          }}
-        >
-          <table>
-            <thead>
-              <tr>
-                <th></th>
-                <th className={styles.headerTitle}>Track title</th>
-                <th className={styles.headerDuration}>Duration</th>
-                <th className={styles.headerPace}>Pace</th>
-                <th className={styles.headerIntensity}>Intensity</th>
-                <th className={styles.headerDistance}>Distance</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              {/* {tracks.map((track, index) => ( */}
-              {localTracks.map((track, index) => (
-                <tr
-                  key={track._id}
-                  className={`${index === 0 ? styles.firstTrackItem : ""}`}
-                >
-                  <td>
-                    <button
-                      className={styles.playButton}
-                      onClick={() => togglePlay(track._id)}
-                    >
-                      {playingTrackId === track._id ? (
-                        <StopAudio />
-                      ) : (
-                        <PlayAudio />
-                      )}
-                    </button>
-                  </td>
-                  <td>{truncateString(track.trackName, 14)}</td>
-                  <td>{track.duration}</td>
-
-                  <td>{track.pace_id.title}</td>
-                  <td>{track.intensity_id.title}</td>
-                  <td>{track.distance_id.title}</td>
-                  <td onClick={(e) => e.stopPropagation()}>
-                    <div className={styles.dots}>
-                      <div className={styles.iconContainer}>
-                        <button
-                          className={styles.infoIcon}
-                          onClick={() => handleInfoClick(track._id)}
-                        >
-                          <Info />
-                        </button>
-                        {showInfoPopUp && infoTrackId === track._id && (
-                          <InfoPopUp
-                            pace={track.pace_id.title}
-                            intensity={track.intensity_id.title}
-                            distance={track.distance_id.title}
-                            incline={track.incline}
-                            cadence={track.cadence}
-                            partNumber={track.part_number}
-                            onClose={() => setShowInfoPopUp(false)}
-                            lastElements={tracks.length - index <= 3}
-                          />
-                        )}
-                        <button
-                          className={styles.threeDotsButton}
-                          onClick={() => handleThreeDotsClick(track._id)}
-                        >
-                          <DotsButton />
-                        </button>
-                      </div>
-                      {showPopup && modalTrackId === track._id && (
-                        <TrackPopUp
-                          onEdit={() => {
-                            setShowEditModal(true);
-                            setModalTrackId(track._id);
-                            setShowPopup(false);
-                          }}
-                          onDelete={() => {
-                            setShowDeleteModal(true);
-                            setShowPopup(false);
-                          }}
-                          onClose={() => setShowPopup(false)}
-                          lastElement={index === tracks.length - 1}
-                        />
-                      )}
-                    </div>
-                  </td>
+        <div className={styles.audioTrackList} onClick={() => setShowPopup(false)}>
+          <div className={styles.tableScroll}>
+            <table>
+              <thead>
+                <tr>
+                  <th></th>
+                  <th className={styles.headerTitle}>Track title</th>
+                  <th>Duration</th>
+                  <th>Distance</th>
+                  <th>Incline</th>
+                  <th>Cadence</th>
+                  <th>Pace</th>
+                  <th>Intensity</th>
+                  <th className={styles.numeric}>Part</th>
+                  <th></th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {localTracks.map((track, index) => {
+                  const playable = hasTrigger(track);
+
+                  return (
+                    <tr key={track._id} className={index === 0 ? styles.firstTrackItem : ""}>
+                      <td>
+                        <button
+                          className={styles.playButton}
+                          onClick={() => togglePlay(track._id)}
+                          aria-label={playingTrackId === track._id ? "Stop" : "Play"}
+                        >
+                          {playingTrackId === track._id ? <StopAudio /> : <PlayAudio />}
+                        </button>
+                      </td>
+                      <td>
+                        <span className={styles.nameCell}>
+                          <span className={styles.trackName} title={track.trackName}>
+                            {track.trackName}
+                          </span>
+                          {!playable && (
+                            <span
+                              className={styles.warningBadge}
+                              title="No Distance, Incline, Cadence or Pace — this track will never play during a run."
+                            >
+                              No trigger
+                            </span>
+                          )}
+                        </span>
+                      </td>
+                      <td>{track.duration || EMPTY}</td>
+                      <td>{track.distance_id?.title || EMPTY}</td>
+                      <td className={styles.capitalize}>
+                        {track.incline ? labelFor(inclineOptions, track.incline) : EMPTY}
+                      </td>
+                      <td>{track.cadence ? labelFor(cadenceOptions, track.cadence) : EMPTY}</td>
+                      <td>{track.pace_id?.title || EMPTY}</td>
+                      <td>{track.intensity_id?.title || EMPTY}</td>
+                      <td className={styles.numeric}>{track.part_number ?? EMPTY}</td>
+                      <td onClick={(e) => e.stopPropagation()}>
+                        <div className={styles.dots}>
+                          <button
+                            className={styles.threeDotsButton}
+                            onClick={() => handleThreeDotsClick(track._id)}
+                            aria-label="Track actions"
+                          >
+                            <DotsButton />
+                          </button>
+                          {showPopup && modalTrackId === track._id && (
+                            <TrackPopUp
+                              onEdit={() => {
+                                setShowEditModal(true);
+                                setModalTrackId(track._id);
+                                setShowPopup(false);
+                              }}
+                              onDelete={() => {
+                                setShowDeleteModal(true);
+                                setShowPopup(false);
+                              }}
+                              onClose={() => setShowPopup(false)}
+                              lastElement={index === tracks.length - 1}
+                            />
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 
       <EditTrackModal
         isOpen={showEditModal}
         toggleModal={() => setShowEditModal(false)}
-        trackId={modalTrackId}
-        initialPace={
-          tracks.find((track) => track._id === modalTrackId)?.pace_id.title
-        }
-        initialIntensity={
-          tracks.find((track) => track._id === modalTrackId)?.intensity_id.title
-        }
-        initialDistance={
-          tracks.find((track) => track._id === modalTrackId)?.distance_id.title
-        }
-        initialIncline={
-          tracks.find((track) => track._id === modalTrackId)?.incline
-        }
-        initialCadence={
-          tracks.find((track) => track._id === modalTrackId)?.cadence
-        }
-        initialPartNumber={
-          tracks.find((track) => track._id === modalTrackId)?.part_number
-        }
+        trackId={modalTrackId ?? ""}
+        initialPace={activeTrack?.pace_id?.title}
+        initialIntensity={activeTrack?.intensity_id?.title}
+        initialDistance={activeTrack?.distance_id?.title}
+        initialIncline={activeTrack?.incline}
+        initialCadence={activeTrack?.cadence}
+        initialPartNumber={activeTrack?.part_number}
         onUpdate={updateTrack}
       />
 
@@ -272,7 +245,7 @@ const TrackList: React.FC<AudioTrackListProps> = ({ tracks }) => {
         onDelete={handleDelete}
         isOpen={showDeleteModal}
         toggleModal={() => setShowDeleteModal(false)}
-        trackId={modalTrackId}
+        trackId={modalTrackId ?? ""}
       />
     </>
   );
