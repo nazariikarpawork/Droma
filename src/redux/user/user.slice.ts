@@ -1,4 +1,5 @@
 "use client";
+import { API_URL } from "@/redux/api";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import Cookie from "js-cookie";
 
@@ -51,7 +52,7 @@ export const fetchUserInfo = createAsyncThunk(
 
     try {
       const response = await fetch(
-        "https://backend-wn2t.onrender.com/api/user/me",
+        `${API_URL}/user/me`,
         {
           method: "GET",
           headers: {
@@ -95,7 +96,7 @@ export const changePassword = createAsyncThunk(
 
     try {
       const response = await fetch(
-        "https://backend-wn2t.onrender.com/api/password/change",
+        `${API_URL}/password/change`,
         {
           method: "PUT",
           headers: {
@@ -127,7 +128,7 @@ export const loginUser = createAsyncThunk<
   { email: string; password: string }
 >("user/loginUser", async (credentials, thunkAPI) => {
   const response = await fetchAuth(
-    "https://backend-wn2t.onrender.com/api/auth/login",
+    `${API_URL}/auth/login`,
     credentials
   );
   localStorage.setItem("token", response.accessToken);
@@ -140,7 +141,7 @@ export const registerUser = createAsyncThunk<
   { email: string; password: string; fullname: string }
 >("user/registerUser", async (credentials, thunkAPI) => {
   return fetchAuth(
-    "https://backend-wn2t.onrender.com/api/auth/register/trainer",
+    `${API_URL}/auth/register/trainer`,
     credentials
   );
 });
@@ -173,7 +174,7 @@ export const refreshToken = createAsyncThunk(
 
     try {
       const response = await fetch(
-        "https://backend-wn2t.onrender.com/api/refresh-token",
+        `${API_URL}/refresh-token`,
         {
           method: "POST",
           headers: {

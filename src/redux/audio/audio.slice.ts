@@ -1,3 +1,4 @@
+import { API_URL } from "@/redux/api";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { RootState } from "../store";
 
@@ -38,7 +39,7 @@ export const fetchAllAudioTracks = createAsyncThunk(
 
     try {
       const response = await fetch(
-        "https://backend-wn2t.onrender.com/api/getTrainersAudioTracks",
+        `${API_URL}/getTrainersAudioTracks`,
         {
           method: "GET",
           headers: {
@@ -80,7 +81,7 @@ export const createAudioTrack = createAsyncThunk(
       if (audioData.cadence) formData.append("cadence", audioData.cadence);
       if (audioData.part_number) formData.append("part_number", audioData.part_number);
       const response = await fetch(
-        "https://backend-wn2t.onrender.com/api/createAudioTrack",
+        `${API_URL}/createAudioTrack`,
         {
           method: "POST",
           headers: {
@@ -119,7 +120,7 @@ export const deleteAudioTrack = createAsyncThunk(
 
     try {
       const response = await fetch(
-        `https://backend-wn2t.onrender.com/api/deleteAudioTrack/${trackId}`,
+        `${API_URL}/deleteAudioTrack/${trackId}`,
         {
           method: "DELETE",
           headers: {
@@ -151,7 +152,7 @@ export const fetchPaceId = createAsyncThunk(
 
     try {
       const response = await fetch(
-        "https://backend-wn2t.onrender.com/api/getPace",
+        `${API_URL}/getPace`,
         {
           method: "GET",
           headers: {
@@ -184,7 +185,7 @@ export const fetchIntensityId = createAsyncThunk(
 
     try {
       const response = await fetch(
-        "https://backend-wn2t.onrender.com/api/getAudioIntensity",
+        `${API_URL}/getAudioIntensity`,
         {
           method: "GET",
           headers: {
@@ -217,7 +218,7 @@ export const fetchDistanceId = createAsyncThunk(
 
     try {
       const response = await fetch(
-        "https://backend-wn2t.onrender.com/api/getDistance",
+        `${API_URL}/getDistance`,
         {
           method: "GET",
           headers: {
@@ -253,7 +254,7 @@ export const updateAudioTrack = createAsyncThunk(
 
     try {
       const response = await fetch(
-        `https://backend-wn2t.onrender.com/api/updateAudioTrack/${id}`,
+        `${API_URL}/updateAudioTrack/${id}`,
         {
           method: "PUT",
           headers: {

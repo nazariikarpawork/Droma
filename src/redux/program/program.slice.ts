@@ -1,3 +1,4 @@
+import { API_URL } from "@/redux/api";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { RootState } from "../store";
 export interface Client {
@@ -71,7 +72,7 @@ export const createProgram = createAsyncThunk(
     try {
       const token = (getState() as RootState).user.userInfo?.token;
       const response = await fetch(
-        "https://backend-wn2t.onrender.com/api/createProgram",
+        `${API_URL}/createProgram`,
         {
           method: "POST",
           headers: {
@@ -107,7 +108,7 @@ export const refreshToken = createAsyncThunk(
     }
     try {
       const response = await fetch(
-        "https://backend-wn2t.onrender.com/api/refresh-token",
+        `${API_URL}/refresh-token`,
         {
           method: "POST",
           headers: {
@@ -143,7 +144,7 @@ export const fetchTrainerPrograms = createAsyncThunk(
 
     try {
       const response = await fetch(
-        "https://backend-wn2t.onrender.com/api/getTrainerPrograms",
+        `${API_URL}/getTrainerPrograms`,
         {
           method: "GET",
           headers: {
@@ -175,7 +176,7 @@ export const deleteProgram = createAsyncThunk(
 
     try {
       const response = await fetch(
-        `https://backend-wn2t.onrender.com/api/deleteProgram/${programId}`,
+        `${API_URL}/deleteProgram/${programId}`,
         {
           method: "DELETE",
           headers: {
@@ -205,7 +206,7 @@ export const fetchTrainerProgramById = createAsyncThunk(
     }
 
     try {
-      const url = `https://backend-wn2t.onrender.com/api/getTrainerProgramsById/${programId}`;
+      const url = `${API_URL}/getTrainerProgramsById/${programId}`;
       const response = await fetch(url, {
         method: "GET",
         headers: {
@@ -240,7 +241,7 @@ export const fetchFreeAudioOnWeek = createAsyncThunk(
     }
 
     try {
-      const url = `https://backend-wn2t.onrender.com/api/getFreeAudioOnWeek/${weekId}&${weekNumber}&${weekDay}`;
+      const url = `${API_URL}/getFreeAudioOnWeek/${weekId}&${weekNumber}&${weekDay}`;
       const response = await fetch(url, {
         method: "GET",
         headers: {
@@ -271,7 +272,7 @@ export const addAudioForDay = createAsyncThunk(
       }
 
       const response = await fetch(
-        "https://backend-wn2t.onrender.com/api/addAudioForDay",
+        `${API_URL}/addAudioForDay`,
         {
           method: "POST",
           headers: {
@@ -314,7 +315,7 @@ export const deleteAudioForDay = createAsyncThunk(
       }
 
       const response = await fetch(
-        "https://backend-wn2t.onrender.com/api/deleteAudioForDay",
+        `${API_URL}/deleteAudioForDay`,
         {
           method: "POST",
           headers: {
@@ -352,7 +353,7 @@ export const updateProgram = createAsyncThunk(
       }
 
       const response = await fetch(
-        `https://backend-wn2t.onrender.com/api/updateOrDeleteWeeks/${programId}`,
+        `${API_URL}/updateOrDeleteWeeks/${programId}`,
         {
           method: "POST",
           headers: {
@@ -391,7 +392,7 @@ export const addProgramWeek = createAsyncThunk(
       }
 
       const response = await fetch(
-        "https://backend-wn2t.onrender.com/api/addWeeks",
+        `${API_URL}/addWeeks`,
         {
           method: "POST",
           headers: {
@@ -430,7 +431,7 @@ export const deleteWeeks = createAsyncThunk(
 
     try {
       const response = await fetch(
-        `https://backend-wn2t.onrender.com/api/deleteWeeks/${programId}`,
+        `${API_URL}/deleteWeeks/${programId}`,
         {
           method: "POST",
           headers: {
@@ -465,7 +466,7 @@ export const fetchAllProgramIntensity = createAsyncThunk(
 
     try {
       const response = await fetch(
-        "https://backend-wn2t.onrender.com/api/getAllProgramIntensity",
+        `${API_URL}/getAllProgramIntensity`,
         {
           method: "GET",
           headers: {
@@ -498,7 +499,7 @@ export const fetchPopularPrograms = createAsyncThunk(
 
     try {
       const response = await fetch(
-        "https://backend-wn2t.onrender.com/api/popularPrograms",
+        `${API_URL}/popularPrograms`,
         {
           method: "GET",
           headers: {

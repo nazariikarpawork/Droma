@@ -1,3 +1,4 @@
+import { API_URL } from "@/redux/api";
 import { createSlice, createAsyncThunk, createAction } from "@reduxjs/toolkit";
 
 const getToken = () => localStorage.getItem("token");
@@ -16,7 +17,7 @@ export const fetchClientInfo = createAsyncThunk(
       }
 
       const response = await fetch(
-        `https://backend-wn2t.onrender.com/api/getTrainersUser/${userId}`,
+        `${API_URL}/getTrainersUser/${userId}`,
         {
           method: "GET",
           headers: headers,
@@ -51,7 +52,7 @@ export const getAllProgramWeeks = createAsyncThunk(
       }
 
       const response = await fetch(
-        `https://backend-wn2t.onrender.com/api/getAllProgramWeeks/${userId}`,
+        `${API_URL}/getAllProgramWeeks/${userId}`,
         {
           method: "GET",
           headers: headers,
@@ -86,7 +87,7 @@ export const fetchWeekOpen = createAsyncThunk(
       }
 
       const response = await fetch(
-        `https://backend-wn2t.onrender.com/api/getWeekOpen/${userId}&${week}`,
+        `${API_URL}/getWeekOpen/${userId}&${week}`,
         {
           method: "GET",
           headers: headers,

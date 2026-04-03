@@ -1,7 +1,8 @@
+import { API_URL } from "@/redux/api";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { RootState } from "../store";
 
-const API_BASE = "https://backend-wn2t.onrender.com/api";
+const API_BASE = API_URL;
 
 export interface AudioCollection {
   id: string;

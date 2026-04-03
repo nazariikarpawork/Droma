@@ -1,3 +1,4 @@
+import { API_URL } from "@/redux/api";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 interface CoachData {
@@ -34,7 +35,7 @@ const initialState: CoachState = {
 
 const getToken = () => localStorage.getItem("token");
 
-const apiBaseURL = "https://backend-wn2t.onrender.com/api";
+const apiBaseURL = API_URL;
 
 const fetchWithToken = async (
   url: string,

@@ -1,3 +1,4 @@
+import { API_URL } from "@/redux/api";
 import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
 import { RootState } from "../store";
 
@@ -60,22 +61,22 @@ const createClientThunk = (type: string, url: string) =>
 
 export const fetchAllClients = createClientThunk(
   "fetchAllClients",
-  "https://backend-wn2t.onrender.com/api/getAllTrainerUsers"
+  `${API_URL}/getAllTrainerUsers`
 );
 
 export const fetchThisWeek = createClientThunk(
   "thisWeek",
-  "https://backend-wn2t.onrender.com/api/getNewClientsThisWeekStats"
+  `${API_URL}/getNewClientsThisWeekStats`
 );
 
 export const fetchTopClients = createClientThunk(
   "fetchTopClients",
-  "https://backend-wn2t.onrender.com/api/users/top"
+  `${API_URL}/users/top`
 );
 
 export const fetchNewClientsThisWeek = createClientThunk(
   "fetchNewClientsThisWeek",
-  "https://backend-wn2t.onrender.com/api/getNewClientsThisWeek"
+  `${API_URL}/getNewClientsThisWeek`
 );
 
 const clientSlice = createSlice({

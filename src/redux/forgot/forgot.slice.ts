@@ -1,3 +1,4 @@
+import { API_URL } from "@/redux/api";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { RootState } from "../store";
 
@@ -19,7 +20,7 @@ export const sendCode = createAsyncThunk(
   async ({ email }: ForgotPasswordArgs, { rejectWithValue }) => {
     try {
       const response = await fetch(
-        "https://backend-wn2t.onrender.com/api/password/forgot/sendCode",
+        `${API_URL}/password/forgot/sendCode`,
         {
           method: "POST",
           headers: {
@@ -48,7 +49,7 @@ export const verifyCode = createAsyncThunk(
   async ({ code }: VerifyCodeArgs, { rejectWithValue }) => {
     try {
       const response = await fetch(
-        "https://backend-wn2t.onrender.com/api/password/verificateCode",
+        `${API_URL}/password/verificateCode`,
         {
           method: "POST",
           headers: {
@@ -77,7 +78,7 @@ export const resetPassword = createAsyncThunk(
   async ({ email, newPassword }: ResetPasswordArgs, { rejectWithValue }) => {
     try {
       const response = await fetch(
-        "https://backend-wn2t.onrender.com/api/password/resetPassword",
+        `${API_URL}/password/resetPassword`,
         {
           method: "POST",
           headers: {
