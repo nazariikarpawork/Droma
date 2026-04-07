@@ -6,7 +6,7 @@ import SetIntensityModal from "./(components)/SetIntensityModal/SetIntensityModa
 import SelectAudioModal from "./(components)/AddAudioModal/SelectAudioModal";
 import EditIntensityModal from "./(components)/EditIntensityModal/EditIntensityModal";
 import AudioList from "./(components)/AudioList/AudioList";
-import { useSelector } from "react-redux";
+import { useAppSelector } from "@/redux/hooks";
 import SprintsAndIntensity from "./(components)/SprintsAndIntensity/SptintsAndIntensity";
 import ReturnDeletedWeek from "./(components)/ReturnDeletedWeek/ReturnDeletedWeek";
 import { daysOfWeek, modifyDays, modifyUpdateWeeks } from "@/helpers";
@@ -52,7 +52,7 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
   weeks,
   onEdit,
 }) => {
-  const isLoadingProgram = useSelector((state) => state.program.isLoading);
+  const isLoadingProgram = useAppSelector((state) => state.program.isLoading);
 
   const [isAudioModalActive, setAudioModalActive] = useState(false);
   const [isSetIntensityModalActive, setSetIntensityModalActive] =

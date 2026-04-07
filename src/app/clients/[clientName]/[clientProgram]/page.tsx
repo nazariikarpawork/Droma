@@ -1,15 +1,15 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { getAllProgramWeeks } from "@/redux/clientInfo/clientInfo.slice";
 import { BackNav, PageContentLoader, Title } from "@/app/(components)";
 import WeeksList from "./(components)/WeeksList/WeeksList";
 import styles from "./ClientProgram.module.scss";
 
 function ClientProgram() {
-  const dispatch = useDispatch();
-  const weeksData = useSelector((state) => state.clientInfo.programWeeks);
-  const isLoading = useSelector((state) => state.clientInfo.isLoading);
+  const dispatch = useAppDispatch();
+  const weeksData = useAppSelector((state) => state.clientInfo.programWeeks);
+  const isLoading = useAppSelector((state) => state.clientInfo.isLoading);
 
   useEffect(() => {
     const pathParts = window.location.pathname.split("/");

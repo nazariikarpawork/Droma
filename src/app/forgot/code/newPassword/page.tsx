@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { RootState } from "../../../../redux/store";
 import styles from "./newPassword.module.scss";
 import { NextPage } from "next";
@@ -14,8 +14,8 @@ const EMAIL_KEY = "userEmail";
 
 const NewPassword: NextPage = () => {
   const router = useRouter();
-  const dispatch = useDispatch();
-  const userInfo = useSelector((state: RootState) => state.user.userInfo);
+  const dispatch = useAppDispatch();
+  const userInfo = useAppSelector((state: RootState) => state.user.userInfo);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false); 

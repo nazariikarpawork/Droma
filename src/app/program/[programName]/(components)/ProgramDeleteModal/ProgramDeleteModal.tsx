@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useAppDispatch } from "@/redux/hooks";
 import { useRouter } from "next/navigation";
 import styles from "./ProgramDeleteModal.module.scss";
 import { deleteProgram } from "@/redux/program/program.slice";
@@ -10,7 +10,7 @@ import { AppDispatch } from "@/redux/store";
 
 const ProgramDeleteModal: React.FC<{ programId: string }> = ({ programId }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useAppDispatch();
   const router = useRouter();
 
   const toggleModal = () => {

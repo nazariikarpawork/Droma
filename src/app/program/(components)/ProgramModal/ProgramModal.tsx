@@ -6,7 +6,7 @@ import Image from "next/image";
 import { Field, Form, Formik, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import ModalShell from "@/app/(components)/ModalShell/ModalShell";
-import { useDispatch } from "react-redux";
+import { useAppDispatch } from "@/redux/hooks";
 import { createProgram } from "@/redux/program/program.slice";
 import { useRouter } from "next/navigation";
 import { AppDispatch } from "@/redux/store";
@@ -26,7 +26,7 @@ const validationSchema = Yup.object({
 });
 
 const ProgramModal: React.FC<ProgramModalProps> = ({ isOpen, toggleModal }) => {
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useAppDispatch();
   const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);

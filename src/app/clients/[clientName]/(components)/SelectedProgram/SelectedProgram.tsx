@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Title } from "@/app/(components)";
 import { usePathname } from "next/navigation";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import ShortenedText from "@/app/(components)/ShortenedText/ShortenedText";
 
 interface SelectedProgramProps {

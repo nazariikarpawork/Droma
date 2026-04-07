@@ -14,7 +14,7 @@ import {
   fetchIntensityId,
   fetchPaceId,
 } from "@/redux/audio/audio.slice";
-import { useDispatch } from "react-redux";
+import { useAppDispatch } from "@/redux/hooks";
 import { AppDispatch } from "@/redux/store";
 import * as Yup from "yup";
 
@@ -41,7 +41,7 @@ const formatDuration = (seconds: number | null): string => {
 };
 
 const TrackModal: React.FC<TrackModalProps> = ({ isOpen, toggleModal }) => {
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useAppDispatch();
   const [fileName, setFileName] = useState("");
   const [audioFile, setAudioFile] = useState<File | null>(null);
   const [audioDuration, setAudioDuration] = useState<number | null>(null);

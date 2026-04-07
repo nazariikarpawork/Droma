@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { sendCode } from "../../redux/forgot/forgot.slice";
 import { unwrapResult } from "@reduxjs/toolkit";
 import { RootState, AppDispatch } from "../../redux/store";
@@ -14,8 +14,8 @@ import EmailInput from "../(components)/EmailInput/EmailInput";
 
 const ForgotPassword: NextPage = () => {
   const router = useRouter();
-  const dispatch = useDispatch<AppDispatch>();
-  const userInfo = useSelector((state: RootState) => state.user.userInfo);
+  const dispatch = useAppDispatch();
+  const userInfo = useAppSelector((state: RootState) => state.user.userInfo);
 
   const [email, setEmail] = useState<string>("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);

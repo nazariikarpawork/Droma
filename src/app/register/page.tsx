@@ -8,7 +8,7 @@ import {
   AuthSwitchPrompt,
   PasswordInput,
 } from "../(components)/index";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { registerUser } from "@/redux/user/user.slice";
 import { unwrapResult } from "@reduxjs/toolkit";
 import ButtonWithLoader from "../(components)/ButtonWithLoader/ButtonWithLoader";
@@ -17,8 +17,8 @@ import { AppDispatch, RootState } from "@/redux/store";
 import EmailInput from "../(components)/EmailInput/EmailInput";
 const Register: NextPage = () => {
   const router = useRouter();
-  const dispatch = useDispatch<AppDispatch>();
-  const userInfo = useSelector((state: RootState) => state.user.userInfo);
+  const dispatch = useAppDispatch();
+  const userInfo = useAppSelector((state: RootState) => state.user.userInfo);
 
   const [isLoading, setIsLoading] = useState(false);
 

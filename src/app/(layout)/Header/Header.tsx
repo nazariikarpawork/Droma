@@ -6,14 +6,14 @@ import styles from "./header.module.scss";
 import Logo from "../../../../public/images/logo/dromaLogo.png";
 import { NavigationMenu, Logout, CoachModal, Loader } from "@/app/(components)";
 import dynamic from "next/dynamic";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { fetchCoachData } from "@/redux/coach/coach.slice";
 import React from "react";
 import { RootState } from "@/redux/store";
 
 const Header: React.FC = () => {
-  const dispatch = useDispatch();
-  const coachData = useSelector((state: RootState) => state.coach.data);
+  const dispatch = useAppDispatch();
+  const coachData = useAppSelector((state: RootState) => state.coach.data);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {

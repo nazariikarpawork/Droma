@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import styles from "./CoachModal.module.scss";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import Logo from "../../../../public/images/logo/TFLogo.png";
 import { AppDispatch, RootState } from "@/redux/store";
 import { Copy, Copied, ArrowRight } from "../../(svg)/AllSvg";
@@ -17,8 +17,8 @@ interface ProgramModalProps {
 }
 
 const CoachModal: React.FC<ProgramModalProps> = ({ isModalActive, toggleModal }) => {
-  const dispatch = useDispatch<AppDispatch>();
-  const coachData = useSelector((state: RootState) => state.coach.data);
+  const dispatch = useAppDispatch();
+  const coachData = useAppSelector((state: RootState) => state.coach.data);
 
   const [initialValues, setInitialValues] = useState({
     name: coachData?.profile?.fullname || "",

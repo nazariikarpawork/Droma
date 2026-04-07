@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useAppDispatch } from "@/redux/hooks";
 import { useRouter } from "next/navigation";
 import styles from "./Logout.module.scss";
 import Image from "next/image";
@@ -12,7 +12,7 @@ import { clearCoachData } from "@/redux/coach/coach.slice";
 
 const Logout: React.FC<{ onNavigate?: () => void }> = ({ onNavigate }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const router = useRouter();
 
   const toggleModal = () => {

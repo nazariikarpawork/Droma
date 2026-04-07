@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useAppDispatch } from "@/redux/hooks";
 import styles from "./CollectionsList.module.scss";
 import CollectionModal from "../CollectionModal/CollectionModal";
 import DeleteCollectionModal from "../DeleteCollectionModal/DeleteCollectionModal";
@@ -24,7 +24,7 @@ const formatDuration = (seconds: number): string => {
 };
 
 const CollectionsList: React.FC<{ collections: Collection[] }> = ({ collections }) => {
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useAppDispatch();
   const [editing, setEditing] = useState<Collection | null>(null);
   const [deleting, setDeleting] = useState<Collection | null>(null);
 

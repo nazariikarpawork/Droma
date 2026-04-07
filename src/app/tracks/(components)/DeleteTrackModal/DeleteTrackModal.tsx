@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { useDispatch } from "react-redux";
+import { useAppDispatch } from "@/redux/hooks";
 import { fetchAllAudioTracks } from "@/redux/audio/audio.slice";
 import ConfirmDialog from "@/app/(components)/ConfirmDialog/ConfirmDialog";
 import { AppDispatch } from "@/redux/store";
@@ -18,7 +18,7 @@ const DeleteTrackModal: React.FC<DeleteTrackModalProps> = ({
   trackId,
   onDelete,
 }) => {
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useAppDispatch();
 
   const handleDelete = () => {
     if (trackId) {

@@ -1,5 +1,5 @@
 "use client";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { useEffect, useMemo } from "react";
 import styles from "./ClientPage.module.scss";
 import ClientProfile from "./(components)/ClientProfile/ClientProfile";
@@ -12,8 +12,8 @@ import ProgressChartSection from "./(components)/ProgressChartSection/ProgressCh
 import NoProgram from "./(components)/NoProgram/NoProgram";
 
 export default function ClientDetails() {
-  const dispatch = useDispatch();
-  const clientData = useSelector((state) => state.clientInfo.clientData);
+  const dispatch = useAppDispatch();
+  const clientData = useAppSelector((state) => state.clientInfo.clientData);
   const pathname = usePathname();
 
   const userId = useMemo(() => {

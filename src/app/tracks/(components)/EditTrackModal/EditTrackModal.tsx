@@ -11,7 +11,7 @@ import {
   fetchPaceId,
   updateAudioTrack,
 } from "@/redux/audio/audio.slice";
-import { useDispatch } from "react-redux";
+import { useAppDispatch } from "@/redux/hooks";
 import { AppDispatch } from "@/redux/store";
 
 interface EditTrackModalProps {
@@ -52,7 +52,7 @@ const EditTrackModal: React.FC<EditTrackModalProps> = ({
   const [selectedIncline, setSelectedIncline] = useState<Option>(null);
   const [selectedCadence, setSelectedCadence] = useState<Option>(null);
 
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
     if (isOpen) {

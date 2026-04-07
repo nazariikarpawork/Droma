@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import styles from "./PasswordChange.module.scss";
-import { useDispatch } from "react-redux";
+import { useAppDispatch } from "@/redux/hooks";
 import dynamic from "next/dynamic";
 import { PasswordInput } from "../..";
 import { changePassword } from "@/redux/coach/coach.slice";
@@ -14,7 +14,7 @@ interface PasswordChangeProps {
 }
 
 const PasswordChange: React.FC<PasswordChangeProps> = ({ isModalActive, toggleModal }) => {
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useAppDispatch();
 
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
