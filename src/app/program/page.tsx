@@ -4,16 +4,18 @@ import { NextPage } from "next";
 import ProgramModal from "./(components)/ProgramModal/ProgramModal";
 import { Title, SearchSortAdd } from "../(components)";
 import ProgramsList from "./(components)/ProgramsList/ProgramsList";
-import { useSelector } from "react-redux";
+import { useAppSelector } from "@/redux/hooks";
 
 const Program: NextPage = () => {
   const [modalIsOpen, setModalIsOpen] = useState<boolean>(false);
   const [sortOption, setSortOption] = useState<string>("");
   const [searchText, setSearchText] = useState<string>("");
 
-  const programsCount = useSelector(
-    (state) => state.program.programs.programCount
-  );
+  const programsCount = useAppSelector((state) => {
+    const { programs } = state.program;
+    // `[]` before the first fetch resolves, which has no `programCount` key.
+    return Array.isArray(programs) ? undefined : programs.programCount;
+  });
 
   const toggleModal = () => {
     setModalIsOpen(!modalIsOpen);

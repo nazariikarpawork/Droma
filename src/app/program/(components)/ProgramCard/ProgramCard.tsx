@@ -10,7 +10,7 @@ interface Program {
   _id: string;
 }
 
-const Shortened = (title, maxLength = 21) => {
+const Shortened = (title: string, maxLength = 21) => {
   if (title.length > maxLength) {
     return title.substring(0, maxLength) + '...';
   }

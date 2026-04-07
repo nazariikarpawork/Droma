@@ -8,16 +8,21 @@ import {
   clearFreeAudio,
   addAudioForDay,
 } from "@/redux/program/program.slice";
-import { useDispatch, useSelector } from "react-redux";
+import type { ProgramAudioTrack } from "@/redux/program/program.slice";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { AppDispatch } from "@/redux/store";
 
 interface SelectAudioModalProps {
   isModalActive: boolean;
   toggleModal: () => void;
-  programId: number | null;
+  programId: string | null;
   weekNumber: number | null;
   dayName: string;
-  onTracksSelected: any;
+  onTracksSelected: (
+    weekNumber: number,
+    dayName: string,
+    tracks: ProgramAudioTrack[]
+  ) => void;
 }
 
 const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
@@ -28,9 +33,9 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
   dayName,
   onTracksSelected,
 }) => {
-  const dispatch = useDispatch<AppDispatch>();
-  const isFreeAudioLoading = useSelector((state: any) => state.program.isFreeAudioLoading);
-  const freeAudio = useSelector((state: any) => state.program.freeAudio) ?? [];
+  const dispatch = useAppDispatch();
+  const isFreeAudioLoading = useAppSelector((state) => state.program.isFreeAudioLoading);
+  const freeAudio = useAppSelector((state) => state.program.freeAudio) ?? [];
   const [selectedTracks, setSelectedTracks] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(false);
 
@@ -58,8 +63,8 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
 
   const handleSubmit = () => {
     const selectedTracksInfo = freeAudio
-      .filter((track: any) => selectedTracks[track.id])
-      .map((track: any) => ({ id: track.id, trackName: track.trackName }));
+      .filter((track) => selectedTracks[track.id])
+      .map((track) => ({ id: track.id, trackName: track.trackName }));
 
     if (programId === null || weekNumber === null || selectedTracksInfo.length === 0) {
       return;
@@ -73,7 +78,7 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
         week: weekNumber,
         programId: programId.toString(),
         week_day: dayName,
-        audio_ids: selectedTracksInfo.map((track: any) => track.id),
+        audio_ids: selectedTracksInfo.map((track) => track.id),
       })
     )
       .unwrap()
@@ -129,7 +134,7 @@ const SelectAudioModal: React.FC<SelectAudioModalProps> = ({
         </div>
       ) : (
         <ul className={styles.trackList}>
-          {freeAudio.map((track: any) => {
+          {freeAudio.map((track) => {
             const checked = selectedTracks[track.id] || false;
 
             return (

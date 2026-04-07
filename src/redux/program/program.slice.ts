@@ -1,5 +1,6 @@
 import { API_URL } from "@/redux/api";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import type { ModifyUpdateWeeks, modifyDays } from "@/helpers";
 import { RootState } from "../store";
 export interface Client {
   id: number;
@@ -9,11 +10,100 @@ export interface Client {
   completedWorkouts: number;
 }
 
+// A program document as the backend returns it (droma-backend models/Program.ts).
 export interface Program {
-  id: string;
+  _id: string;
   title: string;
   goal: string;
-  image: string;
+  description: string;
+  code: string;
+  trainerId: string;
+  imageUrl: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface TrainerProgramsResponse {
+  programs: Program[];
+  programCount: number;
+}
+
+export interface CreateProgramResponse {
+  message: string;
+  program: Program;
+}
+
+export interface ProgramAudioTrack {
+  id: string;
+  trackName: string;
+}
+
+export interface ProgramDay {
+  week_day: string;
+  exercise_description: string;
+  sprintsRecommended: boolean;
+  intensity_id: string | null;
+  intensity_title: string | null;
+  createdAt: string;
+  audioTracks: ProgramAudioTrack[];
+  distance: number;
+}
+
+export interface ProgramWeek {
+  week_number: number;
+  program_id: string;
+  days: ProgramDay[];
+}
+
+// getTrainerProgramsById
+export interface ProgramDetails {
+  programs: Program;
+  weeksArray: ProgramWeek[];
+}
+
+// updateOrDeleteWeeks (a 207 adds `errors`)
+export interface UpdateProgramResponse {
+  message: string;
+  programs: Program;
+  currentWeeks: ProgramWeek[];
+  success: boolean;
+  errors?: unknown[];
+}
+
+export interface ProgramIntensity {
+  _id: string;
+  title: string;
+  type?: string;
+  description?: string;
+  default: boolean;
+}
+
+export interface FreeAudioTrack {
+  id: string;
+  trackName: string;
+  duration: string;
+}
+
+export interface PopularProgramShare {
+  title: string;
+  percentage: number;
+}
+
+// mostPopularTrainersPrograms sends a bare array when there is no "Others" bucket,
+// and wraps the list in `mostPopularPrograms` when there is.
+export type PopularProgramsResponse =
+  | PopularProgramShare[]
+  | { mostPopularPrograms: PopularProgramShare[] };
+
+interface RefreshTokenResponse {
+  accessToken: string;
+  refreshToken: string;
+}
+
+export interface AddProgramWeekData {
+  week_number: number;
+  programId: string;
+  days: ReturnType<typeof modifyDays>;
 }
 
 export interface UpdateExerciseDescriptionData {
@@ -37,18 +127,25 @@ export interface AddAudioForDayData {
 }
 
 interface ProgramState {
-  programs: Program[];
-  popularPrograms: Program[];
-  currentProgram: Program | null;
-  freeAudio: any;
+  // `[]` until getTrainerPrograms first resolves.
+  programs: TrainerProgramsResponse | [];
+  popularPrograms: PopularProgramsResponse;
+  // The fetched program, replaced by the updateOrDeleteWeeks payload after a save;
+  // `[]` while a save is in flight or after a failed fetch.
+  currentProgram: ProgramDetails | UpdateProgramResponse | [] | null;
+  // The pending case stores the (absent) payload, so this is undefined while loading.
+  freeAudio: FreeAudioTrack[] | undefined;
   isFreeAudioLoading: boolean;
-  intensities: any;
+  intensities: ProgramIntensity[];
   isLoading: boolean;
   isPopularProgramsLoading: boolean;
   isError: boolean;
   errorMessage: string;
   haveUserProgram: boolean;
   popularProgramsError: string;
+  // Written by some reducers but absent from initialState.
+  error?: string | null;
+  userInfo?: { token: string };
 }
 
 const initialState: ProgramState = {
@@ -86,7 +183,7 @@ export const createProgram = createAsyncThunk(
         throw new Error("Network response was not ok");
       }
 
-      const newProgram = await response.json();
+      const newProgram = (await response.json()) as CreateProgramResponse;
 
       dispatch(fetchTrainerPrograms());
 
@@ -126,9 +223,11 @@ export const refreshToken = createAsyncThunk(
       localStorage.setItem("token", data.accessToken);
       localStorage.setItem("refreshToken", data.refreshToken);
 
-      return data;
+      return data as RefreshTokenResponse;
     } catch (error) {
-      return thunkAPI.rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(
+        error instanceof Error ? error.message : "Unknown error"
+      );
     }
   }
 );
@@ -156,7 +255,7 @@ export const fetchTrainerPrograms = createAsyncThunk(
       if (!response.ok) {
       }
 
-      return await response.json();
+      return (await response.json()) as TrainerProgramsResponse;
     } catch (error) {
       return rejectWithValue(
         error instanceof Error ? error.message : "Unknown error"
@@ -218,7 +317,7 @@ export const fetchTrainerProgramById = createAsyncThunk(
         throw new Error("Network response was not ok");
       }
 
-      return await response.json();
+      return (await response.json()) as ProgramDetails;
     } catch (error) {
       return rejectWithValue(
         error instanceof Error ? error.message : "Unknown error"
@@ -232,7 +331,7 @@ export const fetchFreeAudioOnWeek = createAsyncThunk(
   // Annotated so the thunk's argument type is inferred as the payload rather than void,
   // which a typed dispatch rejects at the call site.
   async (
-    { weekId, weekNumber, weekDay }: { weekId: number; weekNumber: number; weekDay: string },
+    { weekId, weekNumber, weekDay }: { weekId: string; weekNumber: number; weekDay: string },
     { getState, rejectWithValue }
   ) => {
     const token = (getState() as RootState).user.userInfo?.token;
@@ -253,7 +352,7 @@ export const fetchFreeAudioOnWeek = createAsyncThunk(
         throw new Error("Network response was not ok");
       }
 
-      return await response.json();
+      return (await response.json()) as FreeAudioTrack[];
     } catch (error) {
       return rejectWithValue(
         error instanceof Error ? error.message : "Unknown error"
@@ -343,7 +442,7 @@ export const deleteAudioForDay = createAsyncThunk(
 export const updateProgram = createAsyncThunk(
   "program/updateOrDeleteWeeks",
   async (
-    { updatedProgram, programId }: { updatedProgram: any; programId: string },
+    { updatedProgram, programId }: { updatedProgram: ModifyUpdateWeeks; programId: string },
     { getState, rejectWithValue }
   ) => {
     try {
@@ -372,7 +471,7 @@ export const updateProgram = createAsyncThunk(
         );
       }
 
-      return await response.json();
+      return (await response.json()) as UpdateProgramResponse;
     } catch (error) {
       return rejectWithValue(
         error instanceof Error ? error.message : "Unknown error"
@@ -383,7 +482,7 @@ export const updateProgram = createAsyncThunk(
 
 export const addProgramWeek = createAsyncThunk(
   "program/addWeeks",
-  async (newWeek: any, { getState, rejectWithValue }) => {
+  async (newWeek: AddProgramWeekData, { getState, rejectWithValue }) => {
     try {
       const token = (getState() as RootState).user.userInfo?.token;
 
@@ -479,7 +578,7 @@ export const fetchAllProgramIntensity = createAsyncThunk(
         throw new Error("Network response was not ok");
       }
 
-      return await response.json();
+      return (await response.json()) as ProgramIntensity[];
     } catch (error) {
       return rejectWithValue(
         error instanceof Error ? error.message : "Unknown error"
@@ -512,7 +611,7 @@ export const fetchPopularPrograms = createAsyncThunk(
         throw new Error("Network response was not ok");
       }
 
-      const data = await response.json();
+      const data = (await response.json()) as PopularProgramsResponse;
       return data;
     } catch (error) {
       return rejectWithValue(
@@ -683,7 +782,7 @@ const programSlice = createSlice({
       .addCase(deleteWeeks.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.payload;
+        state.errorMessage = action.payload as string;
       });
   },
 });

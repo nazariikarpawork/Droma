@@ -3,7 +3,7 @@ import styles from './SprintsAndIntensity.module.scss';
 
 interface SprintsIntensityProps {
   sprintsRecommended: boolean;
-  intensityTitle?: string;
+  intensityTitle?: string | null;
 }
 
 const SprintsAndIntensity: React.FC<SprintsIntensityProps> = ({ sprintsRecommended, intensityTitle }) => {

@@ -3,7 +3,8 @@ import React, { useEffect, useState } from "react";
 import styles from "./SetIntensityModal.module.scss";
 import { Checkbox, CustomSelect } from "@/app/(components)";
 import ModalShell from "@/app/(components)/ModalShell/ModalShell";
-import { useSelector } from "react-redux";
+import { useAppSelector } from "@/redux/hooks";
+import type { IntensityChangeHandler } from "../../ProgramWeeks";
 
 interface IntensityOption {
   _id: string;
@@ -16,16 +17,12 @@ interface SetIntensityModalProps {
   isModalActive: boolean;
   toggleModal: () => void;
   sprintsRecommended: boolean;
-  intensityId: string;
-  weekNumber: number;
+  // Absent on days created in this session, null on saved days without one.
+  intensityId?: string | null;
+  // Null until a day has been picked, which happens before the modal can open.
+  weekNumber: number | null;
   dayName: string;
-  onIntensityChange: (
-    weekNumber: number,
-    dayName: string,
-    intensityId: string | null,
-    intensityTitle: string | null,
-    sprintsRecommended: boolean
-  ) => void;
+  onIntensityChange: IntensityChangeHandler;
 }
 
 const SetIntensityModal: React.FC<SetIntensityModalProps> = ({
@@ -39,11 +36,13 @@ const SetIntensityModal: React.FC<SetIntensityModalProps> = ({
 }) => {
   const [isSprintsRecommended, setIsSprintsRecommended] = useState(sprintsRecommended);
   const [selectedIntensity, setSelectedIntensity] = useState<SelectOption>(null);
-  const intensities = useSelector((state: any) => state.program.intensities);
+  const intensities = useAppSelector((state) => state.program.intensities);
 
   const [initialSprintsRecommended, setInitialSprintsRecommended] =
     useState(sprintsRecommended);
-  const [initialIntensityId, setInitialIntensityId] = useState<string | null>(intensityId);
+  const [initialIntensityId, setInitialIntensityId] = useState<
+    string | null | undefined
+  >(intensityId);
 
   const options = intensities.map((intensity: IntensityOption) => ({
     value: intensity._id,
@@ -75,6 +74,9 @@ const SetIntensityModal: React.FC<SetIntensityModalProps> = ({
   };
 
   const handleSubmit = () => {
+    if (weekNumber === null) {
+      return;
+    }
     onIntensityChange(
       weekNumber,
       dayName,
@@ -132,7 +134,7 @@ const SetIntensityModal: React.FC<SetIntensityModalProps> = ({
         </label>
         <CustomSelect
           options={options}
-          onChange={(option: any) => setSelectedIntensity(option ?? null)}
+          onChange={(option) => setSelectedIntensity(option ?? null)}
           value={selectedIntensity}
           noOptionText="No intensity was found"
           placeholder="Select Intensity"

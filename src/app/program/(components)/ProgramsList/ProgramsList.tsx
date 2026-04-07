@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { fetchTrainerPrograms } from "@/redux/program/program.slice";
 import styles from "./ProgramsList.module.scss";
 import ProgramCard from "../ProgramCard/ProgramCard";
@@ -13,9 +13,13 @@ interface ProgramsListProps {
 }
 
 const usePrograms = () => {
-  const dispatch = useDispatch();
-  const programs = useSelector((state) => state.program.programs.programs);
-  const isLoading = useSelector((state) => state.program.isLoading);
+  const dispatch = useAppDispatch();
+  const programs = useAppSelector((state) => {
+    const { programs } = state.program;
+    // `[]` before the first fetch resolves, which has no `programs` key.
+    return Array.isArray(programs) ? undefined : programs.programs;
+  });
+  const isLoading = useAppSelector((state) => state.program.isLoading);
 
   React.useEffect(() => {
     dispatch(fetchTrainerPrograms());
@@ -34,7 +38,7 @@ const ProgramsList: React.FC<ProgramsListProps> = ({
     setModalIsOpen(!modalIsOpen);
   };
 
-  const toggleSortOrder = (newOrder) => {
+  const toggleSortOrder = (newOrder: string) => {
     setSortOrder(newOrder);
   };
 
@@ -48,11 +52,11 @@ const ProgramsList: React.FC<ProgramsListProps> = ({
   const sortedPrograms = [...filteredPrograms];
   if (sortOption === "latest") {
     sortedPrograms.sort(
-      (a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)
+      (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
     );
   } else if (sortOption === "oldest") {
     sortedPrograms.sort(
-      (a, b) => new Date(a.updatedAt) - new Date(b.updatedAt)
+      (a, b) => new Date(a.updatedAt).getTime() - new Date(b.updatedAt).getTime()
     );
   } else if (sortOption === "alphabetical") {
     sortedPrograms.sort((a, b) =>

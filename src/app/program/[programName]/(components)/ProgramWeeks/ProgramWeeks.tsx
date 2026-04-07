@@ -11,31 +11,57 @@ import SprintsAndIntensity from "./(components)/SprintsAndIntensity/SptintsAndIn
 import ReturnDeletedWeek from "./(components)/ReturnDeletedWeek/ReturnDeletedWeek";
 import { daysOfWeek, modifyDays, modifyUpdateWeeks } from "@/helpers";
 import { PageContentLoader } from "@/app/(components)";
+import type { ProgramAudioTrack } from "@/redux/program/program.slice";
 
-interface Day {
+// Days fetched from the backend have intensity fields; days built by modifyDays don't.
+export interface Day {
   sprintsRecommended: boolean;
   exercise_description: string;
-  audioTracks: any[];
-  week_day?: string;
-  intensity_id?: any;
-  intensity_title?: string;
+  audioTracks: ProgramAudioTrack[];
+  week_day: string;
+  intensity_id?: string | null;
+  intensity_title?: string | null;
 }
 
-interface Week {
+export interface Week {
   week_number: number;
   days: Day[];
+}
+
+export type IntensityChangeHandler = (
+  weekNumber: number,
+  dayName: string,
+  intensityId: string | null,
+  intensityTitle: string | null,
+  sprintsRecommended: boolean
+) => void;
+
+interface SelectedDayInfo {
+  programId: string | null;
+  weekNumber: number | null;
+  dayName: string;
+}
+
+interface SelectedDayIntensity {
+  sprintsRecommended: boolean;
+  intensityId?: string | null;
+  intensityTitle?: string | null;
 }
 
 interface ProgramWeeksProps {
   programId: string;
   weeks: Week[];
   onEdit: boolean;
-  setWeeks: any;
-  weeksVisibility: any;
+  setWeeks: React.Dispatch<React.SetStateAction<Week[]>>;
+  weeksVisibility: Record<number, boolean>;
   handleAddWeek: () => void;
-  updateExerciseDescription: () => void;
+  updateExerciseDescription: (
+    weekIndex: number,
+    dayIndex: number,
+    newDescription: string
+  ) => void;
   handleDeleteWeek: (weekNumber: number) => void;
-  updateDayIntensity: any;
+  updateDayIntensity: IntensityChangeHandler;
   returnWeek: (weekNumber: number) => void;
   setOnEdit: (value: boolean) => void;
 }
@@ -59,16 +85,16 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
     useState(false);
   const [isEditIntensityModalActive, setEditIntensityModalActive] =
     useState(false);
-  const [selectedDayInfo, setSelectedDayInfo] = useState({
+  const [selectedDayInfo, setSelectedDayInfo] = useState<SelectedDayInfo>({
     programId: null,
     weekNumber: null,
     dayName: "",
   });
-  const [selectedDayIntensity, setSelectedDayIntensity] = useState({
-    sprintsRecommended: "",
-    intensityId: "",
-    title: "",
-  });
+  const [selectedDayIntensity, setSelectedDayIntensity] =
+    useState<SelectedDayIntensity>({
+      sprintsRecommended: false,
+      intensityId: "",
+    });
 
   const toggleAudioModal = () => setAudioModalActive(!isAudioModalActive);
   const toggleSetIntensityModal = () =>
@@ -77,7 +103,7 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
     setEditIntensityModalActive(!isEditIntensityModalActive);
 
   useEffect(() => {
-    const adjustTextareaHeight = (textarea) => {
+    const adjustTextareaHeight = (textarea: HTMLTextAreaElement) => {
       textarea.style.height = "auto";
       textarea.style.height = `${textarea.scrollHeight}px`;
     };
@@ -88,8 +114,8 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
 
   const addSelectedTracksToDay = (
     weekNumber: number,
-    dayName: string | undefined,
-    selectedTracksInfo: any
+    dayName: string,
+    selectedTracksInfo: ProgramAudioTrack[]
   ) => {
     setWeeks((currentWeeks) => {
       const weekIndex = currentWeeks.findIndex(
@@ -132,9 +158,9 @@ const ProgramWeeks: FC<ProgramWeeksProps> = ({
   };
 
   const deleteTrackFromDay = (
-    audioId: any,
+    audioId: string,
     weekNumber: number,
-    dayName: string | undefined
+    dayName: string
   ) => {
     setWeeks((currentWeeks) => {
       const weekIndex = currentWeeks.findIndex(

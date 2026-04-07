@@ -17,8 +17,24 @@ export const daysOfWeek = [
   "Sunday",
 ];
 
+export interface DescriptionChange {
+  program_id: string;
+  week_number: number;
+  week_day: string;
+  exercise_description: string;
+}
+
+export interface IntensityChange {
+  program_id: string;
+  week_day: string;
+  week_number: number;
+  intensity_id: string | null;
+  intensity_title: string | null;
+  sprintsRecommended: boolean;
+}
+
 export interface ModifyUpdateWeeks {
-  updateDays: Array<any>;
+  updateDays: Array<DescriptionChange | IntensityChange>;
   deleteWeeks: Array<number>;
 }
 
@@ -33,10 +49,7 @@ export interface Week {
 export function modifyUpdateWeeks({
   deleteWeeks,
   updateDays,
-}: {
-  deleteWeeks: Array<number>;
-  updateDays: Array<any>;
-}): ModifyUpdateWeeks {
+}: ModifyUpdateWeeks): ModifyUpdateWeeks {
   return {
     updateDays,
     deleteWeeks,
@@ -47,7 +60,7 @@ export function modifyDays({
   newWeekNumber,
 }: {
   programId: string;
-  newWeekNumber: string;
+  newWeekNumber: number;
 }) {
   return daysOfWeek.map((dayName) => ({
     week_day: dayName,

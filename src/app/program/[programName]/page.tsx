@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { usePathname, useRouter } from "next/navigation";
 import {
   fetchTrainerProgramById,
@@ -12,26 +12,32 @@ import {
 import ProgramHeader from "./(components)/ProgramHeader/ProgramHeader";
 import ProgramToolkit from "./(components)/ProgramToolkit/ProgramControlPanel";
 import ProgramWeeks from "./(components)/ProgramWeeks/ProgramWeeks";
+import type { Week } from "./(components)/ProgramWeeks/ProgramWeeks";
 import { PageContentLoader } from "@/app/(components)";
 import { daysOfWeek, modifyDays, modifyUpdateWeeks } from "@/helpers";
+import type { DescriptionChange, IntensityChange } from "@/helpers";
 
 export default function ProgramDetails() {
   const pathname = usePathname();
   const segments = pathname.split("/");
   const router = useRouter();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const programId = segments[segments.length - 1];
-  const [weeks, setWeeks] = useState<any>([]);
+  const [weeks, setWeeks] = useState<Week[]>([]);
   const [weeksToDelete, setWeeksToDelete] = useState<number[]>([]);
   const [onEdit, setOnEdit] = useState(false);
   const [weeksVisibility, setWeeksVisibility] = useState<
     Record<number, boolean>
   >({});
-  const isLoadingProgram = useSelector((state) => state.program.isLoading);
-  const currentProgram = useSelector((state) => state.program.currentProgram);
-  const haveUserProgram = useSelector((state) => state.program.haveUserProgram);
-  const [changedDescriptions, setChangedDescriptions] = useState([]);
-  const [changedIntensities, setChangedIntensities] = useState([]);
+  const isLoadingProgram = useAppSelector((state) => state.program.isLoading);
+  const currentProgram = useAppSelector((state) => state.program.currentProgram);
+  const haveUserProgram = useAppSelector((state) => state.program.haveUserProgram);
+  const [changedDescriptions, setChangedDescriptions] = useState<
+    DescriptionChange[]
+  >([]);
+  const [changedIntensities, setChangedIntensities] = useState<
+    IntensityChange[]
+  >([]);
   const isDashBordEdited =
     !!changedDescriptions.length ||
     !!weeksToDelete.length ||
@@ -61,7 +67,7 @@ export default function ProgramDetails() {
       ...prev,
       [weekNumber]: true,
     }));
-    setWeeksToDelete((prev) => [...new Set([...prev, weekNumber])]);
+    setWeeksToDelete((prev) => Array.from(new Set([...prev, weekNumber])));
   };
 
   const returnWeek = (weekNumber: number) => {
@@ -91,8 +97,11 @@ export default function ProgramDetails() {
     setChangedDescriptions([]);
     setChangedIntensities([]);
 
-    const modArr = data.payload?.currentWeeks;
-    setWeeks([...modArr]);
+    const modArr = updateProgram.fulfilled.match(data)
+      ? data.payload.currentWeeks
+      : undefined;
+    // A rejected save leaves this undefined and the spread throws, as it always has.
+    setWeeks([...modArr!]);
   };
   const updateExerciseDescription = (
     weekIndex: number,
@@ -130,10 +139,10 @@ export default function ProgramDetails() {
   };
   const updateDayIntensity = (
     weekNumber: number,
-    dayName: string | undefined,
-    intensityId: any,
-    intensityTitle: any,
-    sprintsRecommended: any
+    dayName: string,
+    intensityId: string | null,
+    intensityTitle: string | null,
+    sprintsRecommended: boolean
   ) => {
     setWeeks((weeks) =>
       weeks.map((week) => {
@@ -195,14 +204,17 @@ export default function ProgramDetails() {
   }, [haveUserProgram, isLoadingProgram]);
 
   useEffect(() => {
+    // Only the fetched program carries `weeksArray`; a save's payload and `[]` don't.
+    const weeksArray =
+      currentProgram && "weeksArray" in currentProgram
+        ? currentProgram.weeksArray
+        : undefined;
     const modifyCurrentProgramWeeks =
-      currentProgram?.weeksArray?.map(
-        ({ week_number, program_id, days }: any) => ({
-          week_number,
-          program_id,
-          days,
-        })
-      ) ?? [];
+      weeksArray?.map(({ week_number, program_id, days }) => ({
+        week_number,
+        program_id,
+        days,
+      })) ?? [];
 
     if (modifyCurrentProgramWeeks.length) {
       setWeeks([...modifyCurrentProgramWeeks]);
@@ -212,13 +224,18 @@ export default function ProgramDetails() {
   if (!currentProgram) {
     return <PageContentLoader />;
   }
+  // `[]` (saving, or a failed fetch) has no title. "" renders exactly like undefined did.
+  const programTitle =
+    (Array.isArray(currentProgram)
+      ? undefined
+      : currentProgram.programs?.title) ?? "";
   return (
     <div>
-      <ProgramHeader title={currentProgram?.programs?.title} />
+      <ProgramHeader title={programTitle} />
       <ProgramToolkit
         disabledSaveChanges={isDashBordEdited}
         saveChanges={saveChanges}
-        title={currentProgram?.programs?.title}
+        title={programTitle}
         programId={programId}
         onEdit={onEdit}
         setOnEdit={setOnEdit}
