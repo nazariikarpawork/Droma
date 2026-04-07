@@ -1,27 +1,13 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { NextPage } from "next";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { RootState } from "@/redux/store";
-import { fetchAllClients } from "@/redux/client/client.slice";
+import { Client, fetchAllClients } from "@/redux/client/client.slice";
 import { SearchSortAdd, Title } from "../(components)";
 import ClientsList from "./(components)/ClientList/ClientList";
 import NoClients from "./(components)/NoClients/NoClients";
 import { clearClientData } from "@/redux/clientInfo/clientInfo.slice";
-
-type Client = {
-  profile: any;
-  user: {
-    profile: {
-      fullname: string;
-    };
-    status: boolean;
-    _id: string;
-    provider: string;
-  };
-  yearsOfTraining: string;
-  age: string;
-};
 
 function useSortedFilteredClients(
   clients: Client[],
@@ -59,12 +45,12 @@ function useSortedFilteredClients(
 }
 
 const MyClients: NextPage = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
-  const { clients: fetchedClients, isLoading } = useSelector((state: RootState) => state.client.clients);
-  const clientCount = useSelector(
-    (state: RootState) => state.client.clients?.userCount
-  );
+  // [] until fetchAllClients lands.
+  const trainerClients = useAppSelector((state: RootState) => state.client.clients);
+  const fetchedClients = Array.isArray(trainerClients) ? undefined : trainerClients.clients;
+  const clientCount = Array.isArray(trainerClients) ? undefined : trainerClients.userCount;
 
   const [searchQuery, setSearchQuery] = useState("");
   const [sortOption, setSortOption] = useState("");

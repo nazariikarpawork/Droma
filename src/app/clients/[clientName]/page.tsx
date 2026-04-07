@@ -39,6 +39,7 @@ export default function ClientDetails() {
     if (
       clientData &&
       clientData.Profile.goalPace &&
+      clientData.Profile.goalPace !== "-" &&
       clientData.Profile.goalPace.value != null &&
       clientData.Profile.goalPace.type != null
     ) {
@@ -57,7 +58,7 @@ export default function ClientDetails() {
         <div className={styles.profileProgramBox}>
           <ClientProfile
             goal={clientData.Profile.goal}
-            goalPace= {clientData.Profile.goalPace.pace && clientData.Profile.goalPace.units
+            goalPace= {clientData.Profile.goalPace !== "-" && clientData.Profile.goalPace.pace && clientData.Profile.goalPace.units
               ? `${clientData.Profile.goalPace.pace} ${clientData.Profile.goalPace.units}`
               : '-'}
             imageUrl={clientData.Profile.avatar}
@@ -71,7 +72,7 @@ export default function ClientDetails() {
               programCode={clientData.SelectedProgram.code}
             />
           ) : (
-            <NoProgram message={clientData.SelectedProgram.message} />
+            <NoProgram message={clientData.SelectedProgram.message ?? ""} />
           )}
         </div>
         <div className={styles.numberProgressBox}>
@@ -80,7 +81,11 @@ export default function ClientDetails() {
             completedWorkouts={
               clientData.TrainingInNumbers.completedWorkoutsCount
             }
-            averagePace={clientData.TrainingInNumbers.averagePace.pace}
+            averagePace={
+              clientData.TrainingInNumbers.averagePace !== "-"
+                ? clientData.TrainingInNumbers.averagePace.pace
+                : undefined
+            }
           />
           <ProgressChartSection
             data={clientData.Progress}

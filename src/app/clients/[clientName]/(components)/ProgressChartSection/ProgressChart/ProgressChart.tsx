@@ -12,6 +12,7 @@ import {
   Legend,
 } from "chart.js";
 import NoProgress from "../NoProgress/NoProgress";
+import type { ProgressCharts } from "@/redux/clientInfo/clientInfo.slice";
 
 ChartJS.register(
   CategoryScale,
@@ -23,7 +24,22 @@ ChartJS.register(
 );
 
 interface ProgressChartProps {
-  data: any;
+  data: ProgressCharts;
+}
+
+/** One period's chart: today is drawn as a line, the others as bars. */
+interface PeriodChart {
+  labels: string[];
+  datasets: {
+    label: string;
+    data: number[];
+    fill?: boolean;
+    borderColor?: string;
+    borderWidth?: number;
+    tension?: number;
+    backgroundColor?: string;
+    maxBarThickness?: number;
+  }[];
 }
 
 const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
@@ -78,7 +94,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
     },
   };
 
-  const ChartData = {
+  const ChartData: Record<string, PeriodChart | undefined> = {
     today: {
       labels: data.today.labels,
       datasets: [
@@ -237,7 +253,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
 
       tooltip: {
         enabled: true,
-        mode: "index",
+        mode: "index" as const,
         intersect: false,
       },
     },
@@ -245,7 +261,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
       bar: {
         backgroundColor: "#4BC0C0",
         borderRadius: 20,
-        borderSkipped: "bottom",
+        borderSkipped: "bottom" as const,
         barThickness: 10,
         maxBarThickness: 1,
         barPercentage: 0.1,
@@ -256,7 +272,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
   const lineChartOptions = {
     responsive: true,
     maintainAspectRatio: false,
-    clip: false,
+    clip: false as const,
     scales: {
       x: {
         grid: {
@@ -298,7 +314,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
       },
       tooltip: {
         enabled: true,
-        mode: "index",
+        mode: "index" as const,
         intersect: false,
       },
     },
@@ -320,7 +336,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
 
   const currentData = ChartData[activeChart.toLowerCase()];
 
-  const hasNonZeroData = (dataset) => {
+  const hasNonZeroData = (dataset: number[]) => {
     return dataset.some((value) => value > 0);
   };
   const getChartComponent = () => {

@@ -1,16 +1,26 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
-import { fetchWeekOpen } from "../../../../../redux/clientInfo/clientInfo.slice";
+import { useAppDispatch } from "@/redux/hooks";
+import {
+  fetchWeekOpen,
+  type ProgramWeekDetail,
+  type WeekOpen,
+} from "../../../../../redux/clientInfo/clientInfo.slice";
 import { PageContentLoader } from "@/app/(components)";
 import WeekHeader from "./(components)/WeekHeader/WeekHeader";
 import WeekInfo from "./(components)/WeekInfo/WeekInfo";
 import { usePathname } from "next/navigation";
 import NoWeekInfo from "./(components)/NoWeekInfo/NoWeekInfo";
 
+/** getWeekOpen dates a week from that week's Monday, so a start date means it found the week. */
+const isDatedWeek = (
+  data: WeekOpen
+): data is WeekOpen & { currentWeek: ProgramWeekDetail } =>
+  Boolean(data.date.start);
+
 function ProgramWeek() {
-  const dispatch = useDispatch();
-  const [weekData, setWeekData] = useState(null);
+  const dispatch = useAppDispatch();
+  const [weekData, setWeekData] = useState<WeekOpen | null>(null);
   const pathname = usePathname();
   const pathParts = pathname.split("/");
   const userId = pathParts[2];
@@ -19,7 +29,8 @@ function ProgramWeek() {
   useEffect(() => {
     const fetchData = async () => {
       const actionResult = await dispatch(fetchWeekOpen({ userId, week }));
-      const data = actionResult.payload;
+      // A rejected fetch leaves its error message here instead.
+      const data = actionResult.payload as WeekOpen;
       setWeekData(data);
     };
 
@@ -33,7 +44,7 @@ function ProgramWeek() {
       {weekData ? (
         <>
           <WeekHeader data={weekData} />
-          {weekData.date.start ? (
+          {isDatedWeek(weekData) ? (
             <>
               <WeekInfo weekData={weekData} />
             </>

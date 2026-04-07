@@ -6,8 +6,8 @@ import Logo from "../../../../../../public/images/logo/TFLogo.png"
 interface ClientProfileProps {
   goal?: string | null;
   goalPace?: string;
-  imageUrl?: string;
-  name?: string;
+  imageUrl: string;
+  name: string;
 }
 
 const ClientProfile: React.FC<ClientProfileProps> = ({

@@ -1,31 +1,17 @@
-import React, { ReactNode } from "react";
+import React from "react";
 import styles from "./WeekInfo.module.scss";
-
-interface WeekDay {
-  exercise_description: ReactNode;
-  week_day: string;
-  sprintsRecommended: boolean;
-  description: string;
-  intensity_title: string;
-  activities: string[];
-  status: "missed" | "completed";
-  trainingData: Array<{
-    distance: string;
-    completed: boolean;
-    avgPace: string;
-    intensity: string;
-  }>;
-}
+import type {
+  ProgramWeekDay,
+  ProgramWeekDetail,
+} from "@/redux/clientInfo/clientInfo.slice";
 
 interface WeekInfoProps {
   weekData: {
-    currentWeek: {
-      days: WeekDay[];
-    };
+    currentWeek: ProgramWeekDetail;
   };
 }
 
-const getDayStatus = (day: WeekDay): WeekDayStatus | null => {
+const getDayStatus = (day: ProgramWeekDay): WeekDayStatus | null => {
   const weekDayForNow = new Date().getDay();
   const currentDayIndex =
     allWeekDays.findIndex((it) => it === day.week_day) + 1;

@@ -6,7 +6,7 @@ import { Title } from "@/app/(components)";
 import ShortenedText from "@/app/(components)/ShortenedText/ShortenedText";
 
 interface NoProgramProps {
-  message: 'string'
+  message: string;
 }
 
 function NoProgram({message}: NoProgramProps) {

@@ -2,7 +2,7 @@ import styles from "./ClientList.module.scss";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-import { Client } from "@/redux/program/program.slice";
+import { Client } from "@/redux/client/client.slice";
 import NoClients from "../NoClients/NoClients";
 import { PageContentLoader } from "@/app/(components)";
 import Logo from '../../../../../public/images/logo/TFLogo.png'

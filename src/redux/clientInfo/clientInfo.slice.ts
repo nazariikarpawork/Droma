@@ -1,14 +1,141 @@
 import { API_URL } from "@/redux/api";
 import { createSlice, createAsyncThunk, createAction } from "@reduxjs/toolkit";
+import type { ClientUserProfile, Pace } from "@/redux/client/client.slice";
+
+/** The backend's stand-in for a value it has nothing for. */
+type Placeholder = "-";
+
+export interface ClientDetailsProfile extends Omit<ClientUserProfile, "goalPace"> {
+  age: number | Placeholder;
+  /** Avatar URL, or "-". */
+  avatar: string;
+  /** Goal pace of the latest workout. */
+  goalPace: Pace | Placeholder;
+  /** Goal of the selected program, or "-". */
+  goal: string;
+}
+
+export interface TrainingInNumbers {
+  completedWorkoutsCount: number | Placeholder;
+  averagePace: Pace | Placeholder;
+  monthsOfTraining: number | Placeholder;
+}
+
+/** The client's program card, or the reason there isn't one. */
+export type SelectedProgramInfo =
+  | {
+      title: string;
+      description: string;
+      goal: string;
+      code: string;
+      id: string;
+      image: string;
+      message?: undefined;
+    }
+  | { message: string; title?: undefined };
+
+export interface ProgressSeries {
+  labels: string[];
+  data: number[];
+}
+
+/** today: one point per checkpoint; week/month/year: distance per day or month. */
+export interface ProgressCharts {
+  today: ProgressSeries;
+  week: ProgressSeries;
+  month: ProgressSeries;
+  year: ProgressSeries;
+}
+
+/** GET /getTrainersUser/:userId */
+export interface ClientDetails {
+  Profile: ClientDetailsProfile;
+  TrainingInNumbers: TrainingInNumbers;
+  SelectedProgram: SelectedProgramInfo;
+  Progress: ProgressCharts;
+}
+
+export interface ClientRef {
+  name: string;
+  id: string;
+}
+
+export interface ProgramWeekSummary {
+  week_number: number;
+  program_id: string;
+  /** "YYYY-MM-DD"; null when the week has no Monday (start) or Sunday (end). */
+  startDate: string | null;
+  endDate: string | null;
+  status: "not started" | "in process" | "completed";
+}
+
+/** GET /getAllProgramWeeks/:userId */
+export interface ProgramWeeks {
+  clientInfo: ClientRef;
+  weeksSummaryArray: ProgramWeekSummary[];
+}
+
+export interface DayTrainingData {
+  avgPace?: string | null;
+  distance?: number;
+  completed?: boolean;
+  intensity: string | null;
+}
+
+export interface ProgramWeekDay {
+  programsDayId: string;
+  week_day: string;
+  exercise_description?: string;
+  sprintsRecommended: boolean;
+  createdAt: string;
+  intensity_id: string | null;
+  intensity_title: string | null;
+  trainingData: DayTrainingData[];
+}
+
+export interface ProgramWeekDetail {
+  week_number: number;
+  program_id: string;
+  days: ProgramWeekDay[];
+}
+
+/** GET /getWeekOpen/:userId&:week */
+export interface WeekOpen {
+  clientInfo: ClientRef;
+  /** Absent when the program has no such week. */
+  currentWeek?: ProgramWeekDetail;
+  /** "DD.MM.YY", taken from the week's Monday; null without one. */
+  date: { start: string | null; end: string | null };
+}
+
+interface ClientInfoState {
+  clientData: ClientDetails | null;
+  programWeeks: ProgramWeeks | null;
+  isLoading: boolean;
+  isError: boolean;
+  errorMessage: string;
+}
+
+const initialState: ClientInfoState = {
+  clientData: null,
+  programWeeks: null,
+  isLoading: false,
+  isError: false,
+  errorMessage: "",
+};
 
 const getToken = () => localStorage.getItem("token");
 
-export const fetchClientInfo = createAsyncThunk(
+export const fetchClientInfo = createAsyncThunk<
+  ClientDetails,
+  string,
+  { rejectValue: string }
+>(
   "clientInfo/fetchClientInfo",
   async (userId: string, { getState, dispatch, rejectWithValue }) => {
     try {
       const token = getToken();
-      const headers: any = {
+      const headers: Record<string, string> = {
         "Content-Type": "application/json",
       };
 
@@ -28,7 +155,7 @@ export const fetchClientInfo = createAsyncThunk(
         throw new Error("Network response was not ok");
       }
 
-      const data = await response.json();
+      const data: ClientDetails = await response.json();
       return data;
     } catch (error) {
       return rejectWithValue(
@@ -38,12 +165,16 @@ export const fetchClientInfo = createAsyncThunk(
   }
 );
 
-export const getAllProgramWeeks = createAsyncThunk(
+export const getAllProgramWeeks = createAsyncThunk<
+  ProgramWeeks,
+  string,
+  { rejectValue: string }
+>(
   "clientInfo/getAllProgramWeeks",
-  async (userId, { getState, dispatch, rejectWithValue }) => {
+  async (userId: string, { getState, dispatch, rejectWithValue }) => {
     try {
       const token = getToken();
-      const headers = {
+      const headers: Record<string, string> = {
         "Content-Type": "application/json",
       };
 
@@ -63,7 +194,7 @@ export const getAllProgramWeeks = createAsyncThunk(
         throw new Error("Network response was not ok");
       }
 
-      const data = await response.json();
+      const data: ProgramWeeks = await response.json();
       return data;
     } catch (error) {
       return rejectWithValue(
@@ -73,12 +204,20 @@ export const getAllProgramWeeks = createAsyncThunk(
   }
 );
 
-export const fetchWeekOpen = createAsyncThunk(
+export const fetchWeekOpen = createAsyncThunk<
+  WeekOpen,
+  { userId: string; week: string },
+  { rejectValue: string }
+>(
   "clientInfo/fetchWeekOpen",
-  async ({ userId, week }, { getState, dispatch, rejectWithValue }) => {
+  // Both come straight from the URL path.
+  async (
+    { userId, week }: { userId: string; week: string },
+    { getState, dispatch, rejectWithValue }
+  ) => {
     try {
       const token = getToken();
-      const headers = {
+      const headers: Record<string, string> = {
         "Content-Type": "application/json",
       };
 
@@ -98,7 +237,7 @@ export const fetchWeekOpen = createAsyncThunk(
         throw new Error("Network response was not ok");
       }
 
-      const data = await response.json();
+      const data: WeekOpen = await response.json();
       return data;
     } catch (error) {
       return rejectWithValue(
@@ -116,13 +255,7 @@ export const clearClientData = createAction("clientInfo/clearClientData");
 
 const clientInfoSlice = createSlice({
   name: "clientInfo",
-  initialState: {
-    clientData: null,
-    programWeeks: null,
-    isLoading: false,
-    isError: false,
-    errorMessage: "",
-  },
+  initialState,
   reducers: {},
   extraReducers: (builder) => {
     builder

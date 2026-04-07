@@ -3,8 +3,13 @@ import styles from './WeeksList.module.scss';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import EmptyList from './(components)/EmptyList/EmptyList';
+import type { ProgramWeeks } from '@/redux/clientInfo/clientInfo.slice';
 
-function WeeksList({ weeksData }) {
+interface WeeksListProps {
+  weeksData: ProgramWeeks | null;
+}
+
+function WeeksList({ weeksData }: WeeksListProps) {
   const url = usePathname();
   const currentDate = new Date(); 
 
@@ -16,8 +21,9 @@ function WeeksList({ weeksData }) {
     <div className={styles.weekContainer}>
       {weeksData &&
         weeksData.weeksSummaryArray.map((week, index) => {
-          const startDate = new Date(week.startDate.replace(/\//g, '.'));
-          const endDate = new Date(week.endDate.replace(/\//g, '.'));
+          // Null for a week missing its Monday/Sunday, which throws here.
+          const startDate = new Date(week.startDate!.replace(/\//g, '.'));
+          const endDate = new Date(week.endDate!.replace(/\//g, '.'));
 
           let status;
           let dateRange;

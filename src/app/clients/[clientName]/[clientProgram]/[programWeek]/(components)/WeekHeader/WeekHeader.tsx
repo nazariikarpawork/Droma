@@ -1,9 +1,10 @@
 import { BackNav, Title } from "@/app/(components)";
 import React from "react";
 import styles from "./WeekHeader.module.scss";
+import type { WeekOpen } from "@/redux/clientInfo/clientInfo.slice";
 
 interface WeekHeaderProps {
-  data: any;
+  data: WeekOpen;
 }
 
 const WeekHeader: React.FC<WeekHeaderProps> = ({ data }) => {

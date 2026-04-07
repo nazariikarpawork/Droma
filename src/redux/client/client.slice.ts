@@ -2,23 +2,116 @@ import { API_URL } from "@/redux/api";
 import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
 import { RootState } from "../store";
 
-interface Client {
-  id: string;
-  name: string;
-  age: number;
+/**
+ * Paces are a Mixed field in Mongo. The app writes { pace, units }; the
+ * backend's own User type still describes { value, type }.
+ */
+export interface Pace {
+  pace?: string;
+  units?: string;
+  value?: string;
+  type?: string;
 }
 
-interface ProgramState {
+export interface ClientUserProfile {
+  fullname: string;
+  dateOfBirth?: string;
+  averagePace?: Pace;
+  goalPace?: Pace;
+  trainingPreferences?: string;
+  workouts: string[];
+}
+
+/** A runner's User document as the backend serializes it (password stripped). */
+export interface ClientUser {
+  _id: string;
+  email: string;
+  provider: string;
+  role: string;
+  status: boolean;
+  code?: string;
+  trainerId?: string;
+  programId?: string;
+  profile: ClientUserProfile;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+/** One entry of /getAllTrainerUsers. */
+export interface Client {
+  user: ClientUser;
+  /** "years,months" since the first workout; null before there is one. */
+  yearsOfTraining: string | null;
+  /** Preformatted: "34 y.o." (or "null y.o." without a birth date). */
+  age: string;
+  avatar: string | null;
+}
+
+export interface TrainerClientsResponse {
+  userCount: number;
   clients: Client[];
-  topClients: Client[];
-  newClientsThisWeek: Client[];
-  thisWeekStat: any;
+}
+
+/** One entry of /users/top. */
+export interface TopClient {
+  _id: string;
+  email: string;
+  profile: ClientUserProfile;
+  workoutCount: number;
+  avatarUrl: string | null;
+  yearsOfTraining: string | null;
+  age: string;
+}
+
+export interface TopClientsResponse {
+  topUsers: TopClient[];
+}
+
+export interface ClientProgram {
+  _id: string;
+  title: string;
+  goal: string;
+  description: string;
+  code: string;
+  trainerId: string;
+  imageUrl: string;
+}
+
+/** One entry of /getNewClientsThisWeek: the user with its program populated. */
+export interface NewClient extends Omit<ClientUser, "programId"> {
+  programId?: ClientProgram | null;
+  /** Absent when the runner has no avatar. */
+  avatarUrl?: string;
+  age: string;
+}
+
+export interface NewClientsThisWeekResponse {
+  users: NewClient[];
+}
+
+export interface ThisWeekStatResponse {
+  usersCount: number;
+  workoutsCount: number;
+}
+
+/**
+ * Each list holds [] until its request lands, then the endpoint's whole
+ * response body — the pages tell the two apart.
+ */
+export interface ClientState {
+  clients: TrainerClientsResponse | [];
+  topClients: TopClientsResponse | [];
+  newClientsThisWeek: NewClientsThisWeekResponse | [];
+  thisWeekStat: ThisWeekStatResponse | [];
   isLoading: boolean;
   isError: boolean;
   errorMessage: string;
 }
 
-const initialState: ProgramState = {
+/** The lists a client thunk fills in. */
+type ClientListKey = "clients" | "topClients" | "newClientsThisWeek" | "thisWeekStat";
+
+const initialState: ClientState = {
   clients: [],
   topClients: [],
   newClientsThisWeek: [],
@@ -28,7 +121,7 @@ const initialState: ProgramState = {
   errorMessage: "",
 };
 
-const fetchData = async (url: string, token: string | undefined) => {
+const fetchData = async <T>(url: string, token: string | undefined): Promise<T> => {
   if (!token) throw new Error("User not authenticated");
 
   const response = await fetch(url, {
@@ -38,18 +131,19 @@ const fetchData = async (url: string, token: string | undefined) => {
 
   if (!response.ok) throw new Error("Network response was not ok");
 
-  const data = await response.json();
+  const data: T = await response.json();
 
   return data;
 };
 
-const createClientThunk = (type: string, url: string) =>
-  createAsyncThunk<Client[], void, { state: RootState; rejectValue: string }>(
+const createClientThunk = <Returned>(type: string, url: string) =>
+  createAsyncThunk<Returned, void, { state: RootState; rejectValue: string }>(
     `client/${type}`,
     async (_, { getState, rejectWithValue }) => {
       try {
-        const token = (getState() as RootState).user.userInfo.token;
-        return await fetchData(url, token);
+        // fetchData rejects a missing token as "User not authenticated".
+        const token = (getState() as RootState).user.userInfo?.token;
+        return await fetchData<Returned>(url, token);
       } catch (error) {
         console.error(`Error fetching ${type}:`, error);
         return rejectWithValue(
@@ -59,22 +153,22 @@ const createClientThunk = (type: string, url: string) =>
     }
   );
 
-export const fetchAllClients = createClientThunk(
+export const fetchAllClients = createClientThunk<TrainerClientsResponse>(
   "fetchAllClients",
   `${API_URL}/getAllTrainerUsers`
 );
 
-export const fetchThisWeek = createClientThunk(
+export const fetchThisWeek = createClientThunk<ThisWeekStatResponse>(
   "thisWeek",
   `${API_URL}/getNewClientsThisWeekStats`
 );
 
-export const fetchTopClients = createClientThunk(
+export const fetchTopClients = createClientThunk<TopClientsResponse>(
   "fetchTopClients",
   `${API_URL}/users/top`
 );
 
-export const fetchNewClientsThisWeek = createClientThunk(
+export const fetchNewClientsThisWeek = createClientThunk<NewClientsThisWeekResponse>(
   "fetchNewClientsThisWeek",
   `${API_URL}/getNewClientsThisWeek`
 );
@@ -91,25 +185,24 @@ const clientSlice = createSlice({
       state.isLoading = false;
       state.isError = false;
       state.errorMessage = "";
-      state.trainerUser = null; 
     },
   },
   extraReducers: (builder) => {
-    const handlePending = (state: ProgramState) => {
+    const handlePending = (state: ClientState) => {
       state.isLoading = true;
       state.isError = false;
       state.errorMessage = "";
     };
 
-    const handleFulfilled = (actionType: string) => {
-      return (state: ProgramState, action: PayloadAction<Client[]>) => {
+    const handleFulfilled = <K extends ClientListKey>(key: K) => {
+      return (state: ClientState, action: PayloadAction<ClientState[K]>) => {
         state.isLoading = false;
-        state[actionType] = action.payload;
+        state[key] = action.payload;
       };
     };
 
     const handleRejected = (
-      state: ProgramState,
+      state: ClientState,
       action: PayloadAction<string | undefined>
     ) => {
       state.isLoading = false;

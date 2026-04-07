@@ -3,9 +3,9 @@ import styles from "./TrainingInNumbers.module.scss";
 import { Title } from "@/app/(components)";
 
 interface TrainingInNumbersProps {
-  monthOfTraining: any;
-  completedWorkouts: any;
-  averagePace: string;
+  monthOfTraining: number | string;
+  completedWorkouts: number | string;
+  averagePace: string | undefined;
 }
 
 function TrainingInNumbers({
