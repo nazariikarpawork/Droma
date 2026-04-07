@@ -3,77 +3,80 @@ import { useState, useRef, useEffect } from "react";
 import styles from "./photo.module.scss";
 import { AuthLogoBanner, Loader } from "../../(components)/";
 import { Camera } from "../../(svg)/AllSvg";
-import { uploadAvatar } from "@/redux/user/user.slice";
-import { useDispatch, useSelector } from "react-redux";
-import { loginUser } from "@/redux/user/user.slice";
+import { completeRegistration } from "@/redux/user/user.slice";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { useRouter } from "next/navigation";
 import { unwrapResult } from "@reduxjs/toolkit";
 import ButtonWithLoader from "@/app/(components)/ButtonWithLoader/ButtonWithLoader";
 import AuthHeader from "@/app/(components)/AuthHeader/AuthHeader";
-import { RootState } from "@/redux/store";
+import { AppDispatch, RootState } from "@/redux/store";
+import {
+  clearPendingRegistration,
+  getPendingRegistration,
+} from "../pendingRegistration";
 
 const Photo = () => {
-  const [avatar, setAvatar] = useState(null);
+  const [avatar, setAvatar] = useState<File | null>(null);
   const [error, setError] = useState("");
-  const [email, setEmail] = useState(localStorage.getItem("userEmail") || "");
-  const [password, setPassword] = useState(
-    localStorage.getItem("userPassword") || ""
-  );
   const [isLoading, setIsLoading] = useState(false);
-  const fileInputRef = useRef(null);
-  const dispatch = useDispatch();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const dispatch = useAppDispatch();
   const router = useRouter();
 
-  const userInfo = useSelector((state: RootState) => state.user);
+  // `state.user` is the whole slice and always truthy, which bounced every new
+  // trainer straight off this page; only `userInfo` says they are signed in.
+  const userInfo = useAppSelector((state: RootState) => state.user.userInfo);
 
   useEffect(() => {
     if (userInfo) {
       router.push("/");
+    } else if (!getPendingRegistration()) {
+      // Reloaded mid-registration: the account exists, so just sign in.
+      router.push("/login");
     }
   }, [userInfo, router]);
 
-  const handleImageChange = (event) => {
+  const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
       setAvatar(file);
-      setError(""); 
+      setError("");
     }
   };
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!avatar) {
       setError("Please download your avatar");
       return;
     }
+
+    const credentials = getPendingRegistration();
+    if (!credentials) {
+      router.push("/login");
+      return;
+    }
+
     setIsLoading(true);
-    const formData = new FormData();
-    formData.append("avatar", avatar);
-    formData.append("email", email);
 
     try {
-      await dispatch(uploadAvatar(formData));
-      const loginResult = await dispatch(loginUser({ email, password }));
-      const result = unwrapResult(loginResult);
-
-      if (result) {
-        localStorage.removeItem("userEmail");
-        localStorage.removeItem("userPassword");
-        setEmail("");
-        setPassword("");
-
-        router.push("/");
-      } else {
-        console.error("Login failed");
-      }
+      unwrapResult(
+        await dispatch(completeRegistration({ ...credentials, avatar }))
+      );
+      clearPendingRegistration();
+      router.push("/");
     } catch (error) {
       console.error("Error loading photo:", error);
+      setError(
+        (error as Error)?.message ||
+          "Could not upload the photo. Please try again."
+      );
     } finally {
       setIsLoading(false);
     }
   };
 
-  const triggerFileInput = () => fileInputRef.current.click();
+  const triggerFileInput = () => fileInputRef.current?.click();
 
   return (
     <div className={styles.loginContainer}>

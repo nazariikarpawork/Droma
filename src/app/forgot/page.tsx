@@ -27,7 +27,7 @@ const ForgotPassword: NextPage = () => {
     }
   }, [userInfo, router]);
 
-  const handleEmailChange = (newEmail) => {
+  const handleEmailChange = (newEmail: string) => {
     setEmail(newEmail);
     setErrorMessage(null);
   };

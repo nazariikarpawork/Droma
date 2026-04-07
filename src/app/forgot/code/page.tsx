@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { RootState } from "../../../redux/store";
 import styles from "./code.module.scss";
 import { NextPage } from "next";
@@ -11,15 +11,14 @@ import ButtonWithLoader from "@/app/(components)/ButtonWithLoader/ButtonWithLoad
 import AuthHeader from "@/app/(components)/AuthHeader/AuthHeader";
 
 const Code: NextPage = () => {
-  const [code, setCode] = useState(new Array(6).fill(""));
-  const dispatch = useDispatch();
+  const [code, setCode] = useState<string[]>(new Array(6).fill(""));
+  const dispatch = useAppDispatch();
   const router = useRouter();
-  const isCodeVerified = useSelector(
-    (state: RootState) => state.password.isCodeVerified
-  );
   const [isLoading, setIsLoading] = useState(false);
 
-  const userInfo = useSelector((state: RootState) => state.user);
+  // `state.user` is the whole slice and always truthy, which bounced everyone
+  // off this page before they could enter the code.
+  const userInfo = useAppSelector((state: RootState) => state.user.userInfo);
 
   useEffect(() => {
     if (userInfo) {
@@ -27,7 +26,7 @@ const Code: NextPage = () => {
     }
   }, [userInfo, router]);
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const fullCode = code.join("");
     setIsLoading(true);
@@ -45,26 +44,33 @@ const Code: NextPage = () => {
     }
   };
 
-  const handleChange = (element, index) => {
+  const handleChange = (element: HTMLInputElement, index: number) => {
     const newCode = [...code];
     newCode[index] = element.value;
     setCode(newCode);
 
-    if (element.value && element.nextSibling) {
-      element.nextSibling.focus();
+    const next = element.nextSibling;
+    if (element.value && next instanceof HTMLElement) {
+      next.focus();
     }
   };
 
-  const handleKeyDown = (event, index) => {
+  const handleKeyDown = (
+    event: React.KeyboardEvent<HTMLInputElement>,
+    index: number
+  ) => {
     if (event.key === "Backspace" && !code[index]) {
-      const prevSibling = event.target.previousSibling;
-      if (prevSibling) {
+      const prevSibling = event.currentTarget.previousSibling;
+      if (prevSibling instanceof HTMLElement) {
         prevSibling.focus();
       }
     }
   };
 
-  const handleKeyUp = (event, index) => {
+  const handleKeyUp = (
+    event: React.KeyboardEvent<HTMLInputElement>,
+    index: number
+  ) => {
     if (event.key === "Backspace" && code[index]) {
       const newCode = [...code];
       newCode[index] = "";
@@ -87,7 +93,7 @@ const Code: NextPage = () => {
                 className={styles.digitInput}
                 type="text"
                 key={index}
-                maxLength="1"
+                maxLength={1}
                 value={digit}
                 onChange={(e) => handleChange(e.target, index)}
                 onKeyDown={(e) => handleKeyDown(e, index)}

@@ -8,9 +8,20 @@ interface UserInfo {
   name: string;
   email: string;
   token: string;
-  accessToken: string;
-  refreshToken?: string; 
+  // Present on a fresh login; a session restored from localStorage has only `token`.
+  accessToken?: string;
+  refreshToken?: string;
 }
+
+/** /auth/login's response: the tokens plus the trainer's id. */
+type LoginResponse = UserInfo & {
+  accessToken: string;
+  refreshToken: string;
+  user: { trainerId: string };
+};
+
+const messageOf = (error: unknown) =>
+  error instanceof Error ? error.message : String(error);
 
 interface UserState {
   userInfo: UserInfo | null;
@@ -36,7 +47,14 @@ const fetchAuth = async (url: string, body: Object) => {
   });
   const data = await response.json();
 
-  if (!response.ok) throw new Error(data.message || "Сталася помилка");
+  // Validation failures come back as { errors: { body: [{ message }] } }, with
+  // no top-level message.
+  if (!response.ok)
+    throw new Error(
+      data.message ||
+        data.errors?.body?.[0]?.message ||
+        "Something went wrong. Please try again."
+    );
 
   return data;
 };
@@ -69,7 +87,7 @@ export const fetchUserInfo = createAsyncThunk(
 
       return data;
     } catch (error) {
-      return thunkAPI.rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(messageOf(error));
     }
   }
 );
@@ -118,13 +136,13 @@ export const changePassword = createAsyncThunk(
 
       return data;
     } catch (error) {
-      return thunkAPI.rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(messageOf(error));
     }
   }
 );
 
 export const loginUser = createAsyncThunk<
-  UserInfo,
+  LoginResponse,
   { email: string; password: string }
 >("user/loginUser", async (credentials, thunkAPI) => {
   const response = await fetchAuth(
@@ -146,23 +164,43 @@ export const registerUser = createAsyncThunk<
   );
 });
 
-export const uploadAvatar = createAsyncThunk(
-  "user/uploadAvatar",
-  async (formData: FormData, thunkAPI) => {
-    const response = await fetch(
-      "https://backend-wn2t.onrender.com/api/uploadAvatar",
-      {
-        method: "POST",
-        body: formData,
-      }
-    );
+/**
+ * Last registration step: sign in with the credentials from step one, then
+ * upload the avatar as that user. The backend identifies the avatar's owner by
+ * the access token, so the upload has to come after the login — it used to be
+ * sent first, without a token, and was rejected every time.
+ *
+ * The user only counts as signed in once both succeed, so the header's first
+ * coach-data fetch already sees the new avatar.
+ */
+export const completeRegistration = createAsyncThunk<
+  LoginResponse,
+  { email: string; password: string; avatar: File }
+>("user/completeRegistration", async ({ email, password, avatar }) => {
+  const session = await fetchAuth(
+    `${API_URL}/auth/login`,
+    { email, password }
+  );
+  localStorage.setItem("token", session.accessToken);
+  localStorage.setItem("refreshToken", session.refreshToken);
 
-    const result = await response.json();
-    if (!response.ok) 
-    throw new Error(result.message || "Помилка при завантаженні зображення");
-    return result;
-  }
-);
+  const formData = new FormData();
+  formData.append("avatar", avatar);
+
+  const response = await fetch(
+    `${API_URL}/uploadAvatar`,
+    {
+      method: "POST",
+      headers: { Authorization: `Bearer ${session.accessToken}` },
+      body: formData,
+    }
+  );
+  const result = await response.json();
+  if (!response.ok)
+    throw new Error(result.message || "Could not upload the avatar");
+
+  return session;
+});
 
 export const refreshToken = createAsyncThunk(
   "user/refreshToken",
@@ -194,7 +232,7 @@ export const refreshToken = createAsyncThunk(
 
       return data;
     } catch (error) {
-      return thunkAPI.rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(messageOf(error));
     }
   }
 );
@@ -240,27 +278,31 @@ export const userSlice = createSlice({
         state.isError = true;
         state.errorMessage = action.error.message || "Сталася помилка";
       })
-      .addCase(uploadAvatar.pending, (state) => {
+      .addCase(completeRegistration.pending, (state) => {
         state.isLoading = true;
       })
-      .addCase(uploadAvatar.fulfilled, (state, action: any) => {
+      .addCase(completeRegistration.fulfilled, (state, action) => {
         state.isLoading = false;
+        state.userInfo = {
+          ...action.payload,
+          token: action.payload.accessToken,
+          id: action.payload.user.trainerId,
+          refreshToken: action.payload.refreshToken,
+        };
       })
-      .addCase(uploadAvatar.rejected, (state, action) => {
+      .addCase(completeRegistration.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
         state.errorMessage =
-          action.error.message || "Помилка при завантаженні зображення";
+          action.error.message || "Could not finish registration";
       })
       .addCase(refreshToken.pending, (state) => {
         state.isLoading = true;
       })
       .addCase(refreshToken.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.userInfo = {
-          ...state.userInfo,
-          token: action.payload.accessToken,
-        };
+        // Only ever dispatched for a signed-in session (see auth.tsx).
+        if (state.userInfo) state.userInfo.token = action.payload.accessToken;
       })
       .addCase(refreshToken.rejected, (state, action) => {
         state.isLoading = false;
@@ -274,10 +316,7 @@ export const userSlice = createSlice({
       })
       .addCase(fetchUserInfo.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.userInfo = {
-           ...state.userInfo,
-           id: action.payload._id
-          };
+        if (state.userInfo) state.userInfo.id = action.payload._id;
       })
       .addCase(fetchUserInfo.rejected, (state, action) => {
         state.isLoading = false;

@@ -2,8 +2,7 @@
 import React, { useEffect, useState } from "react";
 import styles from "../(styles)/container.module.scss";
 import { Header, SideBar } from "@/app/(layout)";
-import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "@/redux/store";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import LoginPage from "@/app/login/page";
 import { usePathname, useRouter } from "next/navigation";
 import Register from "../register/page";
@@ -21,9 +20,9 @@ import { clearClients } from "@/redux/client/client.slice";
 import { PageContentLoader } from "../(components)";
 
 const Auth: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const router = useRouter();
-  const userInfo = useSelector((state: RootState) => state.user.userInfo);
+  const userInfo = useAppSelector((state) => state.user.userInfo);
   const pathname = usePathname();
   const [isTokenValid, setIsTokenValid] = useState(false);
 
@@ -43,7 +42,8 @@ const Auth: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       const currentTime = Date.now() / 1000;
       try {
         const decodedToken = jwtDecode(userInfo.token);
-        if (decodedToken.exp < currentTime) {
+        // A token without an expiry never expires.
+        if (decodedToken.exp !== undefined && decodedToken.exp < currentTime) {
           dispatch(refreshToken()).then(() => {
             router.refresh();
             dispatch(fetchCoachData());

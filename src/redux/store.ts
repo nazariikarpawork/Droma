@@ -11,6 +11,10 @@ import clientInfoReducer from "./clientInfo/clientInfo.slice";
 const isBrowser = typeof window !== "undefined";
 const savedToken = isBrowser ? localStorage.getItem("token") : null;
 
+// Registration used to park the plaintext password here; clear it for anyone
+// who still has a copy. ("userEmail" stays — the forgot-password flow uses it.)
+if (isBrowser) localStorage.removeItem("userPassword");
+
 const preloadedUserState = {
   userInfo: savedToken
     ? {
@@ -21,7 +25,6 @@ const preloadedUserState = {
         refreshToken: "",
       }
     : null,
-  isRegistrationComplete: false,
   isLoading: false,
   isError: false,
   errorMessage: "",

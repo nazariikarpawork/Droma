@@ -1,11 +1,16 @@
 import React, { useState } from 'react';
 import styles from './EmailInput.module.scss';
 
-const EmailInput = ({ initialValue, onEmailChange }) => {
+interface EmailInputProps {
+    initialValue: string;
+    onEmailChange: (email: string) => void;
+}
+
+const EmailInput = ({ initialValue, onEmailChange }: EmailInputProps) => {
     const [email, setEmail] = useState(initialValue);
     const [isSubmitted, setIsSubmitted] = useState(false);
 
-    const handleChange = (e) => {
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setEmail(e.target.value);
         onEmailChange(e.target.value);
     };

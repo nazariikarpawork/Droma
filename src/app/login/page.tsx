@@ -1,9 +1,10 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { unwrapResult } from "@reduxjs/toolkit";
 import { fetchUserInfo, loginUser } from "../../redux/user/user.slice";
-import { RootState } from "../../redux/store";
+import { AppDispatch, RootState } from "../../redux/store";
 import styles from "./login.module.scss";
 import Link from "next/link";
 import { NextPage } from "next";
@@ -19,8 +20,8 @@ import EmailInput from "../(components)/EmailInput/EmailInput";
 
 const LoginPage: NextPage = () => {
   const router = useRouter();
-  const dispatch = useDispatch();
-  const userInfo = useSelector((state: RootState) => state.user);
+  const dispatch = useAppDispatch();
+  const userInfo = useAppSelector((state: RootState) => state.user.userInfo);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -34,7 +35,7 @@ const LoginPage: NextPage = () => {
     }
   }, [userInfo, router]);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitted(true);
 
@@ -47,7 +48,9 @@ const LoginPage: NextPage = () => {
     setIsLoading(true);
 
     try {
-      await dispatch(loginUser({ email, password }));
+      // Unwrapped so a rejected login lands in the catch below; a bare
+      // dispatch resolves either way and a wrong password showed nothing.
+      unwrapResult(await dispatch(loginUser({ email, password })));
       setIsLoading(false);
       router.push("/");
     } catch (error) {
