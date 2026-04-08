@@ -1,11 +1,11 @@
 import React from "react";
 import styles from "./WeekStat.module.scss";
 import { Title } from "../../../(components)/index";
+import { ThisWeekStatResponse } from "@/redux/client/client.slice";
+
 interface WeekStatProps {
-  thisWeekStat: {
-    workoutsCount: number;
-    usersCount: number;
-  };
+  /** [] until the request lands. */
+  thisWeekStat: ThisWeekStatResponse | [];
 }
 
 const WeekStat: React.FC<WeekStatProps> = React.memo(({ thisWeekStat }) => {

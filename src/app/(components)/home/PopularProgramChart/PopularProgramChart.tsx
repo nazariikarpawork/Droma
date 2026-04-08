@@ -1,18 +1,15 @@
 import React from "react";
 import { Doughnut } from "react-chartjs-2";
 import "chart.js/auto";
+import type { ChartOptions } from "chart.js";
 import styles from "./PopularProgramChart.module.scss";
 import { Title } from "../..";
 import NoChart from "./NoChart/NoChart";
 
-interface PopularProgram {
-  title: string;
-  percentage: number;
-}
+import { PopularProgramShare } from "@/redux/program/program.slice";
 
 interface PopularProgramChartProps {
-  popularPrograms: object;
-  mostPopularPrograms: PopularProgram[];
+  popularPrograms?: PopularProgramShare[];
 }
 
 const PopularProgramChart: React.FC<PopularProgramChartProps> = ({
@@ -20,7 +17,7 @@ const PopularProgramChart: React.FC<PopularProgramChartProps> = ({
 }) => {
   const isProgramsArray = Array.isArray(popularPrograms);
 
-  const adjustPercentages = (programs: any[]) => {
+  const adjustPercentages = (programs: PopularProgramShare[]) => {
     const roundedPercentages = programs.map((program: { percentage: number }) =>
       Math.round(program.percentage)
     );
@@ -64,7 +61,7 @@ const PopularProgramChart: React.FC<PopularProgramChartProps> = ({
     ],
   };
 
-  const options = {
+  const options: ChartOptions<"doughnut"> = {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {

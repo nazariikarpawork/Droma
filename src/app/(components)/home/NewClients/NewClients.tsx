@@ -5,8 +5,16 @@ import Image from "next/image";
 import { Title } from "../../../(components)/index";
 import Logo from "../../../../../public/images/logo/TFLogo.png";
 import NoNewClients from "./NoNewClients/NoNewClients";
+import { NewClientsThisWeekResponse } from "@/redux/client/client.slice";
 
-const NewClients: React.FC = ({ newClientsThisWeek }) => {
+interface NewClientsProps {
+  /** [] until the request lands. */
+  newClientsThisWeek: NewClientsThisWeekResponse | [];
+}
+
+const NewClients: React.FC<NewClientsProps> = ({ newClientsThisWeek }) => {
+  const users = Array.isArray(newClientsThisWeek) ? [] : newClientsThisWeek.users;
+
   const Shortened = (title: string, maxLength = 15) => {
     if (title?.length > maxLength) {
       return title.substring(0, maxLength) + "...";
@@ -18,7 +26,7 @@ const NewClients: React.FC = ({ newClientsThisWeek }) => {
     <div className={styles.newClientBox}>
       <Title text="New clients this week" />
       <div className={styles.tableBox}>
-        {newClientsThisWeek.users && newClientsThisWeek.users.length > 0 ? (
+        {users && users.length > 0 ? (
           <>
             <table className={styles.clientsTable}>
               <thead className={styles.tableHeader}>
@@ -40,9 +48,10 @@ const NewClients: React.FC = ({ newClientsThisWeek }) => {
                 </tr>
               </thead>
               <tbody className={styles.tableBody}>
-                {newClientsThisWeek.users.map((client, index) => {
-                  const avatarUrl =
-                    client.avatarUrl !== "" ? client.avatarUrl : Logo;
+                {users.map((client, index) => {
+                  // The API omits avatarUrl for runners without a photo; an
+                  // undefined src made next/image throw and took the page down.
+                  const avatarUrl = client.avatarUrl || Logo;
 
                   return (
                     <tr key={index} className={styles.client}>
@@ -63,10 +72,13 @@ const NewClients: React.FC = ({ newClientsThisWeek }) => {
                         </div>
                       </td>
                       <td className={styles.clientGoal}>
-                        {Shortened(client?.goal)}
+                        {/* Goal and title live on the populated program; the
+                            response has no top-level goal/program, so these
+                            columns used to be blank. */}
+                        {Shortened(client.programId?.goal ?? "")}
                       </td>
                       <td className={styles.clientProgram}>
-                        <div>{client.program}</div>
+                        <div>{client.programId?.title}</div>
                       </td>
                     </tr>
                   );

@@ -4,47 +4,27 @@ import Image from "next/image";
 import Logo from "../../../../../public/images/logo/TFLogo.png";
 import { Title } from "../../../(components)/index";
 import NoTopActive from "./NoTopActiveClients/NoTopActiveClients";
-interface ClientProfile {
-  averagePace: {
-    pace: string;
-    units: string;
-  };
-  dateOfBirth: string;
-  fullname: string;
-  goalPace: {
-    pace: string;
-    units: string;
-  };
-  trainingPreferences: string;
-  workouts: string[];
-}
-interface Client {
-  avatarUrl: any;
-  profile: ClientProfile;
-  workoutCount: number;
-  _id: string;
-  yearsOfTraining: string;
-}
-
+import { TopClientsResponse } from "@/redux/client/client.slice";
 interface TopActiveClientsProps {
-  clients: {
-    avatarUrl: string;
-    topUsers: Client[];
-  };
+  /** [] until the request lands. */
+  clients: TopClientsResponse | [];
 }
 
 const TopActiveClients: React.FC<TopActiveClientsProps> = React.memo(
   ({ clients }) => {
+    const topUsers = Array.isArray(clients) ? [] : clients.topUsers;
+
     return (
       <div className={styles.topActiveClients}>
         <div className={styles.titleSection}>
           <Title text="Top active clients" />
         </div>
         <div className={styles.clientsList}>
-          {clients.topUsers && clients.topUsers.length > 0 ? (
-            clients.topUsers.map((client) => {
-              const avatarUrl =
-                client.avatarUrl !== "" ? client.avatarUrl : Logo;
+          {topUsers && topUsers.length > 0 ? (
+            topUsers.map((client) => {
+              // null for runners without a photo; a null src made next/image
+              // throw and took the page down.
+              const avatarUrl = client.avatarUrl || Logo;
 
               return (
                 <div key={client._id} className={styles.userProfile}>
@@ -62,7 +42,7 @@ const TopActiveClients: React.FC<TopActiveClientsProps> = React.memo(
                     <p>
                       Age:{" "}
                       {new Date().getFullYear() -
-                        new Date(client.profile.dateOfBirth).getFullYear()}{" "}
+                        new Date(client.profile.dateOfBirth ?? "").getFullYear()}{" "}
                       y.o.
                     </p>
                     <hr className={styles.line} color="#EDEDED" />

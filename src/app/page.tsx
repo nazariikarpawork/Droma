@@ -10,7 +10,7 @@ import {
 } from "./(components)";
 import React, { useEffect } from "react";
 import dynamic from "next/dynamic";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
   fetchAllClients,
   fetchNewClientsThisWeek,
@@ -21,18 +21,23 @@ import NoHomeClients from "./(components)/home/NoClientsHome/NoClientsHome";
 import { fetchPopularPrograms } from "@/redux/program/program.slice";
 
 const Home: NextPage = () => {
-  const dispatch = useDispatch();
-  const topClients = useSelector((state) => state.client.topClients);
-  const thisWeekStat = useSelector((state) => state.client.thisWeekStat);
-  const newClientsThisWeek = useSelector(
+  const dispatch = useAppDispatch();
+  const topClients = useAppSelector((state) => state.client.topClients);
+  const thisWeekStat = useAppSelector((state) => state.client.thisWeekStat);
+  const newClientsThisWeek = useAppSelector(
     (state) => state.client.newClientsThisWeek
   );
-  const userInfo = useSelector(
+  const userInfo = useAppSelector(
     (state) => state.user.userInfo
   );
-  const popularPrograms = useSelector((state) => state.program.popularPrograms);
-  const isLoading = useSelector((state) => state.client.isLoading);
-  const userCount = useSelector((state) => state.client.clients.userCount);
+  const popularPrograms = useAppSelector((state) => state.program.popularPrograms);
+  const isLoading = useAppSelector((state) => state.client.isLoading);
+  const userCount = useAppSelector((state) =>
+    Array.isArray(state.client.clients) ? undefined : state.client.clients.userCount
+  );
+
+  // Each slot holds [] until its request lands, then the response object.
+  const notLoaded = (value: unknown) => Array.isArray(value) && value.length === 0;
 
   useEffect(() => {
 
@@ -40,19 +45,20 @@ const Home: NextPage = () => {
       dispatch(fetchAllClients());
     }
 
-    if (!topClients || topClients.length === 0) {
+    if (notLoaded(topClients)) {
       dispatch(fetchTopClients());
     }
 
-    if (!thisWeekStat || thisWeekStat.length === 0) {
+    if (notLoaded(thisWeekStat)) {
       dispatch(fetchThisWeek());
     }
 
-    if (!newClientsThisWeek || newClientsThisWeek.length === 0) {
+    if (notLoaded(newClientsThisWeek)) {
       dispatch(fetchNewClientsThisWeek());
     }
-    
-    if (!popularPrograms || popularPrograms.length === 0) {
+
+    // Also true for an empty bare-array response, as before.
+    if (notLoaded(popularPrograms)) {
       dispatch(fetchPopularPrograms());
     }
 
@@ -75,7 +81,16 @@ const Home: NextPage = () => {
           <div className={styles.container}>
             <div className={styles.chartContainer}>
               <WeekStat thisWeekStat={thisWeekStat} />
-              <PopularProgramChart popularPrograms={popularPrograms.mostPopularPrograms} />
+              {/* The backend sends a bare array for up to three programs and
+                  wraps it in mostPopularPrograms only when it adds "Others";
+                  reading the wrapper alone left small trainers with no chart. */}
+              <PopularProgramChart
+                popularPrograms={
+                  Array.isArray(popularPrograms)
+                    ? popularPrograms
+                    : popularPrograms.mostPopularPrograms
+                }
+              />
             </div>
             <div className={styles.clientContainer}>
               <NewClients newClientsThisWeek={newClientsThisWeek} />
