@@ -4,7 +4,7 @@ import styles from "./BackNav.module.scss";
 
 interface BackNavProps {
   backText?: string;
-  backPath?: string;
+  backPath: string;
   middleText?: string;
   middlePath?: string;
   secondMiddleText?: string;
@@ -39,7 +39,7 @@ const BackNav: React.FC<BackNavProps> = ({
       <span className={styles.slash}> / </span>
       {middleText && (
         <>
-          <Link  className={styles.backLink} href={middlePath}>
+          <Link  className={styles.backLink} href={middlePath ?? ""}>
             {middleText}
           </Link>
 

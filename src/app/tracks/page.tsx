@@ -1,20 +1,20 @@
 "use client";
 import React, { useEffect, useState, useCallback } from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { NextPage } from "next";
 import { PageContentLoader, SearchSortAdd, Title } from "../(components)/index";
 import TrackModal from "./(components)/TracksModal/TracksModal";
 import NoAudio from "./(components)/NoAudio/NoAudio";
 import AudioTrackList from "./(components)/TracksList/TracksList";
-import { fetchAllAudioTracks } from "@/redux/audio/audio.slice";
+import { AudioTrack, fetchAllAudioTracks } from "@/redux/audio/audio.slice";
 import TrackList from "./(components)/TracksList/TracksList";
 
 const AudioTracks: NextPage = () => {
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [sortOption, setSortOption] = useState("");
-  const dispatch = useDispatch();
-  const { tracks: audio, isTrackCreated } = useSelector(
+  const dispatch = useAppDispatch();
+  const { tracks: audio } = useAppSelector(
     (state) => state.audioTracks
   );
 
@@ -24,18 +24,13 @@ const AudioTracks: NextPage = () => {
     { value: "alphabetical", label: "Title A-Z" },
   ];
 
-  type AudioTrack = {
-    createdAt: string;
-    trackName: string;
-  };
-
   useEffect(() => {
     dispatch(fetchAllAudioTracks());
   }, [dispatch]);
 
   const getSortedTracks = useCallback(() => {
     let sortedTracks = [...(audio.audios ?? [])];
-    const sortFunctions = {
+    const sortFunctions: Record<string, (a: AudioTrack, b: AudioTrack) => number> = {
       latest: (a: AudioTrack, b: AudioTrack) =>
         new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
       oldest: (a: AudioTrack, b: AudioTrack) =>

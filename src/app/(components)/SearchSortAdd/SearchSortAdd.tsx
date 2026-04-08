@@ -4,12 +4,18 @@ import AddIcon from "../../../../public/images/Plus.svg";
 import Image from "next/image";
 import { CustomSelect } from "../index";
 
+// Not "Option": that name is the DOM's <option> constructor.
+interface SortOption {
+  value: string;
+  label: string;
+}
+
 interface SearchSortAddProps {
   showAddButton?: boolean;
   onSearch?: (searchText: string) => void;
   onSort?: (event: React.ChangeEvent<HTMLSelectElement>) => void;
   onAddClick?: () => void;
-  sortOptions?: { value: string; label: string }[];
+  sortOptions?: SortOption[];
   selectedSortOption?: string;
 }
 
@@ -21,11 +27,11 @@ const SearchSortAdd: React.FC<SearchSortAddProps> = ({
   onAddClick,
   onSort,
 }) => {
-  const [selectedOption, setSelectedOption] = useState<Option | null>(
+  const [selectedOption, setSelectedOption] = useState<SortOption | null>(
     sortOptions.find((option) => option.value === selectedSortOption) || null
   );
 
-  const handleSortChange = (selectedOption) => {
+  const handleSortChange = (selectedOption: SortOption | null) => {
     if (selectedOption) {
       if (typeof onSort === "function") {
         onSort({ target: { value: selectedOption.value } } as any);

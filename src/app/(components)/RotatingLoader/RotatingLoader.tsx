@@ -2,11 +2,12 @@ import React from 'react';
 import { RotatingLines } from 'react-loader-spinner';
 
 interface RotatingLoaderProps {
+  // Accepted for existing callers, but RotatingLines sizes itself by width only.
   height: string;
   width: string;
 }
 
-const RotatingLoader: React.FC<RotatingLoaderProps> = ({ height, width }) => (
+const RotatingLoader: React.FC<RotatingLoaderProps> = ({ width }) => (
   <div
     style={{
       display: "flex",
@@ -16,7 +17,6 @@ const RotatingLoader: React.FC<RotatingLoaderProps> = ({ height, width }) => (
   >
     <RotatingLines
       visible={true}
-      height={height} 
       width={width} 
       strokeWidth="5"
       strokeColor="grey"

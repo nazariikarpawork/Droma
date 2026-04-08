@@ -1,6 +1,6 @@
 "use client";
 import React, { useCallback, useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { NextPage } from "next";
 import { PageContentLoader, SearchSortAdd, Title } from "../(components)/index";
 import { fetchAudioCollections } from "@/redux/audioCollection/audioCollection.slice";
@@ -11,12 +11,12 @@ import CollectionsList from "./(components)/CollectionsList/CollectionsList";
 import NoCollections from "./(components)/NoCollections/NoCollections";
 
 const AudioCollections: NextPage = () => {
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useAppDispatch();
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [sortOption, setSortOption] = useState("");
 
-  const { collections, collectionCount, isLoading } = useSelector(
+  const { collections, collectionCount, isLoading } = useAppSelector(
     (state: any) => state.audioCollections
   );
 

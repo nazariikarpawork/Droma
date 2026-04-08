@@ -2,14 +2,35 @@ import { API_URL } from "@/redux/api";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { RootState } from "../store";
 
-interface AudioTrack {
+type Relation = { title: string; _id: string } | null | undefined;
+
+/** One track as /getTrainersAudioTracks returns it. */
+export interface AudioTrack {
+  _id: string;
   audioFile: string;
   createdAt: string;
-  id: any;
+  trackName: string;
+  duration: string;
+  // Optional since the backend stopped requiring them — a track may be keyed by
+  // incline/cadence alone.
+  pace_id?: Relation;
+  intensity_id?: Relation;
+  distance_id?: Relation;
+  incline?: string;
+  cadence?: string;
+  part_number?: number;
+  updatedAt: string;
+  userId: string;
+}
+
+/** /getTrainersAudioTracks's response; empty until the first fetch lands. */
+interface AudioTracksResponse {
+  audios?: AudioTrack[];
+  audioCount?: number;
 }
 
 interface AudioState {
-  tracks: AudioTrack[];
+  tracks: AudioTracksResponse;
   isLoading: boolean;
   isError: boolean;
   errorMessage: string;
@@ -19,7 +40,7 @@ interface AudioState {
 }
 
 const initialState: AudioState = {
-  tracks: [],
+  tracks: {},
   isLoading: false,
   isError: false,
   errorMessage: "",
@@ -246,7 +267,7 @@ export const updateAudioTrack = createAsyncThunk(
   async (updateData: any, { getState, rejectWithValue }) => {
     const { id, pace_id, intensity_id, distance_id, incline, cadence, part_number } =
       updateData;
-    const token = getState().user.userInfo?.token;
+    const token = (getState() as RootState).user.userInfo?.token;
 
     if (!token) {
       return rejectWithValue("Token not found");
@@ -278,7 +299,9 @@ export const updateAudioTrack = createAsyncThunk(
 
       return await response.json();
     } catch (error) {
-      return rejectWithValue(error.message || "Unknown error");
+      return rejectWithValue(
+        error instanceof Error ? error.message : "Unknown error"
+      );
     }
   }
 );
@@ -343,7 +366,7 @@ const audioSlice = createSlice({
       .addCase(fetchPaceId.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.error.message;
+        state.errorMessage = action.error.message ?? "";
       })
       .addCase(fetchIntensityId.pending, (state) => {
         state.isLoading = true;
@@ -355,7 +378,7 @@ const audioSlice = createSlice({
       .addCase(fetchIntensityId.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.error.message;
+        state.errorMessage = action.error.message ?? "";
       })
       .addCase(fetchDistanceId.pending, (state) => {
         state.isLoading = true;
@@ -367,7 +390,7 @@ const audioSlice = createSlice({
       .addCase(fetchDistanceId.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.error.message;
+        state.errorMessage = action.error.message ?? "";
       })
       .addCase(updateAudioTrack.pending, (state) => {
         state.isLoading = true;

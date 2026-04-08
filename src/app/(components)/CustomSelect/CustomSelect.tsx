@@ -1,6 +1,7 @@
 import React from "react";
 import Select, {
   components as defaultComponents,
+  DropdownIndicatorProps,
   StylesConfig,
 } from "react-select";
 import "./CustomSelect.scss";
@@ -22,7 +23,10 @@ interface CustomSelectProps {
   colorBlack?: boolean;
 }
 
-const CustomDropdownIndicator = ({ sort, ...props }) => {
+const CustomDropdownIndicator = ({
+  sort,
+  ...props
+}: DropdownIndicatorProps<Option, false> & { sort: boolean }) => {
   return (
     <defaultComponents.DropdownIndicator {...props}>
       {sort ? <SortArrow /> : <SelectArrow />}
@@ -41,9 +45,9 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
   colorBlack = false,
 }) => {
   const customComponents = {
-    DropdownIndicator: (
-      props: React.JSX.IntrinsicAttributes & { [x: string]: any; sort: any }
-    ) => <CustomDropdownIndicator sort={sort} {...props} />,
+    DropdownIndicator: (props: DropdownIndicatorProps<Option, false>) => (
+      <CustomDropdownIndicator {...props} sort={sort} />
+    ),
   };
 
   const customStyles: StylesConfig<Option, false> = {

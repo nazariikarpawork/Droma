@@ -73,7 +73,9 @@ export const fetchCoachData = createAsyncThunk(
     try {
       return await fetchWithToken("user/me");
     } catch (error) {
-      return thunkAPI.rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(
+        error instanceof Error ? error.message : "Unknown error"
+      );
     }
   }
 );
@@ -101,7 +103,9 @@ export const updateTrainerInfo = createAsyncThunk(
       thunkAPI.dispatch(fetchCoachData());
       return responseData;
     } catch (error) {
-      return thunkAPI.rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(
+        error instanceof Error ? error.message : "Unknown error"
+      );
     }
   }
 );
@@ -127,7 +131,9 @@ export const changePassword = createAsyncThunk(
         repeatNewPassword,
       });
     } catch (error) {
-      return thunkAPI.rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(
+        error instanceof Error ? error.message : "Unknown error"
+      );
     }
   }
 );

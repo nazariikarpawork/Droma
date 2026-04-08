@@ -10,26 +10,9 @@ import DeleteTrackModal from "../DeleteTrackModal/DeleteTrackModal";
 import NoAudio from "../NoAudio/NoAudio";
 import { inclineOptions, cadenceOptions } from "../../(constants)/trackOptions";
 import { AppDispatch } from "@/redux/store";
+import { AudioTrack } from "@/redux/audio/audio.slice";
 
-type Relation = { title: string; _id: string } | null | undefined;
-
-type Track = {
-  _id: string;
-  audioFile: string;
-  createdAt: string;
-  trackName: string;
-  duration: string;
-  // Optional since the backend stopped requiring them — a track may be keyed by
-  // incline/cadence alone.
-  pace_id?: Relation;
-  intensity_id?: Relation;
-  distance_id?: Relation;
-  incline?: string;
-  cadence?: string;
-  part_number?: number;
-  updatedAt: string;
-  userId: string;
-};
+type Track = AudioTrack;
 
 type AudioTrackListProps = {
   tracks: Track[];

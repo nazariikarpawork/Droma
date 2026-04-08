@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useMemo, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import styles from "./CollectionModal.module.scss";
 import { Checkbox } from "@/app/(components)";
 import ModalShell from "@/app/(components)/ModalShell/ModalShell";
@@ -44,11 +44,11 @@ const formatDuration = (duration: unknown): string =>
   typeof duration === "string" ? duration : "";
 
 const CollectionModal: React.FC<CollectionModalProps> = ({ isOpen, toggleModal, collection }) => {
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useAppDispatch();
   const isEdit = Boolean(collection);
 
-  const { audios } = useSelector((state: any) => state.audioTracks.tracks) ?? { audios: [] };
-  const { activeCollection, isDetailsLoading, isLoading, errorMessage, isError } = useSelector(
+  const { audios } = useAppSelector((state) => state.audioTracks.tracks);
+  const { activeCollection, isDetailsLoading, isLoading, errorMessage, isError } = useAppSelector(
     (state: any) => state.audioCollections
   );
 
