@@ -654,9 +654,10 @@ const programSlice = createSlice({
         state.isLoading = false;
         state.errorMessage = action.payload as string;
       })
-      .addCase(updateProgram.pending, (state, action) => {
+      .addCase(updateProgram.pending, (state) => {
+        // currentProgram stays: clearing it blanked the title and breadcrumb
+        // for the whole save, and for good if the save failed.
         state.isLoading = true;
-        state.currentProgram = [];
       })
       .addCase(fetchFreeAudioOnWeek.fulfilled, (state, action) => {
         state.isFreeAudioLoading = false;

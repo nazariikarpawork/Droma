@@ -14,6 +14,7 @@ import ProgramToolkit from "./(components)/ProgramToolkit/ProgramControlPanel";
 import ProgramWeeks from "./(components)/ProgramWeeks/ProgramWeeks";
 import type { Week } from "./(components)/ProgramWeeks/ProgramWeeks";
 import { PageContentLoader } from "@/app/(components)";
+import ConfirmDialog from "@/app/(components)/ConfirmDialog/ConfirmDialog";
 import { daysOfWeek, modifyDays, modifyUpdateWeeks } from "@/helpers";
 import type { DescriptionChange, IntensityChange } from "@/helpers";
 
@@ -38,6 +39,11 @@ export default function ProgramDetails() {
   const [changedIntensities, setChangedIntensities] = useState<
     IntensityChange[]
   >([]);
+  // A failed save: the message, and whether the edits are still pending (a
+  // full failure, so retrying makes sense) or were partly applied (207).
+  const [saveProblem, setSaveProblem] = useState<
+    { message: string; details: string[]; canRetry: boolean } | null
+  >(null);
   const isDashBordEdited =
     !!changedDescriptions.length ||
     !!weeksToDelete.length ||
@@ -91,17 +97,35 @@ export default function ProgramDetails() {
       updateDays: changesToSave,
     });
 
-    const data = await dispatch(updateProgram({ updatedProgram, programId }));
+    const result = await dispatch(updateProgram({ updatedProgram, programId }));
+
+    // Nothing was saved: keep every pending edit so the trainer can retry.
+    // This used to clear them first and then throw on the missing response.
+    if (!updateProgram.fulfilled.match(result)) {
+      setSaveProblem({
+        message: (result.payload as string | undefined) ?? "The program could not be saved.",
+        details: [],
+        canRetry: true,
+      });
+      return;
+    }
+
     setWeeksVisibility({});
     setWeeksToDelete([]);
     setChangedDescriptions([]);
     setChangedIntensities([]);
+    setWeeks([...result.payload.currentWeeks]);
 
-    const modArr = updateProgram.fulfilled.match(data)
-      ? data.payload.currentWeeks
-      : undefined;
-    // A rejected save leaves this undefined and the spread throws, as it always has.
-    setWeeks([...modArr!]);
+    // 207: the rest was saved and currentWeeks is the server's state, but some
+    // changes were rejected — say which instead of reporting success.
+    const errors = (result.payload.errors ?? []) as { error?: string }[];
+    if (errors.length) {
+      setSaveProblem({
+        message: "Some changes were not saved.",
+        details: errors.map((e) => e.error ?? "Unknown error"),
+        canRetry: false,
+      });
+    }
   };
   const updateExerciseDescription = (
     weekIndex: number,
@@ -253,6 +277,28 @@ export default function ProgramDetails() {
         onEdit={onEdit}
         setOnEdit={setOnEdit}
       />
+      <ConfirmDialog
+        isOpen={saveProblem !== null}
+        title={saveProblem?.canRetry ? "Changes not saved" : "Saved with errors"}
+        onCancel={() => setSaveProblem(null)}
+        onConfirm={() => {
+          const retry = saveProblem?.canRetry;
+          setSaveProblem(null);
+          if (retry) saveChanges();
+        }}
+        confirmLabel={saveProblem?.canRetry ? "Try again" : "OK"}
+        cancelLabel="Close"
+      >
+        <p>{saveProblem?.message}</p>
+        {saveProblem?.canRetry && <p>Your edits are still here.</p>}
+        {!!saveProblem?.details.length && (
+          <ul>
+            {saveProblem.details.map((detail, i) => (
+              <li key={i}>{detail}</li>
+            ))}
+          </ul>
+        )}
+      </ConfirmDialog>
     </div>
   );
 }
