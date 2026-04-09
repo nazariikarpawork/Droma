@@ -90,7 +90,8 @@ const SetIntensityModal: React.FC<SetIntensityModalProps> = ({
   // Compare the selected option's id, not the option object — the previous version
   // compared a string against an object, so the Save button was never disabled.
   const isDisabled =
-    initialIntensityId === (selectedIntensity?.value ?? null) &&
+    // Days added this session have no intensity yet: undefined, not null.
+    (initialIntensityId ?? null) === (selectedIntensity?.value ?? null) &&
     initialSprintsRecommended === isSprintsRecommended;
 
   return (

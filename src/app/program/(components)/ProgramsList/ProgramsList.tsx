@@ -20,18 +20,27 @@ const usePrograms = () => {
     return Array.isArray(programs) ? undefined : programs.programs;
   });
   const isLoading = useAppSelector((state) => state.program.isLoading);
+  // From this request's own result: the slice's isError is shared with every
+  // other program action and can be stale.
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   React.useEffect(() => {
-    dispatch(fetchTrainerPrograms());
+    dispatch(fetchTrainerPrograms()).then((result) => {
+      setLoadError(
+        fetchTrainerPrograms.rejected.match(result)
+          ? (result.payload as string | undefined) ?? "Unknown error"
+          : null
+      );
+    });
   }, [dispatch]);
-  return { programs, isLoading };
+  return { programs, isLoading, loadError };
 };
 
 const ProgramsList: React.FC<ProgramsListProps> = ({
   sortOption,
   searchText,
 }) => {
-  const { programs, isLoading } = usePrograms();
+  const { programs, isLoading, loadError } = usePrograms();
   const [sortOrder, setSortOrder] = useState("latest");
   const [modalIsOpen, setModalIsOpen] = useState<boolean>(false);
   const toggleModal = () => {
@@ -70,6 +79,15 @@ const ProgramsList: React.FC<ProgramsListProps> = ({
   
   if (isLoading) {
     return <PageContentLoader />;
+  }
+
+  if (loadError) {
+    return (
+      <div className={styles.container}>
+        <List />
+        <p className={styles.noProgramText}>Could not load programs: {loadError}</p>
+      </div>
+    );
   }
 
   if (sortedPrograms.length === 0) {

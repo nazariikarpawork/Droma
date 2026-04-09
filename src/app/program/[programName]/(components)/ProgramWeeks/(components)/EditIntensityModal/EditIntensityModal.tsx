@@ -86,7 +86,8 @@ const EditIntensityModal: React.FC<EditIntensityModalProps> = ({
   };
 
   const isDisabled =
-    initialIntensityId === (selectedIntensity?.value ?? null) &&
+    // Days added this session have no intensity yet: undefined, not null.
+    (initialIntensityId ?? null) === (selectedIntensity?.value ?? null) &&
     initialSprintsRecommended === isSprintsRecommended;
 
   return (

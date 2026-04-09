@@ -50,7 +50,8 @@ const AudioList = ({
     <div className={styles.audioTracksList}>
       {tracks?.map((audioTrack) => (
         <div key={audioTrack.id} className={styles.audioItem}>
-          <ShortenedText title={audioTrack.trackName} maxLength={10} />
+          {/* Short enough not to be cut at 10 characters. */}
+          <ShortenedText title={audioTrack.trackName ?? "(deleted)"} maxLength={10} />
           <span
             className={styles.closeIcon}
             onClick={(event) => handleDeleteAudio(event, audioTrack.id)}

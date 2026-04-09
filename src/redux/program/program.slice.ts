@@ -35,7 +35,8 @@ export interface CreateProgramResponse {
 
 export interface ProgramAudioTrack {
   id: string;
-  trackName: string;
+  /** null when the track was deleted (and, before a backend fix, for names without an extension). */
+  trackName: string | null;
 }
 
 export interface ProgramDay {
@@ -252,7 +253,11 @@ export const fetchTrainerPrograms = createAsyncThunk(
         }
       );
 
+      // An error body used to be stored as the program list: an empty page
+      // with an undefined count.
       if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || errorData.error || "Failed to load programs");
       }
 
       return (await response.json()) as TrainerProgramsResponse;
@@ -697,9 +702,10 @@ const programSlice = createSlice({
       .addCase(createProgram.pending, (state) => {
         state.isLoading = false;
       })
-      .addCase(createProgram.fulfilled, (state, action) => {
+      .addCase(createProgram.fulfilled, (state) => {
+        // The thunk itself dispatches fetchTrainerPrograms; calling it here
+        // only built an action and dropped it.
         state.isLoading = false;
-        fetchTrainerPrograms();
       })
       .addCase(createProgram.rejected, (state, action) => {
         state.isLoading = false;
