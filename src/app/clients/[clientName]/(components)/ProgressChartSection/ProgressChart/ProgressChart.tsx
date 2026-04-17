@@ -7,6 +7,8 @@ import {
   CategoryScale,
   LinearScale,
   BarElement,
+  LineElement,
+  PointElement,
   Title,
   Tooltip,
   Legend,
@@ -14,10 +16,14 @@ import {
 import NoProgress from "../NoProgress/NoProgress";
 import type { ProgressCharts } from "@/redux/clientInfo/clientInfo.slice";
 
+// The "today" chart is a line: without these two it only worked if the home
+// page had already loaded chart.js/auto, which registers everything.
 ChartJS.register(
   CategoryScale,
   LinearScale,
   BarElement,
+  LineElement,
+  PointElement,
   Title,
   Tooltip,
   Legend
@@ -52,7 +58,9 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
       x: {
         grid: {
           display: false,
-          drawBorder: false,
+        },
+        border: {
+          display: false,
         },
         ticks: {
           font: {
@@ -61,11 +69,16 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
         },
       },
       y: {
+        beginAtZero: true,
         grid: {
           color: "#E0E0E0",
-          borderDash: [8, 4],
-          drawBorder: false,
-          beginAtZero: true,
+        },
+        // chart.js 4 moved the axis line and the grid-line dash from `grid`
+        // to `border`, and beginAtZero belongs to the scale; the v3 keys here
+        // were silently ignored.
+        border: {
+          display: false,
+          dash: [8, 4],
         },
         ticks: {
           font: {
@@ -215,7 +228,9 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
       x: {
         grid: {
           display: false,
-          drawBorder: false,
+        },
+        border: {
+          display: false,
         },
         ticks: {
           font: {
@@ -226,11 +241,16 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
         },
       },
       y: {
+        beginAtZero: true,
         grid: {
           color: "#E0E0E0",
-          borderDash: [8, 4],
-          drawBorder: false,
-          beginAtZero: true,
+        },
+        // chart.js 4 moved the axis line and the grid-line dash from `grid`
+        // to `border`, and beginAtZero belongs to the scale; the v3 keys here
+        // were silently ignored.
+        border: {
+          display: false,
+          dash: [8, 4],
         },
         ticks: {
           font: {
@@ -239,9 +259,6 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
           },
           color: "#2C2C30",
           padding: 10,
-        },
-        border: {
-          display: false,
         },
       },
     },
@@ -277,7 +294,9 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
       x: {
         grid: {
           display: false,
-          drawBorder: false,
+        },
+        border: {
+          display: false,
         },
         ticks: {
           font: {
@@ -288,12 +307,17 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
         },
       },
       y: {
+        beginAtZero: true,
         grid: {
           drawTicks: false,
           color: "#E0E0E0",
-          borderDash: [8, 4],
-          drawBorder: false,
-          beginAtZero: true,
+        },
+        // chart.js 4 moved the axis line and the grid-line dash from `grid`
+        // to `border`, and beginAtZero belongs to the scale; the v3 keys here
+        // were silently ignored.
+        border: {
+          display: false,
+          dash: [8, 4],
         },
         ticks: {
           font: {
@@ -302,9 +326,6 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
           },
           padding: 10,
           color: "#2C2C30",
-        },
-        border: {
-          display: false,
         },
       },
     },
@@ -383,7 +404,8 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
     {currentData && hasNonZeroData(currentData.datasets[0].data) ? (
         <div className={styles.chartContainer}>
         <p className={styles.chartTitle}>
-          {activeChart === "Today" ? "Time (min) per distance (mi)" : "Distance (mi)"}
+          {/* The key is lowercase; comparing with "Today" never matched. */}
+          {activeChart === "today" ? "Time (min) per distance (mi)" : "Distance (mi)"}
         </p>
         {getChartComponent()}
         </div>

@@ -17,7 +17,9 @@ const ClientProfile: React.FC<ClientProfileProps> = ({
   name,
 }) => {
 
-  const avatarUrl = imageUrl !== "" ? imageUrl : Logo;
+  // The backend sends "-" for a runner without a photo; next/image can't parse
+  // it as a URL and threw, taking the client page down.
+  const avatarUrl = imageUrl && imageUrl !== "-" ? imageUrl : Logo;
 
   return (
     <div className={styles.profileContainer}>
