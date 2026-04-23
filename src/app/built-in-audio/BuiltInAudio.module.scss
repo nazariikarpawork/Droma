@@ -1,0 +1,127 @@
+@use "../(styles)/modalTokens" as t;
+
+.intro {
+  max-width: 760px;
+  margin-top: 12px;
+  color: t.$grey;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.notice,
+.error {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.notice {
+  color: #2e7d4f;
+}
+
+.error {
+  color: t.$danger;
+}
+
+.categories {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
+  gap: 24px;
+}
+
+.card {
+  background-color: white;
+  border-radius: 24px;
+  padding: 28px;
+}
+
+.cardTitle {
+  color: t.$dark;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.muted {
+  color: t.$grey;
+  font-size: 14px;
+}
+
+.rows {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid t.$border;
+}
+
+.rowInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 140px;
+  flex: 1;
+}
+
+.rowLabel {
+  color: t.$dark;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.badge {
+  background-color: #fff4e5;
+  color: t.$warn;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.player {
+  height: 36px;
+  width: 240px;
+  max-width: 100%;
+}
+
+.rowActions {
+  display: flex;
+  gap: 8px;
+}
+
+.primaryButton,
+.secondaryButton {
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+}
+
+.primaryButton {
+  background-color: t.$accent;
+  border: 1px solid t.$accent;
+  color: white;
+
+  &:hover:not(:disabled) {
+    background-color: t.$accent-hover;
+  }
+}
+
+.secondaryButton {
+  background-color: white;
+  border: 1px solid t.$field-border;
+  color: t.$dark;
+}
