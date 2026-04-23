@@ -9,11 +9,19 @@ import Logo from '../../../../../public/images/logo/TFLogo.png'
 
 interface ClientsListProps {
   clients: Client[];
+  /** True until the client list has loaded; an empty list after that is a search with no matches. */
+  isLoading: boolean;
 }
 
-const ClientsList: React.FC<ClientsListProps> = ({ clients }) => {
-  if (!clients || clients.length === 0) {
+const ClientsList: React.FC<ClientsListProps> = ({ clients, isLoading }) => {
+  if (isLoading) {
     return <PageContentLoader />;
+  }
+
+  // Used to show the loader for any empty list, so a search with no matches
+  // spun forever.
+  if (clients.length === 0) {
+    return <NoClients text="No clients match your search" />;
   }
 
   return (

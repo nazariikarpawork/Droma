@@ -21,6 +21,7 @@ const isDatedWeek = (
 function ProgramWeek() {
   const dispatch = useAppDispatch();
   const [weekData, setWeekData] = useState<WeekOpen | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const pathname = usePathname();
   const pathParts = pathname.split("/");
   const userId = pathParts[2];
@@ -29,15 +30,23 @@ function ProgramWeek() {
   useEffect(() => {
     const fetchData = async () => {
       const actionResult = await dispatch(fetchWeekOpen({ userId, week }));
-      // A rejected fetch leaves its error message here instead.
-      const data = actionResult.payload as WeekOpen;
-      setWeekData(data);
+      // A rejected fetch carries its error message as the payload; stored as
+      // week data it made `weekData.date.start` throw.
+      if (!fetchWeekOpen.fulfilled.match(actionResult)) {
+        setLoadError((actionResult.payload as string | undefined) ?? "Unknown error");
+        return;
+      }
+      setWeekData(actionResult.payload);
     };
 
     fetchData().catch(console.error);
   }, [dispatch, userId, week]);
 
   console.log(weekData, "weekData");
+
+  if (loadError) {
+    return <NoWeekInfo text={`Could not load this week: ${loadError}`} />;
+  }
 
   return (
     <>

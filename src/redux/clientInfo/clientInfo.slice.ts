@@ -268,10 +268,12 @@ const clientInfoSlice = createSlice({
         state.isError = false;
         state.clientData = action.payload;
       })
+      // The thunks reject with rejectWithValue(message), so the reason is in
+      // action.payload; action.error.message is always the generic "Rejected".
       .addCase(fetchClientInfo.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.error.message || "Failed to fetch client info.";
+        state.errorMessage = (action.payload as string | undefined) ?? "Failed to fetch client info.";
       })
       .addCase(clearClientData, (state) => {
         state.clientData = null;
@@ -286,7 +288,7 @@ const clientInfoSlice = createSlice({
       .addCase(getAllProgramWeeks.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.error.message || "Failed to fetch program weeks.";
+        state.errorMessage = (action.payload as string | undefined) ?? "Failed to fetch program weeks.";
       })
       .addCase(fetchWeekOpen.pending, (state) => {
 
@@ -296,7 +298,7 @@ const clientInfoSlice = createSlice({
       })
       .addCase(fetchWeekOpen.rejected, (state, action) => {
         state.isError = true;
-        state.errorMessage = action.error.message || "Failed to fetch week open data.";
+        state.errorMessage = (action.payload as string | undefined) ?? "Failed to fetch week open data.";
       });
   },
 

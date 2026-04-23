@@ -93,7 +93,7 @@ const MyClients: NextPage = () => {
         ]}
         selectedSortOption={sortOption}
       />
-      <ClientsList clients={sortedAndFilteredClients} />
+      <ClientsList clients={sortedAndFilteredClients} isLoading={!fetchedClients} />
     </>
   );
 };
