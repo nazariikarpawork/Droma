@@ -1,24 +1,35 @@
+@use "tokens" as *;
 
-main {
-  background-color: #F4F4F4;
-    padding: 40px;
-  overflow: auto;
-  overflow-x: hidden;
-  height: 100%;
-  flex: 1;
-  padding-bottom: 50px;
-  margin-top: 76px;
-  height: auto;
-  header{
-    width: inherit;
-    overflow-y: hidden;
-    width: 50%;
-    position: fixed;
-    top: 0;
-    right: 0;
-    background-color: white;
-    z-index: 100;
-  }
+:root {
+  color-scheme: dark;
+
+  --bg: #000;
+  --surface-1: #070707;
+  --surface-2: #0a0a0a;
+  --surface-3: #0d0d0d;
+  --surface-4: #111;
+  --surface-hover: #161616;
+
+  --text: #fff;
+  --text-body: rgba(255, 255, 255, 0.62);
+  --text-2: rgba(255, 255, 255, 0.42);
+  --text-3: rgba(255, 255, 255, 0.22);
+  --text-4: rgba(255, 255, 255, 0.14);
+
+  --line: rgba(255, 255, 255, 0.06);
+  --line-soft: rgba(255, 255, 255, 0.04);
+  --line-strong: rgba(255, 255, 255, 0.1);
+  --line-control: rgba(255, 255, 255, 0.16);
+
+  --accent: #fa9bb6;
+  --accent-soft: rgba(250, 155, 182, 0.08);
+  --accent-line: rgba(250, 155, 182, 0.22);
+  --accent-glow: rgba(250, 155, 182, 0.2);
+
+  --danger: #ff6b81;
+  --danger-soft: rgba(255, 107, 129, 0.1);
+  --success: #7ee2b8;
+  --warn: #f5c26b;
 }
 
 *,
@@ -27,43 +38,68 @@ main {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  }
+}
 
-
+html {
+  background: $bg;
+  -webkit-text-size-adjust: 100%;
+}
 
 html,
 body {
-  height: 100%;
+  min-height: 100%;
   width: 100%;
   max-width: 100vw;
-  }
+}
 
-body::-webkit-scrollbar {
-  width: 0;
+body {
+  background: $bg;
+  color: $text;
+  font-family: $font-body;
+  font-weight: 300;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  @include scrollbar;
+}
+
+::selection {
+  background: rgba(250, 155, 182, 0.35);
+  color: #fff;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-display;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: $text;
+}
+
+p {
+  color: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
 }
 
 a {
+  color: inherit;
   text-decoration: none;
-  transition: all ease 0.5s;
-  color: black;
-  }
+  transition: color $t ease, opacity $t ease, transform $t ease;
+}
 
-ul {
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
-  }
-
+ul,
 ol {
   list-style-type: none;
-  margin: 0;
-  padding: 0;
-  }
-
-dl {
-  margin: 0;
-  padding: 0;
-  }
+}
 
 button,
 a,
@@ -75,17 +111,106 @@ textarea {
   cursor: pointer;
 }
 
-span{
+input,
+textarea,
+select {
+  color: inherit;
+  cursor: text;
+}
+
+select {
+  cursor: pointer;
+}
+
+button {
+  color: inherit;
+}
+
+span {
   font-family: inherit;
 }
 
+// The app shell: sidebar on the left, scrolling main column on the right.
+main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 0 40px 64px;
+  background: $bg;
 
-@media (max-width: 768px) {
+  // Very faint grid + a pink glow in the top-right corner, like the landing hero.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    @include grid-pattern(0.025);
+    -webkit-mask-image: linear-gradient(180deg, #000 0, transparent 520px);
+    mask-image: linear-gradient(180deg, #000 0, transparent 520px);
+    pointer-events: none;
+  }
+
+  &::after {
+    @include glow(620px, 0.06);
+    top: -260px;
+    right: -200px;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  // Page content following the sticky header animates in.
+  > header ~ * {
+    animation: droma-slide-up 0.7s $ease backwards;
+  }
+}
+
+@include mobile {
   main {
-    margin-top: 63px;
-    header{
-      width: 100%;
-      left: 0;
-    }
+    padding: 0 16px 48px;
+  }
+}
+
+// ---------------------------------------------------------------- motion
+
+@keyframes droma-slide-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes droma-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes droma-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

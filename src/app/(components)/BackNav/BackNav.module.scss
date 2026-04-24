@@ -1,37 +1,36 @@
-.breadcrumb{
+@use "../../(styles)/tokens" as *;
 
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-width: 0;
 }
 
-.backLink{
-    color:  #838383;
-        font-size: 16px;
-    font-style: normal;
-    font-weight: 300;
+.backLink,
+.slash,
+.currentPage {
+  @include label($text-3);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
 }
 
-.slash{
-    color:  #838383;
-        font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
+.backLink {
+  cursor: pointer;
+  color: $text-2;
+  transition: color $t-fast ease;
+
+  &:hover {
+    color: $accent;
+  }
 }
 
-.currentPage{
-    color: #1D1617;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
+.slash {
+  color: $text-4;
 }
 
-@media (max-width: 481px) {
-    .backLink, .slash, .currentPage{
-        font-size: 14px;
-    }
-}
-
-
-@media (max-width: 381px) {
-    .backLink, .slash, .currentPage{
-        font-size: 12px;
-    }
+.currentPage {
+  color: $accent;
+  overflow-wrap: anywhere;
 }

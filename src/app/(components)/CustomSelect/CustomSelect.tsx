@@ -61,7 +61,7 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
     }),
     placeholder: (provided) => ({
       ...provided,
-      color: colorBlack ? "#0F2429" : "#838383",
+      color: colorBlack ? "#fff" : "rgba(255, 255, 255, 0.42)",
     }),
   };
 

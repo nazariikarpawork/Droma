@@ -1,0 +1,515 @@
+// Droma design tokens.
+//
+// Black base, layered dark surfaces, a single pink accent, Unbounded for display
+// type and Inter for body copy. Values live as CSS custom properties (declared in
+// globals.scss) so TS code (charts, react-select, loaders) can share them; the
+// SCSS aliases below just make modules read nicely.
+//
+// Usage in a module:  @use "<relative>/(styles)/tokens" as *;
+
+// ---------------------------------------------------------------- colours
+$bg: var(--bg);
+$surface-1: var(--surface-1); // #070707  section background
+$surface-2: var(--surface-2); // #0a0a0a  cards
+$surface-3: var(--surface-3); // #0d0d0d  raised cards / inputs
+$surface-4: var(--surface-4); // #111111  tiles
+$surface-hover: var(--surface-hover); // #161616
+
+$text: var(--text);
+$text-body: var(--text-body); // .62
+$text-2: var(--text-2); // .42
+$text-3: var(--text-3); // .22
+$text-4: var(--text-4); // .14
+
+$line: var(--line); // .06
+$line-soft: var(--line-soft); // .04
+$line-strong: var(--line-strong); // .12
+$line-control: var(--line-control); // .16
+
+$accent: var(--accent);
+$accent-soft: var(--accent-soft); // .08
+$accent-line: var(--accent-line); // .22
+$accent-glow: var(--accent-glow); // .2
+$on-accent: #000;
+
+$danger: var(--danger);
+$danger-soft: var(--danger-soft);
+$success: var(--success);
+$warn: var(--warn);
+
+// ---------------------------------------------------------------- type
+$font-display: var(--font-unbounded), "Unbounded", system-ui, sans-serif;
+$font-body: var(--font-inter), "Inter", system-ui, sans-serif;
+
+// ---------------------------------------------------------------- motion
+$ease: cubic-bezier(0.16, 1, 0.3, 1);
+$t-fast: 0.22s;
+$t: 0.3s;
+
+// ---------------------------------------------------------------- layout
+$sidebar-w: 248px;
+$header-h: 72px;
+$gap-tile: 2px;
+$bp-mobile: 768px;
+$bp-small: 480px;
+
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
+@mixin small {
+  @media (max-width: $bp-small) {
+    @content;
+  }
+}
+
+@mixin above-mobile {
+  @media (min-width: $bp-mobile + 1) {
+    @content;
+  }
+}
+
+// ---------------------------------------------------------------- type mixins
+
+// Tiny uppercase Unbounded label (".hero-tag-text", ".contact-label").
+@mixin label($color: $text-2) {
+  font-family: $font-display;
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: $color;
+}
+
+// Pink kicker above a heading (".why-label").
+@mixin kicker {
+  @include label($accent);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+}
+
+// Muted section number, "01".
+@mixin section-num {
+  font-family: $font-display;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: $text-4;
+}
+
+@mixin heading($size: clamp(1.4rem, 2.6vw, 2.2rem), $weight: 700) {
+  font-family: $font-display;
+  font-size: $size;
+  font-weight: $weight;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: $text;
+}
+
+@mixin title-sm {
+  font-family: $font-display;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: $text;
+}
+
+// Big pink stat number (".stat-num").
+@mixin stat-num($size: clamp(1.8rem, 3vw, 2.8rem)) {
+  font-family: $font-display;
+  font-size: $size;
+  font-weight: 900;
+  line-height: 1;
+  color: $accent;
+}
+
+@mixin body($color: $text-body) {
+  font-family: $font-body;
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: $color;
+}
+
+// Outline "ghost" display text (-webkit-text-stroke).
+@mixin ghost-text($size: clamp(4rem, 10vw, 8rem), $stroke: rgba(255, 255, 255, 0.05)) {
+  font-family: $font-display;
+  font-size: $size;
+  font-weight: 900;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px $stroke;
+  pointer-events: none;
+  user-select: none;
+}
+
+// ---------------------------------------------------------------- surfaces
+
+@mixin grid-pattern($alpha: 0.04, $size: 60px) {
+  background-image: linear-gradient(rgba(250, 155, 182, $alpha) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(250, 155, 182, $alpha) 1px, transparent 1px);
+  background-size: $size $size;
+}
+
+@mixin glow($size: 520px, $alpha: 0.08) {
+  content: "";
+  position: absolute;
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(250, 155, 182, $alpha) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+// Flat panel: square corners, hairline border.
+@mixin panel($bg: $surface-2) {
+  background: $bg;
+  border: 1px solid $line;
+  border-radius: 0;
+}
+
+// Grid tile with the 2px left rule that turns pink and lifts on hover.
+@mixin tile($bg: $surface-4, $hover-bg: $surface-hover, $lift: -3px, $rule: transparent) {
+  position: relative;
+  background: $bg;
+  border-left: 2px solid $rule;
+  border-radius: 0;
+  transition: border-color $t, background $t, transform 0.28s $ease, box-shadow $t;
+
+  &:hover {
+    border-left-color: $accent;
+    background: $hover-bg;
+    transform: translateY($lift);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+  }
+}
+
+// 2px-gap grid used for tile groups.
+@mixin tile-grid($min: 260px) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min($min, 100%), 1fr));
+  gap: $gap-tile;
+}
+
+// Pill tag (".svc-tag").
+@mixin pill($color: $text-2, $bg: rgba(255, 255, 255, 0.05)) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-family: $font-display;
+  font-size: 0.52rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: $color;
+  background: $bg;
+}
+
+@mixin pill-accent {
+  @include pill($accent, rgba(250, 155, 182, 0.1));
+}
+
+// Bordered tag with a pink dot (".hero-tag").
+@mixin tag-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid $accent-line;
+  font-family: $font-display;
+  font-size: 0.57rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $accent;
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $accent;
+    box-shadow: 0 0 10px rgba(250, 155, 182, 0.5);
+  }
+}
+
+// Round avatar frame.
+@mixin avatar($size: 40px) {
+  width: $size;
+  height: $size;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  overflow: hidden;
+  background: $surface-4;
+  border: 1px solid $line-strong;
+}
+
+// ---------------------------------------------------------------- controls
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 1px solid $accent;
+    outline-offset: 2px;
+  }
+}
+
+@mixin button-base {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 14px 28px;
+  border-radius: 0;
+  font-family: $font-display;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color $t ease, background $t ease, border-color $t ease, transform $t ease,
+    box-shadow $t ease, opacity $t ease;
+  @include focus-ring;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+// Skewed shimmer that sweeps across on hover.
+@mixin shimmer($alpha: 0.18) {
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(250, 155, 182, $alpha), transparent);
+    transform: skewX(-25deg);
+    transition: left 0.55s ease;
+    pointer-events: none;
+  }
+
+  &:hover:not(:disabled)::before {
+    left: 140%;
+  }
+}
+
+@mixin btn-outline {
+  @include button-base;
+  @include shimmer;
+  background: transparent;
+  border: 1px solid $line-control;
+  color: $text;
+
+  &:hover:not(:disabled) {
+    border-color: $accent;
+    color: $accent;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(250, 155, 182, 0.08);
+  }
+}
+
+@mixin btn-primary {
+  @include button-base;
+  @include shimmer(0.45);
+  background: $accent;
+  border: 1px solid $accent;
+  color: $on-accent;
+  font-weight: 600;
+
+  &::before {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(250, 155, 182, 0.22);
+  }
+}
+
+@mixin btn-danger {
+  @include button-base;
+  background: transparent;
+  border: 1px solid rgba(255, 107, 129, 0.4);
+  color: $danger;
+
+  &:hover:not(:disabled) {
+    background: $danger;
+    border-color: $danger;
+    color: #000;
+    transform: translateY(-2px);
+  }
+}
+
+// Text-only button.
+@mixin btn-ghost {
+  @include button-base;
+  min-height: 0;
+  padding: 8px 0;
+  background: none;
+  border: none;
+  color: $text-2;
+
+  &:hover:not(:disabled) {
+    color: $accent;
+  }
+}
+
+// Square icon button.
+@mixin icon-button($size: 40px) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: $size;
+  height: $size;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid $line;
+  border-radius: 0;
+  background: transparent;
+  color: $text-2;
+  cursor: pointer;
+  transition: color $t-fast, border-color $t-fast, background $t-fast, transform $t-fast;
+  @include focus-ring;
+
+  &:hover:not(:disabled) {
+    color: $accent;
+    border-color: $accent-line;
+    background: $accent-soft;
+  }
+}
+
+@mixin field-label {
+  @include label($text-2);
+  display: block;
+  margin-bottom: 10px;
+}
+
+@mixin field {
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 16px;
+  border: 1px solid $line-strong;
+  border-radius: 0;
+  background: $surface-3;
+  color: $text;
+  font-family: $font-body;
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.4;
+  outline: none;
+  transition: border-color $t-fast, background $t-fast, box-shadow $t-fast;
+
+  &::placeholder {
+    color: $text-3;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  &:focus {
+    border-color: $accent;
+    background: $surface-4;
+    box-shadow: 0 0 0 3px rgba(250, 155, 182, 0.08);
+  }
+
+  &:disabled {
+    color: $text-3;
+    cursor: not-allowed;
+  }
+
+  // Chrome autofill keeps its own yellow-ish background otherwise.
+  &:-webkit-autofill,
+  &:-webkit-autofill:hover,
+  &:-webkit-autofill:focus {
+    -webkit-text-fill-color: #fff;
+    -webkit-box-shadow: 0 0 0 1000px #0d0d0d inset;
+    caret-color: #fff;
+    transition: background-color 9999s ease-out;
+  }
+}
+
+@mixin field-error {
+  margin-top: 8px;
+  font-family: $font-body;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: $danger;
+}
+
+@mixin scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(250, 155, 182, 0.5) transparent;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(250, 155, 182, 0.5);
+  }
+}
+
+// Centered empty-state block.
+@mixin empty-state {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 56px 24px;
+  text-align: center;
+  background: $surface-1;
+  border: 1px dashed $line-strong;
+  color: $text-2;
+  @include grid-pattern(0.03, 40px);
+
+  svg {
+    width: 44px;
+    height: 44px;
+    color: $text-3;
+  }
+
+  p,
+  h3,
+  h4 {
+    max-width: 360px;
+    font-family: $font-body;
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: $text-2;
+  }
+}
+
+@mixin reveal($delay: 0s) {
+  animation: droma-slide-up 0.8s $ease backwards;
+  animation-delay: $delay;
+}

@@ -224,7 +224,7 @@ export const Edit = () => {
       >
         <path
           d="M13.2594 3.60022L5.04936 12.2902C4.73936 12.6202 4.43936 13.2702 4.37936 13.7202L4.00936 16.9602C3.87936 18.1302 4.71936 18.9302 5.87936 18.7302L9.09936 18.1802C9.54936 18.1002 10.1794 17.7702 10.4894 17.4302L18.6994 8.74022C20.1194 7.24022 20.7594 5.53022 18.5494 3.44022C16.3494 1.37022 14.6794 2.10022 13.2594 3.60022Z"
-          stroke="white"
+          stroke="currentColor"
           strokeWidth="1.5"
           strokeMiterlimit="10"
           strokeLinecap="round"
@@ -232,7 +232,7 @@ export const Edit = () => {
         />
         <path
           d="M11.8906 5.0498C12.3206 7.8098 14.5606 9.9198 17.3406 10.1998"
-          stroke="white"
+          stroke="currentColor"
           strokeWidth="1.5"
           strokeMiterlimit="10"
           strokeLinecap="round"
@@ -240,7 +240,7 @@ export const Edit = () => {
         />
         <path
           d="M3 22H21"
-          stroke="white"
+          stroke="currentColor"
           strokeWidth="1.5"
           strokeMiterlimit="10"
           strokeLinecap="round"
@@ -263,35 +263,35 @@ export const Delete = () => {
       >
         <path
           d="M21 5.98047C17.67 5.65047 14.32 5.48047 10.98 5.48047C9 5.48047 7.02 5.58047 5.04 5.78047L3 5.98047"
-          stroke="#C01616"
+          stroke="#ff6b81"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M8.5 4.97L8.72 3.66C8.88 2.71 9 2 10.69 2H13.31C15 2 15.13 2.75 15.28 3.67L15.5 4.97"
-          stroke="#C01616"
+          stroke="#ff6b81"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M18.8504 9.13965L18.2004 19.2096C18.0904 20.7796 18.0004 21.9996 15.2104 21.9996H8.79039C6.00039 21.9996 5.91039 20.7796 5.80039 19.2096L5.15039 9.13965"
-          stroke="#C01616"
+          stroke="#ff6b81"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M10.3301 16.5H13.6601"
-          stroke="#C01616"
+          stroke="#ff6b81"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M9.5 12.5H14.5"
-          stroke="#C01616"
+          stroke="#ff6b81"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -313,7 +313,7 @@ export const List = () => {
       >
         <path
           d="M54.666 83.3682H102.499"
-          stroke="#C0C0C0"
+          stroke="currentColor"
           strokeWidth="10.25"
           strokeMiterlimit="10"
           strokeLinecap="round"
@@ -321,7 +321,7 @@ export const List = () => {
         />
         <path
           d="M54.666 110.701H84.596"
-          stroke="#C0C0C0"
+          stroke="currentColor"
           strokeWidth="10.25"
           strokeMiterlimit="10"
           strokeLinecap="round"
@@ -329,7 +329,7 @@ export const List = () => {
         />
         <path
           d="M68.3327 41.0003H95.666C109.333 41.0003 109.333 34.167 109.333 27.3337C109.333 13.667 102.499 13.667 95.666 13.667H68.3327C61.4993 13.667 54.666 13.667 54.666 27.3337C54.666 41.0003 61.4993 41.0003 68.3327 41.0003Z"
-          stroke="#C0C0C0"
+          stroke="currentColor"
           strokeWidth="10.25"
           strokeMiterlimit="10"
           strokeLinecap="round"
@@ -337,7 +337,7 @@ export const List = () => {
         />
         <path
           d="M109.333 27.4658C132.088 28.6958 143.5 37.1008 143.5 68.3292V109.329C143.5 136.662 136.667 150.329 102.5 150.329H61.5C27.3333 150.329 20.5 136.662 20.5 109.329V68.3292C20.5 37.1692 31.9117 28.6958 54.6667 27.4658"
-          stroke="#C0C0C0"
+          stroke="currentColor"
           strokeWidth="10.25"
           strokeMiterlimit="10"
           strokeLinecap="round"
@@ -360,28 +360,28 @@ export const Client = () => {
       >
         <path
           d="M62.5974 74.2777C61.9141 74.2093 61.0941 74.2093 60.3424 74.2777C44.0791 73.731 31.1641 60.406 31.1641 44.006C31.1641 27.2643 44.6941 13.666 61.5041 13.666C78.2457 13.666 91.8441 27.2643 91.8441 44.006C91.7757 60.406 78.8607 73.731 62.5974 74.2777Z"
-          stroke="#C0C0C0"
+          stroke="currentColor"
           strokeWidth="10.25"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M112.131 27.334C125.387 27.334 136.047 38.0623 136.047 51.2506C136.047 64.1656 125.797 74.689 113.019 75.1673C112.472 75.099 111.857 75.099 111.242 75.1673"
-          stroke="#C0C0C0"
+          stroke="currentColor"
           strokeWidth="10.25"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M28.4318 99.494C11.8951 110.564 11.8951 128.604 28.4318 139.606C47.2235 152.179 78.0418 152.179 96.8335 139.606C113.37 128.536 113.37 110.496 96.8335 99.494C78.1101 86.989 47.2918 86.989 28.4318 99.494Z"
-          stroke="#C0C0C0"
+          stroke="currentColor"
           strokeWidth="10.25"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M125.322 136.666C130.242 135.641 134.889 133.659 138.716 130.721C149.376 122.726 149.376 109.538 138.716 101.543C134.957 98.6727 130.379 96.7593 125.527 95.666"
-          stroke="#C0C0C0"
+          stroke="currentColor"
           strokeWidth="10.25"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -403,28 +403,28 @@ export const Audio = () => {
       >
         <path
           d="M43.4137 150.332C55.1885 150.332 64.7337 140.787 64.7337 129.012C64.7337 117.237 55.1885 107.692 43.4137 107.692C31.639 107.692 22.0938 117.237 22.0938 129.012C22.0938 140.787 31.639 150.332 43.4137 150.332Z"
-          stroke="#C0C0C0"
+          stroke="currentColor"
           strokeWidth="10.25"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M142.91 114.799V31.4324C142.91 13.6657 131.771 11.2057 120.496 14.2807L77.8563 25.8974C70.0663 28.0157 64.7363 34.1657 64.7363 43.0491V57.8774V67.8541V128.944"
-          stroke="#C0C0C0"
+          stroke="currentColor"
           strokeWidth="10.25"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M121.584 136.121C133.358 136.121 142.904 126.576 142.904 114.801C142.904 103.026 133.358 93.481 121.584 93.481C109.809 93.481 100.264 103.026 100.264 114.801C100.264 126.576 109.809 136.121 121.584 136.121Z"
-          stroke="#C0C0C0"
+          stroke="currentColor"
           strokeWidth="10.25"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M64.7363 65.0524L142.91 43.7324"
-          stroke="#C0C0C0"
+          stroke="currentColor"
           strokeWidth="10.25"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -559,7 +559,7 @@ export const Home = () => {
       >
         <path
           d="M61.638 19.4067L24.8063 48.1067C18.6563 52.8901 13.668 63.0717 13.668 70.7934V121.428C13.668 137.282 26.583 150.265 42.4363 150.265H121.566C137.42 150.265 150.335 137.282 150.335 121.497V71.7501C150.335 63.4817 144.8 52.8901 138.035 48.1751L95.8046 18.5867C86.238 11.8901 70.863 12.2317 61.638 19.4067Z"
-          stroke="#C0C0C0"
+          stroke="currentColor"
           strokeWidth="10.25"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -581,14 +581,14 @@ export const Copy = () => {
       >
         <path
           d="M16 12.9V17.1C16 20.6 14.6 22 11.1 22H6.9C3.4 22 2 20.6 2 17.1V12.9C2 9.4 3.4 8 6.9 8H11.1C14.6 8 16 9.4 16 12.9Z"
-          stroke="#0C0507"
+          stroke="currentColor"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M22 6.9V11.1C22 14.6 20.6 16 17.1 16H16V12.9C16 9.4 14.6 8 11.1 8H8V6.9C8 3.4 9.4 2 12.9 2H17.1C20.6 2 22 3.4 22 6.9Z"
-          stroke="#0C0507"
+          stroke="currentColor"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -610,21 +610,21 @@ export const Copied = () => {
       >
         <path
           d="M22 11.1V6.9C22 3.4 20.6 2 17.1 2H12.9C9.4 2 8 3.4 8 6.9V8H11.1C14.6 8 16 9.4 16 12.9V16H17.1C20.6 16 22 14.6 22 11.1Z"
-          stroke="#0C0507"
+          stroke="currentColor"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M16 17.1V12.9C16 9.4 14.6 8 11.1 8H6.9C3.4 8 2 9.4 2 12.9V17.1C2 20.6 3.4 22 6.9 22H11.1C14.6 22 16 20.6 16 17.1Z"
-          stroke="#0C0507"
+          stroke="currentColor"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M6.08008 15L8.03008 16.95L11.9201 13.05"
-          stroke="#0C0507"
+          stroke="currentColor"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -646,7 +646,7 @@ export const ArrowRight = () => {
       >
         <path
           d="M7.5 3L16.5 12L7.5 21"
-          stroke="#0F2429"
+          stroke="currentColor"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -671,7 +671,7 @@ export const OpenedEyeIcon = () => {
             <path
               id="Vector"
               d="M14.5299 9.47004L9.46992 14.53C8.81992 13.88 8.41992 12.99 8.41992 12C8.41992 10.02 10.0199 8.42004 11.9999 8.42004C12.9899 8.42004 13.8799 8.82004 14.5299 9.47004Z"
-              stroke="#0C0507"
+              stroke="currentColor"
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -679,7 +679,7 @@ export const OpenedEyeIcon = () => {
             <path
               id="Vector_2"
               d="M17.8198 5.76998C16.0698 4.44998 14.0698 3.72998 11.9998 3.72998C8.46984 3.72998 5.17984 5.80998 2.88984 9.40998C1.98984 10.82 1.98984 13.19 2.88984 14.6C3.67984 15.84 4.59984 16.91 5.59984 17.77"
-              stroke="#0C0507"
+              stroke="currentColor"
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -687,7 +687,7 @@ export const OpenedEyeIcon = () => {
             <path
               id="Vector_3"
               d="M8.41992 19.5301C9.55992 20.0101 10.7699 20.2701 11.9999 20.2701C15.5299 20.2701 18.8199 18.1901 21.1099 14.5901C22.0099 13.1801 22.0099 10.8101 21.1099 9.40005C20.7799 8.88005 20.4199 8.39005 20.0499 7.93005"
-              stroke="#0C0507"
+              stroke="currentColor"
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -695,7 +695,7 @@ export const OpenedEyeIcon = () => {
             <path
               id="Vector_4"
               d="M15.5095 12.7C15.2495 14.11 14.0995 15.26 12.6895 15.52"
-              stroke="#0C0507"
+              stroke="currentColor"
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -703,7 +703,7 @@ export const OpenedEyeIcon = () => {
             <path
               id="Vector_5"
               d="M9.47 14.53L2 22"
-              stroke="#0C0507"
+              stroke="currentColor"
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -711,7 +711,7 @@ export const OpenedEyeIcon = () => {
             <path
               id="Vector_6"
               d="M21.9993 2L14.5293 9.47"
-              stroke="#0C0507"
+              stroke="currentColor"
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -738,7 +738,7 @@ export const EyeIcon = () => {
             <path
               id="Vector"
               d="M15.5799 11.9999C15.5799 13.9799 13.9799 15.5799 11.9999 15.5799C10.0199 15.5799 8.41992 13.9799 8.41992 11.9999C8.41992 10.0199 10.0199 8.41992 11.9999 8.41992C13.9799 8.41992 15.5799 10.0199 15.5799 11.9999Z"
-              stroke="#0C0507"
+              stroke="currentColor"
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -746,7 +746,7 @@ export const EyeIcon = () => {
             <path
               id="Vector_2"
               d="M11.9998 20.27C15.5298 20.27 18.8198 18.19 21.1098 14.59C22.0098 13.18 22.0098 10.81 21.1098 9.39997C18.8198 5.79997 15.5298 3.71997 11.9998 3.71997C8.46984 3.71997 5.17984 5.79997 2.88984 9.39997C1.98984 10.81 1.98984 13.18 2.88984 14.59C5.17984 18.19 8.46984 20.27 11.9998 20.27Z"
-              stroke="#0C0507"
+              stroke="currentColor"
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -818,14 +818,14 @@ export const CloseIcon = () => {
       >
         <path
           d="M3.99805 3.99902L11.9987 11.9997"
-          stroke="#97A1A7"
+          stroke="currentColor"
           strokeWidth="0.85727"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M3.99935 11.9997L12 3.99902"
-          stroke="#97A1A7"
+          stroke="currentColor"
           strokeWidth="0.85727"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -847,7 +847,7 @@ export const SelectArrow = () => {
       >
         <path
           d="M19.9201 9.00016L13.4001 15.5202C12.6301 16.2902 11.3701 16.2902 10.6001 15.5202L4.08008 9.00016"
-          stroke="#0C0507"
+          stroke="currentColor"
           strokeWidth="1.5"
           strokeMiterlimit="10"
           strokeLinecap="round"
@@ -870,7 +870,7 @@ export const SortArrow = () => {
       >
         <path
           d="M10.5 3.75L6 8.25L1.5 3.75"
-          stroke="#0F2429"
+          stroke="currentColor"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -894,7 +894,7 @@ export const NoProgressIcon = () => {
           fillRule="evenodd"
           clipRule="evenodd"
           d="M35.7913 0.785942C35.3389 0.947127 34.5248 1.53103 33.9819 2.08336C32.1145 3.98371 1.13803 39.4648 0.799351 40.0914C0.588829 40.4809 0.457749 41.2337 0.453358 42.0774C0.447505 43.1965 0.549317 43.6117 1.03078 44.4306C2.19775 46.416 4.83357 47.2385 6.94925 46.2776C7.9429 45.8265 6.97454 46.895 24.0681 27.3852C32.0537 18.2704 36.8744 12.9252 36.9681 13.0818C37.0502 13.2193 41.6665 20.528 47.2264 29.3236C58.5321 47.209 57.9779 46.4817 60.4218 46.6374C62.8828 46.794 62.177 47.4383 76.9753 31.5214L90.3417 17.1442L90.4565 19.5237C90.588 22.2434 90.8798 23.0587 92.1254 24.1841C93.5508 25.4717 95.3596 25.6855 97.1495 24.7778C98.5289 24.0783 99.3515 22.9657 99.6434 21.4044C99.93 19.871 99.9185 4.79193 99.6298 3.75249C99.3463 2.73207 98.107 1.35437 97.0316 0.864758C96.2654 0.515838 95.4593 0.483643 87.4149 0.480507C82.3469 0.478416 78.325 0.563085 77.9027 0.680576C77.5003 0.792632 76.8154 1.17751 76.381 1.53584C74.2197 3.31869 74.117 6.52211 76.1587 8.46009C77.245 9.49096 78.0271 9.67326 81.3628 9.67326C83.1049 9.67326 84.3883 9.75479 84.3486 9.86308C84.3104 9.96741 79.1573 15.5602 72.8974 22.2912C63.0283 32.9035 61.4834 34.4825 61.2718 34.1746C61.1376 33.9793 56.5839 26.7639 51.1525 18.1402C45.1845 8.66476 40.9605 2.16552 40.4767 1.71458C39.2033 0.527545 37.4771 0.185315 35.7913 0.785942ZM83.9033 39.034C82.0015 39.7124 80.4812 41.3104 79.9853 43.1524C79.8524 43.646 79.7982 54.5056 79.8336 73.5737L79.8888 103.227L80.5115 104.352C82.9523 108.759 89.2101 108.418 91.3649 103.761L91.8051 102.809V73.1227V43.4363L91.2185 42.2418C89.8456 39.4458 86.6621 38.0499 83.9033 39.034ZM32.4187 42.6816C31.1886 43.2404 30.0827 44.2897 29.4398 45.5081L28.8783 46.5722V74.7952V103.018L29.3221 103.978C30.5851 106.709 33.7301 108.097 36.6043 107.193C38.1396 106.71 39.6304 105.386 40.2959 103.913L40.7947 102.809L40.8515 75.4452C40.9138 45.3831 40.9611 46.6038 39.6624 44.7162C39.007 43.7635 37.8869 42.9262 36.7391 42.5311C35.647 42.1552 33.4059 42.2332 32.4187 42.6816ZM7.1121 68.5376C5.84646 69.0018 4.62702 70.1512 3.96075 71.508L3.37308 72.7046L3.31538 87.4232C3.24827 104.516 3.16235 103.644 5.10932 105.632C6.84137 107.401 8.77998 107.902 11.1545 107.197C12.5631 106.779 14.1386 105.356 14.7906 103.913L15.2895 102.809V87.7569C15.2895 72.7972 15.2867 72.6986 14.8402 71.7327C14.2962 70.5561 13.0617 69.2802 11.9376 68.7331C10.852 68.2046 8.30207 68.1013 7.1121 68.5376ZM58.1226 68.5479C56.9215 68.974 55.6186 70.1539 54.9501 71.4214L54.3835 72.4956V87.7569C54.3835 102.872 54.3877 103.027 54.8274 103.978C56.0903 106.709 59.2354 108.097 62.1095 107.193C63.6448 106.71 65.1357 105.386 65.8011 103.913L66.2999 102.809L66.3603 88.4211C66.413 75.9028 66.3781 73.8666 66.0929 72.7533C65.3788 69.9657 63.1329 68.1988 60.3417 68.2284C59.5943 68.2364 58.5957 68.3802 58.1226 68.5479Z"
-          fill="#C0C0C0"
+          fill="currentColor"
         />
       </svg>
     </>

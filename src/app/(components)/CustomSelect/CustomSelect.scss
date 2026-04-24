@@ -1,74 +1,140 @@
-.react-select {
+@use "../../(styles)/tokens" as *;
 
-    &__control {
-        &--is-focused {
-            border-color: #C8C8C8 !important;
-            box-shadow: none !important;
-        }
-
-        min-height: 50px !important;
-        padding: 4px !important;
-        border-radius: 12px !important;
-        background-color: white;
-
-        .react-select__dropdown-indicator {
-            transition: transform 0.3s ease;
-            cursor: pointer !important;
-        }
-
-        &--menu-is-open .react-select__dropdown-indicator {
-            transform: rotate(180deg);
-        }
-    }
-
-    &__indicator-separator {
-        display: none !important;
-    }
-
-    &__menu {
-        color: #1D1617 !important;
-        border-radius: 16px !important;
-        border: none !important;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        overflow: hidden;
-        margin-top: 8px !important;
-    }
-
-    &__menu-list {
-        text-align: left !important;
-        padding: 0 !important;
-    }
-
-    &__menu-notice--no-options {
-        padding: 10px 20px !important;
-        text-align: left !important;
-        /* Вирівнювання тексту по лівому краю */
-    }
-
-    &__option {
-        font-size: 10px;
-        background-color: white !important;
-        border-bottom: 1px solid #ECECEC !important;
-        padding: 10px 20px !important;
-
-        &:hover {
-            background-color: #EEF9FF !important;
-        }
-
-        &:active {
-            background-color: #DCF3FF !important;
-        }
-
-        &--is-selected {
-            background-color: transparent !important;
-            color: #1D1617 !important;
-        }
-
-        &:last-of-type {
-            border-bottom: none !important;
-        }
-    }
+// react-select, dark Droma skin. Global because react-select renders its own
+// class names (classNamePrefix="react-select").
+.react-select-container {
+  min-width: 0;
+  font-family: $font-body;
+  font-size: 0.9rem;
 }
 
+.react-select {
+  &__control {
+    min-height: 48px !important;
+    padding: 2px 4px !important;
+    border-radius: 0 !important;
+    border: 1px solid $line-strong !important;
+    background-color: $surface-3 !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    transition: border-color $t-fast ease, background-color $t-fast ease !important;
 
-@media (max-width: 481px) {}
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.2) !important;
+    }
+
+    &--is-focused,
+    &--menu-is-open {
+      border-color: $accent !important;
+      background-color: $surface-4 !important;
+    }
+
+    .react-select__dropdown-indicator {
+      color: $text-2 !important;
+      transition: transform 0.35s $ease, color $t-fast ease;
+      cursor: pointer !important;
+
+      svg {
+        color: inherit;
+      }
+
+      path {
+        stroke: currentColor;
+      }
+    }
+
+    &--menu-is-open .react-select__dropdown-indicator {
+      transform: rotate(180deg);
+      color: $accent !important;
+    }
+  }
+
+  &__value-container {
+    padding: 2px 10px !important;
+  }
+
+  &__single-value,
+  &__input-container,
+  &__input {
+    color: $text !important;
+  }
+
+  &__placeholder {
+    color: $text-2;
+  }
+
+  &__indicator-separator {
+    display: none !important;
+  }
+
+  &__menu {
+    z-index: 30 !important;
+    margin-top: 4px !important;
+    border-radius: 0 !important;
+    border: 1px solid $line-strong !important;
+    background-color: $surface-3 !important;
+    color: $text !important;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6) !important;
+    overflow: hidden;
+    animation: droma-fade-in 0.2s ease both;
+  }
+
+  &__menu-list {
+    text-align: left !important;
+    padding: 0 !important;
+    @include scrollbar;
+  }
+
+  &__menu-notice--no-options {
+    padding: 14px 18px !important;
+    text-align: left !important;
+    color: $text-2 !important;
+    font-size: 0.85rem;
+  }
+
+  &__option {
+    position: relative;
+    font-size: 0.88rem !important;
+    color: $text-body !important;
+    background-color: transparent !important;
+    border-bottom: 1px solid $line-soft !important;
+    border-left: 2px solid transparent;
+    padding: 12px 18px !important;
+    cursor: pointer !important;
+    transition: background-color $t-fast ease, color $t-fast ease, border-color $t-fast ease;
+
+    &:hover,
+    &--is-focused {
+      background-color: $surface-hover !important;
+      color: $text !important;
+      border-left-color: $accent;
+    }
+
+    &:active {
+      background-color: $accent-soft !important;
+    }
+
+    &--is-selected {
+      background-color: $accent-soft !important;
+      color: $accent !important;
+      border-left-color: $accent;
+    }
+
+    &:last-of-type {
+      border-bottom: none !important;
+    }
+  }
+}
+
+// Borderless variant (used for the inline sort control).
+.react-select-container.no-border .react-select__control {
+  border-color: transparent !important;
+  background-color: transparent !important;
+
+  &:hover,
+  &--is-focused,
+  &--menu-is-open {
+    border-color: $line-strong !important;
+    background-color: $surface-3 !important;
+  }
+}

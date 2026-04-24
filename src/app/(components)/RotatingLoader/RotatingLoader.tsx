@@ -18,8 +18,8 @@ const RotatingLoader: React.FC<RotatingLoaderProps> = ({ width }) => (
     <RotatingLines
       visible={true}
       width={width} 
-      strokeWidth="5"
-      strokeColor="grey"
+      strokeWidth="3"
+      strokeColor="#fa9bb6"
       animationDuration="0.75"
       ariaLabel="rotating-lines-loading"
     />

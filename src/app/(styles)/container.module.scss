@@ -1,67 +1,30 @@
+@use "tokens" as *;
+
+// <body>: flex row holding the sidebar column and <main>.
 .container {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-    min-height: 800px;
-    margin: 0 auto;
-    main{
-      padding: 40px 40px 16px 40px;
-    }
-    @media (max-width: 1439px) {
-      width: 100%;
-      main{
-        padding: 40px 40px 16px 40px;
-      }
-    }
-    @media (max-width: 1023px) {
-      width: 100%;
-      main{
-        padding: 40px 16px 40px 16px;
-      }
-
-    }
-    @media (max-width: 767px) {
-      min-height: 100vh;
-      height: auto;
-      width: 100%;
-      main{
-        padding: 40px 16px 40px 16px;
-      }
-    }
-    @media (max-width: 481px) {
-      min-height: 100vh;
-      width: 100%;
-      main{
-        padding: 40px 16px 40px 16px;
-      }
-    }
-    @media (max-width: 374px) {
-      min-height: 100vh;
-      width: 100%;
-      main{
-        padding: 40px 5px 40px 5px;
-      }
-    }
-  }
-
-.sideBarContainer {
-  max-width: 266px;
+  display: flex;
+  align-items: stretch;
   width: 100%;
-  flex-grow: 1;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: $bg;
 }
 
-@media (max-width: 768px) {
+.sideBarContainer {
+  position: sticky;
+  top: 0;
+  flex: 0 0 $sidebar-w;
+  width: $sidebar-w;
+  height: 100vh;
+  z-index: 50;
+}
+
+@include mobile {
   .sideBarContainer {
     display: none;
   }
 }
 
-  .mainContainer{
-    width: 100%;
-  }
-
-  @media (max-width: 768px) {
-    .mainContainer{
-      width: 100%;
-    }
-  }
+.mainContainer {
+  width: 100%;
+}

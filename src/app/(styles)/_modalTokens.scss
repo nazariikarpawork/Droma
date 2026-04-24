@@ -1,98 +1,39 @@
 // Shared tokens and control styles for modals built on ModalShell.
-// Keeps the dialogs visually identical without repeating the palette in every module.
+// Thin adapter over the Droma design tokens so existing `t.*` call sites keep working.
+@use "tokens" as d;
 
-$accent: #3b5a6d;
-$accent-hover: #33505f;
-$dark: #1d1617;
-$grey: #838383;
-$border: #e1e4e8;
-$field-border: #c8c8c8;
-$disabled: #7e8c94;
-$danger: #c01616;
-$warn: #a8620f;
+$accent: d.$accent;
+$accent-hover: d.$accent;
+$dark: d.$text; // primary text colour (light on the dark surface)
+$grey: d.$text-2;
+$border: d.$line;
+$field-border: d.$line-strong;
+$disabled: d.$text-3;
+$danger: d.$danger;
+$warn: d.$warn;
 
 @mixin label {
-  display: block;
-  color: $dark;
-  font-size: 14px;
-  font-weight: 500;
-  margin-bottom: 8px;
+  @include d.field-label;
 }
 
 @mixin field {
-  width: 100%;
-  padding: 12px 16px;
-  color: $dark;
-  font-size: 15px;
-  font-family: inherit;
-  line-height: 22px;
-  border-radius: 12px;
-  border: 1px solid $field-border;
-  outline: none;
-  background-color: #fff;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
-
-  &::placeholder {
-    color: #a9a9a9;
-  }
-
-  &:focus {
-    border-color: $accent;
-    box-shadow: 0 0 0 3px rgba(59, 90, 109, 0.12);
-  }
-
-  &:disabled {
-    background-color: #f7f8f8;
-    color: $grey;
-    cursor: not-allowed;
-  }
+  @include d.field;
 }
 
 @mixin button-base {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 26px;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 500;
-  font-family: inherit;
-  cursor: pointer;
-  transition: background-color 150ms ease;
-
-  &:focus-visible {
-    outline: 2px solid $accent;
-    outline-offset: 2px;
-  }
+  @include d.button-base;
 }
 
 @mixin primary-button {
-  @include button-base;
-  border: 1px solid $accent;
-  background-color: $accent;
-  color: #fff;
-
-  &:hover:not(:disabled) {
-    background-color: $accent-hover;
-  }
-
-  &:disabled {
-    background-color: $disabled;
-    border-color: $disabled;
-    cursor: default;
-  }
+  @include d.btn-primary;
 }
 
 @mixin secondary-button {
-  @include button-base;
-  border: 1px solid $field-border;
-  background-color: #fff;
-  color: $dark;
+  @include d.btn-outline;
+}
 
-  &:hover {
-    background-color: #f7f8f8;
-  }
+@mixin danger-button {
+  @include d.btn-danger;
 }
 
 // Dashed drop target used by the audio and cover-image uploads.
@@ -102,20 +43,24 @@ $warn: #a8620f;
   gap: 12px;
   width: 100%;
   padding: 18px 20px;
-  border: 1px dashed #cfd4d7;
-  border-radius: 14px;
-  background-color: #fbfcfc;
+  border: 1px dashed d.$line-control;
+  border-radius: 0;
+  background-color: d.$surface-3;
+  color: d.$text-body;
   cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease;
+  transition: border-color d.$t ease, background-color d.$t ease, color d.$t ease;
+  @include d.grid-pattern(0.03, 24px);
 
   &:hover {
-    border-color: $accent;
-    background-color: rgba(59, 90, 109, 0.04);
+    border-color: d.$accent;
+    background-color: d.$accent-soft;
+    color: d.$text;
   }
 }
 
 @mixin footer-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   justify-content: flex-end;
 }
@@ -123,8 +68,8 @@ $warn: #a8620f;
 @mixin spinner {
   width: 15px;
   height: 15px;
-  border: 2px solid rgba(255, 255, 255, 0.4);
-  border-top-color: #fff;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  border-top-color: #000;
   border-radius: 50%;
   animation: modal-spin 700ms linear infinite;
 }

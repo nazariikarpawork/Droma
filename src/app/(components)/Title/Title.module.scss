@@ -1,22 +1,15 @@
+@use "../../(styles)/tokens" as *;
+
+.title,
+.blackTitle {
+  @include heading(clamp(1.05rem, 2vw, 1.45rem), 700);
+  overflow-wrap: anywhere;
+}
+
 .title {
-    color: #3B5A6D;
-    font-size: 24px;
-    font-style: normal;
-    font-weight: 600;
+  color: $text;
 }
 
 .blackTitle {
-    color: #1D1617;
-    font-size: 24px;
-    font-style: normal;
-    font-weight: 600;
-}
-
-@media (max-width: 481px) {
-    .title {
-        font-size: 18px;
-    }
-    .blackTitle{
-        font-size: 18px
-    }
+  color: $text;
 }

@@ -6,7 +6,7 @@ const Loader = () => {
   visible={true}
   height="30"
   width="30"
-  color="#fff"
+  color="currentColor"
   radius="9"
   ariaLabel="three-dots-loading"
   wrapperStyle={{}}
