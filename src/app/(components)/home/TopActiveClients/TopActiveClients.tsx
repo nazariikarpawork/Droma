@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./TopActiveClients.module.scss";
 import Image from "next/image";
-import Logo from "../../../../../public/images/logo/TFLogo.png";
+import Logo from "../../../../../public/images/avatar.svg";
 import { Title } from "../../../(components)/index";
 import NoTopActive from "./NoTopActiveClients/NoTopActiveClients";
 import { TopClientsResponse } from "@/redux/client/client.slice";

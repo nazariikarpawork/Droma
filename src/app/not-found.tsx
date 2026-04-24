@@ -27,9 +27,10 @@ const NotFound = () => {
 
   return (
     <div className={styles.NotFoundBox}>
-      <h3>404</h3>
-      <p>Page not found</p>
-      <p>Redirecting in {seconds} seconds...</p>
+      <span className={styles.ghost} aria-hidden="true">404</span>
+      <span className={styles.tag}>Error 404</span>
+      <h3 className={styles.title}>Page not found</h3>
+      <p className={styles.text}>Redirecting in {seconds} seconds...</p>
     </div>
   );
 };

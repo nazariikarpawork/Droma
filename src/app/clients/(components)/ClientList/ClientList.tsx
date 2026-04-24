@@ -5,7 +5,7 @@ import React from "react";
 import { Client } from "@/redux/client/client.slice";
 import NoClients from "../NoClients/NoClients";
 import { PageContentLoader } from "@/app/(components)";
-import Logo from '../../../../../public/images/logo/TFLogo.png'
+import Logo from '../../../../../public/images/avatar.svg'
 
 interface ClientsListProps {
   clients: Client[];

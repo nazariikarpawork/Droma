@@ -3,7 +3,7 @@ import React from "react";
 import styles from "./NewClients.module.scss";
 import Image from "next/image";
 import { Title } from "../../../(components)/index";
-import Logo from "../../../../../public/images/logo/TFLogo.png";
+import Logo from "../../../../../public/images/avatar.svg";
 import NoNewClients from "./NoNewClients/NoNewClients";
 import { NewClientsThisWeekResponse } from "@/redux/client/client.slice";
 

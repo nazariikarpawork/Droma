@@ -1,107 +1,45 @@
-.title {
-    color: var(--dark, #1D1617);
-    text-align: center;
-    font-size: 24px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: 120%;
-}
-
-.closeIcon {
-    float: right;
-    background: none;
-    border: none;
-}
+@use "../../(styles)/tokens" as *;
 
 .logout {
-    margin-top: auto;
-    width: 100%;
-    text-align: center;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  width: 100%;
+  display: flex;
 }
 
 .logoutButton {
-    width: 81%;
-    display: flex;
-    align-items: center;
-    padding: 16px;
-    text-align: left;
-    height: 24px;
-    font-size: 16px;
-    white-space: nowrap;
-    background-color: transparent;
-    border: none;
-    color: black;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 28px;
+  border: none;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: $text-2;
+  font-family: $font-display;
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: left;
+  transition: color $t-fast ease, border-color $t ease, background $t ease, padding $t $ease;
+  @include focus-ring;
+
+  &:hover {
+    color: $danger;
+    background: $danger-soft;
+    border-left-color: $danger;
+    padding-left: 32px;
+  }
 }
 
 .logoutButtonImg {
-    margin-right: 16px;
+  flex-shrink: 0;
 }
 
-.modalBody {
-    width: 320px;
-  
-  
-    width: 300px; 
-    margin: auto;
-
-    .closeIcon {
-        float: right;
-        cursor: pointer;
-
-        img {
-            display: block; 
-        }
-    }
-
-    .modalContent {
-        text-align: center;
-
-        .title {
-            margin-bottom: 8px;
-        }
-
-        .text {
-            color: #1D1617;
-            margin-bottom: 28px;
-        }
-
-        .buttons {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-
-            button {
-                padding: 16px 40px;
-                border: none;
-                border-radius: 12px;
-                cursor: pointer;
-                transition: background-color 0.3s;
-
-                &:hover {
-                    opacity: 0.3;
-                }
-            }
-
-            .canselBtn {
-                border: 1px solid #3B5A6D;
-                background-color: #fff;
-                color: var(--accent, #3B5A6D);
-                text-align: center;
-                            font-size: 16px;
-                font-style: normal;
-                font-weight: 600;
-                line-height: normal;
-
-            }
-
-            .logoutBtn {
-                font-size: 16px;
-                background-color: #3B5A6D;
-                color: #fff;
-            }
-        }
-    }
+@include mobile {
+  .logoutButton {
+    padding: 18px 24px;
+    font-size: 0.78rem;
+  }
 }

@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import styles from "./AuthHeader.module.scss";
 import Image from "next/image";
-import Logo from "../../../../public/images/logo/TFLogo.png";
+import Logo from "../../../../public/images/avatar.svg";
 
 type AuthHeaderProps = {
   titleText: string;

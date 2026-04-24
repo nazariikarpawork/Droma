@@ -1,144 +1,110 @@
-.searchSortAddComponent {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-direction: row;
-  gap: 10px;
-  padding: 10px;
-  margin-top: 24px;
-  flex-wrap: wrap;
+@use "../../(styles)/tokens" as *;
+
+.box {
+  width: 100%;
 }
 
-.searchInput{
-  font-size: 16px;
-  border: none;
-  border-radius: 4px;
-  outline: none;
-  background-color: white;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  height: 50px;
+.searchSortAddComponent {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  margin-top: 24px;
+  padding: 2px;
+  background: $line-soft;
+  border: 1px solid $line;
 }
 
 .searchInput {
-  border-radius: 12px;
-  padding: 12px 12px 12px 40px;
-  background-image: url('../../../../public/images/Search.svg');
+  @include field;
+  flex: 1 1 320px;
+  min-width: 0;
+  max-width: 420px;
+  min-height: 50px;
+  border-color: transparent;
+  background-color: $surface-2;
+  padding-left: 48px;
+  background-image: url("../../../../public/images/Search.svg");
   background-repeat: no-repeat;
-  background-position: 10px center;
-  max-width: 320px;
-  min-width: 325px;
-  flex-grow: 1;
-}
+  background-position: 16px center;
+  background-size: 20px;
+  appearance: none;
 
-.sortSelect {
-  width: 100%;
-  max-width: 200px;
-  margin-right: 12px;
-}
+  &:hover:not(:disabled) {
+    border-color: transparent;
+    background-color: $surface-3;
+  }
 
-.onlySort{
-  width: 100%;
-  text-align: left;
-}
-.addButton {
-  margin-left: auto;
-  padding: 12px 32px;
-  border: none;
-  font-size: 16px;
-  border-radius: 12px;
-  background-color: #3B5A6D;
-  color: white;
-  max-width: 160px;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  &:focus {
+    background-color: $surface-3;
+  }
 }
 
 .sortAddBox {
-  flex: 1;
+  flex: 1 1 auto;
   display: flex;
-  align-self: center;
-  height: 50px;
-  justify-content: space-between;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 2px;
+  min-width: 0;
 }
 
+.onlySort {
+  justify-content: flex-start;
+}
 
+.sortSelect {
+  flex: 0 1 220px;
+  min-width: 150px;
+  display: flex;
+  align-items: center;
+  background: $surface-2;
 
-@media (max-width: 1024px) {
-  .box {
-    display: flex;
-    justify-content: center;
-  }
-
-  .parentContainer {
-    display: flex;
-    flex-direction: column;
-    justify-content: center; 
-    align-items: flex-start; 
-    height: 100%; 
-  }
-
-  .searchSortAddComponent {
-    flex-direction: column;
-    gap: 5px;
-    align-items: flex-start; 
-  }
-
-
-  .addButton {
+  :global(.react-select-container) {
     width: 100%;
   }
 }
 
+.addButton {
+  @include btn-primary;
+  flex: 0 0 auto;
+  min-width: 140px;
+  min-height: 50px;
 
-
-@media (max-width: 1024px) {
-  .sordAddBox {
-    display: flex;
-    justify-content: space-between;
-    align-items: stretch;
+  p {
+    margin: 0;
   }
 
-  .sortSelect {
-    flex-grow: 1;
-    width: 150px;
-    margin-right: 12px;
-  }
-
-  .addButton {
-    flex-grow: 1;
-    width: 150px;
-    margin-left: 12px;
+  img {
+    width: 18px;
+    height: 18px;
+    margin: 0 !important;
   }
 }
 
-@media (max-width: 374px) {
+@media (max-width: 900px) {
+  .searchSortAddComponent {
+    flex-direction: column;
+  }
 
-
-  
   .searchInput {
-    max-width: 290px;
-    min-width: 290px;
-    
+    max-width: none;
+    flex-basis: auto;
   }
 
-  .sordAddBox {
-    display: flex;
-    justify-content: flex-start;
-    align-items: stretch;
+  .sortAddBox {
+    justify-content: stretch;
   }
 
   .sortSelect {
-    float: right;
-    width: 135px;
+    flex: 1 1 50%;
   }
 
   .addButton {
-    width: 135px;
-    margin-left: 10px;
+    flex: 1 1 50%;
+    min-width: 0;
+  }
+
+  .onlySort .sortSelect {
+    flex: 1 1 100%;
   }
 }
-

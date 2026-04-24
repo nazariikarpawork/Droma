@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./ClientProfile.module.scss";
 import Image from "next/image";
-import Logo from "../../../../../../public/images/logo/TFLogo.png"
+import Logo from "../../../../../../public/images/avatar.svg"
 
 interface ClientProfileProps {
   goal?: string | null;

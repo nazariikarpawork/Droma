@@ -1,34 +1,21 @@
+@use "../../(styles)/tokens" as *;
 
 .inputBox {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 }
 
 .emailInput {
-    font-size: 16px; 
-    font-weight: 300;
-    // font-weight: 400;
-    width: 100%;
-    padding: 16px;
-    border-radius: 12px;
-    border: 1px solid #C8C8C8;
-    margin-top: 8px;
-    // margin-bottom: 32px;
+  @include field;
+  margin-top: 10px;
 }
 
-.emailInput::placeholder, .inputPasswordFieldError::placeholder {
-    color: #B6B6B6; 
-  }
-
 .inputError {
-    border: 1px solid red;
+  border-color: $danger;
 }
 
 .inputTitle {
-    color: #1D1617;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
+  @include field-label;
+  margin-bottom: 0;
 }

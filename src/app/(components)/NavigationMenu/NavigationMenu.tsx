@@ -31,7 +31,7 @@ const NavigationMenu: React.FC<{ onNavigate?: () => void }> = ({
 
   return (
     <ul className={styles.navigationBox}>
-      {navigationItems.map(({ href, label, icon }) => (
+      {navigationItems.map(({ href, label, icon }, index) => (
         <li
           key={href}
           className={
@@ -44,6 +44,9 @@ const NavigationMenu: React.FC<{ onNavigate?: () => void }> = ({
               <span style={{ width: "24px", height: "24px" }}>{icon}</span>
               <span className={styles.navigationBox__item__content}>
                 {label}
+              </span>
+              <span className={styles.navigationBox__item__num} aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
               </span>
             </span>
           </Link>

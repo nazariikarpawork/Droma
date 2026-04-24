@@ -1,0 +1,72 @@
+@use "../../(styles)/tokens" as *;
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1;
+  color: $text;
+  user-select: none;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  background: $accent;
+  color: #000;
+  font-family: $font-display;
+  font-weight: 900;
+  font-size: 1rem;
+  box-shadow: 0 0 24px rgba(250, 155, 182, 0.18);
+  transition: transform 0.4s $ease, box-shadow 0.4s ease;
+}
+
+.word {
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.dot {
+  color: $accent;
+}
+
+.sm {
+  gap: 10px;
+
+  .mark {
+    width: 28px;
+    height: 28px;
+    font-size: 0.82rem;
+  }
+
+  .word {
+    font-size: 0.92rem;
+  }
+}
+
+.lg {
+  gap: 16px;
+
+  .mark {
+    width: 48px;
+    height: 48px;
+    font-size: 1.45rem;
+  }
+
+  .word {
+    font-size: 1.6rem;
+  }
+}
+
+a:hover > .logo .mark,
+.logo:hover .mark {
+  transform: rotate(-8deg) scale(1.05);
+  box-shadow: 0 0 32px rgba(250, 155, 182, 0.35);
+}

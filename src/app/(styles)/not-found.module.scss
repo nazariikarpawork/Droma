@@ -1,8 +1,36 @@
-.NotFoundBox{
-    font-family: inherit;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
+@use "tokens" as *;
+
+.NotFoundBox {
+  position: relative;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.ghost {
+  @include ghost-text(clamp(7rem, 26vw, 18rem), rgba(250, 155, 182, 0.12));
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.tag {
+  @include tag-outline;
+  position: relative;
+}
+
+.title {
+  @include heading(clamp(1.6rem, 4vw, 3rem), 900);
+  position: relative;
+}
+
+.text {
+  @include body($text-2);
+  position: relative;
 }

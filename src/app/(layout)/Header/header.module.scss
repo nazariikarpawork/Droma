@@ -1,14 +1,39 @@
+@use "../../(styles)/tokens" as *;
+
+// Sticky top bar inside <main>. No backdrop-filter on purpose: it would turn the
+// header into the containing block for the fixed mobile menu below.
 .header {
-  padding-top: 16px;
-  padding-right: 40px;
-  font-family: inherit;
-  height: inherit;
+  position: sticky !important;
+  top: 0;
+  z-index: 100 !important;
+  margin: 0 -40px 36px;
+  padding: 0 40px;
+  background: rgba(0, 0, 0, 0.94);
+  border-bottom: 1px solid $line;
+
   &__content {
-    width: 100%;
-    flex: 1;
     display: flex;
-    justify-content: flex-end;
     align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: $header-h;
+  }
+
+  &__context {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  &__kicker {
+    @include kicker;
+    font-size: 0.55rem;
+  }
+
+  &__date {
+    @include label($text-3);
+    font-size: 0.55rem;
   }
 
   &__logo {
@@ -18,32 +43,62 @@
   &__account {
     display: flex;
     align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 6px 8px 6px 6px;
+    border: 1px solid transparent;
     cursor: pointer;
+    transition: border-color $t ease, background $t ease, transform $t ease;
+
+    &:hover {
+      border-color: $line-strong;
+      background: $surface-3;
+      transform: translateY(-2px);
+
+      .header__accountImage {
+        border-color: $accent;
+        box-shadow: 0 0 18px rgba(250, 155, 182, 0.25);
+      }
+    }
+  }
+
+  &__imgBox {
+    display: flex;
+    align-items: center;
+  }
+
+  &__loader {
+    display: flex;
+    width: 40px;
+    justify-content: center;
+    color: $accent;
   }
 
   &__accountImage {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    overflow: hidden;
-    margin-right: 16px;
+    @include avatar(40px);
+    transition: border-color $t ease, box-shadow $t ease;
   }
 
   &__accountInfo {
+    min-width: 0;
     text-align: left;
   }
 
   &__accountName {
-    font-weight: 400;
-    font-size: 16px;
-
-    margin-bottom: 2px;
+    max-width: 220px;
+    margin-bottom: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: $font-display;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: $text;
   }
 
   &__accountPosition {
-    color: #838383;
-    font-size: 12px;
-    font-weight: 400;
+    @include label($text-3);
+    font-size: 0.5rem;
   }
 }
 
@@ -52,127 +107,113 @@
 }
 
 .burgerMenu {
-  width: 24px;
-  height: 24px;
   position: relative;
+  z-index: 101;
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  margin-left: -10px;
+  padding: 10px;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 
   span {
     display: block;
-    height: 2px;
-    width: 100%;
-    background: black;
-    transition: all 0.3s ease;
+    width: 22px;
+    height: 1.5px;
+    background: $text;
+    transform-origin: center;
+    transition: all 0.28s $ease;
   }
 
-  &.active {
-    span {
-      &:nth-child(1) {
-        transform: translateY(6px) translateX(0px) rotate(45deg);
-      }
+  &.active span {
+    &:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
 
-      &:nth-child(2) {
-        opacity: 0;
-        pointer-events: none;
-      }
+    &:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
 
-      &:nth-child(3) {
-        transform: translateY(-10px) translateX(0px) rotate(-45deg);
-
-      }
+    &:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
     }
   }
 }
 
-.burgerMenu {
-  z-index: 101;
-}
-
 .sideMenu {
-  height: 100vh;
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  background-color: white;
+  inset: 0;
   z-index: 100;
-  overflow-y: auto;
-  transform: translateX(-100%);
-  transition: transform 0.5s ease-in-out;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 50px;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding: 96px 0 32px;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.98);
+  transform: translateX(-100%);
+  transition: transform 0.5s $ease;
+  @include grid-pattern(0.03);
+
+  &::after {
+    @include glow(420px, 0.08);
+    bottom: -160px;
+    right: -160px;
+  }
 
   &.active {
     transform: translateX(0);
   }
+
+  &__label {
+    @include label($text-4);
+    display: block;
+    padding: 0 24px 16px;
+    letter-spacing: 0.2em;
+  }
 }
 
-.logout {
+.logoutBox {
   margin-top: auto;
-  width: 310px;
-  text-align: left;
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid $line;
 }
 
-.logoutButton {
-  width: 81%;
-  display: flex;
-  align-items: center;
-  padding: 16px;
-  text-align: left;
-  height: 24px;
-  white-space: nowrap;
-  background-color: transparent;
-  border: none;
-
-}
-
-.logoutButtonImg {
-  margin-right: 16px;
-}
-
-
-@media (max-width: 768px) {
+@include mobile {
   .header {
-    overflow: hidden;
-    padding: 5px 16px;
+    margin: 0 -16px 24px;
+    padding: 0 16px;
 
     &__content {
-      justify-content: space-between;
+      min-height: 60px;
+      gap: 12px;
+    }
+
+    &__context {
+      display: none;
+    }
+
+    &__logo {
+      display: inline-flex;
+      margin-right: auto;
+    }
+
+    &__account {
+      padding: 4px;
     }
 
     &__accountInfo {
       display: none;
     }
-
-    &__accountImage {
-      margin-right: 0;
-    }
-  }
-
-  .header__logo {
-    display: block;
   }
 
   .menu {
-    overflow: hidden;
     display: block;
   }
 }
-
-.logoutBox {
-  padding: 0px;
-  width: 377px;
-  margin-left: -20px;
-}
-
-
-

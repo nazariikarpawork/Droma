@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import styles from "./header.module.scss";
-import Logo from "../../../../public/images/logo/dromaLogo.png";
-import { NavigationMenu, Logout, CoachModal, Loader } from "@/app/(components)";
+import Avatar from "../../../../public/images/avatar.svg";
+import { NavigationMenu, Logout, CoachModal, Loader, DromaLogo } from "@/app/(components)";
 import dynamic from "next/dynamic";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { fetchCoachData } from "@/redux/coach/coach.slice";
@@ -41,6 +41,16 @@ const Header: React.FC = () => {
   return (
     <header className={styles.header}>
       <div className={styles.header__content}>
+        <div className={styles.header__context}>
+          <span className={styles.header__kicker}>Coach workspace</span>
+          <span className={styles.header__date}>
+            {new Date().toLocaleDateString("en-GB", {
+              weekday: "long",
+              day: "numeric",
+              month: "long",
+            })}
+          </span>
+        </div>
         <div className={styles.menu}>
           <div className={burgerMenuClasses} onClick={toggleMenu}>
             <span></span>
@@ -49,17 +59,17 @@ const Header: React.FC = () => {
           </div>
         </div>
         <Link href={"/"} className={styles.header__logo}>
-          <Image src={Logo} alt="" width={48} height={48} />
+          <DromaLogo size="sm" />
         </Link>
         <div onClick={toggleModal} className={styles.header__account}>
           <div className={styles.header__imgBox}>
             {isLoading ? (
-              <div style={{ marginRight: "16px" }}>
+              <div className={styles.header__loader}>
                 <Loader />
               </div>
             ) : (
               <Image
-                src={coachData?.avatar || Logo}
+                src={coachData?.avatar || Avatar}
                 alt=""
                 className={styles.header__accountImage}
                 width={40}
@@ -73,13 +83,14 @@ const Header: React.FC = () => {
             </p>
 
             <p className={styles.header__accountPosition}>
-              Droma Fitness coach
+              Droma coach
             </p>
           </div>
         </div>
       </div>
       <div className={styles.menuContent}>
         <div className={sideMenuClasses}>
+          <span className={styles.sideMenu__label}>Menu</span>
           <NavigationMenu onNavigate={toggleMenu} />
           <div className={styles.logoutBox}>
             <Logout onNavigate={toggleMenu} />

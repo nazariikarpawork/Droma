@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import styles from "./CoachModal.module.scss";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import Logo from "../../../../public/images/logo/TFLogo.png";
+import Logo from "../../../../public/images/avatar.svg";
 import { AppDispatch, RootState } from "@/redux/store";
 import { Copy, Copied, ArrowRight } from "../../(svg)/AllSvg";
 import dynamic from "next/dynamic";

@@ -1,70 +1,109 @@
+@use "../../(styles)/tokens" as *;
+
 .navigationBox {
-    max-width: 218px;
-    margin-top: 48px;
-    width: 81%;
-    text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
 
-    &__itemBox {
-        border-radius: 8px;
-        background-color: transparent;
-        margin-bottom: 16px;
+  &__itemBox,
+  & .activeItem {
+    position: relative;
 
-        &:last-child {
-            margin-bottom: 0;
-        }
+    a {
+      display: block;
+      color: $text-2;
+    }
+  }
 
-        a {
-            color: black;
-        }
+  &__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 28px 14px 26px;
+    border-left: 2px solid transparent;
+    white-space: nowrap;
+    font-family: $font-display;
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    transition: color $t-fast ease, background $t ease, border-color $t ease, padding $t $ease;
 
+    > span:first-child {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 20px !important;
+      height: 20px !important;
     }
 
-    &__item {
-        display: flex;
-        align-items: center;
-        padding: 16px;
-        text-align: left;
-        white-space: nowrap;
-
-        svg {
-            stroke: black
-        }
-
-        &__content {
-            margin-top: 2px;
-            margin-left: 16px;
-            font-size: 16px;
-            font-style: normal;
-            font-weight: 400;
-            line-height: 140%;
-        }
+    svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      transition: transform $t $ease;
     }
 
+    &__content {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    &__num {
+      font-size: 0.5rem;
+      letter-spacing: 0.08em;
+      color: $text-4;
+      transition: color $t-fast ease;
+    }
+  }
+
+  &__itemBox:hover &__item {
+    color: $text;
+    background: $surface-3;
+    border-left-color: rgba(250, 155, 182, 0.35);
+    padding-left: 30px;
+
+    svg {
+      transform: translateY(-1px);
+    }
+  }
 }
 
 .activeItem {
-    border-radius: 8px;
-    background-color: #3B5A6D;
-    margin-bottom: 16px;
+  .navigationBox__item {
+    color: $accent;
+    background: linear-gradient(90deg, rgba(250, 155, 182, 0.1), rgba(250, 155, 182, 0) 80%);
+    border-left-color: $accent;
+  }
 
-    &:last-child {
-        margin-bottom: 0;
-    }
+  a {
+    color: $accent !important;
+  }
 
-    a {
-        color: white;
-
-        svg {
-            stroke: white;
-        }
-    }
+  .navigationBox__item__num {
+    color: rgba(250, 155, 182, 0.55);
+  }
 }
 
-@media (max-width: 768px) {
-    .navigationBox {
-        margin-top: 88px;
-        width: 100%;
-        max-width: 327px;
+@include mobile {
+  .navigationBox {
+    gap: 2px;
 
+    &__item {
+      padding: 18px 24px;
+      font-size: 0.78rem;
+
+      svg {
+        width: 22px;
+        height: 22px;
+      }
     }
+  }
 }

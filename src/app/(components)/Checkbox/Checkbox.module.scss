@@ -1,29 +1,35 @@
-$checkbox-color: #3B5A6D;
-$checkbox-border-color: #d1d3d4;
+@use "../../(styles)/tokens" as *;
 
 .checkboxContainer {
+  display: inline-flex;
+
   .realCheckbox {
     display: none;
 
     & + .customCheckbox {
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      appearance: none;
-      height: 20px;
-      width: 20px;
-      border: 2px solid $checkbox-border-color;
-      border-radius: 4px;
       position: relative;
-      cursor: pointer;
-      background-color: #FFF;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      appearance: none;
+      border: 1px solid $line-control;
+      border-radius: 0;
+      background-color: $surface-3;
       background-position: center;
       background-repeat: no-repeat;
+      cursor: pointer;
+      transition: border-color $t-fast ease, background-color $t-fast ease, box-shadow $t-fast ease;
+
+      &:hover {
+        border-color: $accent;
+      }
     }
 
     &:checked + .customCheckbox {
-      background-color: $checkbox-color;
-      border-color: $checkbox-color;
-      background-image: url('../../../../public/images/Vector.svg');
+      background-color: $accent;
+      border-color: $accent;
+      background-image: url("../../../../public/images/Vector.svg");
+      box-shadow: 0 0 14px rgba(250, 155, 182, 0.3);
     }
   }
 }
