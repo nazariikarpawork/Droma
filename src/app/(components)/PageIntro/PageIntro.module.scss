@@ -1,0 +1,68 @@
+@use "../../(styles)/tokens" as *;
+
+.intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.text {
+  min-width: 0;
+}
+
+.kicker {
+  @include kicker;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  &::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: $accent;
+  }
+}
+
+.title {
+  @include heading(clamp(1.8rem, 4.2vw, 3.4rem), 900);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  @include body($text-2);
+  max-width: 520px;
+  margin-top: 14px;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.num {
+  @include section-num;
+}
+
+@include mobile {
+  .intro {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 24px;
+  }
+
+  .side {
+    align-items: stretch;
+  }
+
+  .num {
+    display: none;
+  }
+}

@@ -1,62 +1,37 @@
+@use "../../../(styles)/tokens" as *;
+
 .container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100%; 
-  
-    .noPrograms {
-      margin: 0 0;
-    }
-  
-    button {
-      margin: 0 auto; 
-    }
-  }
-  .addButton {
-
-    margin-left: auto;
-    padding: 8px 0px;
-    width: 100%;
-    max-width: 205px;
-    border: none;
-    border-radius: 12px;
-    background-color: #3B5A6D;
-    color: white;
-    max-width: 160px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 205px;
-
-    p {
-        text-wrap: nowrap;
-        font-weight: 500;
-        font-size: 16;
-        line-height: 24px;
-    }
+  @include empty-state;
+  width: 100%;
+  min-height: 280px;
+  margin-top: 24px;
 }
-  .noAudioText{
-    margin-top: 32px;
-    margin-bottom: 32px;
-    color: var(--grey, #838383);
-      font-size: 24px;
-    font-style: normal;
-    font-weight: 400;
+
+.imageBox {
+  @include empty-icon;
+}
+
+.noAudioText {
+  max-width: 380px;
+  font-family: $font-display;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: $text;
+}
+
+.addButton {
+  @include btn-primary;
+  margin-top: 10px;
+
+  p {
+    margin: 0;
   }
 
-  @media (max-width: 500px) {
-
-    
-    .noAudioText{
-        margin-bottom: 24px;
-        font-size: 16px;
-      }
-      .imageBox{
-        svg{
-            width: 96px;
-            height: 96px;
-        }
-      }
+  img {
+    width: 18px;
+    height: 18px;
+    margin: 0 !important;
   }
+}

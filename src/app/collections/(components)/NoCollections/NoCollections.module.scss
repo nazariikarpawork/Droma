@@ -1,61 +1,43 @@
-.container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
+@use "../../../(styles)/tokens" as *;
 
-  button {
-    margin: 0 auto;
-  }
+.container {
+  @include empty-state;
+  width: 100%;
+  min-height: 280px;
+  margin-top: 24px;
 }
 
-.addButton {
-  padding: 8px 0px;
-  border: none;
-  border-radius: 12px;
-  background-color: #3b5a6d;
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 205px;
-
-  p {
-    text-wrap: nowrap;
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 24px;
-  }
+.imageBox {
+  @include empty-icon;
 }
 
 .text {
-  margin-top: 32px;
-  margin-bottom: 12px;
-  color: var(--grey, #838383);
-  font-size: 24px;
-  font-weight: 400;
+  max-width: 380px;
+  font-family: $font-display;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: $text;
 }
 
 .subText {
-  max-width: 460px;
-  text-align: center;
-  color: var(--grey, #838383);
-  font-size: 15px;
-  line-height: 22px;
-  margin-bottom: 32px;
+  max-width: 380px;
+  @include body($text-2);
+  font-size: 0.85rem;
 }
 
-@media (max-width: 500px) {
-  .text {
-    margin-bottom: 12px;
-    font-size: 16px;
+.addButton {
+  @include btn-primary;
+  margin-top: 10px;
+
+  p {
+    margin: 0;
   }
 
-  .imageBox {
-    svg {
-      width: 96px;
-      height: 96px;
-    }
+  img {
+    width: 18px;
+    height: 18px;
+    margin: 0 !important;
   }
 }

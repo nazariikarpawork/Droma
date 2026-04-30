@@ -138,6 +138,9 @@ main {
   min-height: 100vh;
   padding: 0 40px 64px;
   background: $bg;
+  // clip (not hidden) so the decorative glow can't widen the page while the
+  // sticky header keeps working.
+  overflow-x: clip;
 
   // Very faint grid + a pink glow in the top-right corner, like the landing hero.
   &::before {

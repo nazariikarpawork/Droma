@@ -1,62 +1,22 @@
-.no {
-    width: 100%;
-    display: flex;
-}
-
-.noTopUsers {
-    height: auto;
-    margin-top: 10px;
-    text-align: center;
-    min-width: 255px;
-    max-width: 290px;
-    background-color: white;
-    border-radius: 20px;
-    padding: 16px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-
-.imageBox {
-    svg {
-        width: 96px;
-        height: 96px;
-    }
-}
-
+@use "../../../../(styles)/tokens" as *;
 
 .container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
+  @include empty-state;
+  width: 100%;
+  min-height: 280px;
+  margin-top: 24px;
+}
+
+.imageBox {
+  @include empty-icon;
 }
 
 .noClientText {
-    color: var(--grey, #838383);
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 500;
-}
-
-@media (max-width: 1049px) {
-    .no {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-    }
-}
-
-@media (max-width: 481px) {
-    .noClientText {
-        margin-top: 5px;
-        font-size: 12px;
-    }
-
-    .imageBox {
-        svg {
-            width: 48px;
-            height: 48px;
-        }
-    }
+  max-width: 380px;
+  font-family: $font-display;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: $text;
 }

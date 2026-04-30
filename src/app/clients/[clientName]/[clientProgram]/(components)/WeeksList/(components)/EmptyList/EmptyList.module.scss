@@ -1,64 +1,22 @@
-.container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 80%;
+@use "../../../../../../../(styles)/tokens" as *;
 
-    button {
-        margin: 0 auto;
-    }
+.container {
+  @include empty-state;
+  width: 100%;
+  min-height: 280px;
+  margin-top: 24px;
 }
 
-.addButton {
-    margin-left: auto;
-    padding: 8px 0px;
-    width: 100%;
-    max-width: 205px;
-    border: none;
-    border-radius: 12px;
-    background-color: #3B5A6D;
-    color: white;
-    max-width: 160px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 205px;
-
-    p {
-        text-wrap: nowrap;
-        font-weight: 500;
-        font-size: 16;
-        line-height: 24px;
-    }
+.imageBox {
+  @include empty-icon;
 }
 
 .noProgramText {
-    margin-top: 32px;
-    margin-bottom: 32px;
-    color: #838383;
-    font-size: 24px;
-    font-style: normal;
-    font-weight: 400;
-}
-
-
-@media (max-width: 500px) {
-    .noProgramText {
-        font-size: 16px;
-        margin-bottom: 24px;
-    }
-
-    .noProgramText {
-        margin-top: 20px;
-        font-size: 16px;
-    }
-
-    .imageBox {
-        svg {
-            width: 96px;
-            height: 96px;
-        }
-    }
+  max-width: 380px;
+  font-family: $font-display;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: $text;
 }

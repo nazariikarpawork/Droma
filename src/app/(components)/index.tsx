@@ -14,6 +14,7 @@ export { default as RotatingLoader } from "./RotatingLoader/RotatingLoader";
 export { default as PageContentLoader } from "./PageContentLoader/PageContentLoader";
 export { default as ModalShell } from "./ModalShell/ModalShell";
 export { default as DromaLogo } from "./DromaLogo/DromaLogo";
+export { default as PageIntro } from "./PageIntro/PageIntro";
 //home page components
 export { default as TopActiveClients } from "./home/TopActiveClients/TopActiveClients";
 export { default as NewClients } from "./home/NewClients/NewClients";
