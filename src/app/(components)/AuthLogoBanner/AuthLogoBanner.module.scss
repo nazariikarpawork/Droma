@@ -1,14 +1,158 @@
+@use "../../(styles)/tokens" as *;
+
 .loginSideLogo {
-    width: 50%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #0097B2;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 620px;
+  padding: 40px 48px;
+  overflow: hidden;
+  background: $surface-1;
+  border-right: 1px solid $line;
+  @include grid-pattern;
 }
 
-@media (max-width: 767px) {
-    .loginSideLogo {
-        display: none;
-    }
+.glowA {
+  @include glow(600px, 0.1);
+  top: 8%;
+  right: -22%;
+}
+
+.glowB {
+  @include glow(380px, 0.06);
+  bottom: 4%;
+  left: -12%;
+}
+
+.ghost {
+  @include ghost-text(clamp(4.5rem, 8vw, 7.5rem), rgba(250, 155, 182, 0.08));
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+}
+
+.top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.tag {
+  @include tag-outline;
+}
+
+.hero {
+  position: relative;
+}
+
+.headline {
+  margin-bottom: 28px;
+  font-family: $font-display;
+  font-size: clamp(2.4rem, 5.4vw, 5.2rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+
+  > span {
+    display: block;
+    animation: droma-slide-up 1s $ease backwards;
   }
+
+  &:nth-child(2) > span {
+    animation-delay: 0.12s;
+  }
+
+  &:nth-child(3) > span {
+    animation-delay: 0.24s;
+  }
+}
+
+.accent {
+  color: $accent;
+}
+
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.22);
+}
+
+.desc {
+  max-width: 420px;
+  @include body($text-2);
+  font-size: 0.95rem;
+  line-height: 1.85;
+}
+
+.features {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $gap-tile;
+}
+
+.feature {
+  @include tile($surface-4, $surface-hover, -4px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 20px;
+  cursor: default;
+}
+
+.featureNum {
+  @include section-num;
+  font-size: 0.6rem;
+  color: rgba(250, 155, 182, 0.55);
+}
+
+.featureTitle {
+  font-family: $font-display;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: $text;
+}
+
+.featureText {
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: $text-2;
+}
+
+@media (max-width: 1200px) {
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .feature {
+    padding: 16px 18px;
+  }
+}
+
+@media (max-height: 760px) {
+  .features {
+    display: none;
+  }
+}
+
+@include mobile {
+  .loginSideLogo {
+    display: none;
+  }
+}

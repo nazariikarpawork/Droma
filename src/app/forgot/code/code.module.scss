@@ -1,213 +1,36 @@
-.loginContainer {
-  
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    height: 100vh;
-    width: 100%;
-    overflow-y: auto;
-    padding-right: 16px;
-}
+@use "../../(styles)/auth" as *;
+@use "../../(styles)/tokens" as *;
 
-
-.login {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    max-width: 428px;
-    height: 100%;
-    width: 100%;
-    margin-left: 6%;
-}
-
-.loaderWrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 20px;
-  }
-
-.loginForm {
-    width: 100%;
-}
-
-.title {
-    color: #3B5A6D;
-    font-size: 40px;
-    font-style: normal;
-    font-weight: 600;
-}
-
-.suptitle {
-    color: #3B5A6D;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 140%;
-    margin-top: 16px;
-}
-
-
-
-.loginForm {
-    margin-top: 48px;
-    margin-bottom: 16px;
-}
-
-.inputBox {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-}
-
-.passwordInput,
-.emailInput {
-    width: 100%;
-    padding: 16px;
-    border-radius: 12px;
-    border: 1px solid #C8C8C8;
-    margin-top: 8px;
-}
-
-.inputTitle {
-
-    color: #1D1617;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-}
-
-.loginBtn {
-    margin-top: 48px;
-    width: 100%;
-    padding: 16px 40px;
-    border-radius: 12px;
-    background: var(--accent, #3B5A6D);
-    border: none;
-    color: white;
-}
-
-.forgotPassword {
-    width: 100%;
-    text-align: right;
-    margin-top: 24px;
-}
-
-.forgotPasswordText {
-    color: #3B5A6D;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 500;
-}
-
-.registerText {
-    width: 100%;
-    text-align: center;
-    color: #000;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    margin-top: 16px;
-    padding-bottom: 10px;
-}
-
-.registedLink {
-    color: #000;
-    margin-left: 8px;
-    font-weight: 500;
-}
-
-.logo {
-    display: none;
-}
+@include auth-page;
 
 .codeInputContainer {
-    display: flex;
-    justify-content: space-between;
-    max-width: 400px; 
-    margin: auto;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.digitInput {
+  @include field;
+  min-width: 0;
+  height: 68px;
+  padding: 0;
+  text-align: center;
+  font-family: $font-display;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $accent;
+  caret-color: $accent;
+
+  &:focus {
+    transform: translateY(-2px);
   }
-  
+}
+
+@include small {
   .digitInput {
-    width: 60px; 
-    padding: 20px;
-    font-size: 1.5em;
-    text-align: center;
-    border: 2px solid #dee2e6; 
-    border-radius: 12px;
-    font-size: 16px;
-    &:focus {
-      outline: none;
-      border-color: #007bff; 
-    }
+    height: 56px;
+    font-size: 1.15rem;
   }
-  
-
-@media (max-width: 767px) {
-    
-    .loginContainer {
-        display: flex;
-        flex-direction: column; 
-        align-items: center;
-        justify-content: center;
-        padding: 0 0px; 
-    }
-    .login {
-        margin: 0;
-    }
-
-    .logo {
-        height: 120px;
-        width: 120px;
-        display: block;
-        margin: 0 auto;
-        margin-bottom: 32px;
-        margin-top: 32px;
-    }
-
-    .loginContainer {
-        padding-left: 16px;
-        padding-right: 16px;
-    }
-
-    .title {
-        color: #3B5A6D;
-        font-size: 24px;
-        font-style: normal;
-        font-weight: 600;
-    }
-
-    .suptitle {
-        color: #3B5A6D;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: 140%;
-        margin-top: 16px;
-    }
-
-
-    .codeInputContainer {
-        display: flex;
-        justify-content: space-between;
-        max-width: 320px; 
-        margin: auto;
-      }
-      
-      .digitInput {
-        width: 40px; 
-        padding: 10px;
-        font-size: 1.5em; 
-        text-align: center;
-        border: 2px solid #dee2e6; 
-        border-radius: 12px;
-        font-size: 16px;
-        &:focus {
-          outline: none;
-          border-color: #007bff; 
-        }
-      }
-      
-}  
+}

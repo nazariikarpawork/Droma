@@ -163,6 +163,7 @@ const Register: NextPage = () => {
       <div className={styles.login}>
         <AuthHeader
           titleText="Create Account"
+          kicker="Step 01 / 02"
           suptitleText="Here you can create training programs, record audio for trainings and track the progress of your clients"
         />
         <form onSubmit={handleSubmit} className={styles.loginForm}>

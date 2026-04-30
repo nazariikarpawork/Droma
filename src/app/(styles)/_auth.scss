@@ -1,0 +1,129 @@
+// Shared layout for the signed-out flows (login, register, forgot, photo).
+// Each page module calls `@include auth-page;` and adds its own extras.
+@use "tokens" as *;
+
+@mixin auth-page {
+  .loginContainer {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: $bg;
+  }
+
+  .login {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 64px 48px;
+    animation: droma-slide-up 0.9s $ease backwards;
+  }
+
+  .loginForm {
+    width: 100%;
+    margin-top: 40px;
+
+    > div + div {
+      margin-top: 24px;
+    }
+  }
+
+  .inputBox {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    & + .inputBox,
+    & + & {
+      margin-top: 24px;
+    }
+  }
+
+  .inputTitle {
+    @include field-label;
+    margin-bottom: 0;
+  }
+
+  .inputField,
+  .inputPasswordField,
+  .passwordInput,
+  .emailInput {
+    @include field;
+    margin-top: 10px;
+  }
+
+  .inputError {
+    border-color: $danger !important;
+  }
+
+  .errorMessage,
+  .errorText {
+    @include field-error;
+  }
+
+  .errorText {
+    margin-top: 18px;
+    padding: 12px 14px;
+    border-left: 2px solid $danger;
+    background: $danger-soft;
+  }
+
+  .forgotPassword {
+    width: 100%;
+    margin-top: 20px;
+    text-align: right;
+  }
+
+  .forgotPasswordText {
+    @include label($text-2);
+    font-size: 0.58rem;
+    transition: color $t-fast ease;
+
+    &:hover {
+      color: $accent;
+    }
+  }
+
+  .loaderWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 20px;
+  }
+
+  .logo {
+    display: none;
+  }
+
+  @media (max-width: 1024px) {
+    .login {
+      padding: 56px 32px;
+    }
+  }
+
+  @include mobile {
+    .loginContainer {
+      display: flex;
+      flex-direction: column;
+      @include grid-pattern(0.03);
+    }
+
+    .login {
+      flex: 1;
+      justify-content: flex-start;
+      max-width: 480px;
+      padding: 40px 20px 32px;
+    }
+
+    .loginForm {
+      margin-top: 32px;
+    }
+  }
+}

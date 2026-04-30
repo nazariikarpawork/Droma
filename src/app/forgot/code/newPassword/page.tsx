@@ -58,6 +58,7 @@ const NewPassword: NextPage = () => {
       <div className={styles.login}>
         <AuthHeader
           titleText="New password"
+          kicker="Recovery 03 / 03"
           suptitleText="Please enter something you will remember"
         />
         <form className={styles.loginForm} onSubmit={handleSubmit}>
@@ -72,7 +73,7 @@ const NewPassword: NextPage = () => {
               onChange={(value) => setPassword(value)}
             />
           </div>
-          <div className={styles.inputBox} style={{ marginTop: "32px" }}>
+          <div className={styles.inputBox} style={{ marginTop: "24px" }}>
             <label className={styles.inputTitle} htmlFor="confirmNewPassword">
               Repeat password
             </label>

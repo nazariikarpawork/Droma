@@ -84,6 +84,7 @@ const Photo = () => {
       <div className={styles.login}>
         <AuthHeader
           titleText="Upload Photo"
+          kicker="Step 02 / 02"
           suptitleText="Upload photo for your avatar"
         />
         <form onSubmit={handleSubmit} className={styles.loginForm}>

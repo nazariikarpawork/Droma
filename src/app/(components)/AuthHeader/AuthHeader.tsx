@@ -1,25 +1,22 @@
 import React from "react";
-import Link from "next/link";
 import styles from "./AuthHeader.module.scss";
-import Image from "next/image";
-import Logo from "../../../../public/images/avatar.svg";
+import DromaLogo from "../DromaLogo/DromaLogo";
 
 type AuthHeaderProps = {
   titleText: string;
   suptitleText: string;
+  /** Small label above the title, e.g. a step counter. */
+  kicker?: string;
 };
 
-const AuthHeader: React.FC<AuthHeaderProps> = ({ titleText, suptitleText }) => {
+const AuthHeader: React.FC<AuthHeaderProps> = ({ titleText, suptitleText, kicker }) => {
   return (
     <div className={styles.box}>
-      <Image
-        src={Logo}
-        alt="Logo"
-        width={120}
-        height={120}
-        className={styles.logo}
-      />
+      <div className={styles.logo}>
+        <DromaLogo />
+      </div>
 
+      {kicker && <span className={styles.kicker}>{kicker}</span>}
       <p className={styles.title}>{titleText}</p>
       <p className={styles.suptitle}>{suptitleText}</p>
     </div>

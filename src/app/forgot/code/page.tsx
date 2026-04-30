@@ -84,6 +84,7 @@ const Code: NextPage = () => {
       <div className={styles.login}>
         <AuthHeader
           titleText="Verification code"
+          kicker="Recovery 02 / 03"
           suptitleText="We’ve sent a code to your email address"
         />
         <form className={styles.loginForm} onSubmit={handleSubmit}>

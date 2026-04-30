@@ -1,174 +1,73 @@
-.loginContainer {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    width: 100%;
-    padding-right: 16px;
-}
+@use "../../(styles)/auth" as *;
+@use "../../(styles)/tokens" as *;
 
-
-.login {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    max-width: 428px;
-    width: 100%;
-    margin-left: 6%;
-}
-
-.loginForm {
-    width: 100%;
-}
-
-.loginForm {
-    margin-top: 48px;
-
-    .inputBox {
-        margin-top: 32px;
-
-        &:first-child {
-            margin-top: 0;
-        }
-    }
-}
-
-.error {
-    text-align: center;
-    min-height: 20px; 
-    color: red;    
-    font-size: 14px;   
-    visibility: hidden;
-    opacity: 0;       
-    transition: opacity 0.3s, visibility 0.3s; 
-  }
-  .visible {
-    visibility: visible; 
-    opacity: 1;       
-  }
-  
+@include auth-page;
 
 .imgInput {
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
+  display: flex;
+  justify-content: center;
+  padding: 40px 24px;
+  background: $surface-2;
+  border: 1px dashed $line-control;
+  cursor: pointer;
+  transition: border-color $t ease, background $t ease;
+  @include grid-pattern(0.04, 28px);
+
+  &:hover {
+    border-color: $accent;
+    background-color: $accent-soft;
+
+    .camera {
+      color: $accent;
+      border-color: $accent;
+      box-shadow: 0 0 32px rgba(250, 155, 182, 0.2);
+      transform: translateY(-3px);
+    }
+  }
 }
 
 .avatar {
-    max-height: 140px;
-    max-width: 140px;
-    border-radius: 100%;
-    object-fit: cover;
-    cursor: pointer;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid $accent;
+  box-shadow: 0 0 40px rgba(250, 155, 182, 0.2);
+  cursor: pointer;
 }
 
 .camera {
-    display: flex;
-    /* Забезпечує вирівнювання вмісту */
-    justify-content: center;
-    /* Центрує вміст по горизонталі */
-    align-items: center;
-    /* Центрує вміст по вертикалі */
-    padding: 42px;
-    /* Відступи всередині круга */
-    border-radius: 100%;
-    /* Радіус для створення круглої форми */
-    background-color: #D9D9D9;
-    /* Колір фону для круга */
-    cursor: pointer;
-    /* Змінює курсор при наведенні на елемент */
-    max-height: 140px;
-    max-width: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 1px solid $line-control;
+  background-color: $surface-4;
+  color: $text-2;
+  cursor: pointer;
+  transition: color $t ease, border-color $t ease, box-shadow $t ease, transform $t $ease;
+
+  svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  path {
+    stroke: currentColor;
+  }
 }
 
-
-.inputBox {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
+.error {
+  @include field-error;
+  min-height: 1.4em;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s, visibility 0.3s;
 }
 
-.title {
-    color: #3B5A6D;
-    font-size: 40px;
-    font-style: normal;
-    font-weight: 600;
-    height: 100%;
-}
-
-.suptitle {
-    color: #3B5A6D;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 140%;
-    margin-top: 16px;
-    height: 100%;
-}
-
-.inputField {
-    width: 100%;
-    padding: 16px;
-    border-radius: 12px;
-    border: 1px solid #C8C8C8;
-    margin-top: 8px;
-}
-
-.inputPasswordField {
-    width: 100%;
-    padding: 16px;
-    border-radius: 12px;
-    border: 1px solid #C8C8C8;
-    margin-top: 8px;
-}
-
-.registedLink {
-    color: #000;
-    margin-left: 8px;
-    font-weight: 500;
-}
-
-.loginForm {
-    width: 100%;
-}
-
-
-.logo {
-    display: none;
-    height: 100%;
-}
-
-@media (max-width: 767px) {
-    .login {
-        margin: 0 auto;
-    }
-
-    .logo {
-        height: 120px;
-        width: 120px;
-        display: block;
-        margin: 0 auto;
-        margin-bottom: 32px;
-        margin-top: 32px;
-    }
-
-    .loginContainer {
-        padding-left: 16px;
-    }
-
-    .title {
-        color: #3B5A6D;
-        font-size: 24px;
-        font-style: normal;
-        font-weight: 600;
-    }
-
-    .suptitle {
-        color: #3B5A6D;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: 140%;
-        margin-top: 16px;
-    }
+.visible {
+  visibility: visible;
+  opacity: 1;
 }

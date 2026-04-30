@@ -1,51 +1,45 @@
-.logo {
-    display: none;
-    margin: 32px auto;
-        height: 120px;
-        width: 120px;
+@use "../../(styles)/tokens" as *;
+
+.box {
+  width: 100%;
 }
 
-.suptitle {
-    color: #3B5A6D;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 140%;
-    margin-top: 16px;
+.logo {
+  display: none;
+  margin-bottom: 40px;
 }
-.box {
-    width: 100%;
+
+.kicker {
+  @include kicker;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+
+  &::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: $accent;
+  }
 }
 
 .title {
-    width: 100%;
-    text-align: left;
-    color: #3B5A6D;
-    font-size: 40px;
-    font-style: normal;
-    font-weight: 600;
+  @include heading(clamp(1.9rem, 3.6vw, 2.8rem), 900);
+  width: 100%;
+  text-align: left;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
-@media (max-width: 767px) {
-    .logo {
-        display: block;
-        margin: 32px auto;
-        height: 120px;
-        width: 120px;
-    }
-    
-    .title {
-        color: #3B5A6D;
-        font-size: 24px;
-        font-style: normal;
-        font-weight: 600;
-    }
 
-    .suptitle {
-        color: #3B5A6D;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: 140%;
-        margin-top: 16px;
-    }
+.suptitle {
+  @include body($text-2);
+  max-width: 420px;
+  margin-top: 16px;
+}
+
+@include mobile {
+  .logo {
+    display: block;
+  }
 }

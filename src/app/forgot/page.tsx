@@ -59,6 +59,7 @@ const ForgotPassword: NextPage = () => {
       <div className={styles.login}>
         <AuthHeader
           titleText="Forgot password"
+          kicker="Recovery 01 / 03"
           suptitleText="Enter email address associated with your profile"
         />
         <form className={styles.loginForm} onSubmit={handleSubmit}>

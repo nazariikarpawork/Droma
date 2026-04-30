@@ -68,7 +68,8 @@ const LoginPage: NextPage = () => {
       <div className={styles.login}>
         <AuthHeader
           titleText="Log in"
-          suptitleText="Welcome back to Droma Fitness!"
+          suptitleText="Welcome back to Droma."
+          kicker="Coach access"
         />
         <form className={styles.loginForm} onSubmit={handleSubmit}>
           <EmailInput initialValue={email} onEmailChange={setEmail} />
