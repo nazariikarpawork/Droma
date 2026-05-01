@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 
 const Auth = dynamic(() => import("./(auth)/auth"), { ssr: false });
 
+// Variable font: every weight from 200 to 900 ships in one file.
 const unbounded = Unbounded({
-  weight: ["300", "400", "500", "600", "700", "900"],
   subsets: ["latin"],
   variable: "--font-unbounded",
   display: "swap",
