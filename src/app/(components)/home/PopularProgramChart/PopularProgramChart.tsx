@@ -59,8 +59,6 @@ const PopularProgramChart: React.FC<PopularProgramChartProps> = ({
         backgroundColor: chartColors.series,
         hoverBackgroundColor: chartColors.series,
         borderWidth: 0,
-        spacing: 4,
-        hoverOffset: 6,
         cutout: "86%",
       },
     ],

@@ -1,189 +1,121 @@
+@use "../../../(styles)/tokens" as *;
+
 .newClientBox {
-  width: '100%';
-  max-width: 800px;
-}
-
-.clientsTable {
   width: 100%;
-  border-collapse: collapse;
-}
-
-.title {
-  color: #3B5A6D;
-    font-size: 24px;
-  font-style: normal;
-  font-weight: 600;
 }
 
 .tableBox {
-  max-width: 700px;
   width: 100%;
-  padding: 0 32px 26px 32px;
-  margin-top: 16px;
-  background: #ffffff;
-  border-radius: 8px;
-  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
-  overflow-y: auto;
-  max-height: 470px;
+  max-height: 560px;
+  margin-top: 18px;
+  overflow: auto;
+  background: $surface-2;
+  border: 1px solid $line;
+  @include scrollbar;
 }
 
 .clientsTable {
-  text-align: left;
   width: 100%;
   border-collapse: collapse;
-
+  text-align: left;
 }
 
-.clientsTable th {
-  padding-top: 26px;
+.tableHeader th {
   position: sticky;
   top: 0;
-  background: white;
-  /* або будь-який інший колір, що пасує до вашого дизайну */
   z-index: 1;
+  padding: 18px 20px;
+  background: $surface-3;
+  border-bottom: 1px solid $line;
 }
 
-
-.greyHeadertext {
-  color: var(--grey, #838383);
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 16px;
-  padding-bottom: 16px;
+.greyHeadertext,
+.greyHeaderGoalText {
+  @include label($text-3);
+  font-size: 0.55rem;
 }
-
-.greytext {
-  color: var(--grey, #838383);
-    font-size: 12px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 16px;
-}
-
-.headertext {
-  color: #838383;
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 16px;
-}
-
-
 
 .client {
-  &:first-child {
-    margin-top: 16px;
-    border-top: 1px solid #DFE6EB;
-  }
-
-  border-bottom: 1px solid #DFE6EB;
+  border-bottom: 1px solid $line-soft;
+  transition: background $t ease;
 
   td {
-    padding-top: 14px;
-    padding-bottom: 14px;
+    padding: 16px 20px;
+    vertical-align: middle;
+    border-left: 2px solid transparent;
+    transition: border-color $t ease;
   }
 
-  .client__avatar {
-    width: 40px;
-    height: 40px;
-    margin-right: 8px;
+  &:last-child {
+    border-bottom: none;
   }
 
-  .avatar {
-    border-radius: 50%;
-    object-fit: cover; 
-    object-position: center center;
+  &:hover {
+    background: $surface-hover;
+
+    td:first-child {
+      border-left-color: $accent;
+    }
   }
-
-  &__initials {
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-  }
-
-  &__name {}
-
-  &__age {}
 }
 
+.client__initials {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
 
-.greyHeaderGoalText {
-  color: var(--grey, #838383);
-  font-family: "Poppins", sans-serif;
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 16px;
-  /* 114.286% */
-  padding-bottom: 16px;
+.client__avatar {
+  flex-shrink: 0;
+}
+
+.avatar {
+  @include avatar(40px);
 }
 
 .clientGeneral {
+  min-width: 0;
+
   h5 {
-    color: var(--dark, #1D1617);
-    font-family: "Poppins", sans-serif;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 22px;
+    margin-bottom: 4px;
+    font-family: $font-display;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: $text;
+    overflow-wrap: anywhere;
   }
 }
 
-@media (max-width: 1386px) {
-  .tableBox {
-    max-height: 500px;
-  }
+.greytext {
+  @include label($text-3);
+  font-size: 0.52rem;
 }
 
-
-@media (max-width: 1049px) {
-  .newClientBox{
-    margin-top: 20px ;
-  }
+.clientGoal {
+  font-size: 0.85rem;
+  color: $text-body;
 }
 
-@media (max-width: 768px) {
-  .tableBox{
-    max-width: 768px;
-  }
+.clientProgram div {
+  @include pill-accent;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-@media (max-width: 400px) {
-  .clientGeneral {
-    width: 100%;
-  }
-
+@media (max-width: 640px) {
+  .goalTitle,
   .clientGoal {
     display: none;
-    visibility: hidden;
-    width: 0;
   }
 
-  .greyHeaderGoalText {
-    display: none;
-    visibility: hidden;
-    width: 0;
+  .tableHeader th,
+  .client td {
+    padding: 14px 12px;
   }
 
-  .goalTitle {
-    display: none;
-  }
-
-  .programTitle {
-    div {
-      margin-left: 20px;
-    }
-
-  }
-
-  .clientProgram {
-    div {
-      margin-left: 20px;
-    }
-  }
-
-  .client__initials {
-    white-space: nowrap;
+  .tableHeader th:first-child div {
+    margin-left: 0 !important;
   }
 }

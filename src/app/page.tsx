@@ -4,6 +4,7 @@ import styles from "./(styles)/Home.module.scss";
 import {
   NewClients,
   PageContentLoader,
+  PageIntro,
   PopularProgramChart,
   TopActiveClients,
   WeekStat,
@@ -71,11 +72,17 @@ const Home: NextPage = () => {
 
   return (
     <>
+      <PageIntro
+        num="01"
+        kicker="Dashboard"
+        title="Overview"
+        description="How your clients are training this week."
+      />
       {userCount === 0 ? (
         <NoHomeClients text="When you have clients, here will be information about the activity"/>
       ) : (
         <>
-          <div>
+          <div className={styles.topSection}>
             <TopActiveClients clients={topClients} />
           </div>
           <div className={styles.container}>

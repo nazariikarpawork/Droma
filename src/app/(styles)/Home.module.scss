@@ -1,31 +1,29 @@
-/* Home.module.css */
+@use "tokens" as *;
+
+.topSection {
+  margin-bottom: 40px;
+}
+
 .container {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-top: 20px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
   width: 100%;
 }
 
 .chartContainer,
 .clientContainer {
-  width: 100%;
-
+  min-width: 0;
 }
 
-@media (min-width: 1050px) {
-  .chartContainer {
-    width: 35%;
-    min-width: 300px;
-  }
-
-  .clientContainer {
-    width: 57%;
-    min-width: 300px;
-  }
+.chartContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
 }
 
-@media (max-width: 481px) {
-
+@media (min-width: 1100px) {
+  .container {
+    grid-template-columns: minmax(300px, 0.8fr) minmax(0, 1.2fr);
+  }
 }
