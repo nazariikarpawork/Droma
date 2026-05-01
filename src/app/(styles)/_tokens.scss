@@ -134,14 +134,15 @@ $bp-small: 480px;
   color: $color;
 }
 
-// Outline "ghost" display text (-webkit-text-stroke).
+// Barely-there "ghost" display text.
 @mixin ghost-text($size: clamp(4rem, 10vw, 8rem), $stroke: rgba(255, 255, 255, 0.05)) {
   font-family: $font-display;
   font-size: $size;
   font-weight: 900;
   line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px $stroke;
+  // A faint fill rather than -webkit-text-stroke: Unbounded is a variable
+  // font with overlapping contours, so a stroke draws its inner seams.
+  color: $stroke;
   pointer-events: none;
   user-select: none;
 }

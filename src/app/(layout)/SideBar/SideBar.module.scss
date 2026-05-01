@@ -60,7 +60,7 @@
   }
 
   &__ghost {
-    @include ghost-text(7rem, rgba(250, 155, 182, 0.07));
+    @include ghost-text(7rem, rgba(250, 155, 182, 0.05));
     position: absolute;
     right: -12px;
     bottom: -38px;
