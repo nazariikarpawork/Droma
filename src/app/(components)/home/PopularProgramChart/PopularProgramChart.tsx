@@ -5,6 +5,9 @@ import type { ChartOptions } from "chart.js";
 import styles from "./PopularProgramChart.module.scss";
 import { Title } from "../..";
 import NoChart from "./NoChart/NoChart";
+import { applyChartTheme, chartColors, chartFonts } from "@/app/(styles)/chartTheme";
+
+applyChartTheme();
 
 import { PopularProgramShare } from "@/redux/program/program.slice";
 
@@ -53,10 +56,12 @@ const PopularProgramChart: React.FC<PopularProgramChartProps> = ({
       {
         label: "",
         data: chartData,
-        backgroundColor: ["#4BC0C0", "#FF6384", "#FFCD56", "#36A2EB"],
-        hoverBackgroundColor: ["#4BC0C0", "#FF6384", "#FFCD56", "#36A2EB"],
+        backgroundColor: chartColors.series,
+        hoverBackgroundColor: chartColors.series,
         borderWidth: 0,
-        cutout: "90%",
+        spacing: 4,
+        hoverOffset: 6,
+        cutout: "86%",
       },
     ],
   };
@@ -71,11 +76,12 @@ const PopularProgramChart: React.FC<PopularProgramChartProps> = ({
           boxWidth: 12,
           usePointStyle: true,
           pointStyle: "circle",
-          padding: 20,
+          padding: 18,
           font: {
-            family: "'Poppins', sans-serif",
+            family: chartFonts().body,
+            size: 12,
           },
-          color: "#3B5A6D",
+          color: chartColors.textMuted,
         },
       },
       tooltip: {

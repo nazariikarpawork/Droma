@@ -14,6 +14,7 @@ import {
   Legend,
 } from "chart.js";
 import NoProgress from "../NoProgress/NoProgress";
+import { applyChartTheme, chartColors } from "@/app/(styles)/chartTheme";
 import type { ProgressCharts } from "@/redux/clientInfo/clientInfo.slice";
 
 // The "today" chart is a line: without these two it only worked if the home
@@ -28,6 +29,7 @@ ChartJS.register(
   Tooltip,
   Legend
 );
+applyChartTheme();
 
 interface ProgressChartProps {
   data: ProgressCharts;
@@ -64,25 +66,25 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
         },
         ticks: {
           font: {
-            size: 14,
+            size: 11,
           },
         },
       },
       y: {
         beginAtZero: true,
         grid: {
-          color: "#E0E0E0",
+          color: chartColors.grid,
         },
         // chart.js 4 moved the axis line and the grid-line dash from `grid`
         // to `border`, and beginAtZero belongs to the scale; the v3 keys here
         // were silently ignored.
         border: {
           display: false,
-          dash: [8, 4],
+          dash: [2, 6],
         },
         ticks: {
           font: {
-            size: 14,
+            size: 11,
           },
           padding: 10,
         },
@@ -100,8 +102,8 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
     },
     elements: {
       bar: {
-        backgroundColor: "#4BC0C0",
-        borderRadius: 20,
+        backgroundColor: chartColors.accent,
+        borderRadius: 0,
         borderSkipped: "bottom",
       },
     },
@@ -115,8 +117,8 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
           label: "Time (min) per distance (mi)",
           data: data.today.data,
           fill: false,
-          borderColor: "#8BC53F",
-          borderWidth: 4,
+          borderColor: chartColors.accent,
+          borderWidth: 2,
           tension: 0,
         },
       ],
@@ -127,7 +129,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
         {
           label: "Distance (mi)",
           data: data.week.data,
-          backgroundColor: "#8BC53F",
+          backgroundColor: chartColors.accent,
           maxBarThickness: 16,
         },
       ],
@@ -138,7 +140,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
         {
           label: "Distance (mi)",
           data: data.month.data,
-          backgroundColor: "#8BC53F",
+          backgroundColor: chartColors.accent,
           maxBarThickness: 16,
         },
       ],
@@ -149,7 +151,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
         {
           label: "Distance (mi)",
           data: data.year.data,
-          backgroundColor: "#8BC53F",
+          backgroundColor: chartColors.accent,
           maxBarThickness: 16,
         },
       ],
@@ -164,8 +166,8 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
           label: "Time (min) per distance (mi)",
           data: [5, 9, 10, 16, 42, 44, 57, 57, 74, 74, 90],
           fill: false,
-          borderColor: "#8BC53F",
-          borderWidth: 4,
+          borderColor: chartColors.accent,
+          borderWidth: 2,
           tension: 0,
         },
       ],
@@ -176,7 +178,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
         {
           label: "Distance (mi)",
           data: [12, 19, 3, 5, 2, 3, 9],
-          backgroundColor: "#8BC53F",
+          backgroundColor: chartColors.accent,
           maxBarThickness: 16,
         },
       ],
@@ -190,7 +192,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
             { length: 30 },
             () => Math.floor(Math.random() * (35 - 5 + 1)) + 5
           ),
-          backgroundColor: "#8BC53F",
+          backgroundColor: chartColors.accent,
           maxBarThickness: 16,
         },
       ],
@@ -214,7 +216,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
         {
           label: "Distance (mi)",
           data: [20, 25, 30, 35, 40, 45, 30, 35, 40, 25, 20, 30],
-          backgroundColor: "#8BC53F",
+          backgroundColor: chartColors.accent,
           maxBarThickness: 16,
         },
       ],
@@ -234,30 +236,30 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
         },
         ticks: {
           font: {
-            size: 14,
+            size: 11,
             weight: "400",
           },
-          color: "#838383",
+          color: chartColors.textMuted,
         },
       },
       y: {
         beginAtZero: true,
         grid: {
-          color: "#E0E0E0",
+          color: chartColors.grid,
         },
         // chart.js 4 moved the axis line and the grid-line dash from `grid`
         // to `border`, and beginAtZero belongs to the scale; the v3 keys here
         // were silently ignored.
         border: {
           display: false,
-          dash: [8, 4],
+          dash: [2, 6],
         },
         ticks: {
           font: {
-            size: 14,
+            size: 11,
             weight: "500",
           },
-          color: "#2C2C30",
+          color: chartColors.textMuted,
           padding: 10,
         },
       },
@@ -276,8 +278,8 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
     },
     elements: {
       bar: {
-        backgroundColor: "#4BC0C0",
-        borderRadius: 20,
+        backgroundColor: chartColors.accent,
+        borderRadius: 0,
         borderSkipped: "bottom" as const,
         barThickness: 10,
         maxBarThickness: 1,
@@ -300,32 +302,32 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
         },
         ticks: {
           font: {
-            size: 14,
+            size: 11,
             weight: "400",
           },
-          color: "#838383",
+          color: chartColors.textMuted,
         },
       },
       y: {
         beginAtZero: true,
         grid: {
           drawTicks: false,
-          color: "#E0E0E0",
+          color: chartColors.grid,
         },
         // chart.js 4 moved the axis line and the grid-line dash from `grid`
         // to `border`, and beginAtZero belongs to the scale; the v3 keys here
         // were silently ignored.
         border: {
           display: false,
-          dash: [8, 4],
+          dash: [2, 6],
         },
         ticks: {
           font: {
-            size: 14,
+            size: 11,
             weight: "500",
           },
           padding: 10,
-          color: "#2C2C30",
+          color: chartColors.textMuted,
         },
       },
     },
@@ -341,15 +343,15 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
     },
     elements: {
       line: {
-        borderColor: "#4BC0C0",
+        borderColor: chartColors.accent,
         borderWidth: 2,
         fill: false,
         tension: 0.1,
       },
       point: {
         radius: 0,
-        backgroundColor: "#4BC0C0",
-        borderColor: "#ffffff",
+        backgroundColor: chartColors.accent,
+        borderColor: "#000",
         borderWidth: 2,
       },
     },
