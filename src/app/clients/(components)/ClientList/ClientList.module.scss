@@ -1,179 +1,55 @@
-.clientList {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 24px;
-    width: 100%;
-    margin-top: 40px;
-    align-items: start;
+@use "../../../(styles)/tokens" as *;
 
+.clientList {
+  @include tile-grid(230px);
+  margin-top: 24px;
 }
 
 .clientCard {
-    width: 100%;
-    max-width: 250px;
-    padding: 16px;
-    background-color: white;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    border-radius: 24px;
-    position: relative;
-    margin-bottom: 16px;
+  @include tile($surface-4, $surface-hover, -4px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 26px 24px 24px;
 
-    &:hover {
-        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-    }
-}
-
-.clientName {
-    padding-top: 38px;
-    color: #1D1617;
-    text-align: center;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: 120%;
+  &:hover .clientAvatar {
+    border-color: $accent;
+    box-shadow: 0 0 20px rgba(250, 155, 182, 0.25);
+  }
 }
 
 .clientAvatar {
-    position: absolute;
-    top: -24px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-radius: 40px;
+  @include avatar(64px);
+  margin-bottom: 20px;
+  transition: border-color $t ease, box-shadow $t ease;
 }
 
-
-
-.clientBtn {
-    margin-top: 24px;
-    padding: 16px 40px;
-    border-radius: 12px;
-    border: 1px solid #3B5A6D;
-    background: #FFF;
-    color: #3B5A6D;
-    text-align: center;
-    font-size: 16px;
-    font-weight: 600;
-
-    button {
-        background: #FFF;
-        color: #3B5A6D;
-        text-align: center;
-        font-size: 16px;
-        font-weight: 600;
-        padding: 0;
-        background-color: transparent;
-        border: none;
-    }
+.clientName {
+  margin-bottom: 8px;
+  font-family: $font-display;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: $text;
+  overflow-wrap: anywhere;
 }
 
 .clientAge {
-    text-align: center;
-    width: 100%;
-    padding-bottom: 16px;
-    border-bottom: 1px solid #EDEDED;
-    color: var(--grey, #838383);
-    text-align: center;
-    font-size: 12px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 120%;
+  @include label($text-3);
+  font-size: 0.55rem;
 }
 
 .yearsOfTraining {
-    padding-top: 16px;
-    color: #838383;
-    text-align: center;
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 120%;
+  @include pill-accent;
+  margin: 16px 0 22px;
 }
 
-@media (max-width: 1370px) {
-    .clientList {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-around;
-        align-items: flex-start;
-        margin-top: 40px;
-        gap: 24px;
-        width: 100%;
-    }
-
-    .clientCard {
-        width: 100%;
-        padding: 16px;
-        background-color: white;
-        max-width: 250px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        border-radius: 24px;
-    }
-
-}
-
-@media (max-width: 556px) {
-    .clientList {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 32px 16px;
-        width: 100%;
-
-        .clientCard {
-            width: 46%;
-        }
-    }
-
-    .clientAvatar {
-        width: 32px;
-        height: 32px;
-    }
-
-    .clientName {
-        padding-top: 8px;
-        font-size: 12px;
-    }
-
-    .clientAvatar {
-        top: -12px;
-    }
-
-    .clientAge {
-        font-size: 12px;
-        padding-bottom: 8px;
-    }
-
-    .yearsOfTraining {
-        font-size: 12px;
-        padding-top: 8px;
-    }
-
-    .clientBtn {
-        margin-top: 8px;
-        font-size: 12px;
-        padding: 8px 14px;
-        border-radius: 8px;
-    }
-
-    .clientCard {
-        margin-bottom: 0px;
-    }
-}
-
-@media (max-width: 344px) {
-    .clientBtn {
-        font-size: 12px;
-        padding: 4px 14px;
-    }
-
-    .yearsOfTraining {
-        font-size: 10px;
-        padding-top: 8px;
-    }
-
+.clientBtn {
+  @include btn-outline;
+  width: 100%;
+  margin-top: auto;
+  min-height: 42px;
+  padding: 12px 18px;
+  font-size: 0.56rem;
 }

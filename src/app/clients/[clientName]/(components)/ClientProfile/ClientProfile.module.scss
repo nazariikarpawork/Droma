@@ -1,91 +1,70 @@
+@use "../../../../(styles)/tokens" as *;
+
 .profileContainer {
-    margin-top: 35px;
-    background: transparent;
-    border-radius: 20px;
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
+  gap: $gap-tile;
+  width: 100%;
+}
+
+.profileItem {
+  @include tile($surface-4, $surface-hover, -2px);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px;
+
+  &:first-child {
+    position: relative;
     align-items: center;
-    width: 100%;
+    gap: 18px;
+    padding: 32px 22px 28px;
+    overflow: hidden;
+    border-left-color: $accent;
+    text-align: center;
+    @include grid-pattern(0.04, 30px);
 
-    .profileItem {
-        width: 100%;
-        background: #ffffff;
-        border-radius: 20px;
-        padding: 20px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        margin-bottom: 8px;
-        padding: 24px 16px;
-
-        &:first-child {
-            padding: 16px;
-        }
-
-        &:last-child {
-            margin-bottom: 0;
-        }
+    &::after {
+      @include glow(260px, 0.1);
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
     }
+  }
 }
 
 .profileImageWrapper {
-    border-radius: 50%;
-    overflow: hidden;
-    width: 80px;
-    height: 80px;
-    margin-bottom: 10px;
-    position: relative;
-    bottom: 50px;
+  position: relative;
+  z-index: 1;
+}
+
+.profileImage {
+  @include avatar(96px);
+  border: 2px solid $accent;
+  box-shadow: 0 0 32px rgba(250, 155, 182, 0.25);
 }
 
 .profileName {
-    color: var(--dark, #1D1617);
-    text-align: center;
-
-    font-size: 24px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: 120%;
-    margin-top: -45px;
-}
-
-.profileGoal {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-  }
-  
-
-.profileAge {
-    color: var(--grey, #838383);
-    text-align: center;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 300;
-    line-height: 120%;
+  position: relative;
+  z-index: 1;
+  @include heading(1.15rem, 800);
+  overflow-wrap: anywhere;
 }
 
 .profileGoal,
 .profilePace {
-    color: var(--dark, #3B5A6D);
-    font-size: 18px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 120%;
-    span {
-        color: #1D1617
-    }
-}
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  @include label($text-3);
+  font-size: 0.55rem;
 
-@media (max-width: 768px) {
-    .profileImageWrapper {
-        border-radius: 50%;
-        overflow: hidden;
-        width: 64px;
-        height: 64px;
-        margin-bottom: 10px;
-        position: relative;
-        bottom: 50px;
-    }
+  span {
+    font-family: $font-body;
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: $text;
+    overflow-wrap: anywhere;
+  }
 }

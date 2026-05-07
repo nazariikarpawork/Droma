@@ -409,7 +409,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({ data }) => {
           {/* The key is lowercase; comparing with "Today" never matched. */}
           {activeChart === "today" ? "Time (min) per distance (mi)" : "Distance (mi)"}
         </p>
-        {getChartComponent()}
+        <div className={styles.canvasBox}>{getChartComponent()}</div>
         </div>
     ) : (
       <NoProgress />

@@ -1,21 +1,17 @@
-.programNav{
-    margin-bottom: 40px;
+@use "../../../../../../(styles)/tokens" as *;
+
+.programNav {
+  margin-bottom: 28px;
 }
 
-.programTitle{
-    margin-bottom: 16px;
+.programTitle {
+  margin-bottom: 10px;
 }
 
-.clientProgramBox{
-    height: 100%;
+.weekHeader {
+  margin-bottom: 32px;
 }
 
-.weekHeader{
-    margin-bottom: 40px;
-}
-
-.weekDate{
-    font-weight: 400;
-    font-size: 18px;
-    color: #838383;
+.weekDate {
+  @include tag-outline;
 }

@@ -22,7 +22,7 @@ function TrainingInNumbers({
           <div className={styles.statsItem}>
             <div className={styles.statsNumber}>{monthOfTraining}</div>
             <div className={styles.statsLabel}>
-              Months of training in Droma Fitness
+              Months of training on Droma
             </div>
           </div>
           <div className={styles.statsItem}>

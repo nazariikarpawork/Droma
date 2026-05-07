@@ -1,92 +1,93 @@
+@use "../../../../../(styles)/tokens" as *;
+
 .weekContainer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-around;
-  gap: 20px;
+  @include tile-grid(250px);
   margin-top: 20px;
 }
 
 .weekBox {
-  width: 100%;
-  background: #FFFFFF;
-  border-radius: 24px;
-  text-align: center;
-  padding: 40px 32px;
-  transition: all 0.3s ease;
-  max-width: 350px;
-  &:hover {
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  @include tile($surface-4, $surface-hover, -4px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 30px 26px 26px;
+  overflow: hidden;
+
+  &:hover .number {
+    color: $accent;
   }
 }
 
 .weekNumber {
-  font-size: 64px;
-  font-weight: 400;
-  color: #333333;
-  line-height: 64px;
-
-  .number {
-    display: inline-block;
-    vertical-align: bottom;
-  }
-
-  .ordinalIndicators {
-    font-size: 16px;
-    font-weight: normal;
-    vertical-align: bottom;
-    position: relative;
-    bottom: -16px;
-  }
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  line-height: 1;
 }
 
+.number {
+  font-family: $font-display;
+  font-size: 4.2rem;
+  font-weight: 900;
+  line-height: 0.9;
+  color: rgba(255, 255, 255, 0.2);
+  transition: color $t ease;
+}
+
+.ordinalIndicators {
+  @include label($accent);
+  font-size: 0.6rem;
+}
 
 .weekTitle {
-  font-size: 24px;
-  font-weight: 400;
-  color: #1D1617;
-  margin: 10px 0;
-  margin-top: 30px;
+  margin-top: 14px;
+  @include title-sm;
+}
+
+.dateRange {
+  min-height: 1.2em;
+  @include label($text-3);
+  font-size: 0.55rem;
 }
 
 .weekStatus {
-  font-size: 16px;
-  margin-bottom: 16px;
+  min-height: 24px;
+
+  p {
+    @include pill;
+  }
+}
+
+.inProcess {
+  color: $accent !important;
+  background: rgba(250, 155, 182, 0.12) !important;
 }
 
 .completed {
-  color: #8BC53F; 
+  color: $success !important;
+  background: rgba(126, 226, 184, 0.1) !important;
 }
 
 .missed {
-  color: #F44336; 
+  color: $danger !important;
+  background: $danger-soft !important;
 }
-
-.inProcess{
-  color: #3B5A6D;
-  font-weight: 500;
-  font-size: 18px;
-}
-
-.dateRange{
-  color: #BABABA;
-  font-size: 18px;
-  font-weight: 400;
-}
-
 
 .resultsButton {
+  @include btn-outline;
   width: 100%;
-  font-weight: 600;
-  background: transparent;
-  border: 1px solid  #3B5A6D;
-  color:  #3B5A6D;
-  padding: 10px 20px;
-  border-radius: 12px;
-  cursor: pointer;
+  margin-top: 12px;
+  min-height: 42px;
+  padding: 12px 18px;
+  font-size: 0.56rem;
+}
+
+.doneWeek {
+  border-color: $accent-line;
 }
 
 .missedWeek {
-  color: #7E8C94;
-  cursor: not-allowed; 
-  pointer-events: none; 
+  color: $text-2;
 }

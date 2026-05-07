@@ -4,7 +4,7 @@ import { NextPage } from "next";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { RootState } from "@/redux/store";
 import { Client, fetchAllClients } from "@/redux/client/client.slice";
-import { SearchSortAdd, Title } from "../(components)";
+import { PageIntro, SearchSortAdd } from "../(components)";
 import ClientsList from "./(components)/ClientList/ClientList";
 import NoClients from "./(components)/NoClients/NoClients";
 import { clearClientData } from "@/redux/clientInfo/clientInfo.slice";
@@ -75,13 +75,23 @@ const MyClients: NextPage = () => {
   const handleSortChange = (event: React.ChangeEvent<HTMLSelectElement>) =>
     setSortOption(event.target.value);
   if (clientCount === 0) {
-    return <NoClients text="You have no clients yet" />;
+    return (
+      <>
+        <PageIntro num="02" kicker="Clients" title="My Clients" />
+        <NoClients text="You have no clients yet" />
+      </>
+    );
   }
   
 
   return (
     <>
-      <Title text="My Clients" number={clientCount} />
+      <PageIntro
+        num="02"
+        kicker={clientCount !== undefined ? `${clientCount} clients` : "Clients"}
+        title="My Clients"
+        description="Everyone training on your programs."
+      />
       <SearchSortAdd
         showAddButton={false}
         onSearch={handleSearch}

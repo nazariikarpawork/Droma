@@ -1,45 +1,20 @@
-.container{
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    padding-top: 10px;
+@use "../../(styles)/tokens" as *;
+
+.container {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  margin-top: 28px;
 }
 
-.profileProgramBox{
-   max-width: 340px;
-   min-width: 320px;
-   width: 100%;
+.profileProgramBox,
+.numberProgressBox {
+  min-width: 0;
 }
 
-.numberProgressBox{
-    margin-left: 40px;
-    max-width: 1000px;
-    min-width: 320px;
-}
-
-@media (max-width: 1022px) {
-    .numberProgressBox{
-        margin-left: 20px;
-    }
-}
-
-@media (max-width: 955px) {
-    .container{
-        flex-wrap: wrap;
-        justify-content: center;
-        margin: 0 auto;
-        width: 100%;
-    }
-    .numberProgressBox{
-        margin-top: 40px;
-        max-width: 400px;
-        margin-left: 0;
-       
-    }
-
-    .profileProgramBox{
-        max-width: 400px;
-        min-width: 320px;
-        width: 100%;
-     }
+@media (max-width: 1000px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
