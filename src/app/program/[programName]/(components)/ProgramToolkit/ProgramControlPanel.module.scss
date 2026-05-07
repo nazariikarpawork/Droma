@@ -1,71 +1,42 @@
+@use "../../../../(styles)/tokens" as *;
+
 .toolBox {
-  width: 100%;
-  flex-direction: row;
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding-bottom: 24px;
+  border-bottom: 1px solid $line;
+
+  h2 {
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 900;
+    text-transform: uppercase;
+  }
 }
 
 .buttonsBox {
   display: flex;
   align-items: center;
+  gap: 10px;
 }
 
-.doneBtn,
 .editBtn {
-  display: flex;
-  padding: 12px 32px;
-  align-items: center;
-  gap: 8px;
-  border-radius: 12px;
-  border: none;
-  background-color: #3b5a6d;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: normal;
+  @include btn-outline;
 }
-.doneBtn:disabled {
-  background-color: #a0b4c1;
-  color: #e0e0e0;
-  cursor: not-allowed;
-  opacity: 0.6;
-}
+
 .doneBtn {
-  margin-right: 9px;
+  @include btn-primary;
 }
 
-@media (max-width: 1000px) {
-  .doneBtn,
-  .editBtn {
-    height: 38px;
-  }
-}
-
-@media (max-width: 1000px) {
+@include mobile {
   .toolBox {
-    width: 100%;
     flex-direction: column;
-    display: flex;
-    align-items: flex-start;
-    flex-wrap: wrap;
+    align-items: stretch;
   }
 
-  .buttonsBox {
-    display: flex;
-    width: 100%;
-    margin-top: 12px;
-    justify-content: flex-start;
-  }
-
-  .editBtn {
-    margin-left: auto;
-  }
-}
-
-@media (max-width: 375px) {
-  .doneBtn {
-    font-size: 14px;
+  .buttonsBox > * {
+    flex: 1;
   }
 }

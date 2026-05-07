@@ -1,136 +1,177 @@
+@use "../../../../(styles)/tokens" as *;
+
 .program {
-  margin: 40px 0;
+  margin: 32px 0;
+  overflow-x: auto;
+  @include scrollbar;
 }
 
 .deleted {
-  display: none;  
-}
-
-.noVertical {
-  vertical-align: baseline;
-  height: 100%;
-}
-
-.dayContent {
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  height: 100%;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.buttonBox {
-  max-height: 88px;
-  justify-content: flex-end;
-}
-
-.audioList {
-  margin-top: auto;
-  vertical-align: bottom;
+  display: none;
 }
 
 .table {
   width: 100%;
+  min-width: 980px;
   height: 100%;
-  border-collapse: collapse;
-  background-color: #ffffff;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.dayInput {
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 19.6px;
-  text-wrap: wrap;
-  border-radius: 6px;
-  padding: 5px;
-  margin-bottom: 10px;
-  border: none;
-  resize: none;
-  outline: none;
-  height: 100%;
-  width: 100%;
-  margin-bottom: 12px;
-}
-
-
-.audioBtn,
-.editBtn {
-  width: 100%;
-  border-radius: 4px;
-  padding: 8px;
-  margin-bottom: 10px;
-  border: 1px solid #3B5A6D;
-  color: #3B5A6D;
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  cursor: pointer;
-  height: 32px;
-  background-color: white;
-  font-weight: 500;
-
-  svg {
-    width: 16px;
-    height: 16px;
-    stroke: #3B5A6D;
-  }
-}
-
-.weekNumber{
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  .deleteWeekBtn{
-    margin-top: 20px;
-    background-color: white;
-    border: none;
-  }
-}
-
-.table th,
-.table td {
-  padding: 8px 16px;
-  border: 1px solid #eaeaea;
-  background-color: #f4f4f4;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 2px;
 }
 
 .table th {
-  background-color: #3B5A6D;
-  color: #fff;
-  font-weight: 400;
-  font-size: 16px;
+  padding: 14px 8px;
+  background: $surface-3;
+  border-bottom: 1px solid $accent-line;
+  @include label($accent);
+  font-size: 0.56rem;
+  text-align: center;
+}
+
+.table th.weekTitle {
+  width: 84px;
+  color: $text-3;
 }
 
 .table td {
-  text-align: center;
-  background-color: #ffffff;
-  flex: 1;
+  padding: 12px;
+  background: $surface-4;
+  text-align: left;
+  vertical-align: top;
   height: 100%;
-
 }
 
+.noVertical {
+  height: 100%;
+  border-left: 2px solid transparent;
+  transition: background $t ease, border-color $t ease;
+
+  &:hover {
+    background: $surface-hover !important;
+    border-left-color: $accent;
+  }
+}
+
+.weekContainer > td:first-child {
+  vertical-align: middle;
+  background: $surface-2;
+}
+
+.weekNumber {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  p {
+    font-family: $font-display;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.2);
+  }
+
+  .deleteWeekBtn {
+    @include icon-button(34px);
+
+    &:hover:not(:disabled) {
+      border-color: $danger;
+      background: $danger-soft;
+    }
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+.dayContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 220px;
+  overflow-wrap: anywhere;
+}
+
+.dayInput {
+  width: 100%;
+  min-height: 60px;
+  margin-bottom: 12px;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: $text-body;
+  font-family: $font-body;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.55;
+  text-align: left;
+  resize: none;
+  outline: none;
+  cursor: default;
+
+  &.active {
+    border-color: $line-strong;
+    background: $surface-3;
+    color: $text;
+    cursor: text;
+
+    &:focus {
+      border-color: $accent;
+    }
+  }
+}
+
+.audioList {
+  margin-top: auto;
+}
+
+.buttonBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.audioBtn,
+.editBtn {
+  @include btn-outline;
+  width: 100%;
+  min-height: 32px;
+  gap: 6px;
+  padding: 8px 6px;
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+
+    path {
+      stroke: currentColor;
+    }
+  }
+}
+
+.audioBtn {
+  border-color: $accent-line;
+  color: $accent;
+}
 
 .addWeek {
+  @include btn-outline;
   margin-top: 16px;
-  padding: 24px 32px;
-  border: 1px solid #DDDDDD;
-  background-color: white;
-  color: #3B5A6D;
-  border-radius: 16px;
-  max-width: 163px;
-  display: flex;
-  align-items: center;
-  svg{
-    stroke: #3B5A6D;
+  border-style: dashed;
+
+  svg,
+  svg path {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
   }
 }
 
@@ -139,64 +180,16 @@
   display: none;
 }
 
-.adaptiveDayName {
-  background-color: #3B5A6D;
-}
-
-@media (max-width: 1330px),
-(max-width: 1250px),
-(max-width: 1105px),
-(max-width: 1060px) {
-
-  .table th,
-  .table td {
-    text-align: center;
-    padding: 7px 5px;
-    font-size: 12px;
-  }
-
-  .audioBtn,
-  .editBtn {
-    font-size: 10px;
-  }
-}
-
-@media (max-width: 1150px) {
-  .dayInput {
-    font-size: 12px;
-  }
-}
-
-
+// Narrow screens: each week becomes a stack of labelled day cards.
 @media (max-width: 1000px) {
-
-  .weekNumber{
-    p{
-      display: flex;
-    }
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    .deleteWeekBtn{
-      margin-top: 10px;
-      background-color: #3B5A6D;
-      border: none;
-      svg path {
-        stroke: #FF6347;
-      }
-    }
-  }
-  
-  
-  .dayInput {
-    font-size: 14px;
+  .program {
+    overflow: visible;
   }
 
   .table {
     display: block;
-    background-color: transparent;
-    box-shadow: none;
+    min-width: 0;
+    border-spacing: 0;
   }
 
   .table thead {
@@ -209,86 +202,46 @@
     display: block;
   }
 
-  .table td {
+  .adaptiveWeekName {
+    display: inline;
+    margin-right: 10px;
+  }
+
+  .table tr.weekContainer {
     display: flex;
     flex-direction: column;
-    border: none;
-  }
+    margin-bottom: 32px;
+    border-top: 2px solid $accent;
 
-  .table td:before {
-    content: attr(data-day);
-    font-weight: bold;
-    margin-bottom: 10px;
-    text-align: left;
-  }
+    > td:first-child {
+      padding: 16px;
+      background: $surface-3;
 
-  .adaptiveDayName,
-  .adaptiveWeekName {
-    display: block;
-  }
+      .weekNumber {
+        flex-direction: row;
+        justify-content: space-between;
 
-  .buttonsBox {
-    margin-top: auto;
-  }
-
-  table tr.weekContainer {
-    td {
-      &:first-child {
-        padding-top: 16px;
-        padding-bottom: 16px;
-        border-top-left-radius: 16px;
-        border-top-right-radius: 16px;
-        background-color: #3B5A6D;
-        color: #fff;
-        border-bottom: 1px solid white;
-        font-size: 16px;
-
-        div {
-          text-wrap: nowrap;
+        p {
           display: flex;
-          align-items: center;
-          justify-content: center;
-
-          span {
-            margin-right: 5px;
-          }
+          align-items: baseline;
+          font-size: 1.4rem;
+          color: $text;
         }
       }
-
-      &:nth-child(2),
-      &:nth-child(4),
-      &:nth-child(6),
-      &:nth-child(8),
-      &:nth-child(10),
-      &:nth-child(12),
-      &:nth-child(14) {
-        padding-top: 16px;
-        padding-bottom: 16px;
-        font-size: 16px;
-        background-color: #3B5A6D;
-        color: #fff;
-        border-bottom: 1px solid white;
-      }
-
-      &:last-child {
-        border-bottom-left-radius: 16px;
-        border-bottom-right-radius: 16px;
-      }
-
-      &::before {
-        display: none;
-      }
     }
 
-    margin-bottom: 40px;
+    .adaptiveDayName {
+      display: block;
+      margin-top: 2px;
+      padding: 12px 14px;
+      background: $surface-3;
+      border-bottom: 1px solid $accent-line;
+      @include label($accent);
+      font-size: 0.56rem;
+    }
 
-    &:last-child {
-      margin-bottom: 0;
+    .dayContent {
+      min-height: 0;
     }
   }
-
-    .audioBtn,
-    .editBtn {
-      font-size: 12px;
-    }
 }

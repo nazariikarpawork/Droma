@@ -1,83 +1,33 @@
+@use "../../../../../../(styles)/tokens" as *;
+
 .sprintsIntensityBox {
-  margin-bottom: 16px;
-  vertical-align: top;
-}
+  margin-bottom: 12px;
 
-.sprintsIntensityBox ul {
-  text-align: left;
-  list-style-type: none;
-  padding-left: 20px;
-  margin: 0;
-}
-
-.sprintsIntensityBox ul li {
-  position: relative;
-  padding-left: 0;
-  margin-left: 0;
-  margin-bottom: 15px;
-
-  &:last-child {
-    margin-bottom: 0;
-  }
-}
-
-.sprintsIntensityBox ul li p {
-  font-size: 12px;
-  font-weight: 500;
-  position: relative;
-  padding-left: 0px;
-}
-
-.sprintsIntensityBox ul li::before {
-  content: '•';
-  position: absolute;
-  left: -15px;
-  top: 0;
-  line-height: 1;
-  font-weight: bold;
-  color: black;
-  font-size: inherit;
-}
-
-
-@media (max-width: 1430px) {
-  .sprintsIntensityBox ul {
-    padding-left: 5px;
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
 
-  .sprintsIntensityBox ul li::before {
-    left: -10px;
-  }
-}
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 
-
-@media (max-width: 1150px) {
-  .sprintsIntensityBox ul li p {
-    font-size: 10px;
-  }
-}
-
-@media (max-width: 1050px) {
-  .sprintsIntensityBox ul {
-    padding-left: 0px;
+    &::before {
+      content: "";
+      flex-shrink: 0;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: $accent;
+    }
   }
 
-  .sprintsIntensityBox ul li::before {
-    left: -6px;
-  }
-}
-
-
-@media (max-width: 1000px) {
-  .sprintsIntensityBox ul li p {
-    font-size: 12px;
-  }
-
-  .sprintsIntensityBox ul {
-    padding-left: 20px;
-  }
-
-  .sprintsIntensityBox ul li::before {
-    left: -15px;
+  p {
+    font-size: 0.72rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: $text;
   }
 }

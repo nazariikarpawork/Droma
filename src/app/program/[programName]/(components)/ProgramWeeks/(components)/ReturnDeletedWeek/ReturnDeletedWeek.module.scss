@@ -1,62 +1,16 @@
+@use "../../../../../../(styles)/tokens" as *;
+
 .returnDeletedWeek {
-    margin-bottom: 40px;
-    width: 100%;
+  td {
+    padding: 18px !important;
+    background: $surface-1 !important;
+    border: 1px dashed $line-strong;
+  }
 
-    td {
-        border-radius: 12px;
-
-        text-align: center;
-        vertical-align: middle;
-
-        &::before {
-            display: none;
-        }
-    }
-
-    div {
-        background-color: white;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        margin: 0;
-        width: 100%;
-
-        button {
-            border: 1px solid #3B5A6D;
-            border-radius: 12px;
-            background-color: white;
-            color:  #3B5A6D;
-            padding: 8px 14px;
-            font-size: 14px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 0;
-            font-weight: 500;
-        }
-    }
-}
-
-@media (max-width: 1330px) {
-    .returnDeletedWeek {
-
-    
-        div {
-            button {
-                font-size: 12px;
-            }
-        }
-    }
-}
-
-@media (max-width: 1000px) {
-    .returnDeletedWeek {
-
-    
-        div {
-            button {
-                font-size: 14px;
-            }
-        }
-    }
+  button {
+    @include btn-outline;
+    min-height: 38px;
+    padding: 10px 22px;
+    font-size: 0.56rem;
+  }
 }

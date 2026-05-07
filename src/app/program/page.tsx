@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { NextPage } from "next";
 import ProgramModal from "./(components)/ProgramModal/ProgramModal";
-import { Title, SearchSortAdd } from "../(components)";
+import { PageIntro, SearchSortAdd } from "../(components)";
 import ProgramsList from "./(components)/ProgramsList/ProgramsList";
 import { useAppSelector } from "@/redux/hooks";
 
@@ -40,7 +40,12 @@ const Program: NextPage = () => {
   } else {
     return (
       <>
-        <Title text="My Programs" number={programsCount} />
+        <PageIntro
+          num="03"
+          kicker={programsCount !== undefined ? `${programsCount} programs` : "Programs"}
+          title="My Programs"
+          description="Week-by-week plans your clients join with a code."
+        />
         <SearchSortAdd
           showAddButton={true}
           onAddClick={toggleModal}
