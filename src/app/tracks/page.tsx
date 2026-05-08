@@ -2,7 +2,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { NextPage } from "next";
-import { PageContentLoader, SearchSortAdd, Title } from "../(components)/index";
+import { PageContentLoader, PageIntro, SearchSortAdd } from "../(components)/index";
 import TrackModal from "./(components)/TracksModal/TracksModal";
 import NoAudio from "./(components)/NoAudio/NoAudio";
 import AudioTrackList from "./(components)/TracksList/TracksList";
@@ -58,7 +58,12 @@ const AudioTracks: NextPage = () => {
         <NoAudio text="You have no Audio tracks yet" showAddBtn={true} />
       ) : (
         <>
-          <Title text="My Audio Tracks" number={audio.audioCount} />
+          <PageIntro
+            num="04"
+            kicker={`${audio.audioCount ?? 0} tracks`}
+            title="Audio Tracks"
+            description="Coaching cues that play when a runner hits a distance, incline, cadence or pace."
+          />
           <SearchSortAdd
             showAddButton
             onAddClick={toggleModal}

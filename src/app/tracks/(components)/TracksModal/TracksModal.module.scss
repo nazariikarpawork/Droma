@@ -37,8 +37,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  background-color: rgba(59, 90, 109, 0.08);
+  border-radius: 0;
+  background-color: rgba(250, 155, 182, 0.08);
 }
 
 .uploadText {
@@ -98,7 +98,7 @@
 .footerWarning {
   margin: 0;
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: 0;
   background-color: rgba(168, 98, 15, 0.1);
   color: t.$warn;
   font-size: 13px;

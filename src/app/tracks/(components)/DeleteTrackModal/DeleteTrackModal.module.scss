@@ -1,5 +1,5 @@
 .title {
-    color: var(--dark, #1D1617);
+    color: var(--dark, var(--text));
     text-align: center;
     font-size: 24px;
     font-style: normal;
@@ -20,13 +20,13 @@
     padding: 12px 32px;
     align-items: center;
     gap: 8px;
-    color: #C01616;
-    border-radius: 12px;
+    color: var(--danger);
+    border-radius: 0;
     border: none;
     font-size: 16px;
     font-weight: 500;
     line-height: normal;
-    background-color: #fff;
+    background-color: var(--surface-3);
 }
 
 
@@ -63,7 +63,7 @@
         }
 
         .text {
-            color: #1D1617;
+            color: var(--text);
             margin-bottom: 28px;
         }
 
@@ -75,7 +75,7 @@
             button {
                 padding: 16px 40px;
                 border: none;
-                border-radius: 12px;
+                border-radius: 0;
                 cursor: pointer;
                 transition: background-color 0.3s;
 
@@ -85,9 +85,9 @@
             }
 
             .canselBtn {
-                border: 1px solid #3B5A6D;
-                background-color: #fff;
-                color: var(--accent, #3B5A6D);
+                border: 1px solid var(--accent);
+                background-color: var(--surface-3);
+                color: var(--accent, var(--accent));
                 text-align: center;
                             font-size: 16px;
                 font-style: normal;
@@ -97,8 +97,8 @@
             }
 
             .logoutBtn {
-                background-color: #3B5A6D;
-                color: #fff;
+                background-color: var(--accent);
+                color: var(--text);
                 font-size: 16px;
             }
         }
