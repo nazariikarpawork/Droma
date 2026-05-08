@@ -1,9 +1,11 @@
-$accent: #3b5a6d;
-$dark: #1d1617;
-$grey: #838383;
-$border: #e1e4e8;
-$danger: #c01616;
-$warn: #a8620f;
+@use "../../../(styles)/tokens" as d;
+
+$accent: d.$accent;
+$dark: d.$text;
+$grey: d.$text-2;
+$border: d.$line;
+$danger: d.$danger;
+$warn: d.$warn;
 
 .field {
   display: flex;
@@ -12,39 +14,19 @@ $warn: #a8620f;
 }
 
 .label {
-  color: $dark;
-  font-size: 14px;
-  font-weight: 500;
-  margin-bottom: 8px;
+  @include d.field-label;
 }
 
 .optional {
-  color: $grey;
+  margin-left: 6px;
+  color: var(--text-3);
   font-weight: 400;
 }
 
 .input,
 .textarea,
 .search {
-  width: 100%;
-  padding: 12px 16px;
-  color: $dark;
-  font-size: 15px;
-  font-family: inherit;
-  line-height: 22px;
-  border-radius: 12px;
-  border: 1px solid #c8c8c8;
-  outline: none;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
-
-  &::placeholder {
-    color: #a9a9a9;
-  }
-
-  &:focus {
-    border-color: $accent;
-    box-shadow: 0 0 0 3px rgba(59, 90, 109, 0.12);
-  }
+  @include d.field;
 }
 
 .textarea {
@@ -57,7 +39,7 @@ $warn: #a8620f;
 
   &:focus {
     border-color: $danger;
-    box-shadow: 0 0 0 3px rgba(192, 22, 22, 0.12);
+    box-shadow: 0 0 0 3px rgba(255, 107, 129, 0.12);
   }
 }
 
@@ -125,16 +107,9 @@ $warn: #a8620f;
   max-height: 296px;
   overflow-y: auto;
   border: 1px solid $border;
-  border-radius: 14px;
+  border-radius: 0;
 
-  &::-webkit-scrollbar {
-    width: 8px;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background-color: #d8dcdf;
-    border-radius: 999px;
-  }
+  @include d.scrollbar;
 
   li + li .trackRow {
     border-top: 1px solid $border;
@@ -155,15 +130,15 @@ $warn: #a8620f;
   transition: background-color 120ms ease;
 
   &:hover {
-    background-color: #fafbfb;
+    background-color: var(--surface-3);
   }
 }
 
 .trackRowSelected {
-  background-color: rgba(59, 90, 109, 0.06);
+  background-color: rgba(250, 155, 182, 0.06);
 
   &:hover {
-    background-color: rgba(59, 90, 109, 0.09);
+    background-color: rgba(250, 155, 182, 0.09);
   }
 }
 
@@ -207,24 +182,24 @@ $warn: #a8620f;
 }
 
 .phase {
-  background-color: rgba(59, 90, 109, 0.1);
+  background-color: rgba(250, 155, 182, 0.1);
   color: $accent;
 }
 
 .trigger {
-  background-color: #f1f2f3;
-  color: #5c6469;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-2);
 }
 
 .warning {
-  background-color: rgba(168, 98, 15, 0.12);
+  background-color: rgba(245, 194, 107, 0.12);
   color: $warn;
 }
 
 .stateBox {
   padding: 28px 16px;
-  border: 1px dashed #d5d9dc;
-  border-radius: 14px;
+  border: 1px dashed var(--line-control);
+  border-radius: 0;
   text-align: center;
   color: $grey;
   font-size: 14px;
@@ -242,12 +217,12 @@ $warn: #a8620f;
   gap: 12px;
   padding: 14px 16px;
   border: 1px solid $border;
-  border-radius: 14px;
+  border-radius: 0;
   cursor: pointer;
   transition: border-color 150ms ease;
 
   &:hover {
-    border-color: #c8c8c8;
+    border-color: var(--line-strong);
   }
 }
 
@@ -281,18 +256,18 @@ $warn: #a8620f;
 .footerWarning {
   margin: 0;
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: 0;
   font-size: 13px;
   line-height: 18px;
 }
 
 .footerError {
-  background-color: rgba(192, 22, 22, 0.08);
+  background-color: rgba(255, 107, 129, 0.08);
   color: $danger;
 }
 
 .footerWarning {
-  background-color: rgba(168, 98, 15, 0.1);
+  background-color: rgba(245, 194, 107, 0.1);
   color: $warn;
 }
 
@@ -315,57 +290,19 @@ $warn: #a8620f;
   margin-left: auto;
 }
 
-.primaryButton,
-.secondaryButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 26px;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 500;
-  font-family: inherit;
-  cursor: pointer;
-  transition: background-color 150ms ease, opacity 150ms ease;
-
-  &:focus-visible {
-    outline: 2px solid $accent;
-    outline-offset: 2px;
-  }
-}
-
 .primaryButton {
-  border: 1px solid $accent;
-  background-color: $accent;
-  color: #fff;
-
-  &:hover:not(:disabled) {
-    background-color: #33505f;
-  }
-
-  &:disabled {
-    background-color: #7e8c94;
-    border-color: #7e8c94;
-    cursor: default;
-  }
+  @include d.btn-primary;
 }
 
 .secondaryButton {
-  border: 1px solid #c8c8c8;
-  background-color: #fff;
-  color: $dark;
-
-  &:hover {
-    background-color: #f7f8f8;
-  }
+  @include d.btn-outline;
 }
 
 .spinner {
   width: 15px;
   height: 15px;
-  border: 2px solid rgba(255, 255, 255, 0.4);
-  border-top-color: #fff;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  border-top-color: #000;
   border-radius: 50%;
   animation: spin 700ms linear infinite;
 }

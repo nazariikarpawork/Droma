@@ -2,7 +2,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { NextPage } from "next";
-import { PageContentLoader, SearchSortAdd, Title } from "../(components)/index";
+import { PageContentLoader, PageIntro, SearchSortAdd } from "../(components)/index";
 import { fetchAudioCollections } from "@/redux/audioCollection/audioCollection.slice";
 import { fetchAllAudioTracks } from "@/redux/audio/audio.slice";
 import { AppDispatch } from "@/redux/store";
@@ -64,7 +64,12 @@ const AudioCollections: NextPage = () => {
 
   return (
     <>
-      <Title text="My Audio Collections" number={collectionCount} />
+      <PageIntro
+        num="05"
+        kicker={`${collectionCount ?? 0} collections`}
+        title="Collections"
+        description="Bundles of audio tracks runners can pick up together."
+      />
       <SearchSortAdd
         showAddButton
         onAddClick={toggleModal}
