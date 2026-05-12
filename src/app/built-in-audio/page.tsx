@@ -2,7 +2,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { NextPage } from "next";
 import { useAppSelector } from "@/redux/hooks";
-import { PageContentLoader, Title } from "../(components)/index";
+import { PageContentLoader, PageIntro } from "../(components)/index";
 import {
   BuiltInAudioFile,
   BuiltInAudioList,
@@ -170,7 +170,11 @@ const BuiltInAudioPage: NextPage = () => {
 
   return (
     <>
-      <Title text="Built-in Coaching" number={total} />
+      <PageIntro
+        num="06"
+        kicker={`${total ?? 0} prompts`}
+        title="Built-in Coaching"
+      />
       <p className={styles.intro}>
         These are the AI coaching prompts runners hear when they choose built-in coaching, or when no coach audio
         covers a moment of the run. {data?.canEdit
