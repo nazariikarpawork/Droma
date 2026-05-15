@@ -59,6 +59,9 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
         border: !border ? "0" : provided.border,
       },
     }),
+    // The menu is portalled to <body> so cards/modals with their own
+    // stacking context can't paint over it; keep it above react-modal.
+    menuPortal: (provided) => ({ ...provided, zIndex: 10000 }),
     placeholder: (provided) => ({
       ...provided,
       color: colorBlack ? "#fff" : "rgba(255, 255, 255, 0.42)",
@@ -76,6 +79,8 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
       components={customComponents}
       styles={customStyles}
       placeholder={placeholder}
+      menuPortalTarget={typeof document !== "undefined" ? document.body : null}
+      menuPlacement="auto"
     />
 
     // <div class="react-select-container">
