@@ -10,7 +10,7 @@ export interface Client {
   completedWorkouts: number;
 }
 
-// A program document as the backend returns it (droma-backend models/Program.ts).
+// A program document as the backend returns it (backend models/Program.ts).
 export interface Program {
   _id: string;
   title: string;
