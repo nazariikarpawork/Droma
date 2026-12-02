@@ -10,11 +10,11 @@ export const metadata: Metadata = {
   title: "Droma",
   description: "Droma — the coaching dashboard for building programs and tracking clients.",
   icons: {
-    icon: ["/public/favicon.ico"],
-    apple: ["/public/apple-touch-icon.png"],
-    shortcut: ["/public/apple-touch-icon.png"],
+    icon: ["/favicon.ico"],
+    apple: ["/apple-touch-icon.png"],
+    shortcut: ["/apple-touch-icon.png"],
   },
-  manifest: "/public/site.webmanifest",
+  manifest: "/site.webmanifest",
 };
 
 const Auth = dynamic(() => import("./(auth)/auth"), { ssr: false });
